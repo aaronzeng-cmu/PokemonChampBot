@@ -73,7 +73,7 @@ def test_faint_excludes_mon_from_bench_and_switch_mask():
     }
     t.known_team_species = ["sinistcha", "ceruledge", "ninetalesalola", "milotic"]
     t._seed_known_team()
-    t.record_brought_ally(["sinistcha", "ceruledge", "ninetalesalola", "milotic"])
+    t.record_brought_ally(["ninetalesalola", "ceruledge", "sinistcha", "milotic"])
     t.update_from_perception(
         {
             "state": "TURN_DECISION",
@@ -111,15 +111,21 @@ def test_switch_in_resets_volatiles_to_match_training():
     assert p1a.protect_counter == 1
     assert p1a.last_move_id != 0
 
-    # Garchomp switches into p1a (same slot, different species).
+    # Garchomp switches into p1a (same slot, different species). Ally max-HP
+    # identity must change (200 != prior Gyarados max) so the read is accepted.
+    prior_max = t.state.mons["p1a"].max_hp
     t.update_from_perception(
         {
             "state": "TURN_DECISION",
             "battle_format": "doubles",
-            "ocr": {"player_slot_a": {"species_id": "garchomp", "hp": 200, "max_hp": 200}},
+            "ocr": {
+                "player_slot_a": {"species_id": "garchomp", "hp": 200, "max_hp": 200},
+                "player_slot_b": {"species_id": "raichu", "hp": 137, "max_hp": 137},
+            },
         }
     )
     mon = t.state.mons["p1a"]
+    assert prior_max != 200
     assert mon.species == "garchomp"
     assert mon.boosts == {}
     assert mon.protect_counter == 0
@@ -219,6 +225,53 @@ def test_weather_event_sets_field():
     t = _seed()
     assert t.apply_log_event(parse_string("The sunlight turned harsh!")) is True
     assert t.state.field.weather == "sunnyday"
+    assert t.apply_log_event(parse_string("It started to Snow!")) is True
+    assert t.state.field.weather == "snowscape"
+    assert t.apply_log_event(parse_string("The effects of the weather disappeared.")) is True
+    assert t.state.field.weather == ""
+
+
+def test_side_condition_safeguard():
+    t = _seed()
+    ev = parse_string("The opposing side became cloaked in a mystical veil!")
+    assert t.apply_log_event(ev) is True
+    assert t.state.field.safeguard_p2 == 5
+
+
+def test_toxic_spikes_layers_and_trick_room():
+    t = _seed()
+    ev1 = parse_string(
+        "Toxic Spikes were scattered on the ground around your team!"
+    )
+    assert t.apply_log_event(ev1) is True
+    assert t.state.field.toxic_spikes_p1 == 1
+    assert t.apply_log_event(ev1) is True
+    assert t.state.field.toxic_spikes_p1 == 2
+    tr = parse_string("Chesnaught twisted the dimensions!")
+    assert t.apply_log_event(tr) is True
+    assert t.state.field.trick_room is True
+    tr_end = parse_string("The twisted dimensions returned to normal!")
+    assert t.apply_log_event(tr_end) is True
+    assert t.state.field.trick_room is False
+
+
+def test_encore_volatile_and_protect_counter():
+    t = _seed()
+    t.update_from_perception(
+        {
+            "state": "TURN_DECISION",
+            "battle_format": "doubles",
+            "ocr": {
+                "player_slot_a": {"species_id": "ceruledge", "hp": 181, "max_hp": 181},
+                "player_slot_b": {"species_id": "ninetalesalola", "hp": 150, "max_hp": 150},
+            },
+        }
+    )
+    ev = parse_string("Ceruledge must do an encore!")
+    assert ev is not None and t.apply_log_event(ev) is True
+    assert "encore" in t.state.mons["p1a"].volatiles
+    assert t.apply_log_event(parse_string("Ceruledge protected itself!")) is True
+    assert t.state.mons["p1a"].protect_counter == 1
 
 
 def test_move_event_reveals_move_for_opponent():
@@ -337,3 +390,330 @@ def test_active_party_rows_excludes_on_field_partner_by_species():
     t.state.mons["p1b"].fainted = True
     t.state.mons["p1b"].active = False
     assert t.active_party_rows() == {1}
+
+
+def test_missing_hp_bar_marks_slot_inactive():
+    """Opponent slot with no HP bar (one mon left) must not keep a stale active."""
+    t = LiveBattleTracker(battle_format="doubles", player_side="p1")
+    t.update_turn(
+        {
+            "player_slot_a": {
+                "species_id": "incineroar",
+                "hp": 202,
+                "max_hp": 202,
+                "hp_bar_present": True,
+            },
+            "player_slot_b": {
+                "species_id": "milotic",
+                "hp": 197,
+                "max_hp": 202,
+                "hp_bar_present": True,
+            },
+            "opp_slot_a": {
+                "species_id": "garchomp",
+                "hp_percent": 36.0,
+                "hp_bar_present": True,
+            },
+            "opp_slot_b": {
+                "species_id": "absol",
+                "hp_percent": 13.0,
+                "hp_bar_present": True,
+            },
+        }
+    )
+    assert t.state.mons["p2b"].active is True
+    # Second opp bar gone (fainted, not replaced yet).
+    t.update_turn(
+        {
+            "player_slot_a": {
+                "species_id": "incineroar",
+                "hp": 202,
+                "max_hp": 202,
+                "hp_bar_present": True,
+            },
+            "player_slot_b": {
+                "species_id": "milotic",
+                "hp": 197,
+                "max_hp": 202,
+                "hp_bar_present": True,
+            },
+            "opp_slot_a": {
+                "species_id": "garchomp",
+                "hp_percent": 36.0,
+                "hp_bar_present": True,
+            },
+            "opp_slot_b": {
+                "species_id": "froslass",
+                "hp_percent": 0.0,
+                "hp_bar_present": False,
+            },
+        }
+    )
+    assert t.state.mons["p2a"].species == "garchomp"
+    assert t.state.mons["p2a"].active is True
+    assert t.state.mons["p2b"].active is False
+
+
+def test_empty_hud_frame_does_not_overwrite_actives():
+    """Mislabeled TURN_DECISION on an empty field must not flip living actives."""
+    t = LiveBattleTracker(battle_format="doubles", player_side="p1")
+    t.load_player_team(
+        {
+            "pokemon": [
+                {"species": "incineroar", "max_hp": 202, "moves": ["flareblitz"]},
+                {"species": "milotic", "max_hp": 202, "moves": ["scalshot"]},
+            ]
+        }
+    )
+    t.update_turn(
+        {
+            "player_slot_a": {"species_id": "incineroar", "hp": 202, "max_hp": 202},
+            "player_slot_b": {"species_id": "milotic", "hp": 185, "max_hp": 202},
+            "opp_slot_a": {"species_id": "garchomp", "hp_percent": 100.0},
+            "opp_slot_b": {"species_id": "absol", "hp_percent": 13.0},
+        }
+    )
+    assert t.state.mons["p1a"].species == "incineroar"
+    # Empty-field frame: no ally HP fractions, garbage sprite ids.
+    t.update_turn(
+        {
+            "player_slot_a": {"species_id": "ceruledge"},
+            "player_slot_b": {"species_id": "ninetalesalola"},
+            "opp_slot_a": {"species_id": "chandelure", "hp_percent": 0.0},
+            "opp_slot_b": {"species_id": "froslass", "hp_percent": 44.0},
+        }
+    )
+    assert t.state.mons["p1a"].species == "incineroar"
+    assert t.state.mons["p1b"].species == "milotic"
+    assert t.state.mons["p2a"].species == "garchomp"
+    assert t.state.mons["p2b"].species == "absol"
+
+
+def test_living_active_rejects_same_hp_species_flip():
+    t = LiveBattleTracker(battle_format="doubles", player_side="p1")
+    t.update_turn(
+        {
+            "player_slot_a": {"species_id": "incineroar", "hp": 202, "max_hp": 202},
+            "opp_slot_b": {"species_id": "absol", "hp_percent": 44.0},
+        }
+    )
+    # Same ~44% bar, different species id — keep Absol.
+    t.update_turn(
+        {
+            "player_slot_a": {"species_id": "incineroar", "hp": 202, "max_hp": 202},
+            "opp_slot_b": {"species_id": "chandelure", "hp_percent": 44.0},
+        }
+    )
+    assert t.state.mons["p2b"].species == "absol"
+
+
+def test_ally_switch_accepted_when_max_hp_matches_profile():
+    t = LiveBattleTracker(battle_format="doubles", player_side="p1")
+    t.load_player_team(
+        {
+            "pokemon": [
+                {"species": "incineroar", "max_hp": 202, "moves": ["flareblitz"]},
+                {"species": "ceruledge", "max_hp": 181, "moves": ["bitterblade"]},
+            ]
+        }
+    )
+    t.update_turn(
+        {
+            "player_slot_a": {"species_id": "incineroar", "hp": 202, "max_hp": 202},
+            "player_slot_b": {"species_id": "milotic", "hp": 185, "max_hp": 202},
+        }
+    )
+    # Real switch: Ceruledge's known max HP is 181, not 202.
+    t.update_turn(
+        {
+            "player_slot_a": {"species_id": "ceruledge", "hp": 181, "max_hp": 181},
+            "player_slot_b": {"species_id": "milotic", "hp": 185, "max_hp": 202},
+        }
+    )
+    assert t.state.mons["p1a"].species == "ceruledge"
+
+
+def test_ability_popup_applies_before_sprite_latch():
+    """Switch-in ability banners fire before the mon is marked active."""
+    t = LiveBattleTracker(battle_format="doubles", player_side="p1")
+    t.load_player_team(
+        {
+            "pokemon": [
+                {"species": "incineroar", "ability": "intimidate", "moves": ["flareblitz"]},
+            ]
+        }
+    )
+    from src.cv_bridge.battle_log_parser import parse_ability_item_popup
+
+    ev = parse_ability_item_popup("Incineroar' $ Intimidate")
+    assert t.apply_log_event(ev) is True
+    mon = next(m for m in t.state.mons.values() if m.species == "incineroar")
+    assert mon.ability == "intimidate"
+    assert mon.ability_revealed is True
+
+
+def test_faint_seeds_unseen_opponent():
+    t = LiveBattleTracker(battle_format="doubles", player_side="p1")
+    t.enemy_species = ["froslass", "arcanine"]
+    assert t.apply_log_event(parse_string("The opposing Froslass fainted!")) is True
+    assert t.state.mons["p2a"].species == "froslass"
+    assert t.state.mons["p2a"].fainted is True
+
+
+def test_sent_out_fills_opponent_actives():
+    t = LiveBattleTracker(battle_format="doubles", player_side="p1")
+    t.enemy_species = ["tyranitar", "arcaninehisui", "raichu", "drampa", "aggron", "kommoo"]
+    t.state.team_roster["p2"] = list(t.enemy_species)
+    ev = parse_string(
+        "Logoo sent out Kommo-0 and Raichul",
+        species_hints=t.enemy_species,
+    )
+    assert t.apply_log_event(ev) is True
+    assert t.state.mons["p2a"].species == "kommoo"
+    assert t.state.mons["p2b"].species == "raichu"
+    assert t.state.mons["p2a"].active and t.state.mons["p2b"].active
+
+
+def test_sprite_read_swaps_wrong_sent_out_order():
+    """Log order Kommo-o then Raichu may not match HUD left/right; sprites fix it."""
+    t = LiveBattleTracker(battle_format="doubles", player_side="p1")
+    t.enemy_species = ["kommoo", "raichu"]
+    t.apply_log_event(
+        parse_string("Logoo sent out Kommo-o and Raichu!", species_hints=t.enemy_species)
+    )
+    assert t.state.mons["p2a"].species == "kommoo"
+    assert t.state.mons["p2b"].species == "raichu"
+    # Sprite later sees Raichu on slot A (screen-left). Ally HUD required.
+    # Both leads at full HP — classic sent-out left/right correction.
+    t.state.mons["p2a"].hp = 100
+    t.state.mons["p2a"].max_hp = 100
+    t.state.mons["p2b"].hp = 100
+    t.state.mons["p2b"].max_hp = 100
+    t.update_from_perception(
+        {
+            "state": "TURN_DECISION",
+            "battle_format": "doubles",
+            "ocr": {
+                "player_slot_a": {"species_id": "incineroar", "hp": 202, "max_hp": 202},
+                "opp_slot_a": {"species_id": "raichu", "hp_percent": 100.0},
+                "opp_slot_b": {"species_id": "kommoo", "hp_percent": 100.0},
+            },
+        }
+    )
+    assert t.state.mons["p2a"].species == "raichu"
+    assert t.state.mons["p2b"].species == "kommoo"
+
+
+def test_taunt_volatile_from_ocr_line():
+    """``X fell for the taunt!`` (OCR: tauntl) flags the mon and blocks status moves."""
+    t = _seed()
+    # Replace p1a with Sinistcha and known status-heavy moves.
+    t.update_from_perception(
+        {
+            "state": "TURN_DECISION",
+            "battle_format": "doubles",
+            "ocr": {
+                "player_slot_a": {"species_id": "sinistcha", "hp": 178, "max_hp": 178},
+                "player_slot_b": {"species_id": "raichu", "hp": 137, "max_hp": 137},
+            },
+        }
+    )
+    mon = t.state.mons["p1a"]
+    mon.moves = ["matchaagotcha", "ragepowder", "strengthsap", "trickroom"]
+
+    # Opponent Taunt move arms a wait until the victim line arrives.
+    assert t.apply_log_event(parse_string("The opposing Absol used Tauntl")) is True
+    assert t.taunt_resolution_pending is True
+
+    ev = parse_string("Sinistcha fell for the tauntl")
+    assert ev is not None
+    assert ev["type"] == "volatile"
+    assert ev["volatile"] == "taunt"
+    assert ev["active"] is True
+    assert t.apply_log_event(ev) is True
+    assert t.taunt_resolution_pending is False
+    assert "taunt" in mon.volatiles
+    assert mon.move_disabled == [False, True, True, True]
+
+    # Failure line also names the taunted mon.
+    t2 = _seed()
+    t2.update_from_perception(
+        {
+            "state": "TURN_DECISION",
+            "battle_format": "doubles",
+            "ocr": {
+                "player_slot_a": {"species_id": "ceruledge", "hp": 181, "max_hp": 181},
+                "player_slot_b": {"species_id": "raichu", "hp": 137, "max_hp": 137},
+            },
+        }
+    )
+    t2.state.mons["p1a"].moves = ["bulkup", "bitterblade", "swordsdance", "shadowsneak"]
+    ev2 = parse_string("Ceruledge cant use Bulk Up after the taunt!")
+    assert ev2 is not None and ev2["type"] == "volatile"
+    assert t2.apply_log_event(ev2) is True
+    assert "taunt" in t2.state.mons["p1a"].volatiles
+
+    from src.core.data.move_utils import canonical_move_list, is_status_move
+    from src.doubles.battle.move_order import encode_move_action_index
+    from src.doubles.data.action_space_spec import TARGET_DEFAULT
+    from src.doubles.data.log_action_mask import log_turn_slot_mask
+
+    moves = canonical_move_list(mon.moves)
+    mask = log_turn_slot_mask(t._state_with_bench(), "p1", "a")
+    for mv in moves:
+        idx = encode_move_action_index(
+            moves, mv, TARGET_DEFAULT, mega=False, terastallize=False
+        )
+        if is_status_move(mv):
+            assert mask[idx] is False or not mask[idx]
+        else:
+            # Damaging move remains legal under some target offset.
+            assert any(
+                mask[
+                    encode_move_action_index(
+                        moves, mv, off, mega=False, terastallize=False
+                    )
+                ]
+                for off in range(5)
+            )
+
+    ev3 = parse_string("Sinistcha shook off the taunt!")
+    assert ev3 is not None and ev3["type"] == "volatile" and ev3["active"] is False
+    assert t.apply_log_event(ev3) is True
+    assert "taunt" not in mon.volatiles
+    assert mon.move_disabled == [False, False, False, False]
+
+    # Switch-in clears the volatile.
+    t.update_from_perception(
+        {
+            "state": "TURN_DECISION",
+            "battle_format": "doubles",
+            "ocr": {
+                "player_slot_a": {"species_id": "garchomp", "hp": 200, "max_hp": 200},
+                "player_slot_b": {"species_id": "raichu", "hp": 137, "max_hp": 137},
+            },
+        }
+    )
+    assert t.state.mons["p1a"].volatiles == set()
+
+
+def test_sent_out_single_fills_empty_slot():
+    t = LiveBattleTracker(battle_format="doubles", player_side="p1")
+    # Ally HUD required for turn updates (guards empty-field mislabels).
+    t.update_from_perception(
+        {
+            "state": "TURN_DECISION",
+            "battle_format": "doubles",
+            "ocr": {
+                "player_slot_a": {"species_id": "incineroar", "hp": 202, "max_hp": 202},
+                "opp_slot_a": {"species_id": "raichu", "hp_percent": 49.0},
+            },
+        }
+    )
+    t.state.mons["p2a"].fainted = True
+    t.state.mons["p2a"].active = False
+    t.state.mons["p2a"].hp = 0
+    ev = parse_string("Logoo sent out Drampa!", species_hints=["drampa", "raichu"])
+    assert t.apply_log_event(ev) is True
+    assert t.state.mons["p2a"].species == "drampa"
+    assert t.state.mons["p2a"].active is True

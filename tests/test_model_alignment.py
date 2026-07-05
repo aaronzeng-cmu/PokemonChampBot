@@ -69,7 +69,12 @@ def test_turn_mask_matches_eval_mask():
 
 def test_force_switch_snapshot_and_mask_match_eval():
     state = _singles_state()
+    # Missing living active (not the party-screen UI label) drives force_switch.
+    state.mons["p1a"].fainted = True
+    state.mons["p1a"].active = False
+    state.mons["p1a"].hp = 0
     tracker = _tracker_for(state, "FORCE_SWITCH")
+    tracker._seen_full_side = True
 
     obs, masks = tracker.get_model_inputs()
     # Force-switch flag flips token-0 features vs a normal turn.
@@ -232,7 +237,11 @@ def test_fainted_mon_excluded_from_switch_after_party_readout():
 def test_history_frame_drops_force_switch_flag():
     """Trajectory parity: stored history frame is force-switch-free (turn-start)."""
     state = _singles_state()
+    state.mons["p1a"].fainted = True
+    state.mons["p1a"].active = False
+    state.mons["p1a"].hp = 0
     tracker = _tracker_for(state, "FORCE_SWITCH")
+    tracker._seen_full_side = True
 
     tracker.get_model_inputs()
     assert len(tracker._history) == 1
@@ -243,3 +252,14 @@ def test_history_frame_drops_force_switch_flag():
     flagged = encode_log_state(view, "p1", format="singles", force_switch=True)
     assert np.array_equal(stored, neutral)
     assert not np.array_equal(stored, flagged)
+
+
+def test_party_ui_alone_does_not_set_force_switch_flag():
+    """Voluntary party screen must not mask out moves via force_switch=True."""
+    state = _singles_state()
+    tracker = _tracker_for(state, "FORCE_SWITCH")
+    tracker._seen_full_side = True
+    assert tracker.needs_force_switch() is False
+    _, masks = tracker.get_model_inputs()
+    assert masks is not None
+    assert np.array_equal(masks["slot_a"], singles_turn_mask(state, "p1"))

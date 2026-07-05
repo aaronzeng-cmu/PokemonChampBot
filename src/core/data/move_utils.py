@@ -5,6 +5,20 @@ from __future__ import annotations
 from poke_env.data import to_id_str
 
 
+def is_status_move(move_id: str, *, gen: int = 9) -> bool:
+    """True when ``move_id`` is a status-category move (blocked by Taunt)."""
+    mid = to_id_str(move_id)
+    if not mid:
+        return False
+    try:
+        from poke_env.battle.move import Move
+        from poke_env.battle.move_category import MoveCategory
+
+        return Move(mid, gen=gen).category == MoveCategory.STATUS
+    except Exception:
+        return False
+
+
 def canonical_move_list(moves: list[str]) -> list[str]:
     """Stable alphabetical move slots 1-4 (Showdown ids)."""
     seen: list[str] = []

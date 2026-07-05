@@ -13,10 +13,13 @@ import numpy as np
 from poke_env.data import to_id_str
 
 from src.cv_bridge.action_executor import load_ui_coordinates
+from src.cv_bridge.log_ocr_preprocess import LogFrameBuffer
 from src.cv_bridge.ocr_utils import (
     get_hp_percentage_from_bar,
+    hp_bar_present,
     parse_hp_percent,
     parse_hp_text,
+    read_battle_log_lines,
     read_text_lines,
 )
 from src.cv_bridge.sprite_matcher import SpriteMatcher, _norm_species, mega_forms_in_vocab
@@ -29,7 +32,7 @@ _SPECIES_CLS_WEIGHTS = (
 # EasyOCR confidence floors. Junk on an inactive region scores < ~0.25; real text
 # scores > ~0.7. HP digits can dip (~0.5 on a tight slot) so HP is gated lightly.
 _LOG_MIN_CONF = 0.40
-_POPUP_MIN_CONF = 0.50
+_POPUP_MIN_CONF = 0.35
 _HP_MIN_CONF = 0.20
 # Min fraction of the force-switch anchor region filled by the red name-pill
 # colour to treat the screen as the party / force-switch list. Party screens
@@ -69,6 +72,7 @@ GameState = Literal[
     "FORCE_SWITCH",
     "ANIMATION",
     "RESULTS",
+    "BATTLE_INTRO",
 ]
 
 _HP_FRACTION_RE = re.compile(r"(\d{1,3})\s*[/I|]\s*(\d{1,3})")
@@ -180,6 +184,11 @@ class PerceptionModule:
         self.enemy_team_species: list[str] = []
         self._enemy_team_keys: set[str] = set()
         self._enemy_mega_to_base: dict[str, str] = {}
+        self._log_frame_buffer = LogFrameBuffer()
+
+    def reset_log_frame_buffer(self) -> None:
+        """Clear temporal blend history (call when a new post-action log window opens)."""
+        self._log_frame_buffer.clear()
 
     def _build_closed_set(
         self, species: list[str] | set[str] | None
@@ -436,6 +445,100 @@ class PerceptionModule:
             return False
         return "send into battle" in text or ("select" in text and "pok" in text)
 
+    @staticmethod
+    def _parse_intro_rank_banner(text: str) -> dict[str, Any]:
+        """Parse ranked intro footer: ``{Tier name} Tier`` + ``Rank N`` (N in 1–4)."""
+        raw = (text or "").strip()
+        tier: str | None = None
+        rank: int | None = None
+        tier_m = re.search(r"([\w\s]+Tier)", raw, flags=re.IGNORECASE)
+        if tier_m:
+            tier = tier_m.group(1).strip()
+        rank_m = re.search(r"Rank\s*(\d+)", raw, flags=re.IGNORECASE)
+        if rank_m:
+            n = int(rank_m.group(1))
+            if 1 <= n <= 4:
+                rank = n
+        return {"tier": tier, "rank": rank, "raw_ocr": raw}
+
+    @staticmethod
+    def parse_battle_outcome(text: str | None) -> dict[str, Any] | None:
+        """Parse post-battle banner text (``You defeated …`` / ``You lost to …``)."""
+        raw = (text or "").strip()
+        if not raw:
+            return None
+        win_m = re.search(r"you\s+defeat\w*", raw, flags=re.IGNORECASE)
+        if win_m:
+            tail = raw[win_m.end() :].strip().rstrip("!. ")
+            return {"outcome": "win", "message": raw, "opponent": tail or None}
+        loss_m = re.search(r"you\s+(?:lost|lose)(?:\s+to)?", raw, flags=re.IGNORECASE)
+        if loss_m:
+            tail = raw[loss_m.end() :].strip().rstrip("!. ")
+            return {"outcome": "loss", "message": raw, "opponent": tail or None}
+        return None
+
+    def read_battle_outcome(self, frame: np.ndarray) -> dict[str, Any] | None:
+        """OCR the bottom battle-log line for a win/loss banner."""
+        if not self.ocr_enabled:
+            return None
+        crop = self._crop_region(frame, "battle_action_log")
+        if crop is None or crop.size == 0:
+            return None
+        text = self._ocr_crop(crop)
+        parsed = self.parse_battle_outcome(text)
+        if parsed is not None:
+            parsed["source"] = "battle_action_log"
+        return parsed
+
+    def _detect_battle_intro(self, frame: np.ndarray) -> bool:
+        """Ranked/casual VS splash between team preview and the first turn."""
+        if not self.ocr_enabled:
+            return False
+        header_crop = self._crop_region(frame, "intro_mode_header")
+        if header_crop is None or header_crop.size == 0:
+            return False
+        header = self._ocr_crop(header_crop).lower()
+        if not header:
+            return False
+        if "ranked" not in header and "battle" not in header:
+            return False
+        player_crop = self._crop_region(frame, "intro_player_banner")
+        opponent_crop = self._crop_region(frame, "intro_opponent_banner")
+        player = self._ocr_crop(player_crop) if player_crop is not None else ""
+        opponent = self._ocr_crop(opponent_crop) if opponent_crop is not None else ""
+        combined = f"{player} {opponent}".lower()
+        return "tier" in combined or "rank" in combined
+
+    def read_battle_intro(self, frame: np.ndarray) -> dict[str, Any]:
+        """OCR ranked VS splash metadata: mode, format, and per-side tier/rank."""
+        header = ""
+        header_crop = self._crop_region(frame, "intro_mode_header")
+        if header_crop is not None and header_crop.size > 0:
+            header = self._ocr_crop(header_crop)
+        player_raw = ""
+        opponent_raw = ""
+        player_crop = self._crop_region(frame, "intro_player_banner")
+        opponent_crop = self._crop_region(frame, "intro_opponent_banner")
+        if player_crop is not None and player_crop.size > 0:
+            player_raw = self._ocr_crop(player_crop)
+        if opponent_crop is not None and opponent_crop.size > 0:
+            opponent_raw = self._ocr_crop(opponent_crop)
+        header_l = header.lower()
+        battle_mode = "ranked" if "ranked" in header_l else "unknown"
+        if "double battle" in header_l:
+            format_hint = "doubles"
+        elif "single battle" in header_l:
+            format_hint = "singles"
+        else:
+            format_hint = "unknown"
+        return {
+            "mode_header": header,
+            "battle_mode": battle_mode,
+            "format_hint": format_hint,
+            "player": self._parse_intro_rank_banner(player_raw),
+            "opponent": self._parse_intro_rank_banner(opponent_raw),
+        }
+
     def _detect_move_selection(self, frame: np.ndarray) -> bool:
         """OCR the "Move Info" button, which appears only on the move list.
 
@@ -641,6 +744,17 @@ class PerceptionModule:
                 raw_matches=matches,
             )
 
+        if self._detect_battle_intro(frame):
+            intro = self.read_battle_intro(frame)
+            return PerceptionResult(
+                state="BATTLE_INTRO",
+                state_confidence=0.98,
+                battle_format=str(intro.get("format_hint") or "unknown"),
+                template_match="battle_intro_ocr",
+                ocr={"battle_intro": intro},
+                raw_matches=matches,
+            )
+
         # Move list (Fight already tapped). Detect before the turn heuristic so a
         # lingering move list isn't mislabeled ANIMATION.
         if self._detect_move_selection(frame):
@@ -739,34 +853,63 @@ class PerceptionModule:
         """OCR the bottom battle-log text box (move/stat/faint/weather messages).
 
         Returns the recognized text, or ``None`` when OCR is disabled or the box
-        is empty. Uses the ocr_utils whiteness pipeline (white text on busy bg).
+        is empty. Uses luminance thresholding to isolate UI text before EasyOCR.
+
+        Single-frame only: the loop samples at ~0.5–2 Hz (OCR + decisions), so a
+        temporal median over recent crops dilutes brief lines (e.g. Meteor Beam
+        on one frame, blank/effects on neighbors) into an empty OCR result.
         """
         if not self.ocr_enabled:
             return None
         crop = self._crop_region(frame, "battle_action_log")
         if crop is None or crop.size == 0:
             return None
-        text = read_text_lines(crop, self._get_ocr_reader(), min_conf=_LOG_MIN_CONF)
-        return text or None
+        self._log_frame_buffer.push_if_text(crop)
+        buffer_frames = self._log_frame_buffer.frames()
+        text = ""
+        if buffer_frames:
+            text = read_battle_log_lines(
+                buffer_frames,
+                self._get_ocr_reader(),
+                min_conf=_LOG_MIN_CONF,
+            )
+        if not text:
+            text = read_text_lines(
+                crop,
+                self._get_ocr_reader(),
+                min_conf=_LOG_MIN_CONF,
+            )
+        return text.strip() or None
 
-    def read_ability_item_popups(self, frame: np.ndarray) -> list[str]:
+    def read_ability_item_popups(self, frame: np.ndarray) -> list[dict[str, Any]]:
         """OCR the left/right mid-screen ability & item activation banners.
 
-        These appear separately from the bottom log box, e.g. "Volcarona's
-        Leftovers" (item) or "Garchomp's Rough Skin" (ability). Returns the
-        non-empty banner texts (0-2 of them).
+        Returns dicts ``{"text", "banner_side", "is_opponent", "key"}``. In
+        doubles the left banner is our mon; the right banner is the opponent's.
         """
         if not self.ocr_enabled:
             return []
-        texts: list[str] = []
-        for key in ("ability_item_popup_left", "ability_item_popup_right"):
+        from src.cv_bridge.ocr_utils import read_popup_banner_lines
+
+        reader = self._get_ocr_reader()
+        readings: list[dict[str, Any]] = []
+        for side, key in (("left", "ability_item_popup_left"), ("right", "ability_item_popup_right")):
             crop = self._crop_region(frame, key)
             if crop is None or crop.size == 0:
                 continue
-            text = read_text_lines(crop, self._get_ocr_reader(), min_conf=_POPUP_MIN_CONF)
-            if text:
-                texts.append(text)
-        return texts
+            text = read_popup_banner_lines(crop, reader, min_conf=_POPUP_MIN_CONF)
+            if not text:
+                continue
+            is_opponent = side == "right"
+            readings.append(
+                {
+                    "text": text,
+                    "banner_side": side,
+                    "is_opponent": is_opponent,
+                    "key": f"{side}:{text}",
+                }
+            )
+        return readings
 
     def _ocr_crop(self, crop: np.ndarray) -> str:
         if not self.ocr_enabled or crop.size == 0:
@@ -779,34 +922,65 @@ class PerceptionModule:
 
     def _read_ally_hp(self, hp_crop: np.ndarray | None, known_max: int | None) -> dict[str, Any]:
         """Ally slots show ``current/max`` numerals; parse the exact fraction."""
+        empty = {
+            "hp": None,
+            "max_hp": None,
+            "hp_percent": None,
+            "hp_text": "",
+            "hp_bar_present": False,
+        }
         if hp_crop is None or hp_crop.size == 0 or not self.ocr_enabled:
-            return {"hp": None, "max_hp": None, "hp_percent": None, "hp_text": ""}
+            return empty
         parsed = parse_hp_text(
             hp_crop, self._get_ocr_reader(), known_max=known_max, min_conf=_HP_MIN_CONF
         )
         if parsed is None:
-            return {"hp": None, "max_hp": None, "hp_percent": None, "hp_text": ""}
+            return empty
         cur, mx = parsed
         pct = (100.0 * cur / mx) if mx > 0 else None
-        return {"hp": cur, "max_hp": mx, "hp_percent": pct, "hp_text": f"{cur}/{mx}"}
+        return {
+            "hp": cur,
+            "max_hp": mx,
+            "hp_percent": pct,
+            "hp_text": f"{cur}/{mx}",
+            "hp_bar_present": True,
+        }
 
     def _read_enemy_hp(self, hp_crop: np.ndarray | None) -> dict[str, Any]:
         """Enemy slots show a ``NN%`` readout; fall back to bar colour masking."""
+        empty = {
+            "hp": None,
+            "max_hp": None,
+            "hp_percent": None,
+            "hp_text": "",
+            "hp_bar_present": False,
+        }
         if hp_crop is None or hp_crop.size == 0:
-            return {"hp": None, "max_hp": None, "hp_percent": None, "hp_text": ""}
+            return empty
         pct = (
             parse_hp_percent(hp_crop, self._get_ocr_reader(), min_conf=_HP_MIN_CONF)
             if self.ocr_enabled
             else None
         )
         if pct is not None:
-            return {"hp": None, "max_hp": None, "hp_percent": pct, "hp_text": f"{int(pct)}%"}
+            return {
+                "hp": None,
+                "max_hp": None,
+                "hp_percent": pct,
+                "hp_text": f"{int(pct)}%",
+                "hp_bar_present": True,
+            }
+        # Colour-mask fallback only when a real bar is present; empty slots have no
+        # green/yellow/red chrome and must report hp_bar_present=False.
+        if not hp_bar_present(hp_crop):
+            return empty
         bar_pct = get_hp_percentage_from_bar(hp_crop) * 100.0
         return {
             "hp": None,
             "max_hp": None,
             "hp_percent": bar_pct,
             "hp_text": f"~{int(round(bar_pct))}%",
+            "hp_bar_present": True,
         }
 
     def _extract_slot(
@@ -853,6 +1027,7 @@ class PerceptionModule:
             "hp": hp["hp"],
             "max_hp": hp["max_hp"],
             "hp_percent": hp["hp_percent"],
+            "hp_bar_present": bool(hp.get("hp_bar_present", False)),
         }
 
     def extract_battle_data(self, frame: np.ndarray) -> dict[str, Any]:
@@ -886,6 +1061,32 @@ class PerceptionModule:
         # timer region instead. This keeps the hot loop OCR-light.
 
         return data
+
+    # During post-hit animations the targeted ally slot(s) show the same bottom-HUD
+    # icon as on the command menu; empty slots stay dark (see player_active_sprite_*).
+    _ALLY_HUD_SPRITE_STD_MIN = 40.0
+    _ALLY_HUD_SPRITE_MEAN_MIN = 50.0
+
+    def read_ally_move_target_slots(self, frame: np.ndarray) -> list[str]:
+        """Return ally slot suffixes ('a'/'b') whose HUD icon is visible (move targets).
+
+        After an opponent attack, Champions highlights the targeted mon(s) in the
+        bottom ally HUD using the same sprite regions as the command menu.
+        """
+        targets: list[str] = []
+        for suffix, sprite_key in (
+            ("a", "player_active_sprite_slot_a"),
+            ("b", "player_active_sprite_slot_b"),
+        ):
+            crop = self._crop_region(frame, sprite_key)
+            if crop is None or crop.size == 0:
+                continue
+            gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY) if crop.ndim == 3 else crop
+            std = float(np.std(gray))
+            mean = float(np.mean(gray))
+            if std >= self._ALLY_HUD_SPRITE_STD_MIN and mean >= self._ALLY_HUD_SPRITE_MEAN_MIN:
+                targets.append(suffix)
+        return targets
 
     def _read_preview_counter(self, frame: np.ndarray) -> dict[str, Any] | None:
         """OCR the team-preview ``N/M`` selection counter (preview screen only)."""

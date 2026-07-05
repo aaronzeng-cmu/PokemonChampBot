@@ -41,6 +41,10 @@ class FieldState:
     light_screen_p2: int = 0
     aurora_veil_p1: int = 0
     aurora_veil_p2: int = 0
+    safeguard_p1: int = 0
+    safeguard_p2: int = 0
+    toxic_spikes_p1: int = 0
+    toxic_spikes_p2: int = 0
 
 
 @dataclass
@@ -259,6 +263,10 @@ class LogStateTracker:
                     self.state.field.aurora_veil_p2 = 5
                     self.state.field.reflect_p2 = max(self.state.field.reflect_p2, 5)
                     self.state.field.light_screen_p2 = max(self.state.field.light_screen_p2, 5)
+            elif "toxicspikes" in cond.replace(" ", ""):
+                attr = f"toxic_spikes_{key}"
+                current = int(getattr(self.state.field, attr, 0) or 0)
+                setattr(self.state.field, attr, min(2, current + 1))
         elif cmd == "-sideend" and len(parts) >= 4:
             side, cond = parts[2], to_id_str(parts[3])
             key = side[:2]
@@ -286,6 +294,9 @@ class LogStateTracker:
                     self.state.field.aurora_veil_p2 = 0
                     self.state.field.reflect_p2 = 0
                     self.state.field.light_screen_p2 = 0
+            elif "toxicspikes" in cond.replace(" ", ""):
+                attr = f"toxic_spikes_{key}"
+                setattr(self.state.field, attr, 0)
 
     def _reveal_item_from_suffix(self, ident: str, suffix: str) -> None:
         if "[from] item:" not in suffix:

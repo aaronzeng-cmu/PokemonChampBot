@@ -72,11 +72,9 @@ def read_text_lines(
     scale: int = 2,
     min_conf: float = 0.0,
 ) -> str:
-    """OCR free-form light text (e.g. the battle log) via whiteness isolation.
+    """OCR free-form light text (legacy HP-style whiteness pipeline).
 
-    No allowlist: returns the joined recognized text, or ``""`` when nothing is read.
-    ``min_conf`` drops tokens EasyOCR isn't confident about (junk on inactive regions
-    typically scores < 0.25 while real text scores > 0.7).
+    Prefer :func:`read_battle_log_lines` for the battle-log box.
     """
     processed = preprocess_hp_crop(cropped_image, scale=scale)
     if processed is None:
@@ -85,6 +83,53 @@ def read_text_lines(
         lines = reader.readtext(processed, detail=0)
         return " ".join(str(line) for line in lines).strip()
     items = reader.readtext(processed, detail=1)
+    return " ".join(str(t) for (_b, t, c) in items if float(c) >= min_conf).strip()
+
+
+def read_popup_banner_lines(
+    cropped_image: np.ndarray | None,
+    reader: Any,
+    *,
+    scale: int = 2,
+    min_conf: float = 0.30,
+) -> str:
+    """OCR white-on-dark mid-screen ability/item banners."""
+    return read_text_lines(cropped_image, reader, scale=scale, min_conf=min_conf)
+
+
+def read_battle_log_lines(
+    frame_buffer: list[np.ndarray],
+    reader: Any,
+    *,
+    thresh: int = 200,
+    morph_close: bool = True,
+    scale: int = 2,
+    min_conf: float = 0.0,
+) -> str:
+    """OCR the battle-log box using temporal median blend + luminance threshold.
+
+    ``frame_buffer`` holds recent BGR crops of the log region (5–10 frames).
+    """
+    frames = [f for f in frame_buffer if f is not None and f.size > 0]
+    if not frames:
+        return ""
+
+    from src.cv_bridge.log_ocr_preprocess import preprocess_log_box_for_ocr
+
+    processed = preprocess_log_box_for_ocr(
+        frames,
+        thresh=thresh,
+        morph_close=morph_close,
+        scale=scale,
+    )
+    if processed is None:
+        return ""
+
+    rgb = cv2.cvtColor(processed, cv2.COLOR_GRAY2RGB)
+    if min_conf <= 0.0:
+        lines = reader.readtext(rgb, detail=0)
+        return " ".join(str(line) for line in lines).strip()
+    items = reader.readtext(rgb, detail=1)
     return " ".join(str(t) for (_b, t, c) in items if float(c) >= min_conf).strip()
 
 
@@ -161,6 +206,34 @@ def parse_hp_percent(
     return None
 
 
+def _hp_bar_colour_mask(cropped_image: np.ndarray) -> np.ndarray | None:
+    """Boolean mask of green / yellow / red HP-bar pixels, or ``None`` if unusable."""
+    if cropped_image is None or cropped_image.size == 0 or cropped_image.ndim != 3:
+        return None
+    hsv = cv2.cvtColor(cropped_image, cv2.COLOR_BGR2HSV)
+    # Saturated, bright pixels only (excludes dark background / white text outline).
+    sat = hsv[:, :, 1]
+    val = hsv[:, :, 2]
+    hue = hsv[:, :, 0]
+    bright = (sat > 80) & (val > 80)
+    green = (hue >= 35) & (hue <= 90)
+    yellow = (hue >= 18) & (hue < 35)
+    red = (hue <= 12) | (hue >= 168)
+    return bright & (green | yellow | red)
+
+
+def hp_bar_present(cropped_image: np.ndarray, *, min_frac: float = 0.04) -> bool:
+    """True when the crop contains a real HP bar (not an empty / missing slot).
+
+    Empty opponent slots (one mon fainted, not yet replaced) have no bar chrome;
+    colour-mask fill on those crops is noise and must not keep a stale active.
+    """
+    bar_mask = _hp_bar_colour_mask(cropped_image)
+    if bar_mask is None:
+        return False
+    return float(bar_mask.mean()) >= min_frac
+
+
 def get_hp_percentage_from_bar(cropped_image: np.ndarray) -> float:
     """Estimate HP fill from a coloured health bar via column-wise colour masking.
 
@@ -168,22 +241,9 @@ def get_hp_percentage_from_bar(cropped_image: np.ndarray) -> float:
     that contain bar colour (fill is left-anchored), in ``[0.0, 1.0]``. Use this for
     enemies that show only a visual bar with no numeric readout.
     """
-    if cropped_image is None or cropped_image.size == 0:
+    bar_mask = _hp_bar_colour_mask(cropped_image)
+    if bar_mask is None:
         return 0.0
-    if cropped_image.ndim != 3:
-        return 0.0
-
-    hsv = cv2.cvtColor(cropped_image, cv2.COLOR_BGR2HSV)
-    # Saturated, bright pixels only (excludes dark background / white text outline).
-    sat = hsv[:, :, 1]
-    val = hsv[:, :, 2]
-    hue = hsv[:, :, 0]
-
-    bright = (sat > 80) & (val > 80)
-    green = (hue >= 35) & (hue <= 90)
-    yellow = (hue >= 18) & (hue < 35)
-    red = (hue <= 12) | (hue >= 168)
-    bar_mask = bright & (green | yellow | red)
 
     width = bar_mask.shape[1]
     if width == 0:

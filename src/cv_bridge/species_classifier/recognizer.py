@@ -91,12 +91,14 @@ class SpeciesRecognizer:
             best = res["best_species_id"]
             prob = res["best_prob"] or 0.0
             if allowed is not None:
-                # Closed set: the CNN is authoritative, but still require a minimum
-                # confidence so an empty / mid-animation slot doesn't latch the
-                # nearest allowed species. Below the floor -> "unknown" (keep prior).
-                return best if (best is not None and prob >= self.closed_conf_min) else "unknown"
-            # Open set: only trust a confident CNN call; else fall back to pHash.
-            if best is not None and prob >= self.conf_min:
+                # Closed set: trust a confident CNN pick. If the crop is a species
+                # the CNN was never trained on (e.g. Kommo-o missing from the class
+                # head), confidence collapses — fall through to pHash, which indexes
+                # every downloaded menu icon (including ones absent from the CNN).
+                if best is not None and prob >= self.closed_conf_min:
+                    return best
+            elif best is not None and prob >= self.conf_min:
+                # Open set: only trust a confident CNN call; else fall back to pHash.
                 return best
         return self.matcher.identify_sprite(
             cropped_image, exclude_forms=exclude_forms, allowed=allowed

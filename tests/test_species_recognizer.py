@@ -64,19 +64,19 @@ def test_closed_set_trusts_confident_cnn_pick():
     m = _FakeMatcher()
     r = _rec(_FakeCNN("garchomp", 0.80), m)
     assert r.identify_sprite(CROP, allowed={"garchomp", "staraptor"}) == "garchomp"
-    assert m.calls == 0  # closed set: CNN authoritative, no pHash fallback
+    assert m.calls == 0  # closed set: confident CNN wins, no pHash fallback
 
 
-def test_closed_set_rejects_low_conf_pick_as_unknown():
-    """Empty / mid-animation slot scores low even within the closed set.
+def test_closed_set_low_conf_falls_back_to_phash():
+    """CNN may lack a class (e.g. Kommo-o) and score ~0 on a real icon.
 
-    Returning "unknown" (instead of the nearest allowed species) lets the tracker
-    keep the prior species rather than latching a confident-but-wrong late-game read.
+    Fall through to pHash, which indexes every downloaded menu icon. pHash still
+    applies its own closed_max_distance gate so empty/animating slots stay unknown.
     """
     m = _FakeMatcher()
     r = _rec(_FakeCNN("garchomp", 0.20), m)
-    assert r.identify_sprite(CROP, allowed={"garchomp", "staraptor"}) == "unknown"
-    assert m.calls == 0  # no pHash fallback in closed set; gate is authoritative
+    assert r.identify_sprite(CROP, allowed={"garchomp", "staraptor"}) == "fallback_species"
+    assert m.calls == 1
 
 
 def test_falls_back_when_cnn_unavailable():

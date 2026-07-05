@@ -55,6 +55,8 @@ FIELD_REFLECT_OPP = 9
 FIELD_LIGHT_SCREEN_OPP = 10
 FIELD_AURORA_VEIL_OPP = 11
 FIELD_DECISION_FLAGS = 12
+FIELD_TOXIC_SPIKES_OURS = 13
+FIELD_TOXIC_SPIKES_OPP = 14
 
 FLAG_MEGA = 1
 FLAG_SEEN = 2
@@ -202,6 +204,8 @@ def _encode_field_token(
         out[FIELD_REFLECT_OPP] = min(5, int(getattr(field, "reflect_p2", 0)))
         out[FIELD_LIGHT_SCREEN_OPP] = min(5, int(getattr(field, "light_screen_p2", 0)))
         out[FIELD_AURORA_VEIL_OPP] = min(5, int(getattr(field, "aurora_veil_p2", 0)))
+        out[FIELD_TOXIC_SPIKES_OURS] = min(2, int(getattr(field, "toxic_spikes_p1", 0)))
+        out[FIELD_TOXIC_SPIKES_OPP] = min(2, int(getattr(field, "toxic_spikes_p2", 0)))
     else:
         out[FIELD_TAILWIND_OURS] = min(4, int(getattr(field, "tailwind_p2", 0)))
         out[FIELD_TAILWIND_OPP] = min(4, int(getattr(field, "tailwind_p1", 0)))
@@ -211,6 +215,8 @@ def _encode_field_token(
         out[FIELD_REFLECT_OPP] = min(5, int(getattr(field, "reflect_p1", 0)))
         out[FIELD_LIGHT_SCREEN_OPP] = min(5, int(getattr(field, "light_screen_p1", 0)))
         out[FIELD_AURORA_VEIL_OPP] = min(5, int(getattr(field, "aurora_veil_p1", 0)))
+        out[FIELD_TOXIC_SPIKES_OURS] = min(2, int(getattr(field, "toxic_spikes_p2", 0)))
+        out[FIELD_TOXIC_SPIKES_OPP] = min(2, int(getattr(field, "toxic_spikes_p1", 0)))
     if force_switch:
         out[FIELD_DECISION_FLAGS] |= DECISION_FORCE_SWITCH
     return out

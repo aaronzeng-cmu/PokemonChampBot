@@ -49,8 +49,13 @@ def _legal_move_indices_for_mon(mon) -> set[int]:
     moves = canonical_move_list(list(mon.moves))
     if not moves:
         return set()
+    from src.core.data.move_utils import is_status_move
+
+    taunted = "taunt" in getattr(mon, "volatiles", set())
     legal: set[int] = set()
     for slot in range(min(4, len(moves))):
+        if taunted and is_status_move(moves[slot]):
+            continue
         legal.add(MOVE_BASE + slot)
         if mon.can_mega and mon.mega_capable:
             legal.add(MEGA_BASE + slot)

@@ -103,6 +103,21 @@ def test_weather_rain_and_sand_and_snow():
     assert parse_string("It started to rain!")["weather"] == "raindance"
     assert parse_string("A sandstorm kicked up!")["weather"] == "sandstorm"
     assert parse_string("It started to snow!")["weather"] == "snowscape"
+    assert parse_string("It started to Snow!")["weather"] == "snowscape"
+
+
+def test_weather_clear_and_side_safeguard():
+    assert parse_string("The effects of the weather disappeared.") == {
+        "type": "weather",
+        "weather": "",
+    }
+    ev = parse_string("The opposing side became cloaked in a mystical veill")
+    assert ev == {
+        "type": "side_condition",
+        "condition": "safeguard",
+        "is_opponent": True,
+        "active": True,
+    }
 
 
 def test_status_paralysis():
@@ -191,6 +206,130 @@ def test_ocr_mega_evolution_trailing_l():
     assert ev["is_opponent"] is False
 
 
+def test_champions_omni_ring_mega_activation():
+    """Champions prints the mega-stone 'reacting to Omni Ring' line during the anim."""
+    ev = parse_string(
+        "The opposing Raichu's Raichunite Y is reacting to Logoo's Omni Ring!",
+        species_hints=["raichu"],
+    )
+    assert ev is not None
+    assert ev["type"] == "mega_evolve"
+    assert ev["target"] == "raichu"
+    assert ev["is_opponent"] is True
+    assert ev["stone_id"] == "raichunitey"
+
+
+def test_flavor_effectiveness_and_recoil():
+    assert parse_string("It's super effective on Ceruledge!") == {
+        "type": "flavor",
+        "kind": "effectiveness",
+    }
+    assert parse_string("Its not very effective on the opposing Arcanine:") == {
+        "type": "flavor",
+        "kind": "effectiveness",
+    }
+    assert parse_string("Incineroar was damaged by the recoill") == {
+        "type": "flavor",
+        "kind": "recoil",
+    }
+
+
+def test_its_super_effective_not_species_fuzzy():
+    """Regression: 'It' must not latch a species containing 'it' (tyranitar)."""
+    from src.cv_bridge.battle_log_parser import refine_ocr_log_text
+
+    text = "It's super effective on Ceruledgel"
+    refined = refine_ocr_log_text(
+        text, species_hints=["tyranitar", "ceruledge", "incineroar"]
+    )
+    assert refined.lower().startswith("it's super effective")
+    assert "tyranitar" not in refined.lower()
+
+
+def test_ability_popup_ocr_possessive_noise():
+    from src.cv_bridge.battle_log_parser import parse_ability_item_popup
+
+    for text in (
+        "Incineroar's Intimidate",
+        "Incineroar' $ Intimidate",
+        "Arcanine' s Intimidate",
+        "Tyranitar's Sand Stream",
+    ):
+        ev = parse_ability_item_popup(text)
+        assert ev is not None, text
+        assert ev["subtype"] == "ability"
+        assert ev["name_id"] in {"intimidate", "sandstream"}
+
+
+def test_ability_popup_missing_apostrophe_and_side_hint():
+    from src.cv_bridge.battle_log_parser import parse_ability_item_popup
+
+    ev = parse_ability_item_popup("Kingambits Pressure", banner_side="right")
+    assert ev is not None
+    assert ev["name_id"] == "pressure"
+    assert ev["holder"] == "kingambit"
+    assert ev["is_opponent"] is True
+
+    ev = parse_ability_item_popup("Ninetales's Snow Warning", banner_side="left")
+    assert ev is not None
+    assert ev["name_id"] == "snowwarning"
+    assert ev["is_opponent"] is False
+
+    ev = parse_ability_item_popup("= Ninetales's Snow Warning", banner_side="left")
+    assert ev is not None
+    assert ev["name_id"] == "snowwarning"
+
+
+def test_sent_out_doubles_lead():
+    ev = parse_string(
+        "Logoo sent out Kommo-o and Raichu!",
+        species_hints=["kommoo", "raichu", "tyranitar"],
+    )
+    assert ev is not None
+    assert ev["type"] == "sent_out"
+    assert ev["is_opponent"] is True
+    assert ev["species"] == ["kommoo", "raichu"]
+
+
+def test_sent_out_ocr_from_live_screenshot():
+    # Exact EasyOCR (new pipeline) from 20260703_223709_animation.png.
+    ev = parse_string(
+        "Logoo sent out Kommo-0 and Raichul",
+        species_hints=["kommoo", "raichu"],
+    )
+    assert ev is not None
+    assert ev["type"] == "sent_out"
+    assert ev["species"] == ["kommoo", "raichu"]
+    assert ev["is_opponent"] is True
+
+
+def test_go_player_lead():
+    ev = parse_string("Go! Ninetales and Sinistcha!", species_hints=["ninetalesalola", "sinistcha"])
+    assert ev is not None
+    assert ev["type"] == "sent_out"
+    assert ev["is_opponent"] is False
+    assert "sinistcha" in ev["species"]
+
+
+def test_sent_out_single_replacement():
+    ev = parse_string("Logoo sent out Drampa!")
+    assert ev is not None
+    assert ev["type"] == "sent_out"
+    assert ev["species"] == ["drampa"]
+
+
+def test_champions_omni_ring_mega_ocr_trailing_l():
+    # Exact EasyOCR output from 20260703_223758_animation.png.
+    ev = parse_string(
+        "The opposing Raichu's Raichunite Y is reacting to Logoo's Omni Ringl",
+        species_hints=["raichu"],
+    )
+    assert ev is not None
+    assert ev["type"] == "mega_evolve"
+    assert ev["target"] == "raichu"
+    assert ev["is_opponent"] is True
+
+
 def test_whirlpool_move_name_not_corrupted():
     # Guard against naive rstrip('l') eating double-l move names.
     ev = parse_string("Gyarados used Whirlpool!")
@@ -207,3 +346,185 @@ def test_unrelated_text_returns_none():
     assert parse_string("You defeated Kazumasa!") is None
     assert parse_string("") is None
     assert parse_string(None) is None
+
+
+def test_ocr_opposic_beedrill_x_scissor():
+    ev = parse_string(
+        "The opposic Beedrill used Scissc",
+        species_hints=["beedrill"],
+    )
+    assert ev is not None
+    assert ev["type"] == "move"
+    assert ev["is_opponent"] is True
+    assert ev["user"] == "beedrill"
+    assert ev["move"] == "xscissor"
+
+
+def test_ocr_trailing_l_snow_weather():
+    ev = parse_string("It started to snowl")
+    assert ev is not None
+    assert ev["type"] == "weather"
+    assert ev["weather"] == "snowscape"
+
+
+def test_ocr_trailing_l_pin_missile():
+    ev = parse_string("Beedrill used Pin Missilel", species_hints=["beedrill"])
+    assert ev is not None
+    assert ev["type"] == "move"
+    assert ev["move"] == "pinmissile"
+
+
+def test_frozen_solid_is_phrasing_from_live_screenshot():
+    """Champions prints 'is frozen solid' (not only 'was frozen')."""
+    ev = parse_string(
+        "The opposing Kommo-o is frozen solid!",
+        species_hints=["kommoo", "raichu", "sinistcha", "ninetalesalola"],
+    )
+    assert ev is not None
+    assert ev["type"] == "status"
+    assert ev["status"] == "frz"
+    assert ev["is_opponent"] is True
+    assert ev["target"] == "kommoo"
+
+
+def test_frozen_solid_ocr_kommo_zero_and_trailing_l():
+    """EasyOCR variants seen on 20260703_223827_animation.png."""
+    for text in (
+        "The opposing Kommo-0 is frozen solid!",
+        "The opposing Kommo-o is frozen solidl",
+    ):
+        ev = parse_string(text, species_hints=["kommoo"])
+        assert ev is not None, text
+        assert ev["type"] == "status"
+        assert ev["status"] == "frz"
+        assert ev["target"] == "kommoo"
+        assert ev["is_opponent"] is True
+
+
+def test_taunt_shook_off_ocr():
+    ev = parse_string("Sinistcha shook off the tauntl")
+    assert ev is not None
+    assert ev["type"] == "volatile"
+    assert ev["volatile"] == "taunt"
+    assert ev["active"] is False
+    assert ev["target"] == "sinistcha"
+
+
+def test_got_burned_status():
+    ev = parse_string("Victreebel got burned!")
+    assert ev is not None
+    assert ev["type"] == "status"
+    assert ev["status"] == "brn"
+    assert ev["target"] == "victreebel"
+
+
+def test_flash_fire_activation_log_line():
+    ev = parse_string("Ceruledge's Flash Fire boosted the power of its move!")
+    assert ev is not None
+    assert ev["type"] == "ability_item"
+    assert ev["subtype"] == "ability"
+    assert ev["name_id"] == "flashfire"
+    assert ev["holder"] == "ceruledge"
+
+
+def test_encore_must_do_line():
+    ev = parse_string("Ceruledge must do an encorel")
+    assert ev is not None
+    assert ev["type"] == "volatile"
+    assert ev["volatile"] == "encore"
+    assert ev["active"] is True
+    assert ev["target"] == "ceruledge"
+
+
+def test_poison_tick_flavor():
+    ev = parse_string("Ceruledge was hurt by its poisoningl")
+    assert ev is not None
+    assert ev["type"] == "flavor"
+    assert ev["kind"] == "status_damage"
+
+
+def test_toxic_spikes_side_condition():
+    ev = parse_string(
+        "Toxic Spikes were scattered on the ground around the opposing team!"
+    )
+    assert ev is not None
+    assert ev["type"] == "side_condition"
+    assert ev["condition"] == "toxicspikes"
+    assert ev["is_opponent"] is True
+    assert ev["active"] is True
+
+
+def test_trick_room_field_effect():
+    ev = parse_string("The opposing Chesnaught twisted the dimensions!")
+    assert ev is not None
+    assert ev["type"] == "field_effect"
+    assert ev["effect"] == "trick_room"
+    assert ev["active"] is True
+
+
+def test_sentout_ocr_line():
+    ev = parse_string("Veggie sentout Chesnaught", species_hints=["chesnaught"])
+    assert ev is not None
+    assert ev["type"] == "sent_out"
+    assert ev["species"][0] == "chesnaught"
+
+
+def test_burn_tick_scrambled_ocr():
+    ev = parse_string("The opposing Politoed was by its burn! hurt")
+    assert ev is not None
+    assert ev["type"] == "flavor"
+    assert ev["kind"] == "status_damage"
+    assert ev["target"] == "politoed"
+    assert ev["is_opponent"] is True
+
+
+def test_burn_tick_ze_opposing():
+    ev = parse_string("Ze opposing Politoed was hurt by its burn!")
+    assert ev is not None
+    assert ev["kind"] == "status_damage"
+    assert ev["target"] == "politoed"
+
+
+def test_fly_vanished_instantly():
+    ev = parse_string("The opposing Dragapult vanished instantlyl")
+    assert ev is not None
+    assert ev["type"] == "volatile"
+    assert ev["volatile"] == "fly"
+    assert ev["target"] == "dragapult"
+
+
+def test_sent_out_missing_trainer_prefix():
+    ev = parse_string(
+        "sent out Charizard the Teenyl pierre",
+        species_hints=["charizard", "toucannon"],
+    )
+    assert ev is not None
+    assert ev["type"] == "sent_out"
+    assert ev["species"] == ["charizard"]
+    assert ev["is_opponent"] is True
+
+
+def test_trace_ability_copy():
+    ev = parse_string(
+        "The opposing Gardevoir traced Sinistcha's Hospitality!",
+        species_hints=["gardevoir", "sinistcha"],
+    )
+    assert ev is not None
+    assert ev["type"] == "ability_item"
+    assert ev["name_id"] == "hospitality"
+    assert ev["holder"] == "gardevoir"
+
+
+def test_hospitality_heal_flavor():
+    ev = parse_string("Sinistcha's Hospitality restored Ceruledge's HP!")
+    assert ev is not None
+    assert ev["type"] == "flavor"
+    assert ev["kind"] == "hospitality"
+
+
+def test_avoid_attack_flavor():
+    ev = parse_string("The opposing Dragapult avoided the attack!")
+    assert ev is not None
+    assert ev["type"] == "flavor"
+    assert ev["kind"] == "avoid"
+    assert ev["target"] == "dragapult"

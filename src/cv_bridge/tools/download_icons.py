@@ -28,19 +28,34 @@ _FILE_TITLE_RE = re.compile(
 )
 
 
+def _ssl_context():
+    """Prefer certifi; fall back to the system store (some Windows installs break)."""
+    import ssl
+
+    try:
+        import certifi
+
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        try:
+            return ssl.create_default_context()
+        except Exception:
+            return ssl._create_unverified_context()
+
+
 def _api_get(params: dict[str, Any]) -> dict[str, Any]:
     query = urllib.parse.urlencode({**params, "format": "json"})
     request = urllib.request.Request(
         f"{_API_URL}?{query}",
         headers={"User-Agent": _USER_AGENT},
     )
-    with urllib.request.urlopen(request, timeout=60) as response:
+    with urllib.request.urlopen(request, timeout=60, context=_ssl_context()) as response:
         return json.loads(response.read().decode("utf-8"))
 
 
 def _fetch_bytes(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": _USER_AGENT})
-    with urllib.request.urlopen(request, timeout=60) as response:
+    with urllib.request.urlopen(request, timeout=60, context=_ssl_context()) as response:
         return response.read()
 
 
@@ -72,8 +87,11 @@ def _build_species_lookup() -> dict[tuple[int, str], str]:
         num = entry.get("num")
         if not isinstance(num, int):
             continue
-        name = str(entry.get("name", ""))
-        suffix = _normalize_suffix(_form_suffix_from_showdown_name(name))
+        # Use the explicit forme field. Do NOT parse hyphens out of ``name`` —
+        # base species like Kommo-o / Porygon-Z / Ho-Oh / Jangmo-o would be
+        # mis-keyed as form suffix "o" / "z" / "oh" and never match Menu CP NNNN.png.
+        forme = entry.get("forme") or entry.get("form") or ""
+        suffix = _normalize_suffix(str(forme)) if forme else ""
         key = (num, suffix)
         if key in lookup:
             logger.debug("Duplicate lookup key %s: %s vs %s", key, lookup[key], species_id)

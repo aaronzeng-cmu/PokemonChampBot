@@ -139,10 +139,49 @@ def switch_popup_tap(
     bench_y: int,
     popup_offset: dict[str, Any],
     kind: Literal["switch_in", "cancel"],
+    *,
+    row: int | None = None,
 ) -> tuple[int, int]:
     """Return absolute tap for a switch popup button relative to the bench row tap."""
-    ox, oy = _xy_offset(popup_offset[kind])
+    ox, oy = _popup_offset_xy(popup_offset, kind, row=row)
     return bench_x + ox, bench_y + oy
+
+
+def _popup_offset_xy(
+    popup_offset: dict[str, Any],
+    kind: Literal["switch_in", "cancel", "position_left", "position_right"],
+    *,
+    row: int | None,
+) -> tuple[int, int]:
+    """Row-aware Switch in / Cancel deltas from the selected party row.
+
+    Rows 1-3: popup opens *below* the row (``switch_in`` at +91y). Rows 4-6: the
+    popup flips *above* the row near the screen bottom (``switch_in`` at -83y,
+    ``cancel`` nearly level with the row). A second tap on the row coords after
+    the popup is open would hit Cancel on low rows -- callers must skip it.
+    """
+    if row is not None:
+        through = int(popup_offset.get("below_row_through") or 3)
+        band = "below" if row <= through else "above"
+        per_row = (popup_offset.get("row_overrides") or {}).get(str(row), {})
+        band_cfg = (popup_offset.get(band) or {}).get(kind)
+        if kind in per_row:
+            return _xy_offset(per_row[kind])
+        if band_cfg is not None:
+            return _xy_offset(band_cfg)
+    return _xy_offset(popup_offset[kind])
+
+
+def _party_row_needs_open_popup_tap(row: int, popup_offset: dict[str, Any]) -> bool:
+    """Whether a second row tap is required before confirming Switch in.
+
+    Always ``False`` for Champions: a second tap on the party row opens the
+    Moves & More *summary* overlay (Hide Summary / Back), not the Switch in /
+    Cancel popup. One select tap opens the switch popup; then wait and tap
+    Switch in at the row-aware offset. (``popup_offset`` kept for API compat.)
+    """
+    del row, popup_offset
+    return False
 
 
 class ActionExecutor:
@@ -379,9 +418,22 @@ class ActionExecutor:
             return _xy(self.coords["teampreview"][f"roster_slot_{slot}"])
         return _xy(self.mode[bench_key])
 
-    def _switch_popup_tap(self, bench_x: int, bench_y: int, kind: Literal["switch_in", "cancel"]) -> Tap:
-        popup_offset = self._shared_battle()["switch"]["popup_offset"]
-        x, y = switch_popup_tap(bench_x, bench_y, popup_offset, kind)
+    def _party_popup_offset(self) -> dict[str, Any]:
+        """Row-aware Switch in / Cancel deltas (shared by voluntary + force paths)."""
+        battle = self._shared_battle()
+        force = battle.get("force_switch") or {}
+        return force.get("popup_offset") or battle["switch"]["popup_offset"]
+
+    def _switch_popup_tap(
+        self,
+        bench_x: int,
+        bench_y: int,
+        kind: Literal["switch_in", "cancel"],
+        *,
+        row: int | None = None,
+    ) -> Tap:
+        popup_offset = self._party_popup_offset()
+        x, y = switch_popup_tap(bench_x, bench_y, popup_offset, kind, row=row)
         return Tap(x, y, f"switch.{kind}")
 
     def _plan_switch(self, bench_key: str) -> TapSequence:
@@ -389,51 +441,86 @@ class ActionExecutor:
         seq = TapSequence()
         seq.taps.append(self._tap(battle["main_menu"], "pokemon_switch_menu", "switch.open"))
         bench_x, bench_y = self._bench_tap_xy(bench_key)
-        # First tap selects the mon (shows its summary); the second opens the
-        # Switch in / Cancel popup. Then confirm Switch in.
+        row = _bench_key_to_slot(bench_key)
+        popup_offset = self._party_popup_offset()
         seq.taps.append(Tap(bench_x, bench_y, f"switch.{bench_key}.select"))
-        seq.taps.append(Tap(bench_x, bench_y, f"switch.{bench_key}.open_popup"))
-        seq.taps.append(self._switch_popup_tap(bench_x, bench_y, "switch_in"))
+        if _party_row_needs_open_popup_tap(row, popup_offset):
+            seq.taps.append(Tap(bench_x, bench_y, f"switch.{bench_key}.open_popup"))
+        seq.taps.append(self._switch_popup_tap(bench_x, bench_y, "switch_in", row=row))
         return seq
+
+    def party_back_tap(self) -> Tap:
+        """Back button on the in-battle party / Battle Info screen."""
+        return self._tap(self._shared_battle()["switch"], "back", "switch.back")
+
+    def party_cancel_tap(self, row: int) -> Tap:
+        """Cancel on the Switch in / Cancel popup for an open party row."""
+        return self._force_popup_tap(row, "cancel", "switch.cancel")
 
     def switch_open_tap(self) -> Tap:
         """Tap that opens the Pokemon (switch) menu from the command menu."""
         return self._tap(self._shared_battle()["main_menu"], "pokemon_switch_menu", "switch.open")
 
     def _force_popup_tap(self, row: int, kind: str, label: str) -> Tap:
-        """Switch in / Cancel popup tap for an open party screen (force or voluntary).
-
-        The Switch in / Cancel popup is anchored to the *selected* row and slides
-        down with it (verified rows 1-4: switch_in lands at slot_N + [140, 91]). So
-        the tap is purely row-relative -- offsets are deltas from this row's coords.
-        """
+        """Switch in / Cancel / Position popup tap for an open party screen."""
         force = self._shared_battle()["force_switch"]
         popup_offset = force.get("popup_offset") or self._shared_battle()["switch"]["popup_offset"]
-        ox, oy = _xy_offset(popup_offset[kind])
+        ox, oy = _popup_offset_xy(popup_offset, kind, row=row)  # type: ignore[arg-type]
         ax, ay = _xy(force[f"slot_{row}"])
         return Tap(ax + ox, ay + oy, label)
 
+    def plan_force_switch(
+        self,
+        slot: int,
+        *,
+        position: Literal["left", "right"] | None = None,
+    ) -> TapSequence:
+        """Replace a fainted Pokemon. The party list is already open.
+
+        When both actives fainted in doubles, the first replacement uses
+        **Position on the left/right** instead of Switch in; the second uses
+        Switch in as usual. Pass ``position='left'|'right'`` for that first pick.
+        """
+        force = self._shared_battle()["force_switch"]
+        key = f"slot_{slot}"
+        if key not in force:
+            raise KeyError(f"Unknown force-switch slot {slot}")
+        bench_x, bench_y = _xy(force[key])
+        seq = TapSequence()
+        seq.taps.append(Tap(bench_x, bench_y, f"force_switch.{key}.select"))
+        popup_offset = force.get("popup_offset") or self._shared_battle()["switch"]["popup_offset"]
+        if _party_row_needs_open_popup_tap(slot, popup_offset):
+            seq.taps.append(Tap(bench_x, bench_y, f"force_switch.{key}.open_popup"))
+        if position is not None:
+            kind = f"position_{position}"
+            seq.taps.append(
+                self._force_popup_tap(slot, kind, f"force_switch.{kind}")
+            )
+        else:
+            seq.taps.append(self._force_popup_tap(slot, "switch_in", "force_switch.switch_in"))
+        return seq
+
     def switch_row_confirm_taps(self, row: int) -> list[Tap]:
-        """Row taps (select, open popup, confirm Switch in) for an open party screen.
+        """Row taps (select, [open popup], confirm Switch in) for an open party screen.
 
         Excludes the menu-open tap so callers can re-perceive the (reordering)
         party list before choosing the row. Reuses ``force_switch.slot_N`` row
-        coordinates + popup offset (same layout as the force-switch screen).
+        coordinates + row-aware popup offsets.
         """
         battle = self._shared_battle()
         force = battle["force_switch"]
+        popup_offset = force.get("popup_offset") or battle["switch"]["popup_offset"]
         key = f"slot_{row}"
         if key not in force:
             raise KeyError(f"Unknown switch row {row}")
         bench_x, bench_y = _xy(force[key])
-        # First tap selects the mon (shows its summary); the second opens the
-        # Switch in / Cancel popup. Then confirm Switch in (popup anchor is clamped
-        # for low rows so we don't tap Cancel).
-        return [
+        taps = [
             Tap(bench_x, bench_y, f"switch.row_{row}.select"),
-            Tap(bench_x, bench_y, f"switch.row_{row}.open_popup"),
-            self._force_popup_tap(row, "switch_in", "switch.switch_in"),
         ]
+        if _party_row_needs_open_popup_tap(row, popup_offset):
+            taps.append(Tap(bench_x, bench_y, f"switch.row_{row}.open_popup"))
+        taps.append(self._force_popup_tap(row, "switch_in", "switch.switch_in"))
+        return taps
 
     def _plan_switch_row(self, row: int) -> TapSequence:
         """Voluntary switch by on-screen party row (1-based).
@@ -448,25 +535,13 @@ class ActionExecutor:
         seq.taps.extend(self.switch_row_confirm_taps(row))
         return seq
 
-    def plan_force_switch(self, slot: int) -> TapSequence:
-        """Replace a fainted Pokemon. The party list is already open, so we just
-        tap the replacement's row and confirm via the switch popup (no menu tap).
+    def plan_continue_battling(self) -> TapSequence:
+        x, y = _xy(self.shared["post_battle"]["continue_battling"])
+        return TapSequence([Tap(x, y, "post_battle.continue_battling")])
 
-        ``slot`` is the 1-based party-row index from ``perception.read_party_slots``.
-        """
-        force = self._shared_battle()["force_switch"]
-        key = f"slot_{slot}"
-        if key not in force:
-            raise KeyError(f"Unknown force-switch slot {slot}")
-        bench_x, bench_y = _xy(force[key])
-        seq = TapSequence()
-        # First tap selects the mon (shows its summary); the second opens the
-        # Switch in / Cancel popup. Then confirm Switch in (popup anchor is clamped
-        # for low rows so we don't tap Cancel).
-        seq.taps.append(Tap(bench_x, bench_y, f"force_switch.{key}.select"))
-        seq.taps.append(Tap(bench_x, bench_y, f"force_switch.{key}.open_popup"))
-        seq.taps.append(self._force_popup_tap(slot, "switch_in", "force_switch.switch_in"))
-        return seq
+    def plan_quit_battling(self) -> TapSequence:
+        x, y = _xy(self.shared["post_battle"]["quit_battling"])
+        return TapSequence([Tap(x, y, "post_battle.quit_battling")])
 
     def plan_turn(
         self,

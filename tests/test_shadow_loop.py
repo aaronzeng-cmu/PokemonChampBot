@@ -30,6 +30,8 @@ class _FakePerception:
         self.party_slots: list[dict] = []
         self.party_species: dict[int, str] = {}
         self.popups: list[str] = []
+        self.own_team_species: list[str] = []
+        self.enemy_team_species: list[str] = []
         self.battle_data = {
             "player_slot_a": {"species_id": "gyarados", "hp": 172, "max_hp": 172},
             "player_slot_b": {"species_id": "raichu", "hp": 137, "max_hp": 137},
@@ -57,6 +59,20 @@ class _FakePerception:
 
     def read_ability_item_popups(self, frame):
         return self.popups
+
+    def reset_log_frame_buffer(self):
+        return None
+
+
+def _mark_needs_force_switch(tracker: LiveBattleTracker) -> None:
+    """Simulate a fainted active so party-screen UI is treated as forced replacement."""
+    tracker._seen_full_side = True
+    for sl, mon in list(tracker.state.mons.items()):
+        if sl.startswith(tracker.player_side) and mon.active:
+            mon.fainted = True
+            mon.active = False
+            mon.hp = 0
+            break
 
 
 def _seed_tracker() -> LiveBattleTracker:
@@ -272,12 +288,16 @@ def test_force_switch_taps_first_alive_slot():
         {"slot": 3, "hp": 185, "max_hp": 185, "alive": True},
     ]
     bridge = _FakeBridge()
+    tracker = _seed_tracker()
+    tracker.battle_format = "singles"
+    _mark_needs_force_switch(tracker)
     loop = ShadowLoop(
         bridge=bridge,
         perception=perception,
-        tracker=_seed_tracker(),
+        tracker=tracker,
         battle_format="singles",
         execute_taps=True,
+        stability_frames=1,
     )
     loop.tap_delay = loop.submenu_settle = loop.post_action_delay = 0.0
 
@@ -285,12 +305,10 @@ def test_force_switch_taps_first_alive_slot():
     perception.step()
     obs = loop.process_frame(frame)
 
-    # Slot 1 is fainted -> picks slot 2; two taps on that row (select +
-    # open popup), then a third confirms via Switch in.
+    # Slot 1 is fainted -> picks slot 2; one select tap, then Switch in.
     assert obs["force_switch"]["slot"] == 2
     assert bridge.taps[0] == (258, 436)
-    assert bridge.taps[1] == (258, 436)
-    assert len(bridge.taps) == 3
+    assert len(bridge.taps) == 2
 
 
 def test_force_switch_skips_reordered_active_row_via_sprite():
@@ -309,6 +327,11 @@ def test_force_switch_skips_reordered_active_row_via_sprite():
             },
         }
     )
+    # One active fainted -> forced replacement; partner milotic still on-field.
+    tracker.state.mons["p1b"].fainted = True
+    tracker.state.mons["p1b"].active = False
+    tracker.state.mons["p1b"].hp = 0
+    tracker._seen_full_side = True
     perception = _FakePerception([("FORCE_SWITCH", None)])
     perception.party_slots = [
         {"slot": 1, "hp": 202, "max_hp": 202, "alive": True},   # milotic (ACTIVE)
@@ -323,6 +346,7 @@ def test_force_switch_skips_reordered_active_row_via_sprite():
         tracker=tracker,
         battle_format="doubles",
         execute_taps=True,
+        stability_frames=1,
     )
     loop.tap_delay = loop.submenu_settle = loop.post_action_delay = 0.0
 
@@ -410,12 +434,16 @@ def test_force_switch_no_alive_does_not_tap():
     perception = _FakePerception([("FORCE_SWITCH", None)])
     perception.party_slots = [{"slot": 1, "hp": 0, "max_hp": 137, "alive": False}]
     bridge = _FakeBridge()
+    tracker = _seed_tracker()
+    tracker.battle_format = "singles"
+    _mark_needs_force_switch(tracker)
     loop = ShadowLoop(
         bridge=bridge,
         perception=perception,
-        tracker=_seed_tracker(),
+        tracker=tracker,
         battle_format="singles",
         execute_taps=True,
+        stability_frames=1,
     )
     frame = np.zeros((4, 4, 3), dtype=np.uint8)
     perception.step()
@@ -431,20 +459,136 @@ def test_force_switch_respects_attempt_cap():
         {"slot": 2, "hp": 186, "max_hp": 186, "alive": True},
     ]
     bridge = _FakeBridge()
+    tracker = _seed_tracker()
+    tracker.battle_format = "singles"
+    _mark_needs_force_switch(tracker)
     loop = ShadowLoop(
         bridge=bridge,
         perception=perception,
-        tracker=_seed_tracker(),
+        tracker=tracker,
         battle_format="singles",
         execute_taps=True,
+        stability_frames=1,
     )
     loop.tap_delay = loop.submenu_settle = loop.post_action_delay = 0.0
     frame = np.zeros((4, 4, 3), dtype=np.uint8)
     for _ in range(10):
         perception.step()
         loop.process_frame(frame)
-    # Each attempt taps the row twice (select + open popup); capped at the limit.
-    assert bridge.taps.count((258, 436)) == loop._max_force_switch_attempts * 2
+    # Each attempt: select on the row, then Switch in (not a second row tap).
+    assert bridge.taps.count((258, 436)) == loop._max_force_switch_attempts
+
+
+def test_voluntary_party_screen_dismisses_instead_of_auto_switch():
+    """Party UI with all actives alive is voluntary — Back, not Switch in."""
+    perception = _FakePerception([("FORCE_SWITCH", None), ("FORCE_SWITCH", None)])
+    perception.party_slots = [
+        {"slot": 1, "hp": 178, "max_hp": 178, "alive": True},
+        {"slot": 2, "hp": 150, "max_hp": 150, "alive": True},
+        {"slot": 3, "hp": 181, "max_hp": 181, "alive": True},
+        {"slot": 4, "hp": 202, "max_hp": 202, "alive": True},
+    ]
+    tracker = LiveBattleTracker(battle_format="doubles", player_side="p1")
+    tracker.load_player_team(
+        {
+            "pokemon": [
+                {"species": "sinistcha", "max_hp": 178, "moves": ["matchagotcha"]},
+                {"species": "ninetalesalola", "max_hp": 150, "moves": ["blizzard"]},
+                {"species": "ceruledge", "max_hp": 181, "moves": ["bitterblade"]},
+                {"species": "incineroar", "max_hp": 202, "moves": ["flareblitz"]},
+            ]
+        }
+    )
+    tracker.update_from_perception(
+        {
+            "state": "TURN_DECISION",
+            "battle_format": "doubles",
+            "ocr": {
+                "player_slot_a": {"species_id": "sinistcha", "hp": 178, "max_hp": 178},
+                "player_slot_b": {"species_id": "ninetalesalola", "hp": 150, "max_hp": 150},
+                "opp_slot_a": {"species_id": "raichu", "hp_percent": 49.0},
+            },
+        }
+    )
+    assert tracker.needs_force_switch() is False
+    bridge = _FakeBridge()
+    loop = ShadowLoop(
+        bridge=bridge,
+        perception=perception,
+        tracker=tracker,
+        battle_format="doubles",
+        execute_taps=True,
+        stability_frames=1,
+    )
+    loop.tap_delay = loop.submenu_settle = loop.post_action_delay = 0.0
+    frame = np.zeros((4, 4, 3), dtype=np.uint8)
+    perception.step()
+    obs = loop.process_frame(frame)
+    assert obs["force_switch"]["status"] == "dismissed_voluntary"
+    assert obs["force_switch"]["taps"] == ["switch.back"]
+    # Back button, not a row / Switch-in confirm.
+    assert bridge.taps == [(1827, 1017)]
+
+
+def test_party_screen_0hp_active_is_force_switch_not_dismiss():
+    """Missed faint log: party list shows 0 HP on an active — must replace, not Back."""
+    perception = _FakePerception([("FORCE_SWITCH", None)])
+    # Sinistcha (178) is fainted on the party list; others alive.
+    perception.party_slots = [
+        {"slot": 1, "hp": 0, "max_hp": 178, "alive": False},
+        {"slot": 2, "hp": 181, "max_hp": 181, "alive": True},
+        {"slot": 3, "hp": 150, "max_hp": 150, "alive": True},
+        {"slot": 4, "hp": 202, "max_hp": 202, "alive": True},
+    ]
+    perception.party_species = {
+        1: "sinistcha",
+        2: "ceruledge",
+        3: "ninetalesalola",
+        4: "incineroar",
+    }
+    tracker = LiveBattleTracker(battle_format="doubles", player_side="p1")
+    tracker.load_player_team(
+        {
+            "pokemon": [
+                {"species": "sinistcha", "max_hp": 178, "moves": ["matchagotcha"]},
+                {"species": "ceruledge", "max_hp": 181, "moves": ["bitterblade"]},
+                {"species": "ninetalesalola", "max_hp": 150, "moves": ["blizzard"]},
+                {"species": "incineroar", "max_hp": 202, "moves": ["flareblitz"]},
+            ]
+        }
+    )
+    tracker.update_from_perception(
+        {
+            "state": "TURN_DECISION",
+            "battle_format": "doubles",
+            "ocr": {
+                # Tracker still thinks Sinistcha is alive (missed faint log).
+                "player_slot_a": {"species_id": "sinistcha", "hp": 178, "max_hp": 178},
+                "player_slot_b": {"species_id": "ceruledge", "hp": 181, "max_hp": 181},
+            },
+        }
+    )
+    assert tracker.needs_force_switch() is False
+    bridge = _FakeBridge()
+    loop = ShadowLoop(
+        bridge=bridge,
+        perception=perception,
+        tracker=tracker,
+        battle_format="doubles",
+        execute_taps=True,
+        stability_frames=1,
+    )
+    loop.tap_delay = loop.submenu_settle = loop.post_action_delay = 0.0
+    frame = np.zeros((4, 4, 3), dtype=np.uint8)
+    perception.step()
+    obs = loop.process_frame(frame)
+    assert tracker.state.mons["p1a"].fainted is True
+    assert tracker.needs_force_switch() is True
+    assert obs["force_switch"]["status"] in {"switched", "dry_run"}
+    # Must not tap Back.
+    assert (1827, 1017) not in bridge.taps
+    # Picks a living non-active row (ninetales or incineroar), not ceruledge.
+    assert obs["force_switch"]["slot"] in {3, 4}
 
 
 def test_ability_popup_reveals_ability():
@@ -540,6 +684,35 @@ def test_screenshots_saved_at_interval_with_jsonl(tmp_path):
     assert line["state"] == "ANIMATION"
     assert line["log_text"] == "Gyarados's Attack rose!"
     assert line["event"]["type"] == "stat_boost"
+
+
+def test_battle_log_saved_without_screenshots(tmp_path):
+    """Every OCR'd log line is persisted to battle_log.jsonl, independent of screenshots."""
+    script = [("ANIMATION", "Gyarados's Attack rose!")]
+    perception = _FakePerception(script)
+    loop = ShadowLoop(
+        bridge=_FakeBridge(),
+        perception=perception,
+        tracker=_seed_tracker(),
+        save_screenshots=False,
+        save_battle_log=True,
+        screenshot_dir=tmp_path,
+    )
+    loop._ensure_battle_log_session()
+    loop._track_log = True
+    frame = np.zeros((4, 4, 3), dtype=np.uint8)
+    perception.step()
+    loop.process_frame(frame)
+
+    assert not list(tmp_path.glob("*.png"))
+    log_path = tmp_path / "battle_log.jsonl"
+    assert log_path.exists()
+    lines = [json.loads(row) for row in log_path.read_text().strip().splitlines()]
+    assert lines[0]["kind"] == "session_start"
+    assert lines[1]["kind"] == "log"
+    assert lines[1]["text"] == "Gyarados's Attack rose!"
+    assert lines[1]["event"]["type"] == "stat_boost"
+    assert lines[1]["applied"] is True
 
 
 def test_screenshot_interval_throttles(tmp_path):

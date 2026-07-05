@@ -1,158 +1,192 @@
-# Pokémon Champions VGC RL Bot
+# PokemonChampBot
 
-Deep RL bot for **Gen 9 Champions VGC 2026 Reg M-A** (`gen9championsvgc2026regma`) using poke-env, Gymnasium, and **MaskablePPO** (sb3-contrib).
+Automated agent for **Pokémon Champions** Gen 9 VGC doubles (**Reg M-A** format). The project has two main halves:
 
-## Setup
+1. **Training & simulation** — behavioral cloning (BC) and reinforcement learning on battle logs and [poke-env](https://github.com/hsahovic/poke-env) / [Pokémon Showdown](https://github.com/smogon/pokemon-showdown) simulations.
+2. **Live CV bridge** — reads a real Champions client (Android emulator via ADB), tracks battle state from OCR and sprites, and executes model actions through a calibrated tap pipeline.
 
-This project uses the **PokemonChampBot** conda environment (Python 3.11).
+The production model is a **BC Transformer** (with optional Maskable PPO pre-training) that consumes a structured battle-state tensor and legality mask—not raw pixels.
+
+---
+
+## Quick start
+
+### Environment
 
 ```bash
-# First time
-conda env create -f environment.yml
-# Or if the env already exists
+conda env create -f environment.yml   # first time
 conda activate PokemonChampBot
 pip install -r requirements.txt
 ```
 
-Cursor agents are configured via `.cursor/rules/python-environment.mdc` to always use this env.
+Python **3.11**, env name **`PokemonChampBot`**. Cursor rules in `.cursor/rules/python-environment.mdc` point agents at this env.
 
-### DeepSeek API key (hybrid macro strategist)
-
-The generative hybrid bot uses DeepSeek v4 Pro at team preview. **Never commit real API keys.**
-
-1. Copy the template: `cp .env.example .env` (Windows: copy `.env.example` to `.env`)
-2. Set `DEEPSEEK_API_KEY` in `.env` (gitignored)
-3. Before any GitHub push, run `git status` — **`.env` must not appear`**
-
-Defaults in `.env.example`: `DEEPSEEK_REASONING_EFFORT=max`, `DEEPSEEK_THINKING_ENABLED=true`.
-
-### GPU (CUDA) — recommended for training
-
-The default `pip install -r requirements.txt` may install CPU-only PyTorch. For an **RTX GPU**, reinstall torch with CUDA support:
+### GPU (optional, recommended for training)
 
 ```bash
-conda activate PokemonChampBot
 pip install torch --index-url https://download.pytorch.org/whl/cu126
-python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+python -c "import torch; print(torch.cuda.is_available())"
 ```
 
-Training uses `--device auto` by default (CUDA when available). Most wall time is still spent simulating battles on the local Showdown server; **parallel envs** (`N_ENV=16` in config) usually help more than GPU alone.
+### Local Showdown server (training & offline eval)
 
-Start a local Showdown server — see [setup_showdown.md](setup_showdown.md).
+See [setup_showdown.md](setup_showdown.md). Training simulates battles against poke-env players on a local Showdown instance.
 
-## Project layout
+```bash
+python scripts/run_tests.py          # offline unit tests
+python scripts/smoke_connect.py      # needs Showdown
+```
+
+---
+
+## Architecture
+
+```
+┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
+│ Showdown / logs │ ──► │ State encoder    │ ──► │ BC Transformer  │
+│ (training)      │     │ + legality mask  │     │ → (ca0, ca1)    │
+└─────────────────┘     └──────────────────┘     └────────┬────────┘
+                                                          │
+┌─────────────────┐     ┌──────────────────┐              │
+│ LDPlayer + ADB  │ ──► │ CV bridge        │ ─────────────┘
+│ (live client)   │     │ perception →     │   shadow_loop /
+└─────────────────┘     │ tracker → taps   │   deploy session
+                        └──────────────────┘
+```
 
 | Path | Purpose |
 |------|---------|
-| `src/env/champions_vgc_env.py` | Combinatorial doubles RL environment |
-| `src/env/combo_action_space.py` | Joint-legal action enumeration |
-| `src/env/observation.py` | Battle state embedding |
-| `src/env/rewards.py` | Dense reward shaping |
-| `src/training/train_curriculum.py` | 3-stage curriculum training |
-| `teams/reg_ma_team.txt` | Your agent's fixed Reg M-A team |
-| `teams/opponents/` | Downloaded meta teams (opponents sample per battle) |
-| `scripts/fetch_opponent_teams.py` | Pull teams from VGCPastes sheet (default) or Smogon |
+| `src/core/` | Shared state encoding, log tracker, BC model, training datasets |
+| `src/doubles/` | VGC doubles action space, masks, eval, poke-env players |
+| `src/singles/` | BSS singles variant |
+| `src/cv_bridge/` | ADB bridge, OCR perception, live tracker, action executor |
+| `teams/` | Agent teams, opponent pool, meta dex JSON |
+| `scripts/` | Training, eval, team fetch, smoke tests |
+| `models/` | Checkpoints (not always in repo) |
 
-## Tests (offline, no Showdown)
+---
+
+## Live play (CV bridge)
+
+Runs against **Pokémon Champions** on an Android emulator (tested with LDPlayer). Maps UI coordinates in `src/cv_bridge/ui_coordinates.json`.
+
+### Shadow mode (observe only)
+
+```bash
+conda activate PokemonChampBot
+python -m src.cv_bridge.shadow_loop --format doubles --team teams/champions_live_team.json
+```
+
+### Live play with model
+
+```bash
+python -m src.cv_bridge.shadow_loop \
+  --format doubles --live \
+  --team teams/champions_live_team.json \
+  --model models/bc_transformer.pt \
+  --deploy --max-battles 5 \
+  --poll 0.15
+```
+
+- **`--deploy`** — structured session logs under `logs/deploy/session_*/` (per-battle screenshots, `battle_log.jsonl`, `model_context.jsonl`).
+- **Hotkey `c`** — manual debug capture → `logs/cv_bridge/shadow/manual/`.
+- Auto screenshots (default ~1 Hz) → `logs/cv_bridge/shadow/`.
+
+### Calibrating coordinates
+
+```bash
+python -m src.cv_bridge.emulator_bridge          # save frames → logs/cv_bridge/screenshots/
+python -m src.cv_bridge.tools.annotate_regions   # draw perception ROIs
+python -m src.cv_bridge.tools.annotate_actions     # record tap recipes
+```
+
+Team profiles for the tracker: parse your paste with `python -m src.cv_bridge.team_init`.
+
+---
+
+## Training
+
+### Opponent team pool
+
+Your team: `teams/reg_ma_team.txt`. Opponents sample from `teams/opponents/` (downloaded meta teams):
+
+```bash
+python scripts/fetch_opponent_teams.py --target 50
+# Fallback: --source smogon
+```
+
+Sources: [VGCPastes Repository](https://docs.google.com/spreadsheets/d/1axlwmzPA49rYkqXh7zHvAtSP-TKbM0ijGYBPRflLSWw/edit) (default), Smogon forum threads.
+
+### Curriculum RL (Maskable PPO)
+
+```bash
+python -m src.training.train_curriculum --stage 1
+python -m src.training.train_curriculum --stage 2
+python -m src.training.train_curriculum --stage 3
+tensorboard --logdir logs/tensorboard
+```
+
+Stages: random → MaxDamage → self-play. Config: [config/settings.py](config/settings.py).
+
+### BC Transformer
+
+Battle-log imitation uses the same `(39, 24)` trajectory tensor and 214-dim doubles mask as live inference. See `docs/action_output_space.md` and `src/doubles/battle/canonical_inference.py`.
+
+---
+
+## Meta & team data
+
+| Asset | Source / notes |
+|-------|----------------|
+| `teams/meta/dex_reg_ma.json`, `dex_reg_mb.json` | Derived from Showdown dex / format data via poke-env |
+| `teams/meta/pikalytics_reg_ma.json` | Usage stats from [Pikalytics](https://pikalytics.com/) (Reg M-A) |
+| `teams/opponents/*.txt` | Showdown paste teams from VGCPastes / Smogon |
+| `data/meta/` | Cached meta databases for imputation & preview |
+
+Species/menu sprites for CV matching: `src/cv_bridge/assets/pokemon_icons/` (downloaded via `python -m src.cv_bridge.tools.download_icons` from [Bulbagarden Archives](https://archives.bulbagarden.net/) Champions menu sprite categories).
+
+---
+
+## Configuration & secrets
+
+- **DeepSeek API** (optional hybrid macro): copy `.env.example` → `.env`, set `DEEPSEEK_API_KEY`. Never commit `.env`.
+- **Emulator ADB**: LDPlayer path auto-detected on Windows; override in bridge args if needed.
+
+---
+
+## Tests
 
 ```bash
 conda activate PokemonChampBot
 python scripts/run_tests.py
+# or
+python -m pytest tests/ -q
 ```
 
-## Smoke tests (require local Showdown — see setup_showdown.md)
+CV-focused: `tests/test_log_parser.py`, `tests/test_ability_popup_perception.py`, `tests/test_shadow_loop.py`.
 
-```bash
-conda activate PokemonChampBot
-node path/to/pokemon-showdown start --no-security
-python scripts/smoke_connect.py
-python scripts/smoke_action_space.py
-python scripts/smoke_verbose_rewards.py
-```
+---
 
-### Replay recording (inference only — does not slow training)
+## Credits & acknowledgements
 
-Run in a **separate terminal** while training continues. Uses CPU by default so it does not compete with CUDA training.
+This project builds on the Pokémon competitive community and open-source tooling:
 
-```bash
-conda activate PokemonChampBot
-# Stage 1 policy vs random (default 10 battles)
-python scripts/record_replays.py --model models/maskable_ppo_stage1_random.zip
+| Resource | Role |
+|----------|------|
+| **[Pokémon Showdown](https://github.com/smogon/pokemon-showdown)** ([Smogon](https://www.smogon.com/)) | Battle engine, protocol, simulation server for training and log replay |
+| **[poke-env](https://github.com/hsahovic/poke-env)** | Python interface to Showdown; pokedex, moves, battles |
+| **[VGCPastes](https://docs.google.com/spreadsheets/d/1axlwmzPA49rYkqXh7zHvAtSP-TKbM0ijGYBPRflLSWw/edit)** | Opponent team pool (Champions Reg M-A replicas) |
+| **[Pikalytics](https://pikalytics.com/)** | Meta usage / spreads for Reg M-A imputation |
+| **[Bulbagarden Archives](https://archives.bulbagarden.net/)** | Champions menu sprites for species recognition |
+| **Stable-Baselines3 / sb3-contrib** | Maskable PPO training |
+| **EasyOCR / OpenCV** | Live battle-log and HUD OCR |
 
-# vs MaxDamage, more battles
-python scripts/record_replays.py --model models/maskable_ppo_stage1_random.zip --opponent maxdamage --battles 20
+Pokémon © Nintendo / Game Freak / The Pokémon Company. This is an independent fan project; not affiliated with or endorsed by those companies. Pokémon Champions is a product of The Pokémon Company.
 
-# Latest checkpoint from a partial stage 2 run
-python scripts/record_replays.py --model models/checkpoints/maskable_ppo_stage2_maxdamage_50000_steps.zip --opponent maxdamage
-```
+Battle replay logs used for BC training are parsed from Showdown-compatible protocol text. Team pastes and meta spreads are credited to their original authors via VGCPastes / Smogon threads where applicable.
 
-HTML replays and `summary.json` (win rate, paths) are written under `logs/replays/<timestamp>/`. Open `.html` files in a browser.
+---
 
-## Opponent team pool (reduce mirror-match overfitting)
+## License
 
-Training keeps **your** team in `teams/reg_ma_team.txt`. Opponents sample a **random team per battle** from `teams/opponents/` when the pool exists (`USE_OPPONENT_TEAM_POOL` in config).
-
-Download **50 newest** teams from the [VGCPastes Repository](https://docs.google.com/spreadsheets/d/1axlwmzPA49rYkqXh7zHvAtSP-TKbM0ijGYBPRflLSWw/edit?gid=791705272) (Champions M-A tab), with **EVs = Yes** and **Replica Status = checkmark** (full replica spreads). Classic 252-style EV lines are converted to Champions stat points when needed.
-
-```bash
-conda activate PokemonChampBot
-python scripts/fetch_opponent_teams.py --target 50
-
-# Fallback: Smogon forum scrape
-python scripts/fetch_opponent_teams.py --source smogon --target 50
-```
-
-Set `USE_OPPONENT_TEAM_POOL = False` in `config/settings.py` to revert to mirror teams.
-
-## Training
-
-```bash
-conda activate PokemonChampBot
-# Defaults: 16 parallel envs, device=auto (CUDA if installed)
-python -m src.training.train_curriculum --stage 1
-python -m src.training.train_curriculum --stage 2
-python -m src.training.train_curriculum --stage 3
-
-# Quick smoke (fewer envs, in-process — safer on Windows for debugging)
-python -m src.training.train_curriculum --stage 1 --timesteps 8192 --n-env 2 --no-subproc
-
-# Force CPU or CUDA
-python -m src.training.train_curriculum --stage 1 --device cuda
-```
-
-TensorBoard:
-
-```bash
-tensorboard --logdir logs/tensorboard
-```
-
-Checkpoints are saved under `models/`.
-
-### Checkpoints and resume
-
-During training, periodic saves go to `models/checkpoints/` every **50k** timesteps (config: `CHECKPOINT_SAVE_FREQ`). A final zip is written when a run finishes (`models/maskable_ppo_stage{N}_*.zip`).
-
-Stop anytime (Ctrl+C); resume the same stage without losing weights:
-
-```bash
-# Fresh stage 2 (loads stage 1, trains to 1M total)
-python -m src.training.train_curriculum --stage 2 --device cuda
-
-# Resume toward stage default (1M for stage 2)
-python -m src.training.train_curriculum --stage 2 --device cuda --resume
-
-# Resume with an explicit extra budget (e.g. another 250k steps)
-python -m src.training.train_curriculum --stage 2 --device cuda --resume --timesteps 250000
-```
-
-Disable periodic saves: `--checkpoint-freq 0`.
-
-## Curriculum
-
-1. **Stage 1** — vs `RandomPlayer`
-2. **Stage 2** — vs `MaxDamagePlayer`
-3. **Stage 3** — self-play vs previous checkpoint
-
-## Configuration
-
-Edit [config/settings.py](config/settings.py) for `MAX_COMBOS`, `N_ENV` (default **16**), `PPO_DEVICE`, and PPO hyperparameters.
+See repository license file if present. Third-party assets (sprites, scraped teams) remain subject to their respective sources' terms; use responsibly and do not redistribute bulk scraped data without attribution.

@@ -152,17 +152,38 @@
       },
       "switch": {
         "popup_offset": {
-          "_description": "Switch in / Cancel popup is anchored to the bench row tapped. Add offset to teampreview.roster_slot_N tap.",
+          "_description": "Switch in / Cancel popup is anchored to the bench row tapped. Rows 1-3: popup below the row. Rows 4-6: popup flips above (same bands as force_switch.popup_offset; calibrated from switch_pos3/pos4 and 20260703_223907).",
           "reference_roster_slot": 3,
           "reference_screenshot": "20260624_232626.png",
+          "below_row_through": 3,
           "switch_in": [
-            148,
-            200
+            140,
+            91
           ],
           "cancel": [
-            154,
-            273
-          ]
+            140,
+            178
+          ],
+          "below": {
+            "switch_in": [
+              140,
+              91
+            ],
+            "cancel": [
+              140,
+              178
+            ]
+          },
+          "above": {
+            "switch_in": [
+              150,
+              92
+            ],
+            "cancel": [
+              148,
+              170
+            ]
+          }
         },
         "back": [
           1827,
@@ -172,7 +193,8 @@
       "force_switch": {
         "_description": "Forced replacement after a faint. The party list is already open (no pokemon_switch_menu tap). Tap an alive slot row, then confirm via popup_offset (Switch in / Cancel anchored to that row).",
         "popup_offset": {
-          "_description": "Switch in / Cancel popup deltas from the tapped force_switch.slot_N row. The popup follows the selected row, so this is purely row-relative (verified rows 1-4 against switch_pos3/pos4 captures).",
+          "_description": "Switch in / Cancel popup deltas from the tapped force_switch.slot_N row. Rows 1-3: popup below (+91y). Rows 4-6: popup above row center \u2014 calibrated from 20260629_234436_switch_pos4.png: Switch in at (+120,-84)=(378,604) on cyan highlight; Cancel at (+120,+25)=(378,713). Do NOT double-tap the row (opens Moves & More). Wait popup_settle after select.",
+          "below_row_through": 3,
           "switch_in": [
             140,
             91
@@ -180,7 +202,43 @@
           "cancel": [
             140,
             178
-          ]
+          ],
+          "below": {
+            "switch_in": [
+              140,
+              91
+            ],
+            "cancel": [
+              140,
+              178
+            ],
+            "position_left": [
+              122,
+              138
+            ],
+            "position_right": [
+              122,
+              218
+            ]
+          },
+          "above": {
+            "switch_in": [
+              152,
+              94
+            ],
+            "cancel": [
+              152,
+              174
+            ],
+            "position_left": [
+              122,
+              -120
+            ],
+            "position_right": [
+              122,
+              -40
+            ]
+          }
         },
         "slot_1": [
           258,
@@ -346,15 +404,15 @@
       ],
       "ability_item_popup_left": [
         0,
-        350,
-        430,
-        220
+        480,
+        560,
+        160
       ],
       "ability_item_popup_right": [
-        1490,
-        350,
-        430,
-        220
+        1280,
+        480,
+        640,
+        160
       ],
       "teampreview_selection_counter": [
         80,
@@ -393,10 +451,10 @@
         120
       ],
       "battle_action_log": [
-        286,
-        792,
-        1313,
-        122
+        282,
+        796,
+        1318,
+        50
       ],
       "summary_overlay_center": [
         400,
@@ -415,6 +473,24 @@
         910,
         1680,
         150
+      ],
+      "intro_mode_header": [
+        520,
+        20,
+        880,
+        150
+      ],
+      "intro_player_banner": [
+        0,
+        940,
+        280,
+        140
+      ],
+      "intro_opponent_banner": [
+        1640,
+        940,
+        280,
+        140
       ],
       "player_active_sprite_slot_a": [
         50,

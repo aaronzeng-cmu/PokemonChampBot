@@ -36,6 +36,8 @@ class MonPerspective:
     max_hp: int = 0
     status: str = ""
     boosts: dict[str, int] = field(default_factory=dict)
+    # Slot volatiles from battle-log lines (e.g. ``{"taunt"}``). Cleared on switch-in.
+    volatiles: set[str] = field(default_factory=set)
     ability: str = ""
     item: str = ""
     moves: list[str] = field(default_factory=list)

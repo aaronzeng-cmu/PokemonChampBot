@@ -158,6 +158,34 @@
       ]
     },
     {
+      "id": "battle_switch_popup_pos4",
+      "screenshot": "20260629_234436_switch_pos4.png",
+      "summary": "Row-4 Switch in / Cancel popup (flips above the row). Click the real buttons; offsets are stored under popup_offset.above.",
+      "reference_point": "shared.battle.force_switch.slot_4",
+      "points": [
+        {
+          "path": "shared.battle.force_switch.popup_offset.above.switch_in",
+          "title": "Switch in (row 4)",
+          "hint": "Click the center of the highlighted Switch in button on the popup over Ninetales (row 4)."
+        },
+        {
+          "path": "shared.battle.force_switch.popup_offset.above.cancel",
+          "title": "Cancel (row 4)",
+          "hint": "Click the center of Cancel on the same popup."
+        },
+        {
+          "path": "shared.battle.switch.popup_offset.above.switch_in",
+          "title": "Switch in (row 4, voluntary path)",
+          "hint": "Click Switch in again (same pixel) — copies offset into the voluntary switch path."
+        },
+        {
+          "path": "shared.battle.switch.popup_offset.above.cancel",
+          "title": "Cancel (row 4, voluntary path)",
+          "hint": "Click Cancel again (same pixel) — copies offset into the voluntary switch path."
+        }
+      ]
+    },
+    {
       "id": "battle_command_menu_singles",
       "screenshot": "20260619_041902.png",
       "summary": "Singles turn command menu",

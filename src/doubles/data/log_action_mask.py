@@ -91,6 +91,10 @@ def _legal_move_indices_for_mon(mon) -> set[int]:
     if not moves:
         return set()
 
+    from src.core.data.move_utils import is_status_move
+
+    taunted = "taunt" in getattr(mon, "volatiles", set())
+
     out: set[int] = set()
     gimmicks: list[tuple[bool, bool]] = [(False, False)]
     if mon.can_mega:
@@ -99,6 +103,8 @@ def _legal_move_indices_for_mon(mon) -> set[int]:
         gimmicks.append((False, True))
 
     for move_name in moves:
+        if taunted and is_status_move(move_name):
+            continue
         default = move_default_target_offset(move_name)
         offsets: set[int]
         if default is not None:
