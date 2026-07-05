@@ -263,3 +263,45 @@ def test_party_ui_alone_does_not_set_force_switch_flag():
     _, masks = tracker.get_model_inputs()
     assert masks is not None
     assert np.array_equal(masks["slot_a"], singles_turn_mask(state, "p1"))
+
+
+def test_doubles_force_switch_masks_when_bench_has_replacement():
+    """Doubles CV tracker must use log force-switch masks when a bench mon can fill."""
+    from src.core.data.log_tracker import BattleLogState, MonPerspective
+    from src.doubles.data.log_action_mask import log_force_switch_slot_masks, log_turn_slot_mask
+
+    state = BattleLogState(
+        mons={
+            "p1a": MonPerspective(
+                species="sinistcha", hp=0, max_hp=178, active=False, fainted=True, slot="p1a"
+            ),
+            "p1b": MonPerspective(
+                species="milotic", hp=202, max_hp=202, active=True, slot="p1b",
+                moves=["muddywater", "coil", "hypnosis", "lifedew"],
+            ),
+        },
+        team_roster={
+            "p1": ["sinistcha", "milotic", "ceruledge", "incineroar", "floetteeternal", "ninetalesalola"],
+        },
+        brought_species={"p1": {"sinistcha", "milotic", "ceruledge", "incineroar"}},
+    )
+    tracker = LiveBattleTracker(battle_format="doubles", player_side="p1")
+    tracker.state = state
+    tracker._seen_full_side = True
+    tracker.brought_ally = ["sinistcha", "milotic", "ceruledge", "incineroar"]
+    state.brought_species["p1"] = {"sinistcha", "milotic", "ceruledge", "incineroar"}
+    assert tracker.needs_force_switch() is True
+
+    view = tracker._state_with_bench()
+    fs_masks = tracker._legal_action_masks(state=view, force_switch=True)
+    ref0, ref1 = log_force_switch_slot_masks(view, "p1")
+    assert fs_masks is not None
+    assert np.array_equal(fs_masks["slot_a"], ref0)
+    assert np.array_equal(fs_masks["slot_b"], ref1)
+    assert fs_masks["slot_a"][1:7].any()
+    assert not fs_masks["slot_a"][7:].any()
+    assert fs_masks["slot_b"][0] and not fs_masks["slot_b"][1:].any()
+
+    turn_masks = tracker._legal_action_masks(state=view, force_switch=False)
+    assert turn_masks is not None
+    assert np.array_equal(turn_masks["slot_b"], log_turn_slot_mask(view, "p1", "b"))

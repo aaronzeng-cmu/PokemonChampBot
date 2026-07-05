@@ -311,6 +311,56 @@ def test_force_switch_taps_first_alive_slot():
     assert len(bridge.taps) == 2
 
 
+def test_dual_force_switch_first_attempt_uses_position_left():
+    """Simultaneous double-faint: first send-in is Position left, not Switch in."""
+    perception = _FakePerception([("FORCE_SWITCH", None)])
+    perception.party_slots = [
+        {"slot": 1, "hp": 0, "max_hp": 178, "alive": False},
+        {"slot": 2, "hp": 0, "max_hp": 181, "alive": False},
+        {"slot": 3, "hp": 150, "max_hp": 150, "alive": True},
+        {"slot": 4, "hp": 202, "max_hp": 202, "alive": True},
+    ]
+    perception.party_species = {
+        1: "sinistcha",
+        2: "ceruledge",
+        3: "ninetalesalola",
+        4: "milotic",
+    }
+    tracker = LiveBattleTracker(battle_format="doubles", player_side="p1")
+    tracker.load_player_team(
+        {
+            "pokemon": [
+                {"species": "sinistcha", "max_hp": 178, "moves": ["matchagotcha"]},
+                {"species": "ceruledge", "max_hp": 181, "moves": ["bitterblade"]},
+                {"species": "ninetalesalola", "max_hp": 150, "moves": ["blizzard"]},
+                {"species": "milotic", "max_hp": 202, "moves": ["muddywater"]},
+            ]
+        }
+    )
+    tracker.record_brought_ally(["sinistcha", "ceruledge", "ninetalesalola", "milotic"])
+    tracker._seen_full_side = True
+    bridge = _FakeBridge()
+    loop = ShadowLoop(
+        bridge=bridge,
+        perception=perception,
+        tracker=tracker,
+        battle_format="doubles",
+        execute_taps=True,
+        stability_frames=1,
+    )
+    loop.tap_delay = loop.submenu_settle = loop.post_action_delay = loop.popup_settle = 0.0
+    loop._dual_force_switch = True
+    loop._force_switch_attempts = 0
+    frame = np.zeros((720, 1280, 3), dtype=np.uint8)
+    perception.step()
+    obs = loop.process_frame(frame)
+    assert obs["force_switch"]["status"] == "switched"
+    # Row 3 select, then Position left (380, 700) — not Switch in (398, 653).
+    assert (258, 562) in bridge.taps
+    assert (380, 700) in bridge.taps
+    assert (398, 653) not in bridge.taps
+
+
 def test_force_switch_skips_reordered_active_row_via_sprite():
     # Party list reorders: an on-field mon (milotic) floats to row 1, so the static
     # brought-order mapping would wrongly pick it. Sprite reading must exclude it.
@@ -557,6 +607,7 @@ def test_party_screen_0hp_active_is_force_switch_not_dismiss():
             ]
         }
     )
+    tracker.record_brought_ally(["sinistcha", "ceruledge", "ninetalesalola", "incineroar"])
     tracker.update_from_perception(
         {
             "state": "TURN_DECISION",

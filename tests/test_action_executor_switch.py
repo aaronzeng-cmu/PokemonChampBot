@@ -128,3 +128,17 @@ def test_singles_switch_still_uses_mode_bench_coords():
 
     bench = seq.taps[1]
     assert (bench.x, bench.y) == (258, 463)
+
+
+def test_dual_force_switch_first_pick_uses_position_left():
+    ex = _executor()
+    force = ex.coords["shared"]["battle"]["force_switch"]
+    seq = ex.plan_force_switch(3, position="left")
+    assert len(seq.taps) == 2
+    assert seq.taps[0].label == "force_switch.slot_3.select"
+    assert seq.taps[1].label == "force_switch.position_left"
+    sx, sy = force["slot_3"]
+    pos = force["popup_offset"]["below"]["position_left"]
+    assert (seq.taps[1].x, seq.taps[1].y) == (sx + pos[0], sy + pos[1])
+    switch = ex.plan_force_switch(4)
+    assert switch.taps[-1].label == "force_switch.switch_in"

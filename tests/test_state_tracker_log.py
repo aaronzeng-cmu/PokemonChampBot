@@ -149,12 +149,16 @@ def test_protect_counter_only_counts_observed_successes():
     t.apply_log_event(parse_string("Gyarados protected itself!"))
     assert p1a.protect_counter == 1
 
-    # Turn 2: commit Protect again, but it FAILS (no success line) -> stays 1.
+    # Turn 2: commit Protect again, but it FAILS -> reset to 0.
     t.record_committed_move("a", "Protect")
     t.apply_log_event(parse_string("Gyarados used Protect!"))
-    assert p1a.protect_counter == 1  # flat on failure, not reset, not incremented
+    assert p1a.protect_counter == 1  # flat until failure/success resolves
+    t.apply_log_event(parse_string("But it failed!"))
+    assert p1a.protect_counter == 0
 
-    # Turn 3: a non-Protect move resets the streak to 0.
+    # Turn 3: a non-Protect move also resets the streak to 0.
+    t.apply_log_event(parse_string("Gyarados protected itself!"))
+    assert p1a.protect_counter == 1
     t.record_committed_move("a", "Waterfall")
     assert p1a.protect_counter == 0
 
@@ -228,6 +232,8 @@ def test_weather_event_sets_field():
     assert t.apply_log_event(parse_string("It started to Snow!")) is True
     assert t.state.field.weather == "snowscape"
     assert t.apply_log_event(parse_string("The effects of the weather disappeared.")) is True
+    assert t.state.field.weather == ""
+    assert t.apply_log_event(parse_string("The snow stopped.")) is True
     assert t.state.field.weather == ""
 
 
@@ -507,6 +513,46 @@ def test_living_active_rejects_same_hp_species_flip():
     assert t.state.mons["p2b"].species == "absol"
 
 
+def test_enemy_preview_sprite_overrides_same_hp_sticky_species():
+    """Turn-decision sprite read should beat a stale same-HP species on slot B."""
+    t = LiveBattleTracker(battle_format="doubles", player_side="p1")
+    t.enemy_species = [
+        "absol",
+        "froslass",
+        "corviknight",
+        "garchomp",
+        "arcanine",
+        "whimsicott",
+    ]
+    t.update_from_perception(
+        {
+            "state": "TURN_DECISION",
+            "battle_format": "doubles",
+            "ocr": {
+                "player_slot_a": {"species_id": "ceruledge", "hp": 181, "max_hp": 181},
+                "player_slot_b": {"species_id": "incineroar", "hp": 186, "max_hp": 202},
+                "opp_slot_a": {"species_id": "arcanine", "hp_percent": 66.0},
+                "opp_slot_b": {"species_id": "garchomp", "hp_percent": 84.0},
+            },
+        }
+    )
+    assert t.state.mons["p2b"].species == "garchomp"
+    t.update_from_perception(
+        {
+            "state": "TURN_DECISION",
+            "battle_format": "doubles",
+            "ocr": {
+                "player_slot_a": {"species_id": "ceruledge", "hp": 181, "max_hp": 181},
+                "player_slot_b": {"species_id": "incineroar", "hp": 186, "max_hp": 202},
+                "opp_slot_a": {"species_id": "arcanine", "hp_percent": 66.0},
+                "opp_slot_b": {"species_id": "froslass", "hp_percent": 84.0},
+            },
+        }
+    )
+    assert t.state.mons["p2a"].species == "arcanine"
+    assert t.state.mons["p2b"].species == "froslass"
+
+
 def test_ally_switch_accepted_when_max_hp_matches_profile():
     t = LiveBattleTracker(battle_format="doubles", player_side="p1")
     t.load_player_team(
@@ -717,3 +763,57 @@ def test_sent_out_single_fills_empty_slot():
     assert t.apply_log_event(ev) is True
     assert t.state.mons["p2a"].species == "drampa"
     assert t.state.mons["p2a"].active is True
+
+
+def test_empty_ally_slot_marks_fainted_and_endgame_sole_survivor():
+    """Regression: Ninetales faints with no bench left — only Milotic may act."""
+    t = LiveBattleTracker(battle_format="doubles", player_side="p1")
+    t.load_player_team(
+        {
+            "pokemon": [
+                {"species": "ninetalesalola", "max_hp": 150, "moves": ["blizzard"]},
+                {"species": "milotic", "max_hp": 202, "moves": ["muddywater", "coil"]},
+            ]
+        }
+    )
+    t.record_brought_ally(["ninetalesalola", "milotic"])
+    t._seen_full_side = True
+    t.update_from_perception(
+        {
+            "state": "TURN_DECISION",
+            "battle_format": "doubles",
+            "ocr": {
+                "player_slot_a": {"species_id": "ninetalesalola", "hp": 150, "max_hp": 150},
+                "player_slot_b": {"species_id": "milotic", "hp": 80, "max_hp": 202},
+                "opp_slot_a": {"species_id": "primarina", "hp_percent": 13.0},
+                "opp_slot_b": {"species_id": "kingambit", "hp_percent": 100.0},
+            },
+        }
+    )
+    # Slot A bar gone (fainted); entire bench dead — only Milotic remains.
+    t.update_from_perception(
+        {
+            "state": "TURN_DECISION",
+            "battle_format": "doubles",
+            "ocr": {
+                "player_slot_a": {"hp_bar_present": False},
+                "player_slot_b": {"species_id": "milotic", "hp": 202, "max_hp": 202},
+                "opp_slot_a": {"species_id": "garchomp", "hp_percent": 100.0},
+                "opp_slot_b": {"species_id": "kingambit", "hp_percent": 81.0},
+            },
+        }
+    )
+    nina = t.state.mons["p1a"]
+    assert nina.fainted is True
+    assert nina.active is False
+    assert nina.hp == 0
+    assert t.living_active_count() == 1
+    assert t.needs_force_switch() is False
+
+    from src.doubles.data.log_action_mask import log_turn_slot_mask
+
+    view = t._state_with_bench()
+    mask_a = log_turn_slot_mask(view, "p1", "a")
+    mask_b = log_turn_slot_mask(view, "p1", "b")
+    assert mask_a[0] and not mask_a[1:].any()  # pass only
+    assert mask_b[7:].any()  # Milotic can still move

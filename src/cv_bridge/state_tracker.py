@@ -130,6 +130,8 @@ class LiveBattleTracker:
         self._choice_lock_species: dict[str, str] = {}
         # Per active slot suffix: (species_key, consecutive Protect-family uses).
         self._protect_streak: dict[str, tuple[str | None, int]] = {}
+        # Recent protect move lines awaiting success/failure resolution (slot ids).
+        self._pending_protect_slots: list[str] = []
         # True once we've observed a full living active side (1 singles / 2 doubles).
         # Used so an empty pre-battle board is not treated as a forced replacement.
         self._seen_full_side: bool = False
@@ -150,6 +152,7 @@ class LiveBattleTracker:
         self._seen_full_side = False
         self._choice_lock_species.clear()
         self._protect_streak.clear()
+        self._pending_protect_slots.clear()
         self.taunt_resolution_pending = False
         if self._known_team:
             self._seed_known_team()
@@ -610,8 +613,8 @@ class LiveBattleTracker:
             if hud_ok and slot_data.get("hp_bar_present") is False:
                 if mon.active or mon.species:
                     mon.active = False
-                    if mon.hp <= 0:
-                        mon.fainted = True
+                    mon.fainted = True
+                    mon.hp = 0
                     self.state.active.pop(slot, None)
                     if mon.species:
                         self._mon_memory[self._mem_key(side, mon.species)] = copy.deepcopy(mon)
@@ -641,6 +644,7 @@ class LiveBattleTracker:
                 slot_data=slot_data,
                 hp=hp,
                 max_hp=max_hp,
+                from_sprite=bool(sprite_id),
             ):
                 species = ""
 
@@ -744,6 +748,15 @@ class LiveBattleTracker:
             and mon.species
         )
 
+    def _has_legal_bench_replacement(self) -> bool:
+        """True when a living benched mon can fill a missing active slot."""
+        try:
+            from src.doubles.data.log_action_mask import _legal_switch_indices
+        except Exception:
+            return False
+        view = self._state_with_bench()
+        return bool(_legal_switch_indices(view, self.player_side))
+
     def needs_force_switch(self) -> bool:
         """True when our side is missing an active and must send a replacement.
 
@@ -752,13 +765,18 @@ class LiveBattleTracker:
         auto-replacement and the model ``force_switch`` flag on this, not on the
         party-screen UI alone — otherwise a voluntary switch leaves the party open,
         gets mislabeled FORCE_SWITCH, masks out all moves, and auto-taps Switch in.
+
+        Endgame (sole survivor, no bench left) is *not* a force switch: the living
+        mon commands normally while the empty/fainted partner slot passes.
         """
         expected = 2 if self.battle_format == "doubles" else 1
         living = self.living_active_count()
         if living >= expected:
             self._seen_full_side = True
             return False
-        return self._seen_full_side and living < expected
+        if not self._seen_full_side:
+            return False
+        return self._has_legal_bench_replacement()
 
     def active_species_keys(self, side: str | None = None) -> set[str]:
         """Roster keys of our on-field (active, non-fainted) mons.
@@ -840,6 +858,7 @@ class LiveBattleTracker:
         slot_data: dict[str, Any],
         hp: int,
         max_hp: int,
+        from_sprite: bool = False,
     ) -> bool:
         """Whether a new sprite/name read may replace the slot's current species.
 
@@ -853,6 +872,24 @@ class LiveBattleTracker:
             return True
         if mon.fainted or not mon.active or mon.hp <= 0:
             return True
+
+        if side != self.player_side and from_sprite:
+            if self._species_is_known(species, is_opponent=True):
+                duplicate_on_partner = False
+                for other_slot, other_mon in self.state.mons.items():
+                    if (
+                        other_slot != mon.slot
+                        and other_slot.startswith(side)
+                        and other_mon.active
+                        and not other_mon.fainted
+                        and other_mon.species
+                        and roster_species_key(other_mon.species)
+                        == roster_species_key(species)
+                    ):
+                        duplicate_on_partner = True
+                        break
+                if not duplicate_on_partner:
+                    return True
 
         # Left/right correction: the new species is already on the partner slot,
         # and both bars look like full-HP leads (sent-out order was swapped).
@@ -1032,6 +1069,27 @@ class LiveBattleTracker:
         streak_n = streak_n + 1 if streak_species == species else 1
         self._protect_streak[suffix] = (species, streak_n)
         mon.protect_counter = min(streak_n, 4095)
+
+    def _clear_pending_protect(self, slot: str) -> None:
+        self._pending_protect_slots = [s for s in self._pending_protect_slots if s != slot]
+
+    def _register_protect_fail(self, slot: str | None, *, is_opponent: bool) -> bool:
+        """Reset consecutive-Protect counter when a protect move fails to activate."""
+        if slot is None:
+            side = self.opponent_side if is_opponent else self.player_side
+            pending = [s for s in self._pending_protect_slots if s.startswith(side)]
+            slot = pending[-1] if pending else None
+        if slot is None:
+            return False
+        self._clear_pending_protect(slot)
+        mon = self.state.mons.get(slot)
+        if mon is None:
+            return False
+        mon.protect_counter = 0
+        if not is_opponent:
+            sp = roster_species_key(mon.species) if mon.species else None
+            self._protect_streak[slot[len(self.player_side):]] = (sp, 0)
+        return True
 
     def _apply_sent_out(self, event: dict[str, Any]) -> bool:
         """Place species from a ``sent out`` / ``Go!`` log line into active slots.
@@ -1214,6 +1272,19 @@ class LiveBattleTracker:
         if kind == "sent_out":
             return self._apply_sent_out(event)
 
+        if kind == "protect_fail":
+            target = str(event.get("target") or "")
+            is_opp = bool(event.get("is_opponent", False))
+            if target:
+                fail_slot = self._resolve_active_by_species(target)
+                if fail_slot is None:
+                    fail_slot = self._ensure_species_slot(target, is_opponent=is_opp)
+                return self._register_protect_fail(fail_slot, is_opponent=is_opp)
+            pending = self._pending_protect_slots[-1] if self._pending_protect_slots else None
+            if pending:
+                is_opp = pending.startswith(self.opponent_side)
+            return self._register_protect_fail(pending, is_opponent=is_opp)
+
         is_opponent = bool(event.get("is_opponent", False))
         # Opponent Taunt names no target on the move line. Arm a wait even when the
         # user species isn't on our board yet so the next decision doesn't fire
@@ -1274,6 +1345,7 @@ class LiveBattleTracker:
                 self.taunt_resolution_pending = False
             return True
         if kind == "protect":
+            self._clear_pending_protect(slot)
             self._register_protect_success(slot, is_opponent=is_opponent)
             return True
         if kind == "mega_evolve":
@@ -1292,8 +1364,13 @@ class LiveBattleTracker:
             # streak. (Protect success is counted separately on its own log line.)
             # This is the reset path for the *opponent*, whose moves we only see
             # via the log; our own reset also runs in ``record_committed_move``.
-            if move_id not in _PROTECT_MOVES:
+            if move_id in _PROTECT_MOVES:
+                self._pending_protect_slots.append(slot)
+                if len(self._pending_protect_slots) > 8:
+                    self._pending_protect_slots = self._pending_protect_slots[-8:]
+            else:
                 mon.protect_counter = 0
+                self._clear_pending_protect(slot)
                 if not is_opponent:
                     sp = roster_species_key(mon.species) if mon.species else None
                     self._protect_streak[slot[len(self.player_side):]] = (sp, 0)
@@ -1667,12 +1744,19 @@ class LiveBattleTracker:
             except Exception:
                 return None
         try:
-            from src.doubles.data.log_action_mask import log_turn_slot_mask
+            from src.doubles.data.log_action_mask import (
+                log_force_switch_slot_masks,
+                log_turn_slot_mask,
+            )
 
-            masks = {
-                "slot_a": log_turn_slot_mask(view, self.player_side, "a"),
-                "slot_b": log_turn_slot_mask(view, self.player_side, "b"),
-            }
+            if force_switch:
+                mask0, mask1 = log_force_switch_slot_masks(view, self.player_side)
+                masks = {"slot_a": mask0, "slot_b": mask1}
+            else:
+                masks = {
+                    "slot_a": log_turn_slot_mask(view, self.player_side, "a"),
+                    "slot_b": log_turn_slot_mask(view, self.player_side, "b"),
+                }
             if not force_switch:
                 self._apply_choice_lock(view, masks)
             return masks

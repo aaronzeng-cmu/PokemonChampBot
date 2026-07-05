@@ -111,6 +111,8 @@ def test_weather_clear_and_side_safeguard():
         "type": "weather",
         "weather": "",
     }
+    assert parse_string("The snow stopped.") == {"type": "weather", "weather": ""}
+    assert parse_string("The snow stoppedl") == {"type": "weather", "weather": ""}
     ev = parse_string("The opposing side became cloaked in a mystical veill")
     assert ev == {
         "type": "side_condition",
@@ -427,6 +429,29 @@ def test_flash_fire_activation_log_line():
     assert ev["holder"] == "ceruledge"
 
 
+def test_flash_fire_fire_type_moves_rose_line():
+    ev = parse_string("The power of Ceruledge's Fire-type moves rose!")
+    assert ev is not None
+    assert ev["type"] == "ability_item"
+    assert ev["name_id"] == "flashfire"
+    assert ev["holder"] == "ceruledge"
+    # Live OCR from the champions run.
+    ev2 = parse_string("The pover of Ceruledge's Fire-type moves rosel")
+    assert ev2 is not None
+    assert ev2["name_id"] == "flashfire"
+    assert ev2["holder"] == "ceruledge"
+
+
+def test_ocr_stat_drop_adverb_after_verb():
+    # OCR reorders adverb after the verb and triples the "l" in "fell".
+    ev = parse_string("Ceruledge's Speed felll harshly")
+    assert ev is not None
+    assert ev["type"] == "stat_boost"
+    assert ev["stats"] == ["spe"]
+    assert ev["amount"] == -2
+    assert ev["target"] == "ceruledge"
+
+
 def test_encore_must_do_line():
     ev = parse_string("Ceruledge must do an encorel")
     assert ev is not None
@@ -528,3 +553,29 @@ def test_avoid_attack_flavor():
     assert ev["type"] == "flavor"
     assert ev["kind"] == "avoid"
     assert ev["target"] == "dragapult"
+
+
+def test_berry_lessened_damage_flavor():
+    ev = parse_string("Ceruledge's Colbur Berry lessened the damage it tookl")
+    assert ev is not None
+    assert ev["type"] == "flavor"
+    assert ev["kind"] == "item_reduce"
+    assert ev["target"] == "ceruledge"
+    assert ev["item_name"] == "Colbur Berry"
+    assert ev["item"] == "colburberry"
+
+
+def test_protect_fail_bare_and_subject():
+    assert parse_string("But it failed!") == {"type": "protect_fail"}
+    assert parse_string("But it failedl") == {"type": "protect_fail"}
+    ev = parse_string("Ceruledge couldn't protect itself!")
+    assert ev == {
+        "type": "protect_fail",
+        "target": "ceruledge",
+        "target_name": "Ceruledge",
+        "is_opponent": False,
+    }
+    ev2 = parse_string("The opposing Azumarill failed to protect!")
+    assert ev2["type"] == "protect_fail"
+    assert ev2["target"] == "azumarill"
+    assert ev2["is_opponent"] is True

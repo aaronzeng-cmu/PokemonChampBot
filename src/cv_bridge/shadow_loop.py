@@ -703,11 +703,10 @@ class ShadowLoop:
 
     def _needs_dual_force_position(self, frame: np.ndarray, row: int) -> bool:
         """First replacement after a simultaneous double-faint uses left/right."""
+        del frame, row  # popup appears after the row tap; offsets are in the plan
         if self.battle_format != "doubles" or not self._dual_force_switch:
             return False
-        if self._force_switch_attempts != 1:
-            return False
-        return self._party_position_popup_open(frame, row)
+        return self._force_switch_attempts == 1
 
     def _count_fainted_actives(self) -> int:
         tr = self.tracker
@@ -1333,8 +1332,24 @@ class ShadowLoop:
                 self._dismiss_party_summary()
                 continue
 
+            wants_position = "position_" in str(getattr(confirm_tap, "label", ""))
+            if wants_position and self._party_position_popup_open(frame, row):
+                print(f"  [switch] Position left/right popup visible (attempt {attempt})")
+                popup_ready = True
+                break
+
             if self._party_switch_popup_open(frame, row):
                 print(f"  [switch] Switch in/Cancel popup visible (attempt {attempt})")
+                popup_ready = True
+                break
+
+            if wants_position and attempt == attempts:
+                # Dual force-switch: row tap opens Position/Cancel, not Switch in.
+                # OCR often misses it; still tap the calibrated position offset.
+                print(
+                    f"  [switch] position popup not OCR-confirmed for row {row}; "
+                    f"tapping {confirm_tap.label} anyway"
+                )
                 popup_ready = True
                 break
 

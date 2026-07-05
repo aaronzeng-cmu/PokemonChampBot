@@ -145,6 +145,12 @@ _PHRASE_FIXES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"(?i)\bpoisoningl\b"), "poisoning"),
     (re.compile(r"(?i)\bencorel\b"), "encore"),
     (re.compile(r"(?i)\bprotected itselfl\b"), "protected itself"),
+    (re.compile(r"(?i)\bbut it failedl\b"), "But it failed"),
+    (re.compile(r"(?i)\bsnow stoppedl\b"), "snow stopped"),
+    # Mid-line triple-l on "fell" — use ``fell!`` so trailing-l normalization
+    # does not turn end-of-string ``fell`` into ``fel!``.
+    (re.compile(r"(?i)\bfelll\b"), "fell!"),
+    (re.compile(r"(?i)\bpover\b"), "power"),
 )
 
 _MOVE_VOCAB: frozenset[str] | None = None
@@ -472,6 +478,34 @@ def _parse_stat_change(norm: str) -> dict[str, Any] | None:
     if "go any higher" in norm or "go any lower" in norm or "can't go" in norm:
         return None
 
+    adverbs = r"(?:sharply|harshly|drastically|severely)"
+    structured = re.match(
+        rf"^(?P<subject>.+?)'s\s+(?P<stats>.+?)\s+"
+        rf"(?:(?P<adv_before>{adverbs})\s+)?"
+        rf"(?P<verb>rose|fell)!?"
+        rf"(?:\s+(?P<adv_after>{adverbs}))?"
+        rf"\s*$",
+        norm,
+        re.IGNORECASE,
+    )
+    if structured:
+        verb = structured.group("verb").lower()
+        sign = 1 if verb == "rose" else -1
+        adv = structured.group("adv_before") or structured.group("adv_after") or ""
+        magnitude = _MAGNITUDE_ADVERBS.get(adv.lower(), 1) if adv else 1
+        stats = _resolve_stats(structured.group("stats"))
+        if stats:
+            target, is_opponent = _split_subject(structured.group("subject"))
+            if target:
+                return {
+                    "type": "stat_boost",
+                    "target": to_id_str(target),
+                    "target_name": target,
+                    "is_opponent": is_opponent,
+                    "stats": stats,
+                    "amount": sign * magnitude,
+                }
+
     sign = 1 if "rose" in norm else -1
     magnitude = 1
     for adverb, value in _MAGNITUDE_ADVERBS.items():
@@ -607,6 +641,24 @@ def _parse_flavor(norm: str) -> dict[str, Any] | None:
         return {"type": "flavor", "kind": "crit"}
     if re.search(r"(?i)\b(?:hit|hits)\s+\d+\s+times?\b", norm):
         return {"type": "flavor", "kind": "multihit"}
+    m = re.match(
+        r"(?P<subject>.+?)'s\s+(?P<item>.+?)\s+lessened the damage it took",
+        norm,
+        re.IGNORECASE,
+    )
+    if m:
+        subject, is_opponent = _split_subject(m.group("subject"))
+        item = _strip_trailing_punct(m.group("item"))
+        if subject and item:
+            return {
+                "type": "flavor",
+                "kind": "item_reduce",
+                "target": to_id_str(subject),
+                "target_name": subject,
+                "is_opponent": is_opponent,
+                "item": to_id_str(item),
+                "item_name": item,
+            }
     if re.search(r"(?i)\b(forfeit|battle has ended)\b", norm):
         return {"type": "flavor", "kind": "battle_end"}
     return None
@@ -786,9 +838,48 @@ def _parse_protect(norm: str) -> dict[str, Any] | None:
     }
 
 
+def _parse_protect_fail(norm: str) -> dict[str, Any] | None:
+    """Protect-family failure — resets the consecutive-success counter in the tracker.
+
+    Subject-specific lines are preferred. A bare ``But it failed!`` (common after
+    ``X used Protect!`` in SV) is also emitted; the tracker resolves it via a
+    short-lived pending-protect queue keyed off recent protect move lines.
+    """
+    low = norm.lower()
+    m = re.match(
+        r"(?P<subject>.+?)\s+(?:couldn't|could not)\s+(?:fully\s+)?protect",
+        norm,
+        re.IGNORECASE,
+    )
+    if not m:
+        m = re.match(
+            r"(?P<subject>.+?)\s+failed\s+to\s+protect",
+            norm,
+            re.IGNORECASE,
+        )
+    if m:
+        subject, is_opponent = _split_subject(m.group("subject"))
+        if not subject:
+            return None
+        return {
+            "type": "protect_fail",
+            "target": to_id_str(subject),
+            "target_name": subject,
+            "is_opponent": is_opponent,
+        }
+    if re.match(r"^but it failed!?$", low):
+        return {"type": "protect_fail"}
+    return None
+
+
 def _parse_weather(norm: str) -> dict[str, Any] | None:
     low = norm.lower()
     if "effects of the weather disappeared" in low:
+        return {"type": "weather", "weather": ""}
+    if re.search(
+        r"(?:the\s+)?(?:snow|rain|sandstorm|hail|sunlight|sun|weather)\s+stopped",
+        low,
+    ):
         return {"type": "weather", "weather": ""}
     for fragment, weather_id in _WEATHER_RULES:
         if fragment in low:
@@ -1008,6 +1099,24 @@ def _ability_ids() -> set[str]:
 
 def _parse_ability_activation(norm: str) -> dict[str, Any] | None:
     """Ability trigger lines in the battle log (e.g. Flash Fire boost)."""
+    # Flash Fire: "The power of Ceruledge's Fire-type moves rose!" (OCR: pover/rosel).
+    m_ff = re.search(
+        r"(?i)the\s+power\s+of\s+(?P<subject>.+?)'s\s+fire[\-\s]?type\s+moves\s+rose",
+        norm,
+    )
+    if m_ff:
+        holder, is_opponent = _split_subject(m_ff.group("subject"))
+        if holder:
+            return {
+                "type": "ability_item",
+                "subtype": "ability",
+                "holder": to_id_str(holder),
+                "holder_name": holder,
+                "is_opponent": is_opponent,
+                "name": "Flash Fire",
+                "name_id": "flashfire",
+            }
+
     patterns = (
         r"(?P<subject>.+?)'s\s+(?P<ability>.+?)\s+(?:boosted|raised|rose|was activated|activated)",
         r"the\s+(?P<ability>.+?)\s+(?:boosted|raised)\s+(?:the power of\s+)?(?P<subject>.+?)['']s",
@@ -1051,6 +1160,7 @@ _PARSERS = (
     _parse_sent_out,
     _parse_mega,
     _parse_protect,
+    _parse_protect_fail,
     _parse_status,
     _parse_volatile,
     _parse_two_turn_move,

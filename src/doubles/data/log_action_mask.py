@@ -58,7 +58,7 @@ def _active_species_on_field(view: BattleLogState, side: str) -> set[str]:
     out: set[str] = set()
     for suffix in ("a", "b"):
         mon = _active_mon(view, side, suffix)
-        if mon is None or mon.fainted or mon.hp <= 0:
+        if mon is None or mon.fainted or mon.hp <= 0 or not mon.active:
             continue
         if mon.species:
             out.add(roster_species_key(mon.species))
@@ -141,7 +141,7 @@ def _empty_mask() -> np.ndarray:
 def _forced_switch_suffix(view: BattleLogState, side: str) -> str | None:
     for suffix in ("a", "b"):
         mon = _active_mon(view, side, suffix)
-        if mon is not None and (mon.fainted or mon.hp <= 0):
+        if mon is not None and (mon.fainted or mon.hp <= 0 or not mon.active):
             return suffix
     return None
 
@@ -167,8 +167,8 @@ def _force_switch_slot_flags(view: BattleLogState, side: str) -> tuple[bool, boo
         return False, True
     ma = _active_mon(view, side, "a")
     mb = _active_mon(view, side, "b")
-    fa = ma is not None and (ma.fainted or ma.hp <= 0)
-    fb = mb is not None and (mb.fainted or mb.hp <= 0)
+    fa = ma is not None and (ma.fainted or ma.hp <= 0 or not ma.active)
+    fb = mb is not None and (mb.fainted or mb.hp <= 0 or not mb.active)
     if fa and fb:
         return True, True
     return False, False
@@ -236,7 +236,7 @@ def _build_slot_mask(
         mask[0] = True
         return mask
 
-    if mon is None or mon.fainted or mon.hp <= 0:
+    if mon is None or mon.fainted or mon.hp <= 0 or not mon.active:
         mask[0] = True
         return mask
 
