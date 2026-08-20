@@ -7,6 +7,16 @@ Automated agent for **Pokémon Champions** Gen 9 VGC doubles (**Reg M-A** format
 
 The production model is a **BC Transformer** (with optional Maskable PPO pre-training) that consumes a structured battle-state tensor and legality mask—not raw pixels.
 
+### Current status (2026-08)
+
+| Area | Status |
+|------|--------|
+| Training / Showdown sim | Stable — tensor parity, Reg M-A/M-B masks, BC + PPO checkpoints under `models/` |
+| Live CV bridge (doubles) | **Playable end-to-end** on LDPlayer; active hardening from real battle logs |
+| Recent live milestone | Protect-fail / weather / Flash Fire / berry OCR; enemy sprite sticky fix; sole-survivor masks; dual force-switch **Position** taps (`d111f05`) |
+
+**Incoming agents:** read [docs/AGENT_HANDOFF.md](docs/AGENT_HANDOFF.md) first (run commands, key modules, known gaps). Architecture map: [docs/architecture_map.md](docs/architecture_map.md).
+
 ---
 
 ## Quick start
@@ -56,13 +66,14 @@ python scripts/smoke_connect.py      # needs Showdown
 
 | Path | Purpose |
 |------|---------|
-| `src/core/` | Shared state encoding, log tracker, BC model, training datasets |
-| `src/doubles/` | VGC doubles action space, masks, eval, poke-env players |
+| `src/core/` | Shared state encoding, log tracker, BC model, planning, teams |
+| `src/doubles/` | VGC doubles action space, masks, eval, poke-env players, RL |
 | `src/singles/` | BSS singles variant |
-| `src/cv_bridge/` | ADB bridge, OCR perception, live tracker, action executor |
+| `src/cv_bridge/` | ADB bridge, OCR perception, live tracker, action executor, species CNN |
 | `teams/` | Agent teams, opponent pool, meta dex JSON |
 | `scripts/` | Training, eval, team fetch, smoke tests |
-| `models/` | Checkpoints (not always in repo) |
+| `models/` | Checkpoints (large; may not all be on remote) |
+| `docs/` | Architecture, action space, preview/mega notes, **agent handoff** |
 
 ---
 
@@ -83,14 +94,15 @@ python -m src.cv_bridge.shadow_loop --format doubles --team teams/champions_live
 python -m src.cv_bridge.shadow_loop \
   --format doubles --live \
   --team teams/champions_live_team.json \
-  --model models/bc_transformer.pt \
+  --model models/bc_transformer_latest.pt \
   --deploy --max-battles 5 \
   --poll 0.15
 ```
 
 - **`--deploy`** — structured session logs under `logs/deploy/session_*/` (per-battle screenshots, `battle_log.jsonl`, `model_context.jsonl`).
 - **Hotkey `c`** — manual debug capture → `logs/cv_bridge/shadow/manual/`.
-- Auto screenshots (default ~1 Hz) → `logs/cv_bridge/shadow/`.
+- Auto screenshots (default ~1 Hz) → `logs/cv_bridge/shadow/` (pruned; stopping after `--max-battles` is expected, not a capture bug).
+- Dual simultaneous faint: first replacement taps **Position left/right**, not Switch in — see handoff doc.
 
 ### Calibrating coordinates
 
@@ -163,7 +175,27 @@ python scripts/run_tests.py
 python -m pytest tests/ -q
 ```
 
-CV-focused: `tests/test_log_parser.py`, `tests/test_ability_popup_perception.py`, `tests/test_shadow_loop.py`.
+CV-focused: `tests/test_log_parser.py`, `tests/test_state_tracker_log.py`, `tests/test_model_alignment.py`, `tests/test_ability_popup_perception.py`, `tests/test_shadow_loop.py`.
+
+Targeted CV regression suite (recommended before live sessions):
+
+```bash
+python -m pytest tests/test_log_parser.py tests/test_state_tracker_log.py \
+  tests/test_model_alignment.py -q
+```
+
+---
+
+## Documentation index
+
+| Doc | Contents |
+|-----|----------|
+| [docs/AGENT_HANDOFF.md](docs/AGENT_HANDOFF.md) | Status, runbook, known gaps for the next agent |
+| [docs/architecture_map.md](docs/architecture_map.md) | Module → pipeline map (incl. CV bridge) |
+| [docs/action_output_space.md](docs/action_output_space.md) | Doubles combo / per-slot action indices |
+| [docs/teampreview.md](docs/teampreview.md) | Bring-4 / preview training notes |
+| [docs/mega_evolution.md](docs/mega_evolution.md) | Mega signal in training |
+| [setup_showdown.md](setup_showdown.md) | Local Showdown for sim / smoke tests |
 
 ---
 
