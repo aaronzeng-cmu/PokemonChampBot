@@ -7,6 +7,8 @@ from dataclasses import dataclass, field
 
 from poke_env.data import to_id_str
 
+from src.core.data.typed_vocab import typed_token
+
 UNK = "<UNK>"
 
 # Must match VGCBehaviorClonerConfig.vocab_size / Embedding num_embeddings.
@@ -49,8 +51,18 @@ class MonPerspective:
     can_mega: bool = False
     illusion_disguise: str = ""
     illusion_broken: bool = False
+    # Ditto (and other Transform users) keep their roster identity while the
+    # battle-visible form temporarily copies another active Pokemon.  Keeping
+    # this separate from ``species`` prevents a transformed Ditto from being
+    # mistaken for a second copy of the target and resurrecting the target after
+    # a faint/replacement.
+    transformed_species: str = ""
     fainted: bool = False
     active: bool = False
+    # A Focus Sash activation is an explicit observation that the mon survived
+    # an otherwise-lethal hit.  Keep this as a one-transition latch so a noisy
+    # zero/empty HP read cannot immediately turn the survivor into a faint.
+    focus_sash_survived: bool = False
     # Species visible on field (switch-in / active), not full knowledge.
     seen: bool = False
     item_revealed: bool = False
@@ -82,7 +94,7 @@ class MonPerspective:
 
 def move_vocab_id(move_name: str) -> int:
     """Vocabulary index for last-move encoding; 0 = none / unknown."""
-    return hash_token(move_name)
+    return typed_token(move_name, "move")
 
 
 def hash_token(value: str, mod: int = HASH_MOD) -> int:

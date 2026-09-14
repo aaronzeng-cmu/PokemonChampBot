@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "session": "20260913_135429_9886782d",
+  "direct_cases": [
+    {
+      "id": "milotic_poison_team_screen",
+      "frame": "frames\\000645.png",
+      "checks": [
+        {"path": ["ui", "team_screen", "selected_pokemon", "name"], "expected": "Milotic"},
+        {"path": ["ui", "team_screen", "selected_pokemon", "team_index"], "expected": 5},
+        {"path": ["ui", "native_pokemon", 5, "identity", "name"], "expected": "Milotic"},
+        {"path": ["ui", "native_pokemon", 5, "identity", "team_index"], "expected": 5},
+        {"path": ["ui", "native_pokemon", 5, "current", "hp"], "expected": 10},
+        {"path": ["ui", "native_pokemon", 5, "current", "max_hp"], "expected": 202},
+        {"path": ["ui", "native_pokemon", 5, "current", "types"], "expected": ["water"]},
+        {"path": ["ui", "native_pokemon", 5, "current", "status_code_candidate"], "expected": 4},
+        {"path": ["ui", "native_pokemon", 5, "current", "status"], "expected": "psn"},
+        {"path": ["ui", "native_pokemon", 5, "current", "status_mapping_basis"], "expected": "screen_reviewed_native_v4_regular_poison"},
+        {"path": ["ui", "native_pokemon", 5, "current", "status_enum_complete"], "expected": false},
+        {"path": ["ui", "state_authority"], "expected": false}
+      ]
+    },
+    {
+      "id": "milotic_poison_battle_screen",
+      "frame": "frames\\000659.png",
+      "checks": [
+        {"path": ["ui", "battle_info_state", "pokemon", "name"], "expected": "Milotic"},
+        {"path": ["ui", "battle_info_state", "pokemon", "team_index"], "expected": 5},
+        {"path": ["info", 0, "name"], "expected": "Milotic"},
+        {"path": ["info", 0, "condition_text"], "expected": "Poisoned"},
+        {"path": ["info", 0, "ability_text"], "expected": "Competitive"},
+        {"path": ["info", 0, "item_text"], "expected": "Leftovers"},
+        {"path": ["ui", "battle_info_state", "selected_effect_description_candidate"], "expected": null},
+        {"path": ["ui", "battle_info_state", "selected_effect_title"], "expected": null},
+        {"path": ["ui", "native_pokemon", 5, "identity", "name"], "expected": "Milotic"},
+        {"path": ["ui", "native_pokemon", 5, "current", "status_code_candidate"], "expected": 4},
+        {"path": ["ui", "native_pokemon", 5, "current", "status"], "expected": "psn"},
+        {"path": ["ui", "native_pokemon", 5, "current", "stat_stages", "attack"], "expected": 2},
+        {"path": ["ui", "battle_info_state", "stat_multiplier_text", "attack"], "expected": "×2.0"},
+        {"path": ["ui", "battle_info_state", "stat_multiplier_text", "special_defense"], "expected": "×0.67"},
+        {"path": ["ui", "state_authority"], "expected": false}
+      ]
+    }
+  ],
+  "ocr_cases": []
+}

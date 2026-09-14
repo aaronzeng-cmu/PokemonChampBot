@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "name": "reg_mb_typed_measurement_v3",
+  "authoritative_regulation": "reg_mb",
+  "seed": 20260827,
+  "authoritative_splits": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "sources": [
+    {
+      "name": "reg_mb_typed_v3",
+      "regulation": "reg_mb",
+      "mmap_dir": "data/experiments/reg_mb_typed_v3/bc_reg_mb_typed_mmap",
+      "role": "authoritative",
+      "enabled_by_default": true
+    },
+    {
+      "name": "reg_ma_legacy",
+      "regulation": "reg_ma",
+      "mmap_dir": "data/processed/bc_dataset_mmap",
+      "role": "pretrain",
+      "enabled_by_default": false,
+      "legacy_name": "MA",
+      "note": "Rebuild this source with the same typed/mechanics contract before enabling joint mixing."
+    }
+  ]
+}

@@ -1,67 +1,68 @@
 {
-  "name": "Clams",
+  "name": "Clams Status Capture",
   "format": "doubles",
   "pokemon": [
     {
-      "species": "sinistcha",
-      "ability": "hospitality",
-      "item": "kasibberry",
+      "species": "golisopod",
+      "ability": "emergencyexit",
+      "item": "golisopite",
       "moves": [
-        "matchagotcha",
-        "ragepowder",
-        "lifedew",
+        "firstimpression",
+        "ironhead",
+        "uturn",
         "protect"
       ],
-      "max_hp": 178
-    },
-    {
-      "species": "ceruledge",
-      "ability": "flashfire",
-      "item": "colburberry",
-      "moves": [
-        "bitterblade",
-        "shadowsneak",
-        "bulkup",
-        "protect"
-      ],
-      "max_hp": 181
-    },
-    {
-      "species": "floetteeternal",
-      "ability": "flowerveil",
-      "item": "floettite",
-      "moves": [
-        "dazzlinggleam",
-        "drainingkiss",
-        "calmmind",
-        "protect"
-      ],
-      "max_hp": 156,
+      "max_hp": 182,
       "mega": true
     },
     {
-      "species": "ninetalesalola",
-      "ability": "snowwarning",
-      "item": "choicescarf",
+      "species": "rillaboom",
+      "ability": "grassysurge",
+      "item": "miracleseed",
       "moves": [
-        "blizzard",
-        "freezedry",
-        "icywind",
-        "roar"
+        "woodhammer",
+        "grassyglide",
+        "uturn",
+        "fakeout"
       ],
-      "max_hp": 150
+      "max_hp": 207
+    },
+    {
+      "species": "kingambit",
+      "ability": "defiant",
+      "item": "lifeorb",
+      "moves": [
+        "kowtowcleave",
+        "suckerpunch",
+        "swordsdance",
+        "protect"
+      ],
+      "max_hp": 207
     },
     {
       "species": "incineroar",
       "ability": "intimidate",
-      "item": "passhoberry",
+      "item": "sitrusberry",
       "moves": [
         "flareblitz",
-        "darkestlariat",
-        "partingshot",
-        "fakeout"
+        "throatchop",
+        "fakeout",
+        "partingshot"
       ],
-      "max_hp": 202
+      "max_hp": 200
+    },
+    {
+      "species": "raichu",
+      "ability": "lightningrod",
+      "item": "raichunitey",
+      "moves": [
+        "zapcannon",
+        "focusblast",
+        "fakeout",
+        "protect"
+      ],
+      "max_hp": 160,
+      "mega": true
     },
     {
       "species": "milotic",
@@ -69,9 +70,9 @@
       "item": "leftovers",
       "moves": [
         "muddywater",
-        "lifedew",
         "hypnosis",
-        "coil"
+        "coil",
+        "protect"
       ],
       "max_hp": 202
     }

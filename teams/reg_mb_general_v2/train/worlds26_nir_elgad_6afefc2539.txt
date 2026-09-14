@@ -1,0 +1,59 @@
+Scovillain @ Scovillainite
+Ability: Moody
+Level: 50
+EVs: 32 HP / 2 SpA / 32 SpD
+Calm Nature
+- Protect
+- Rage Powder
+- Giga Drain
+- Overheat
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Brave Bird
+- Tailwind
+- Protect
+
+Basculegion-M @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Wave Crash
+- Aqua Jet
+- Flip Turn
+- Last Respects
+
+Tyranitar @ Chople Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Rock Slide
+- Knock Off
+- Low Kick
+- Protect
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 30 HP / 21 Def / 15 SpD
+Relaxed Nature
+- Psychic
+- Trick Room
+- Thunderbolt
+- Nasty Plot
+
+Gholdengo @ Focus Sash
+Ability: Good as Gold
+Level: 50
+EVs: 26 HP / 32 SpA / 8 Spe
+Modest Nature
+- Protect
+- Make It Rain
+- Shadow Ball
+- Power Gem

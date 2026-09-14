@@ -26,7 +26,7 @@ def _minimal_trace_payload() -> dict:
         "|player|p1|Agent|100",
         "|player|p2|Opp|100",
         "|gen|9",
-        "|tier|[Gen 9 Champions] BSS Reg M-A",
+        "|tier|[Gen 9 Champions] BSS Reg M-C",
         "|clearpoke",
         "|poke|p1|Garchomp, L50, M|",
         "|poke|p1|Rotom-Wash, L50|",

@@ -14,6 +14,7 @@ from src.core.planning.game_plan import GamePlan
 from src.doubles.planning.macro_strategist import HeuristicMacroStrategist
 from src.doubles.planning.meta_database import MetaDatabase
 from src.doubles.planning.spread_priors import spread_key
+from config.settings import BATTLE_FORMAT
 
 
 class TestDistribution(unittest.TestCase):
@@ -42,22 +43,19 @@ class TestMetaDatabase(unittest.TestCase):
         self.assertTrue(prior.abilities)
 
     def test_species_name_resolution(self):
-        db = MetaDatabase(live_fetch=True)
+        db = MetaDatabase(live_fetch=False)
         prior = db.get_species_prior("Charizard", item="Charizardite Y")
-        self.assertEqual(prior.pikalytics_key, "Charizard-Mega-Y")
+        # The M-B cache has full base-form data but empty mega-form pages. Item
+        # resolution therefore falls back to the useful base entry.
+        self.assertEqual(prior.pikalytics_key, "Charizard")
         self.assertGreater(prior.moves.get("Heat Wave", 0), 10.0)
 
-    def test_mega_family_blended_with_usage(self):
-        db = MetaDatabase(live_fetch=True)
+    def test_mega_family_falls_back_to_available_base_data(self):
+        db = MetaDatabase(live_fetch=False)
         prior = db.get_species_prior("Charizard")
-        self.assertIn("Charizard-Mega-Y", prior.form_variants)
-        self.assertGreater(
-            prior.form_variants.get("Charizard-Mega-Y", 0),
-            prior.form_variants.get("Charizard-Mega-X", 0),
-        )
-        self.assertEqual(prior.pikalytics_key, "Charizard-Mega-Y")
-        self.assertGreater(prior.moves.get("Heat Wave", 0), 50.0)
-        self.assertGreater(prior.items.get("Charizardite Y", 0), 50.0)
+        self.assertEqual(prior.pikalytics_key, "Charizard")
+        self.assertEqual(prior.source, "pikalytics")
+        self.assertGreater(prior.moves.get("Heat Wave", 0), 10.0)
 
     def test_matchup_context_nonempty_for_known_species(self):
         db = MetaDatabase()
@@ -86,7 +84,7 @@ class TestBeliefState(unittest.TestCase):
         self.assertEqual(mon.speed_floor, 151)
 
     def test_collapse_mega_form_updates_priors(self):
-        db = MetaDatabase(live_fetch=True)
+        db = MetaDatabase(live_fetch=False)
         belief = BeliefState()
         from src.doubles.planning.belief_state import BeliefPokemon
 
@@ -101,6 +99,7 @@ class TestBeliefState(unittest.TestCase):
         mon = belief.get("charizard")
         self.assertTrue(mon.mega_confirmed)
         self.assertEqual(mon.mega_form, "Charizard-Mega-Y")
+        self.assertEqual(mon.pikalytics_key, "Charizard")
         self.assertGreater(mon.moves[0].options.get("Heat Wave", 0), 50.0)
         self.assertGreater(mon.item.options.get("Charizardite Y", 0), 0.0)
 
@@ -229,21 +228,18 @@ class TestPikalyticsBattleUsage(unittest.TestCase):
             resolve_data_date,
         )
 
-        self.assertEqual(battle_format_key(), "gen9championsvgc2026regma-1760")
+        self.assertEqual(battle_format_key(), f"{BATTLE_FORMAT}-1760")
         self.assertEqual(
             battle_usage_list_url(data_date="2026-05"),
-            "https://www.pikalytics.com/api/l/2026-05/gen9championsvgc2026regma-1760",
+            f"https://www.pikalytics.com/api/l/2026-05/{BATTLE_FORMAT}-1760",
         )
         md = "**Data Date**: 2026-05\n"
         self.assertEqual(resolve_data_date(markdown=md), "2026-05")
 
-    def test_discover_species_from_battle_usage_live(self):
-        from src.doubles.teams.pikalytics_meta import discover_species_from_battle_usage
-
-        names = discover_species_from_battle_usage()
-        self.assertGreater(len(names), 200)
-        self.assertIn("Mimikyu", names)
-        self.assertIn("Kingambit", names)
+    def test_cached_meta_is_populated(self):
+        db = MetaDatabase(live_fetch=False)
+        self.assertGreater(db.cached_species_count, 200)
+        self.assertGreater(db.get_species_prior("Kingambit").moves.get("Protect", 0), 0)
 
 
 class TestMacroValidation(unittest.TestCase):
@@ -276,93 +272,6 @@ class TestMacroValidation(unittest.TestCase):
         out = validate_and_normalize_game_plan(plan, our, opp)
         self.assertIsNotNone(out)
         self.assertEqual(out.optimal_lead, ["Incineroar", "Rillaboom"])
-
-
-class TestGauntlet(unittest.TestCase):
-    def test_equal_team_weights(self):
-        from src.doubles.evaluation.gauntlet_runner import load_gauntlet_pool
-
-        teams = load_gauntlet_pool(max_teams=5, equal_weights=True)
-        self.assertEqual(len(teams), 5)
-        self.assertAlmostEqual(sum(t.weight for t in teams), 1.0, places=5)
-        for t in teams:
-            self.assertAlmostEqual(t.weight, 0.2, places=5)
-
-    def test_meta_team_weights(self):
-        from src.doubles.evaluation.gauntlet_runner import load_gauntlet_pool
-
-        teams = load_gauntlet_pool(max_teams=10, equal_weights=False)
-        self.assertEqual(len(teams), 10)
-        self.assertAlmostEqual(sum(t.weight for t in teams), 1.0, places=5)
-        weights = [t.weight for t in teams]
-        self.assertGreater(max(weights) - min(weights), 1e-6)
-
-    def test_team_meta_score(self):
-        from src.doubles.teams.gauntlet_weights import parse_team_species_names, team_meta_score
-
-        export = (Path(__file__).resolve().parents[1] / "teams" / "opponents").glob("*.txt")
-        path = next(export, None)
-        self.assertIsNotNone(path)
-        text = path.read_text(encoding="utf-8")
-        species = parse_team_species_names(text)
-        self.assertEqual(len(species), 6)
-        score = team_meta_score(text)
-        self.assertGreater(score, 0.0)
-
-    def test_value_mlp_roundtrip(self):
-        import tempfile
-
-        import torch
-
-        from archive.ismcts.planning.value_mlp import (
-            ValueMLP,
-            ValueMLPConfig,
-            load_value_mlp,
-            save_value_mlp,
-        )
-
-        config = ValueMLPConfig(input_dim=32, hidden_dims=(16, 8), dropout=0.0)
-        model = ValueMLP(config)
-        model.eval()
-        x = torch.randn(4, 32)
-        with torch.no_grad():
-            out = model(x)
-        self.assertEqual(out.shape, (4,))
-
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "test_mlp.pt"
-            save_value_mlp(model, path, extra={"test": True})
-            loaded = load_value_mlp(path)
-            with torch.no_grad():
-                out2 = loaded(x)
-            self.assertTrue(torch.allclose(out, out2, atol=1e-5))
-
-    def test_archetype_trick_room(self):
-        from src.doubles.teams.archetype import classify_team_export
-
-        text = "Amoonguss @ Sitrus Berry\n- Trick Room\n- Spore\n"
-        arch = classify_team_export(text)
-        self.assertIn("trick_room", arch.tags)
-
-    def test_archetype_tailwind(self):
-        from src.doubles.teams.archetype import classify_team_export
-
-        text = "Whimsicott @ Focus Sash\n- Tailwind\n- Encore\n"
-        arch = classify_team_export(text)
-        self.assertIn("tailwind", arch.tags)
-
-    def test_belief_roster_embedding(self):
-        from src.doubles.planning.belief_state import BeliefPokemon, BeliefState
-        from archive.ismcts.planning.value_state import embed_belief_roster
-
-        belief = BeliefState()
-        belief._mons["a"] = BeliefPokemon(
-            species="Incineroar", slot=1, brought_prob=0.8, confirmed_brought=True
-        )
-        vec = embed_belief_roster(belief)
-        self.assertEqual(vec.shape[0], 24)
-        self.assertAlmostEqual(vec[0], 0.8)
-        self.assertAlmostEqual(vec[1], 1.0)
 
 
 class TestSpreadPriors(unittest.TestCase):

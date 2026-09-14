@@ -1,0 +1,64 @@
+{
+  "battle_id": "fixture_reg_mc_turn4",
+  "sequence": 12,
+  "turn": 4,
+  "phase": "turn_decision",
+  "source": "fixture",
+  "our_team": [
+    {
+      "species": "Kingambit",
+      "nature": "Adamant",
+      "stat_points": {"hp": 32, "atk": 32, "def": 0, "spa": 0, "spd": 1, "spe": 0},
+      "item": "Chople Berry",
+      "ability": "Defiant",
+      "moves": ["Kowtow Cleave", "Low Kick", "Sucker Punch", "Protect"],
+      "tera_type": "Flying"
+    },
+    {
+      "species": "Whimsicott",
+      "nature": "Timid",
+      "stat_points": {"hp": 16, "atk": 0, "def": 8, "spa": 10, "spd": 0, "spe": 32},
+      "item": "Focus Sash",
+      "ability": "Prankster",
+      "moves": ["Tailwind", "Moonblast", "Encore", "Helping Hand"]
+    },
+    {
+      "species": "Garchomp",
+      "nature": "Jolly",
+      "stat_points": {"hp": 12, "atk": 24, "def": 0, "spa": 0, "spd": 2, "spe": 28},
+      "item": "Life Orb",
+      "ability": "Rough Skin",
+      "moves": ["Earthquake", "Dragon Claw", "Rock Slide", "Protect"]
+    },
+    {
+      "species": "Incineroar",
+      "nature": "Adamant",
+      "stat_points": {"hp": 24, "atk": 26, "def": 6, "spa": 0, "spd": 10, "spe": 0},
+      "item": "Sitrus Berry",
+      "ability": "Intimidate",
+      "moves": ["Flare Blitz", "Knock Off", "Fake Out", "Parting Shot"]
+    }
+  ],
+  "us": {
+    "A": {"species": "Kingambit", "hp": 168, "max_hp": 207, "boosts": {"atk": 1}},
+    "B": {"species": "Whimsicott"}
+  },
+  "them": {
+    "A": {
+      "species": "Rillaboom",
+      "hp_percent": 74,
+      "revealed_moves": ["Grassy Glide", "Fake Out"],
+      "ability": "Grassy Surge"
+    },
+    "B": {
+      "species": "Sneasler",
+      "hp_percent": 100,
+      "revealed_moves": ["Close Combat"]
+    }
+  },
+  "them_preview": ["Rillaboom", "Sneasler", "Incineroar", "Salamence", "Kingambit", "Gholdengo"],
+  "field": {
+    "terrain": {"id": "grassyterrain", "turns": 3},
+    "us_side": {"tailwind": 3}
+  }
+}

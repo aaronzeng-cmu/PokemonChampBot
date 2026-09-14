@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "name": "reg_mb_typed_mechanics_measurement_v2",
+  "authoritative_regulation": "reg_mb",
+  "authoritative_splits": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "seed": 20260827,
+  "feature_contract": {
+    "typed_vocab": "reg_mb_typed_vocab_v2.json",
+    "mechanics_encoding": true
+  },
+  "sources": [
+    {
+      "name": "reg_mb_typed_v2",
+      "regulation": "reg_mb",
+      "mmap_dir": "data/experiments/reg_mb_typed_v2/bc_reg_mb_typed_mmap",
+      "role": "authoritative",
+      "enabled_by_default": true
+    }
+  ]
+}

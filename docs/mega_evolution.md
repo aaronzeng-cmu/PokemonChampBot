@@ -1,6 +1,6 @@
 # Mega evolution in training
 
-## Champions Reg M-A bring rules
+## Champions Regulation M-C bring rules
 
 OTS allows **any 4 of 6**; lead order comes from preview/`/team` ordering, not paste slot numbers. Showdown only uses paste slots 1–2 as **temporary preview placeholders** (see `docs/teampreview.md`).
 

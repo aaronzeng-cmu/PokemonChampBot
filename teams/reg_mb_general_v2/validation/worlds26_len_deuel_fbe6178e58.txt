@@ -1,0 +1,59 @@
+Basculegion-M @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Flip Turn
+
+Sinistcha @ Leftovers
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Bold Nature
+- Rage Powder
+- Matcha Gotcha
+- Trick Room
+- Protect
+
+Politoed @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 2 Atk / 32 SpA
+Modest Nature
+- Weather Ball
+- Icy Wind
+- Perish Song
+- Protect
+
+Venusaur @ Venusaurite
+Ability: Chlorophyll
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Giga Drain
+- Sludge Bomb
+- Earth Power
+- Protect
+
+Grimmsnarl @ Life Orb
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Spirit Break
+- Sucker Punch
+- Low Kick
+- Parting Shot
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Draco Meteor
+- Hurricane
+- Focus Blast
+- Protect

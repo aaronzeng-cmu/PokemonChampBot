@@ -1,0 +1,59 @@
+Gholdengo @ Life Orb
+Ability: Good as Gold
+Level: 50
+EVs: 26 HP / 32 SpA / 8 Spe
+Modest Nature
+- Make It Rain
+- Protect
+- Nasty Plot
+- Shadow Ball
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Knock Off
+- High Horsepower
+- Rock Slide
+- Protect
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Moonblast
+- Dazzling Gleam
+- Light of Ruin
+- Protect
+
+Sinistcha @ Colbur Berry
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Bold Nature
+- Matcha Gotcha
+- Trick Room
+- Rage Powder
+- Life Dew
+
+Rotom-Wash @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- Hydro Pump
+- Volt Switch
+- Electroweb
+- Trick
+
+Excadrill @ Focus Sash
+Ability: Sand Rush
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Earthquake
+- Rock Slide
+- Protect
+- Iron Head

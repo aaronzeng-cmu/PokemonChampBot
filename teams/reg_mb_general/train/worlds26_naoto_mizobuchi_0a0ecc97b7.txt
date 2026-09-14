@@ -1,0 +1,65 @@
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+Tera Type: Flying
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Ancient Power
+- Weather Ball
+- Protect
+
+Aerodactyl @ Focus Sash
+Ability: Unnerve
+Level: 50
+Tera Type: Flying
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Dual Wingbeat
+- Tailwind
+- Protect
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+Tera Type: Ground
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Rock Slide
+- Earthquake
+- Protect
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+Tera Type: Dark
+EVs: 32 HP / 2 Atk / 32 Def
+Impish Nature
+- Fake Out
+- Flare Blitz
+- Throat Chop
+- Parting Shot
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+Tera Type: Fairy
+EVs: 32 HP / 2 Atk / 32 SpA
+Modest Nature
+- Hyper Voice
+- Hyper Beam
+- Quick Attack
+- Detect
+
+Venusaur @ Wide Lens
+Ability: Chlorophyll
+Level: 50
+Tera Type: Poison
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Sleep Powder
+- Leaf Storm
+- Sludge Bomb
+- Protect

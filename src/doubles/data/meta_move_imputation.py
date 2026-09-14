@@ -101,14 +101,31 @@ def impute_moves_to_four(
     return filled
 
 
+def impute_mon_moves(
+    mon: MonPerspective,
+    meta_db: MetaDatabase,
+    rng: random.Random,
+) -> None:
+    """Fill one side's partially observed moves with the shared prior.
+
+    The historical name ``impute_p1_mon_moves`` encoded an accidental
+    orientation assumption.  The operation is perspective-relative and must
+    be identical for p1 and p2 so a side swap cannot change the observation
+    contract.
+    """
+    if not mon.species:
+        return
+    mon.moves = impute_moves_to_four(mon.species, mon.moves, meta_db, rng)
+
+
 def impute_p1_mon_moves(
     mon: MonPerspective,
     meta_db: MetaDatabase,
     rng: random.Random,
 ) -> None:
-    if not mon.species:
-        return
-    mon.moves = impute_moves_to_four(mon.species, mon.moves, meta_db, rng)
+    """Backward-compatible alias for the orientation-neutral imputer."""
+
+    impute_mon_moves(mon, meta_db, rng)
 
 
 def impute_moves_to_four_deterministic(
@@ -147,10 +164,20 @@ def impute_moves_to_four_deterministic(
     return filled
 
 
+def impute_mon_moves_deterministic(
+    mon: MonPerspective,
+    meta_db: MetaDatabase,
+) -> None:
+    """Deterministic orientation-neutral variant used by replay audits."""
+    if not mon.species:
+        return
+    mon.moves = impute_moves_to_four_deterministic(mon.species, mon.moves, meta_db)
+
+
 def impute_p1_mon_moves_deterministic(
     mon: MonPerspective,
     meta_db: MetaDatabase,
 ) -> None:
-    if not mon.species:
-        return
-    mon.moves = impute_moves_to_four_deterministic(mon.species, mon.moves, meta_db)
+    """Backward-compatible alias for deterministic move imputation."""
+
+    impute_mon_moves_deterministic(mon, meta_db)

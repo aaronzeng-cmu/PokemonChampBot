@@ -1,0 +1,375 @@
+{
+  "build": "1.2.0 (3762)",
+  "source_session": "20260910_164617_fec07bbd",
+  "samples": [
+    {
+      "sequence": 44,
+      "reviewed_frame": "000027.png",
+      "payload": {
+        "sequence": 18,
+        "kind": "hud_snapshot_candidate",
+        "deviceWallMs": 1789073204695,
+        "hub": "0x79653e1fd2a0",
+        "manager": "0x79652ad7b280",
+        "items": [
+          {
+            "side": "player",
+            "collectionIndex": 0,
+            "object": "0x79652b100c40",
+            "cached": "0x7966bde6d570",
+            "displayFlag": true,
+            "hpAnimating": false,
+            "labels": {
+              "Name": {
+                "object": "0x79652b12c800",
+                "owner": "0x79652b110280",
+                "text": "Staraptor"
+              },
+              "CurrentHitPoint": {
+                "object": "0x79652b123800",
+                "owner": "0x79652b1103c0",
+                "text": "192"
+              },
+              "MaxHitPoint": {
+                "object": "0x79652b123000",
+                "owner": "0x79652b110370",
+                "text": "/192"
+              }
+            }
+          },
+          {
+            "side": "player",
+            "collectionIndex": 1,
+            "object": "0x79652b100a80",
+            "cached": "0x7966be838760",
+            "displayFlag": true,
+            "hpAnimating": false,
+            "labels": {
+              "Name": {
+                "object": "0x79652b132000",
+                "owner": "0x79652b110000",
+                "text": "Farigiraf"
+              },
+              "CurrentHitPoint": {
+                "object": "0x79652b12c000",
+                "owner": "0x79652b110140",
+                "text": "224"
+              },
+              "MaxHitPoint": {
+                "object": "0x79652b130800",
+                "owner": "0x79652b1100f0",
+                "text": "/224"
+              }
+            }
+          },
+          {
+            "side": "enemy",
+            "collectionIndex": 0,
+            "object": "0x79652b100700",
+            "cached": "0x7966be820f20",
+            "displayFlag": true,
+            "hpAnimating": false,
+            "labels": {
+              "Name": {
+                "object": "0x79652b143000",
+                "owner": "0x79652b134af0",
+                "text": "Pelipper"
+              },
+              "CurrentHitRate": {
+                "object": "0x79652b141000",
+                "owner": "0x79652b134b90",
+                "text": "100"
+              }
+            }
+          },
+          {
+            "side": "enemy",
+            "collectionIndex": 1,
+            "object": "0x79652b1008c0",
+            "cached": "0x7966be830080",
+            "displayFlag": true,
+            "hpAnimating": false,
+            "labels": {
+              "Name": {
+                "object": "0x79652b13c800",
+                "owner": "0x79652b134d70",
+                "text": "Raichu"
+              },
+              "CurrentHitRate": {
+                "object": "0x79652b138800",
+                "owner": "0x79652b134e10",
+                "text": "100"
+              }
+            }
+          }
+        ],
+        "commandReady": null,
+        "visibility": "display_flag_only",
+        "slotMapping": "collection_index_unverified"
+      },
+      "expected": [
+        [
+          "Staraptor",
+          192,
+          192,
+          null
+        ],
+        [
+          "Farigiraf",
+          224,
+          224,
+          null
+        ],
+        [
+          "Pelipper",
+          null,
+          null,
+          100
+        ],
+        [
+          "Raichu",
+          null,
+          null,
+          100
+        ]
+      ]
+    },
+    {
+      "sequence": 231,
+      "reviewed_frame": "000069.png",
+      "payload": {
+        "sequence": 163,
+        "kind": "hud_snapshot_candidate",
+        "deviceWallMs": 1789073247836,
+        "hub": "0x79653e1fd2a0",
+        "manager": "0x79652ad7b280",
+        "items": [
+          {
+            "side": "player",
+            "collectionIndex": 0,
+            "object": "0x79652b100c40",
+            "cached": "0x7966bde6d570",
+            "displayFlag": true,
+            "hpAnimating": false,
+            "labels": {
+              "Name": {
+                "object": "0x79652b12c800",
+                "owner": "0x79652b110280",
+                "text": "Staraptor"
+              },
+              "CurrentHitPoint": {
+                "object": "0x79652b123800",
+                "owner": "0x79652b1103c0",
+                "text": "0"
+              },
+              "MaxHitPoint": {
+                "object": "0x79652b123000",
+                "owner": "0x79652b110370",
+                "text": "/192"
+              }
+            }
+          },
+          {
+            "side": "player",
+            "collectionIndex": 1,
+            "object": "0x79652b100a80",
+            "cached": "0x7966be838760",
+            "displayFlag": false,
+            "hpAnimating": false,
+            "labels": {}
+          },
+          {
+            "side": "enemy",
+            "collectionIndex": 0,
+            "object": "0x79652b100700",
+            "cached": "0x7966be820f20",
+            "displayFlag": false,
+            "hpAnimating": false,
+            "labels": {}
+          },
+          {
+            "side": "enemy",
+            "collectionIndex": 1,
+            "object": "0x79652b1008c0",
+            "cached": "0x7966be830080",
+            "displayFlag": true,
+            "hpAnimating": false,
+            "labels": {
+              "Name": {
+                "object": "0x79652b13c800",
+                "owner": "0x79652b134d70",
+                "text": "Raichu"
+              },
+              "CurrentHitRate": {
+                "object": "0x79652b138800",
+                "owner": "0x79652b134e10",
+                "text": "0"
+              }
+            }
+          }
+        ],
+        "commandReady": null,
+        "visibility": "display_flag_only",
+        "slotMapping": "collection_index_unverified"
+      },
+      "expected": [
+        [
+          "Staraptor",
+          0,
+          192,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Raichu",
+          null,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "sequence": 608,
+      "reviewed_frame": "000142.png",
+      "payload": {
+        "sequence": 467,
+        "kind": "hud_snapshot_candidate",
+        "deviceWallMs": 1789073324338,
+        "hub": "0x79653e1fd2a0",
+        "manager": "0x79652ad7b280",
+        "items": [
+          {
+            "side": "player",
+            "collectionIndex": 0,
+            "object": "0x79652b100c40",
+            "cached": "0x7966bde6d570",
+            "displayFlag": true,
+            "hpAnimating": false,
+            "labels": {
+              "Name": {
+                "object": "0x79652b12c800",
+                "owner": "0x79652b110280",
+                "text": "Vanilluxe"
+              },
+              "CurrentHitPoint": {
+                "object": "0x79652b123800",
+                "owner": "0x79652b1103c0",
+                "text": "178"
+              },
+              "MaxHitPoint": {
+                "object": "0x79652b123000",
+                "owner": "0x79652b110370",
+                "text": "/178"
+              }
+            }
+          },
+          {
+            "side": "player",
+            "collectionIndex": 1,
+            "object": "0x79652b100a80",
+            "cached": "0x7966be838760",
+            "displayFlag": true,
+            "hpAnimating": false,
+            "labels": {
+              "Name": {
+                "object": "0x79652b132000",
+                "owner": "0x79652b110000",
+                "text": "Farigiraf"
+              },
+              "CurrentHitPoint": {
+                "object": "0x79652b12c000",
+                "owner": "0x79652b110140",
+                "text": "171"
+              },
+              "MaxHitPoint": {
+                "object": "0x79652b130800",
+                "owner": "0x79652b1100f0",
+                "text": "/224"
+              }
+            }
+          },
+          {
+            "side": "enemy",
+            "collectionIndex": 0,
+            "object": "0x79652b100700",
+            "cached": "0x7966be820f20",
+            "displayFlag": true,
+            "hpAnimating": false,
+            "labels": {
+              "Name": {
+                "object": "0x79652b143000",
+                "owner": "0x79652b134af0",
+                "text": "Pelipper"
+              },
+              "CurrentHitRate": {
+                "object": "0x79652b141000",
+                "owner": "0x79652b134b90",
+                "text": "64"
+              }
+            }
+          },
+          {
+            "side": "enemy",
+            "collectionIndex": 1,
+            "object": "0x79652b1008c0",
+            "cached": "0x7966be830080",
+            "displayFlag": true,
+            "hpAnimating": false,
+            "labels": {
+              "Name": {
+                "object": "0x79652b13c800",
+                "owner": "0x79652b134d70",
+                "text": "Jolteon"
+              },
+              "CurrentHitRate": {
+                "object": "0x79652b138800",
+                "owner": "0x79652b134e10",
+                "text": "100"
+              }
+            }
+          }
+        ],
+        "commandReady": null,
+        "visibility": "display_flag_only",
+        "slotMapping": "collection_index_unverified"
+      },
+      "expected": [
+        [
+          "Vanilluxe",
+          178,
+          178,
+          null
+        ],
+        [
+          "Farigiraf",
+          171,
+          224,
+          null
+        ],
+        [
+          "Pelipper",
+          null,
+          null,
+          64
+        ],
+        [
+          "Jolteon",
+          null,
+          null,
+          100
+        ]
+      ]
+    }
+  ]
+}

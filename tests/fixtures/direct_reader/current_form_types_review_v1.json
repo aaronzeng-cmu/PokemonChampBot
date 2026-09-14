@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "session": "20260913_135429_9886782d",
+  "direct_cases": [
+    {
+      "id": "golisopod_before_mega",
+      "frame": "frames\\000173.png",
+      "checks": [
+        {"path": ["ui", "team_screen", "selected_pokemon", "name"], "expected": "Golisopod"},
+        {"path": ["ui", "team_screen", "selected_pokemon", "team_index"], "expected": 0},
+        {"path": ["ui", "native_pokemon", 0, "identity", "name"], "expected": "Golisopod"},
+        {"path": ["ui", "native_pokemon", 0, "current", "type_ids"], "expected": [6, 10]},
+        {"path": ["ui", "native_pokemon", 0, "current", "types"], "expected": ["bug", "water"]},
+        {"path": ["ui", "native_pokemon", 0, "current", "mega_mode"], "expected": false},
+        {"path": ["ui", "state_authority"], "expected": false}
+      ]
+    },
+    {
+      "id": "golisopod_after_mega",
+      "frame": "frames\\000357.png",
+      "checks": [
+        {"path": ["ui", "team_screen", "selected_pokemon", "name"], "expected": "Golisopod"},
+        {"path": ["ui", "team_screen", "selected_pokemon", "team_index"], "expected": 0},
+        {"path": ["ui", "native_pokemon", 0, "identity", "name"], "expected": "Golisopod"},
+        {"path": ["ui", "native_pokemon", 0, "current", "type_ids"], "expected": [6, 8]},
+        {"path": ["ui", "native_pokemon", 0, "current", "types"], "expected": ["bug", "steel"]},
+        {"path": ["ui", "native_pokemon", 0, "current", "mega_mode"], "expected": true},
+        {"path": ["ui", "state_authority"], "expected": false}
+      ]
+    }
+  ],
+  "ocr_cases": []
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "name": "reg_mb_dagger_v1",
+  "regulation": "MC",
+  "domain": "pokemon_champions_cv",
+  "replay_recipe": "config/datasets/reg_mb_supervision_v1.json",
+  "review_queue": "data/cv/dagger_review_queue.jsonl",
+  "corrections": "data/cv/dagger_corrections.jsonl",
+  "manifest": "data/cv/dagger_manifest.json",
+  "mixture": {
+    "replay_rehearsal_fraction": 0.9,
+    "live_correction_fraction": 0.1,
+    "maximum_live_correction_fraction": 0.2
+  },
+  "split": {
+    "unit": "battle_id",
+    "validation_fraction": 0.2,
+    "seed": 20260830
+  },
+  "promotion_minimums": {
+    "train_corrections": 32,
+    "validation_corrections": 8
+  },
+  "requirements": [
+    "exact_39x25_model_input",
+    "exact_107_action_masks",
+    "legal_corrected_joint_action",
+    "reviewer_rationale",
+    "validation_rows_never_train"
+  ]
+}

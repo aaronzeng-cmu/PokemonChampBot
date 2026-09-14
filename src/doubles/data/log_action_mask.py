@@ -8,11 +8,16 @@ from poke_env.battle.move import Move
 from poke_env.battle.target import Target
 from poke_env.data import to_id_str
 
+from src.doubles.battle.joint_action_scorer import (
+    score_additive_legal_joint_actions,
+    score_autoregressive_legal_joint_actions,
+)
 from src.doubles.battle.move_order import (
     apply_joint_slot1_mask_numpy,
     canonical_move_list,
     decode_move_action_index,
     encode_move_action_index,
+    is_first_active_turn_only_move,
     is_mega_action,
 )
 from src.doubles.data.action_space_spec import (
@@ -27,15 +32,13 @@ from src.doubles.data.action_space_spec import (
 from src.core.data.log_tracker import BattleLogState
 from src.core.data.roster_profile import roster_species_key
 
-_ALLY_TARGETS = frozenset(
-    {
-        Target.ADJACENT_ALLY,
-        Target.ADJACENT_ALLY_OR_SELF,
-        Target.ALLIES,
-        Target.ALLY_SIDE,
-        Target.ALLY_TEAM,
-    }
-)
+# Champions disables these moves after a Pokemon has spent its first turn on the
+# field.  Unlike Disable/Taunt, there is no battle-log line to populate
+# ``move_disabled``: legality has to come from the tracked active-turn counter.
+# At a live decision, a lead has ``turns_active == 0``. A newly detected switch-in
+# and a lead returning for turn two can both read 1 because perception latches the
+# new board before the turn-boundary commit. ``last_move_id == 0`` distinguishes
+# the fresh switch-in; committed move choices populate it for a mon that stayed.
 
 
 def _active_mon(view: BattleLogState, side: str, suffix: str):
@@ -84,7 +87,39 @@ def _legal_switch_indices(view: BattleLogState, side: str) -> set[int]:
     return legal
 
 
-def _legal_move_indices_for_mon(mon) -> set[int]:
+def _explicit_target_offsets(move_name: str, *, actor_suffix: str) -> set[int]:
+    """Return physical target offsets allowed by one move for a log-side actor.
+
+    Poke-env's negative offsets name the two *physical* allied slots; they are
+    not relative "self/partner" values.  In particular, Helping Hand from slot
+    A must target slot B (``-2``), while Helping Hand from slot B must target
+    slot A (``-1``).  Treating ally-only moves like ordinary targeted attacks
+    silently exposed impossible opponent targets in live shadow packets.
+    """
+    default = move_default_target_offset(move_name)
+    if default is not None:
+        return {TARGET_DEFAULT}
+
+    try:
+        target = Move(to_id_str(move_name), gen=9).deduced_target
+    except Exception:
+        return {TARGET_OPP_SLOT_A, TARGET_OPP_SLOT_B}
+
+    if target == Target.ADJACENT_ALLY:
+        return {
+            TARGET_ALLY_SLOT_B if actor_suffix == "a" else TARGET_ALLY_SLOT_A
+        }
+    if target == Target.ADJACENT_ALLY_OR_SELF:
+        return {TARGET_ALLY_SLOT_A, TARGET_ALLY_SLOT_B}
+    return {TARGET_OPP_SLOT_A, TARGET_OPP_SLOT_B}
+
+
+def _legal_move_indices_for_mon(
+    mon,
+    *,
+    actor_suffix: str,
+    ignore_disabled: bool = False,
+) -> set[int]:
     if mon is None:
         return set()
     moves = canonical_move_list(list(mon.moves))
@@ -102,21 +137,21 @@ def _legal_move_indices_for_mon(mon) -> set[int]:
     if not mon.terastallized:
         gimmicks.append((False, True))
 
-    for move_name in moves:
+    disabled = list(getattr(mon, "move_disabled", []) or [])
+    for move_pos, move_name in enumerate(moves):
+        if (
+            is_first_active_turn_only_move(move_name)
+            and (
+                int(getattr(mon, "turns_active", 0) or 0) > 1
+                or int(getattr(mon, "last_move_id", 0) or 0) != 0
+            )
+        ):
+            continue
         if taunted and is_status_move(move_name):
             continue
-        default = move_default_target_offset(move_name)
-        offsets: set[int]
-        if default is not None:
-            offsets = {TARGET_DEFAULT}
-        else:
-            offsets = {TARGET_OPP_SLOT_A, TARGET_OPP_SLOT_B}
-            try:
-                move = Move(to_id_str(move_name))
-                if move.deduced_target in _ALLY_TARGETS:
-                    offsets.update({TARGET_ALLY_SLOT_A, TARGET_ALLY_SLOT_B})
-            except Exception:
-                pass
+        if not ignore_disabled and move_pos < len(disabled) and disabled[move_pos]:
+            continue
+        offsets = _explicit_target_offsets(move_name, actor_suffix=actor_suffix)
 
         for mega, tera in gimmicks:
             if tera and mon.terastallized:
@@ -174,24 +209,62 @@ def _force_switch_slot_flags(view: BattleLogState, side: str) -> tuple[bool, boo
     return False, False
 
 
-def _apply_targeting_and_mega_rules(mask: np.ndarray, mon) -> None:
+def _apply_targeting_and_mega_rules(
+    mask: np.ndarray,
+    mon,
+    *,
+    view: BattleLogState,
+    side: str,
+    actor_suffix: str,
+) -> None:
     """Mask illegal move targets and megas; leaves pass/switch indices untouched."""
     if mon is None:
         mask[7:] = False
         return
 
     moves = canonical_move_list(list(mon.moves))
+    opponent = "p2" if side == "p1" else "p1"
+    opp_a = _active_mon(view, opponent, "a")
+    opp_b = _active_mon(view, opponent, "b")
+    opponent_slots_known = opp_a is not None or opp_b is not None
+    opp_a_present = bool(
+        opp_a is not None and opp_a.active and not opp_a.fainted and opp_a.hp > 0
+    )
+    opp_b_present = bool(
+        opp_b is not None and opp_b.active and not opp_b.fainted and opp_b.hp > 0
+    )
+    ally_a = _active_mon(view, side, "a")
+    ally_b = _active_mon(view, side, "b")
+    ally_present = {
+        TARGET_ALLY_SLOT_A: bool(
+            ally_a is not None and ally_a.active and not ally_a.fainted and ally_a.hp > 0
+        ),
+        TARGET_ALLY_SLOT_B: bool(
+            ally_b is not None and ally_b.active and not ally_b.fainted and ally_b.hp > 0
+        ),
+    }
     for idx in range(7, ACTION_SIZE):
         if not mask[idx]:
             continue
 
         move_slot, target_offset, mega, _tera = decode_move_action_index(idx)
 
-        if mega and not mon.can_mega:
+        if (
+            opponent_slots_known
+            and target_offset == TARGET_OPP_SLOT_A
+            and not opp_a_present
+        ):
+            mask[idx] = False
+            continue
+        if (
+            opponent_slots_known
+            and target_offset == TARGET_OPP_SLOT_B
+            and not opp_b_present
+        ):
             mask[idx] = False
             continue
 
-        if target_offset in (TARGET_ALLY_SLOT_A, TARGET_ALLY_SLOT_B):
+        if mega and not mon.can_mega:
             mask[idx] = False
             continue
 
@@ -200,6 +273,16 @@ def _apply_targeting_and_mega_rules(mask: np.ndarray, mon) -> None:
             continue
 
         move_name = moves[move_slot - 1]
+        allowed_offsets = _explicit_target_offsets(
+            move_name,
+            actor_suffix=actor_suffix,
+        )
+        if target_offset not in allowed_offsets:
+            mask[idx] = False
+            continue
+        if target_offset in ally_present and not ally_present[target_offset]:
+            mask[idx] = False
+            continue
         default = move_default_target_offset(move_name)
         if default is not None and target_offset != TARGET_DEFAULT:
             mask[idx] = False
@@ -240,16 +323,26 @@ def _build_slot_mask(
         mask[0] = True
         return mask
 
-    mask[0] = True
-    for switch_idx in _legal_switch_indices(view, side):
-        if 1 <= switch_idx <= 6:
-            mask[switch_idx] = True
-    for move_idx in _legal_move_indices_for_mon(mon):
+    trapped = "infestation" in getattr(mon, "volatiles", set())
+    if not trapped:
+        for switch_idx in _legal_switch_indices(view, side):
+            if 1 <= switch_idx <= 6:
+                mask[switch_idx] = True
+    for move_idx in _legal_move_indices_for_mon(mon, actor_suffix=suffix):
         if 0 <= move_idx < ACTION_SIZE:
             mask[move_idx] = True
 
-    _apply_targeting_and_mega_rules(mask, mon)
+    _apply_targeting_and_mega_rules(
+        mask,
+        mon,
+        view=view,
+        side=side,
+        actor_suffix=suffix,
+    )
 
+    # Pass is only a structural action for an empty/fainted partner slot. A
+    # living Pokemon cannot submit pass in Champions (or Showdown), and exposing
+    # it lets the BC model stall a sole-survivor turn without sending input.
     if not mask.any():
         mask[0] = True
     return mask
@@ -286,7 +379,12 @@ def log_force_switch_slot_masks(
 
 
 def _apply_joint_turn_constraints(
-    mask1: np.ndarray, *, a0: int, force_switch: bool = False, view: BattleLogState | None = None, side: str = "p1"
+    mask1: np.ndarray,
+    *,
+    a0: int,
+    force_switch: bool = False,
+    view: BattleLogState | None = None,
+    side: str = "p1",
 ) -> np.ndarray:
     del view, side  # per-mon mega legality is applied in _build_slot_mask
     return apply_joint_slot1_mask_numpy(
@@ -325,11 +423,7 @@ def training_slot_masks(
     considers actions legal given the logged partner choice. Ground-truth
     indices are always kept legal so CrossEntropy can supervise rare joint lines.
     """
-    if sample_kind == "force_switch":
-        mask0, mask1 = log_force_switch_slot_masks(view, side)
-    else:
-        mask0 = log_turn_slot_mask(view, side, "a")
-        mask1 = log_turn_slot_mask(view, side, "b")
+    mask0, mask1 = base_slot_masks(view, side, sample_kind)
 
     joint_a0 = ground_truth_a0 if ground_truth_a0 >= 0 else 0
     mask1 = _apply_joint_turn_constraints(
@@ -345,6 +439,17 @@ def training_slot_masks(
     return mask0, mask1
 
 
+def base_slot_masks(
+    view: BattleLogState,
+    side: str,
+    sample_kind: str,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return independent slot masks before action-A-dependent constraints."""
+    if sample_kind == "force_switch":
+        return log_force_switch_slot_masks(view, side)
+    return log_turn_slot_mask(view, side, "a"), log_turn_slot_mask(view, side, "b")
+
+
 def pick_masked_log_actions(
     logits0: torch.Tensor,
     logits1: torch.Tensor,
@@ -352,26 +457,40 @@ def pick_masked_log_actions(
     view: BattleLogState,
     side: str,
     sample_kind: str,
+    conditional_logits1: torch.Tensor | None = None,
 ) -> tuple[int, int]:
     """
-    Pick joint legal actions from a parser-style log view.
+    Additively score joint legal actions from a parser-style log view.
 
     For simultaneous dual force-switch (both slots faint), use
     ``pick_masked_dual_force_actions`` instead — training emits two single-slot
     samples and live inference runs two forward passes.
     """
-    if sample_kind == "force_switch":
-        mask0, mask1 = log_force_switch_slot_masks(view, side)
-    else:
-        mask0 = log_turn_slot_mask(view, side, "a")
-        mask1 = log_turn_slot_mask(view, side, "b")
+    mask0, mask1 = base_slot_masks(view, side, sample_kind)
 
-    a0 = pick_masked_argmax(logits0, mask0)
-    mask1_final = _apply_joint_turn_constraints(
-        mask1, a0=a0, force_switch=(sample_kind == "force_switch"), view=view, side=side
+    force_switch = sample_kind == "force_switch"
+    slot1_mask = lambda a0: _apply_joint_turn_constraints(
+        mask1,
+        a0=a0,
+        force_switch=force_switch,
+        view=view,
+        side=side,
     )
-    a1 = pick_masked_argmax(logits1, mask1_final)
-    return a0, a1
+    if conditional_logits1 is not None:
+        selected = score_autoregressive_legal_joint_actions(
+            logits0,
+            lambda a0: conditional_logits1[a0],
+            mask0,
+            slot1_mask,
+        )
+    else:
+        selected = score_additive_legal_joint_actions(
+            logits0,
+            logits1,
+            mask0,
+            slot1_mask,
+        )
+    return selected.actions
 
 
 def slot_mask_for_eval(
@@ -391,7 +510,13 @@ def slot_mask_for_eval(
             return mask0
         if slot0_pred is None:
             return mask1
-        return _apply_joint_turn_constraints(mask1, a0=slot0_pred, force_switch=True, view=view, side=side)
+        return _apply_joint_turn_constraints(
+            mask1,
+            a0=slot0_pred,
+            force_switch=True,
+            view=view,
+            side=side,
+        )
     if slot_suffix == "a":
         return log_turn_slot_mask(view, side, "a")
     return _apply_joint_turn_constraints(

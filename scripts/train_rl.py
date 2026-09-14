@@ -28,6 +28,7 @@ from config.settings import (
 )
 from src.doubles.rl.clean_vgc_env import CleanVGCRLEnv
 from src.doubles.rl.custom_policy import VGCBehaviorMaskablePolicy, init_bc_actor_weights
+from src.doubles.rl.ppo_compat import load_maskable_ppo
 from src.doubles.rl.deterministic_eval import run_deterministic_eval as run_doubles_deterministic_eval
 from src.singles.clean_singles_env import CleanSinglesEnv
 from src.singles.rl.custom_policy import (
@@ -358,7 +359,11 @@ def _build_model(
     if load_path is not None and _checkpoint_exists(load_path):
         zip_file = _zip_path(load_path)
         print(f"Loading checkpoint: {zip_file}", flush=True)
-        model = MaskablePPO.load(str(zip_file), env=env, device=device)
+        if fmt == "doubles":
+            model = load_maskable_ppo(zip_file, device=device)
+            model.set_env(env)
+        else:
+            model = MaskablePPO.load(str(zip_file), env=env, device=device)
         print(f"  Resuming from {model.num_timesteps:,} timesteps", flush=True)
         return model
 

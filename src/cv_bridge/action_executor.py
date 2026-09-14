@@ -73,6 +73,16 @@ def _confirms_on_self(move_name: str | None) -> bool:
         return False
 
 
+def _confirms_on_partner(move_name: str | None) -> bool:
+    """True for moves whose only legal target is the adjacent allied slot."""
+    if not move_name:
+        return False
+    try:
+        return Move(to_id_str(move_name), gen=9).deduced_target == Target.ADJACENT_ALLY
+    except Exception:
+        return False
+
+
 def _target_key_for_move_name(move_name: str, *, commanding_slot: int = 0) -> str | None:
     """Infer overlay target from move semantics when offset alone is ambiguous."""
     try:
@@ -82,6 +92,8 @@ def _target_key_for_move_name(move_name: str, *, commanding_slot: int = 0) -> st
 
     if move.deduced_target == Target.SELF:
         return "ally_slot_a" if commanding_slot == 0 else "ally_slot_b"
+    if move.deduced_target == Target.ADJACENT_ALLY:
+        return "ally_slot_b" if commanding_slot == 0 else "ally_slot_a"
     if move.deduced_target in _SPREAD_OR_FIELD:
         return None
     if move.deduced_target in (Target.NORMAL, Target.ANY):
@@ -155,10 +167,10 @@ def _popup_offset_xy(
 ) -> tuple[int, int]:
     """Row-aware Switch in / Cancel deltas from the selected party row.
 
-    Rows 1-3: popup opens *below* the row (``switch_in`` at +91y). Rows 4-6: the
-    popup flips *above* the row near the screen bottom (``switch_in`` at -83y,
-    ``cancel`` nearly level with the row). A second tap on the row coords after
-    the popup is open would hit Cancel on low rows -- callers must skip it.
+    Rows 1-4: popup opens *below* the row (``switch_in`` at +91y). Rows 5-6: the
+    popup flips *above* the row near the screen bottom. A second tap on the row
+    coords after the popup is open can close it -- callers must first verify
+    whether the popup is already visible.
     """
     if row is not None:
         through = int(popup_offset.get("below_row_through") or 3)
@@ -327,18 +339,27 @@ class ActionExecutor:
         move_names_slot0: list[str] | None = None,
         move_names_slot1: list[str] | None = None,
         switch_rows: dict[int, int] | None = None,
+        default_foe_target: str = "opp_slot_a",
     ) -> TapSequence:
         switch_rows = switch_rows or {}
         seq = TapSequence()
         seq.extend(
             self._plan_doubles_slot(
-                ca0, slot=0, move_names=move_names_slot0, switch_row=switch_rows.get(0)
+                ca0,
+                slot=0,
+                move_names=move_names_slot0,
+                switch_row=switch_rows.get(0),
+                default_foe_target=default_foe_target,
             )
         )
         if ca1 != 0:
             seq.extend(
                 self._plan_doubles_slot(
-                    ca1, slot=1, move_names=move_names_slot1, switch_row=switch_rows.get(1)
+                    ca1,
+                    slot=1,
+                    move_names=move_names_slot1,
+                    switch_row=switch_rows.get(1),
+                    default_foe_target=default_foe_target,
                 )
             )
         return seq
@@ -350,6 +371,7 @@ class ActionExecutor:
         slot: int,
         move_names: list[str] | None = None,
         switch_row: int | None = None,
+        default_foe_target: str = "opp_slot_a",
     ) -> TapSequence:
         decoded = decode_canonical_tuple(canonical_index)
         battle = self._shared_battle()
@@ -384,19 +406,33 @@ class ActionExecutor:
         # mon, even if the model encoded a foe/ally offset. Otherwise: explicit
         # foe/ally offsets tap that overlay cell; DEFAULT-offset moves are routed by
         # semantics (spread/hazards -> a foe, self/field -> self).
-        if _confirms_on_self(move_name):
+        if _confirms_on_partner(move_name):
+            # Semantic safety boundary: stale or malformed model offsets must
+            # never turn an ally-only move (notably Helping Hand) into a foe tap.
+            target_key = "ally_slot_b" if slot == 0 else "ally_slot_a"
+        elif _confirms_on_self(move_name):
             target_key = "ally_slot_a" if slot == 0 else "ally_slot_b"
         elif target_offset == TARGET_DEFAULT:
-            target_key = self._default_target_key(move_name, slot)
+            target_key = self._default_target_key(
+                move_name, slot, default_foe_target=default_foe_target
+            )
         else:
             target_key = self.target_key_for_offset(
                 target_offset, commanding_slot=slot, move_name=move_name
-            ) or self._default_target_key(move_name, slot)
+            ) or self._default_target_key(
+                move_name, slot, default_foe_target=default_foe_target
+            )
         seq.taps.append(self._overlay_target(target_key))
 
         return seq
 
-    def _default_target_key(self, move_name: str | None, slot: int) -> str:
+    def _default_target_key(
+        self,
+        move_name: str | None,
+        slot: int,
+        *,
+        default_foe_target: str = "opp_slot_a",
+    ) -> str:
         """Overlay cell for a DEFAULT-offset move (no explicit foe encoded).
 
         Spread / hazard / counter moves that hit foes confirm on an opponent;
@@ -409,7 +445,12 @@ class ActionExecutor:
             target = Move(to_id_str(move_name), gen=9).deduced_target
         except Exception:
             return self_key
-        return "opp_slot_a" if target in _DEFAULT_FOE_TARGETS else self_key
+        foe_key = (
+            default_foe_target
+            if default_foe_target in {"opp_slot_a", "opp_slot_b"}
+            else "opp_slot_a"
+        )
+        return foe_key if target in _DEFAULT_FOE_TARGETS else self_key
 
     def _bench_tap_xy(self, bench_key: str) -> tuple[int, int]:
         """Bench row tap on the left party column (same layout as teampreview)."""
@@ -543,6 +584,10 @@ class ActionExecutor:
         x, y = _xy(self.shared["post_battle"]["quit_battling"])
         return TapSequence([Tap(x, y, "post_battle.quit_battling")])
 
+    def plan_close_rank_up_reward(self) -> TapSequence:
+        x, y = _xy(self.shared["post_battle"]["rank_up_reward_close"])
+        return TapSequence([Tap(x, y, "post_battle.rank_up_reward_close")])
+
     def plan_turn(
         self,
         action: int | tuple[int, int],
@@ -551,6 +596,7 @@ class ActionExecutor:
         move_names_slot0: list[str] | None = None,
         move_names_slot1: list[str] | None = None,
         switch_rows: dict[int, int] | None = None,
+        default_foe_target: str = "opp_slot_a",
     ) -> TapSequence:
         if self.battle_format == "singles":
             if not isinstance(action, int):
@@ -565,4 +611,5 @@ class ActionExecutor:
             move_names_slot0=move_names_slot0,
             move_names_slot1=move_names_slot1,
             switch_rows=switch_rows,
+            default_foe_target=default_foe_target,
         )

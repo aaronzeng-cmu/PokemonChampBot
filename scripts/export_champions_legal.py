@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export Reg M-A legal species from Showdown Champions learnsets."""
+"""Export Regulation M-C legal species from Showdown Champions learnsets."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from config.settings import META_DIR
+from config.settings import BATTLE_FORMAT
 from src.doubles.planning.champions_legal import (
     LEGAL_SPECIES_CACHE,
     build_legal_species_list,
@@ -20,7 +20,7 @@ from src.doubles.planning.champions_legal import (
 def main() -> None:
     entries = build_legal_species_list()
     payload = {
-        "format": "gen9championsvgc2026regma",
+        "format": BATTLE_FORMAT,
         "count": len(entries),
         "species": entries,
         "sample_urls": [

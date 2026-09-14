@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "name": "reg_mb_diversity_canary_v1",
+  "authoritative_regulation": "MC",
+  "policy_registry": "config/counterfactual/policy_registry_v1.json",
+  "target_policy_id": "bc_flat_7m_s20260827",
+  "agent_policy_id": "bc_flat_7m_s20260827",
+  "opponent_policy_ids": [
+    "builtin:legal-base-power-v1",
+    "builtin:legal-random-v1"
+  ],
+  "battles_per_orientation": 2,
+  "states_per_battle": 4,
+  "actions": 6,
+  "future_seeds": 4,
+  "horizon": 8,
+  "wall_clock_cap": 30.0,
+  "coverage_minimums": {
+    "forced_switch_source_states": 24,
+    "double_forced_switch_source_states": 2,
+    "endgame_source_states": 4,
+    "low_hp_source_states": 8,
+    "speed_order_sensitive_source_states": 8,
+    "type_immunity_present_source_states": 8,
+    "choice_lock_source_states": 4,
+    "uncertain_observation_source_states": 4,
+    "terminal_seeds_per_action": 2
+  },
+  "opponent_policy_styles": [
+    "base-power",
+    "random"
+  ],
+  "generation_policy_styles": [
+    "pivot",
+    "pivot"
+  ],
+  "team_orders": [
+    "5612",
+    "1234",
+    "5612",
+    "1234"
+  ],
+  "agent_policy_style": "base-power",
+  "matchups": [
+    {
+      "id": "mb_vs_pc1102",
+      "p1_team": "teams/reg_mc_team.txt",
+      "p2_team": "teams/opponents/001_vgcpastes_PC1102.txt",
+      "p1_provenance": "MC-authoritative",
+      "p2_provenance": "legacy-source-reviewed-MB-legal"
+    },
+    {
+      "id": "mb_vs_pc1100",
+      "p1_team": "teams/reg_mc_team.txt",
+      "p2_team": "teams/opponents/002_vgcpastes_PC1100.txt",
+      "p1_provenance": "MC-authoritative",
+      "p2_provenance": "legacy-source-reviewed-MB-legal"
+    },
+    {
+      "id": "mb_vs_pc1097",
+      "p1_team": "teams/reg_mc_team.txt",
+      "p2_team": "teams/opponents/003_vgcpastes_PC1097.txt",
+      "p1_provenance": "MC-authoritative",
+      "p2_provenance": "legacy-source-reviewed-MB-legal"
+    },
+    {
+      "id": "mb_vs_pc1093",
+      "p1_team": "teams/reg_mc_team.txt",
+      "p2_team": "teams/opponents/004_vgcpastes_PC1093.txt",
+      "p1_provenance": "MC-authoritative",
+      "p2_provenance": "legacy-source-reviewed-MB-legal"
+    }
+  ]
+}

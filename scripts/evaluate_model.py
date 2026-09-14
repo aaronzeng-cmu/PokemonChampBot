@@ -18,6 +18,7 @@ from config.settings import (
     BATTLE_FORMAT,
     BC_EVAL_LOG_DIR,
     BC_MODEL_PATH,
+    TEAM_PATH,
     USE_OPPONENT_TEAM_POOL,
 )
 from src.doubles.players.max_damage_player import MaxDamagePlayer
@@ -86,7 +87,7 @@ def main() -> None:
     )
 
     print(f"Format: {BATTLE_FORMAT}")
-    print(f"Agent team: {Path('teams/reg_ma_team.txt').name}")
+    print(f"Agent team: {TEAM_PATH.name}")
     print(
         f"Opponent teams: {pool_info['mode']} "
         f"(active={pool_info['active_teams']}, pool={pool_info['pool_size']})"

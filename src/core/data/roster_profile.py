@@ -20,6 +20,9 @@ _MEGA_FORM_SUFFIXES = ("megax", "megay", "mega")
 _ETERNAL_FORM_SUFFIX = "eternal"
 # Gender forme markers in battle ids (Meowstic-M-Mega -> Meowstic-Mega).
 _GENDER_FORME_RE = re.compile(r"-[mf](?=-|$)", re.IGNORECASE)
+_GENDER_FORME_BASES = frozenset(
+    {"basculegion", "indeedee", "meowstic", "oinkologne"}
+)
 
 
 def roster_species_key(species: str) -> str:
@@ -33,7 +36,7 @@ def roster_species_key(species: str) -> str:
             break
     if sid.endswith(_ETERNAL_FORM_SUFFIX) and len(sid) > len(_ETERNAL_FORM_SUFFIX):
         sid = sid[: -len(_ETERNAL_FORM_SUFFIX)]
-    if len(sid) > 5 and sid[-1] in "mf" and sid[-2].isalpha():
+    if sid[-1:] in "mf" and sid[:-1] in _GENDER_FORME_BASES:
         sid = sid[:-1]
     return sid
 

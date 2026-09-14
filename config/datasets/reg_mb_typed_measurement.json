@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "name": "reg_mb_typed_mechanics_measurement_v1",
+  "authoritative_regulation": "reg_mb",
+  "seed": 20260823,
+  "authoritative_splits": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "sources": [
+    {
+      "name": "reg_mb_typed",
+      "regulation": "reg_mb",
+      "mmap_dir": "data/experiments/reg_mb_typed/bc_reg_mb_typed_mmap",
+      "role": "authoritative",
+      "enabled_by_default": true
+    }
+  ]
+}

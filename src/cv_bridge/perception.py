@@ -13,13 +13,15 @@ import numpy as np
 from poke_env.data import to_id_str
 
 from src.cv_bridge.action_executor import load_ui_coordinates
+from src.cv_bridge.battle_event_pipeline import BattleTextObservation
 from src.cv_bridge.log_ocr_preprocess import LogFrameBuffer
 from src.cv_bridge.ocr_utils import (
     get_hp_percentage_from_bar,
     hp_bar_present,
     parse_hp_percent,
     parse_hp_text,
-    read_battle_log_lines,
+    read_battle_log_candidate,
+    read_text_candidate,
     read_text_lines,
 )
 from src.cv_bridge.sprite_matcher import SpriteMatcher, _norm_species, mega_forms_in_vocab
@@ -38,6 +40,22 @@ _HP_MIN_CONF = 0.20
 # colour to treat the screen as the party / force-switch list. Party screens
 # read ~0.80; command/move menus read <0.05, so 0.40 is a wide safety margin.
 _FORCE_SWITCH_ANCHOR_MIN_RED = 0.40
+# ``target_overlay_close`` is a small, low-texture navy crop. Battle animations
+# can resemble it surprisingly closely (0.88-0.92 in the 2026-08-23 run), so it
+# needs a stricter threshold than the other state templates. The actual static
+# overlay anchor is an almost exact match.
+_TARGET_OVERLAY_MIN_CONF = 0.95
+# Template-only state detection accepts matches at the module-wide threshold
+# (normally 0.70). The fallback heuristic exists for slightly degraded command
+# menus, but must stay above animation false positives: the 2026-08-25 faint and
+# Communicating frames scored 0.553-0.607 against the absent Pokemon button,
+# while retained real command menus score 1.0 against Fight.
+_TURN_DECISION_HEURISTIC_MIN_CONF = 0.65
+# The currently commanded ally has a bright lime outline around its lower HUD
+# card. Retained command screens measure roughly 0.10-0.15 lime coverage for the
+# active card and <0.01 for its partner, leaving a broad threshold/margin.
+_COMMAND_HIGHLIGHT_MIN_FRACTION = 0.04
+_COMMAND_HIGHLIGHT_MIN_MARGIN = 0.02
 
 
 def _default_recognizer():
@@ -72,6 +90,8 @@ GameState = Literal[
     "FORCE_SWITCH",
     "ANIMATION",
     "RESULTS",
+    "RANK_UP_REWARD",
+    "TITLE_SCREEN",
     "BATTLE_INTRO",
 ]
 
@@ -150,6 +170,18 @@ def _clean_species_text(text: str) -> str:
 
 class PerceptionModule:
     """Detect UI state via template matching and extract battle text via OCR."""
+
+    # Champions uses two horizontal layouts while the operator is choosing a
+    # Bring-4.  Before the final confirmation the cards occupy the left roster
+    # column; after a selection they move to the compact ``Standing By`` column
+    # near the existing tap anchors.  Keep both layouts here rather than trying
+    # to infer a layout from a single frame (the client can transition between
+    # them immediately after the fourth selection).
+    _PREVIEW_BADGE_LAYOUTS: tuple[tuple[str, int, int, int, int], ...] = (
+        # name, x offset from roster tap anchor, y offset, width, height
+        ("standing_by", 28, -52, 92, 104),
+        ("pre_confirm", -190, -52, 65, 104),
+    )
 
     def __init__(
         self,
@@ -317,6 +349,84 @@ class PerceptionModule:
         except (FileNotFoundError, RuntimeError):
             return "unknown"
 
+    def _identify_sprite_evidence(
+        self,
+        crop: np.ndarray | None,
+        *,
+        exclude_forms: bool = False,
+        allowed: set[str] | None = None,
+        top_n: int = 3,
+    ) -> dict[str, Any]:
+        """Return the selected species plus ranked confidence evidence.
+
+        CNN ranks expose probabilities; the pHash fallback exposes distances.
+        ``confidence`` is therefore a documented proxy for pHash (``1-distance``),
+        not a claim that the two backends are perfectly calibrated.
+        """
+
+        empty = {
+            "species_id": "unknown",
+            "species_confidence": 0.0,
+            "species_confidence_kind": "unavailable",
+            "species_margin": None,
+            "species_candidates": [],
+        }
+        if crop is None or crop.size == 0:
+            return empty
+        try:
+            if not self.sprite_matcher.ready:
+                self.sprite_matcher.build_index()
+            species_id = self.sprite_matcher.identify_sprite(
+                crop,
+                exclude_forms=exclude_forms,
+                allowed=allowed,
+            )
+            if not hasattr(self.sprite_matcher, "rank_sprite"):
+                return {
+                    **empty,
+                    "species_id": species_id,
+                    "species_confidence": 1.0 if species_id != "unknown" else 0.0,
+                    "species_confidence_kind": "identity_only",
+                }
+            ranked = self.sprite_matcher.rank_sprite(
+                crop,
+                top_n=int(top_n),
+                exclude_forms=exclude_forms,
+                allowed=allowed,
+            )
+        except (FileNotFoundError, RuntimeError, AttributeError, ValueError):
+            return empty
+        raw_candidates = list(ranked.get("ranked") or [])
+        probability_mode = ranked.get("best_prob") is not None
+        confidence_kind = "cnn_probability" if probability_mode else "phash_1_minus_distance"
+        candidates: list[dict[str, Any]] = []
+        for raw_species, raw_value in raw_candidates:
+            value = float(raw_value)
+            confidence = value if probability_mode else 1.0 - value
+            candidates.append(
+                {
+                    "species_id": str(raw_species),
+                    "confidence": max(0.0, min(1.0, confidence)),
+                    "raw_score": value,
+                    "score_kind": "probability" if probability_mode else "distance",
+                }
+            )
+        chosen = next(
+            (
+                float(row["confidence"])
+                for row in candidates
+                if to_id_str(str(row["species_id"])) == to_id_str(species_id)
+            ),
+            0.0,
+        )
+        return {
+            "species_id": species_id,
+            "species_confidence": chosen if species_id != "unknown" else 0.0,
+            "species_confidence_kind": confidence_kind,
+            "species_margin": ranked.get("margin"),
+            "species_candidates": candidates,
+        }
+
     def _fuzzy_own_species(self, text: str) -> str | None:
         """Snap a noisy nameplate OCR string to one of our known 6 species.
 
@@ -412,7 +522,9 @@ class PerceptionModule:
         return float(max_val)
 
     def _detect_turn_decision(self, frame: np.ndarray, confidence_by_name: dict[str, float]) -> bool:
-        if confidence_by_name.get("target_overlay_close", 0.0) >= 0.88:
+        if self._is_target_overlay_match(
+            confidence_by_name.get("target_overlay_close", 0.0)
+        ):
             return False
         if confidence_by_name.get("move_panel_anchor", 0.0) >= 0.70:
             return False
@@ -421,12 +533,40 @@ class PerceptionModule:
         # A genuine command menu scores ~1.0 on Fight. The team-preview screen only
         # weakly resembles it (~0.45), so require a strong match to avoid firing on
         # preview / other screens that happen to show a timer.
-        if max(fight, pokemon) < 0.55:
+        if max(fight, pokemon) < _TURN_DECISION_HEURISTIC_MIN_CONF:
             return False
         timer = self._crop_region(frame, "decision_state_move_timer")
         if timer is None:
-            return max(fight, pokemon) >= 0.55
+            return max(fight, pokemon) >= _TURN_DECISION_HEURISTIC_MIN_CONF
         return float(np.mean(timer)) > 30.0
+
+    def detect_commanding_slot(self, frame: np.ndarray) -> int | None:
+        """Return the doubles command slot selected by the lime HUD outline.
+
+        Champions reuses the same Fight/Pokemon menu for slot A and slot B.  The
+        distinction matters during recovery: replaying slot-A taps while the UI
+        is waiting for slot B changes the submitted move.  This colour signal is
+        independent of OCR and remains visible on command, move, and target UI.
+        """
+        fractions: list[float] = []
+        for key in ("command_highlight_slot_a", "command_highlight_slot_b"):
+            crop = self._crop_region(frame, key)
+            if crop is None or crop.size == 0:
+                return None
+            hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
+            lime = cv2.inRange(hsv, (30, 150, 160), (70, 255, 255))
+            fractions.append(float(lime.mean()) / 255.0)
+        best = int(np.argmax(fractions))
+        other = 1 - best
+        if fractions[best] < _COMMAND_HIGHLIGHT_MIN_FRACTION:
+            return None
+        if fractions[best] - fractions[other] < _COMMAND_HIGHLIGHT_MIN_MARGIN:
+            return None
+        return best
+
+    @staticmethod
+    def _is_target_overlay_match(confidence: float) -> bool:
+        return float(confidence) >= _TARGET_OVERLAY_MIN_CONF
 
     def _detect_team_preview(self, frame: np.ndarray) -> bool:
         """OCR the centre prompt ("Select N Pokemon to send into battle").
@@ -443,7 +583,9 @@ class PerceptionModule:
         text = (read_text_lines(crop, self._get_ocr_reader()) or "").lower()
         if not text:
             return False
-        return "send into battle" in text or ("select" in text and "pok" in text)
+        # Live OCR joins words ("Selec4 Pokemon tosend into battle:").
+        compact = re.sub(r"\s+", "", text)
+        return "sendintobattle" in compact or ("select" in text and "pok" in text)
 
     @staticmethod
     def _parse_intro_rank_banner(text: str) -> dict[str, Any]:
@@ -508,6 +650,53 @@ class PerceptionModule:
         opponent = self._ocr_crop(opponent_crop) if opponent_crop is not None else ""
         combined = f"{player} {opponent}".lower()
         return "tier" in combined or "rank" in combined
+
+    @staticmethod
+    def _is_rank_up_reward_text(text: str | None) -> bool:
+        """Recognize the post-win Rank-Up Reward title despite OCR punctuation."""
+        normalized = re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
+        return bool(re.search(r"\brank\s+up\s+reward\b", normalized))
+
+    def _detect_rank_up_reward(self, frame: np.ndarray) -> bool:
+        """Detect the modal that must be closed before the results menu appears."""
+        if not self.ocr_enabled:
+            return False
+        crop = self._crop_region(frame, "rank_up_reward_header")
+        if crop is None or crop.size == 0:
+            return False
+        return self._is_rank_up_reward_text(self._ocr_crop(crop))
+
+    @staticmethod
+    def _is_title_screen_text(prompt: str | None, footer: str | None) -> bool:
+        """Recognize the Champions boot/title screen without matching battle HUD text."""
+        prompt_norm = re.sub(r"[^a-z]", "", (prompt or "").lower())
+        footer_norm = re.sub(r"[^a-z0-9 ]", " ", (footer or "").lower())
+        # The glow behind START consistently makes EasyOCR read its A as U on
+        # the captured 1.1.5 title screen ("STURT"). The footer is required too,
+        # so this narrow substitution cannot trigger on an in-battle word.
+        has_start = bool(re.search(r"st[au]rt", prompt_norm))
+        has_footer = "support id" in footer_norm or (
+            "pokemon" in footer_norm and "nintendo" in footer_norm
+        )
+        return has_start and has_footer
+
+    def _detect_title_screen(self, frame: np.ndarray) -> bool:
+        """Detect a reset to the title screen before HUD OCR creates false HP bars."""
+        if not self.ocr_enabled:
+            return False
+        prompt = self._crop_region(frame, "title_start_prompt")
+        footer = self._crop_region(frame, "title_footer")
+        if prompt is None or prompt.size == 0 or footer is None or footer.size == 0:
+            return False
+        # Check the unique footer first. Ordinary battle-animation frames fail
+        # here, avoiding a second OCR call for the START prompt on the hot path.
+        footer_text = self._ocr_crop(footer)
+        footer_norm = re.sub(r"[^a-z0-9 ]", " ", footer_text.lower())
+        if "support id" not in footer_norm and not (
+            "pokemon" in footer_norm and "nintendo" in footer_norm
+        ):
+            return False
+        return self._is_title_screen_text(self._ocr_crop(prompt), footer_text)
 
     def read_battle_intro(self, frame: np.ndarray) -> dict[str, Any]:
         """OCR ranked VS splash metadata: mode, format, and per-side tier/rank."""
@@ -686,10 +875,8 @@ class PerceptionModule:
             confidence_by_name[name] = confidence
 
             if confidence >= self.confidence_threshold:
-                if (
-                    name == "target_overlay_close"
-                    and confidence < 0.88
-                    and confidence_by_name.get("move_panel_anchor", 0.0) < 0.70
+                if name == "target_overlay_close" and not self._is_target_overlay_match(
+                    confidence
                 ):
                     continue
                 resolved_state = state
@@ -728,6 +915,30 @@ class PerceptionModule:
                     ocr=ocr,
                     raw_matches=matches,
                 )
+
+        # A rank-up reward can cover the normal results buttons after a win. Detect
+        # its distinctive title before the other OCR fallbacks so the control loop
+        # can close it and expose the results menu.
+        if self._detect_rank_up_reward(frame):
+            return PerceptionResult(
+                state="RANK_UP_REWARD",
+                state_confidence=0.99,
+                battle_format="unknown",
+                template_match="rank_up_reward_ocr",
+                raw_matches=matches,
+            )
+
+        # A client/network reset can return directly to the boot title while a
+        # deploy battle is active. Detect it before the generic HP-presence
+        # fallback: bright title artwork otherwise produces false HUD readings.
+        if self._detect_title_screen(frame):
+            return PerceptionResult(
+                state="TITLE_SCREEN",
+                state_confidence=0.99,
+                battle_format="unknown",
+                template_match="title_screen_ocr",
+                raw_matches=matches,
+            )
 
         # Team preview before the turn-decision heuristic: the preview screen has a
         # timer and weakly matches the Fight button, so it would otherwise be
@@ -859,27 +1070,50 @@ class PerceptionModule:
         temporal median over recent crops dilutes brief lines (e.g. Meteor Beam
         on one frame, blank/effects on neighbors) into an empty OCR result.
         """
+        observation = self.read_battle_log_observation(frame)
+        return observation.text or None
+
+    def read_battle_log_observation(self, frame: np.ndarray) -> BattleTextObservation:
+        """Read the log while preserving OCR alternatives and confidence.
+
+        The temporal candidate remains the normal fast path.  When it is weak,
+        also read the current frame through the legacy preprocessing so the event
+        interpreter receives two independent hypotheses instead of one guessed
+        sentence.  The raw crop is retained only for the lifetime of this
+        observation, allowing an opt-in vision model fallback without writing an
+        additional image file.
+        """
+
         if not self.ocr_enabled:
-            return None
+            return BattleTextObservation(candidates=[])
         crop = self._crop_region(frame, "battle_action_log")
         if crop is None or crop.size == 0:
-            return None
+            return BattleTextObservation(candidates=[])
         self._log_frame_buffer.push_if_text(crop)
         buffer_frames = self._log_frame_buffer.frames()
-        text = ""
+        candidates = []
         if buffer_frames:
-            text = read_battle_log_lines(
+            temporal = read_battle_log_candidate(
                 buffer_frames,
                 self._get_ocr_reader(),
                 min_conf=_LOG_MIN_CONF,
             )
-        if not text:
-            text = read_text_lines(
+            if temporal.text:
+                candidates.append(temporal)
+
+        temporal_confidence = candidates[0].confidence if candidates else None
+        if not candidates or (
+            len(buffer_frames) > 1
+            and (temporal_confidence is None or temporal_confidence < 0.80)
+        ):
+            single = read_text_candidate(
                 crop,
                 self._get_ocr_reader(),
                 min_conf=_LOG_MIN_CONF,
             )
-        return text.strip() or None
+            if single.text and all(single.text != candidate.text for candidate in candidates):
+                candidates.append(single)
+        return BattleTextObservation(candidates=candidates, image=crop.copy())
 
     def read_ability_item_popups(self, frame: np.ndarray) -> list[dict[str, Any]]:
         """OCR the left/right mid-screen ability & item activation banners.
@@ -911,13 +1145,29 @@ class PerceptionModule:
             )
         return readings
 
-    def _ocr_crop(self, crop: np.ndarray) -> str:
+    def _ocr_crop(
+        self,
+        crop: np.ndarray,
+        *,
+        allowlist: str | None = None,
+        paragraph: bool = True,
+    ) -> str:
         if not self.ocr_enabled or crop.size == 0:
             return ""
         gray = self.preprocess_for_ocr(crop)
         reader = self._get_ocr_reader()
         rgb = cv2.cvtColor(gray, cv2.COLOR_GRAY2RGB)
-        lines = reader.readtext(rgb, detail=0, paragraph=True)
+        kwargs: dict[str, Any] = {"detail": 0, "paragraph": paragraph}
+        if allowlist:
+            kwargs["allowlist"] = allowlist
+        try:
+            lines = reader.readtext(rgb, **kwargs)
+        except TypeError:
+            # Tiny fake readers used by offline tests and older EasyOCR builds
+            # may not accept ``allowlist``; the crop remains digit-tight, so a
+            # fallback call is still safe.
+            kwargs.pop("allowlist", None)
+            lines = reader.readtext(rgb, **kwargs)
         return " ".join(str(line) for line in lines).strip()
 
     def _read_ally_hp(self, hp_crop: np.ndarray | None, known_max: int | None) -> dict[str, Any]:
@@ -928,6 +1178,8 @@ class PerceptionModule:
             "hp_percent": None,
             "hp_text": "",
             "hp_bar_present": False,
+            "hp_confidence": 0.0,
+            "hp_source": "unavailable",
         }
         if hp_crop is None or hp_crop.size == 0 or not self.ocr_enabled:
             return empty
@@ -944,6 +1196,8 @@ class PerceptionModule:
             "hp_percent": pct,
             "hp_text": f"{cur}/{mx}",
             "hp_bar_present": True,
+            "hp_confidence": 0.90,
+            "hp_source": "ally_fraction_ocr",
         }
 
     def _read_enemy_hp(self, hp_crop: np.ndarray | None) -> dict[str, Any]:
@@ -954,8 +1208,16 @@ class PerceptionModule:
             "hp_percent": None,
             "hp_text": "",
             "hp_bar_present": False,
+            "hp_confidence": 0.0,
+            "hp_source": "unavailable",
         }
         if hp_crop is None or hp_crop.size == 0:
+            return empty
+        # Gate OCR on bar geometry first. Bright scenery in an empty opponent
+        # slot can resemble digits *and* HP colours (the singleton Charizard
+        # arena capture produced a confident-looking 99%); OCR alone must never
+        # resurrect a stale opponent.
+        if not hp_bar_present(hp_crop):
             return empty
         pct = (
             parse_hp_percent(hp_crop, self._get_ocr_reader(), min_conf=_HP_MIN_CONF)
@@ -969,11 +1231,10 @@ class PerceptionModule:
                 "hp_percent": pct,
                 "hp_text": f"{int(pct)}%",
                 "hp_bar_present": True,
+                "hp_confidence": 0.85,
+                "hp_source": "enemy_percent_ocr",
             }
-        # Colour-mask fallback only when a real bar is present; empty slots have no
-        # green/yellow/red chrome and must report hp_bar_present=False.
-        if not hp_bar_present(hp_crop):
-            return empty
+        # Colour-mask fallback once the bar-geometry gate above has passed.
         bar_pct = get_hp_percentage_from_bar(hp_crop) * 100.0
         return {
             "hp": None,
@@ -981,6 +1242,8 @@ class PerceptionModule:
             "hp_percent": bar_pct,
             "hp_text": f"~{int(round(bar_pct))}%",
             "hp_bar_present": True,
+            "hp_confidence": 0.55,
+            "hp_source": "enemy_bar_geometry",
         }
 
     def _extract_slot(
@@ -1015,19 +1278,37 @@ class PerceptionModule:
             allowed = self._own_team_keys or None
             mega_to_base = self._own_mega_to_base
             name = self._read_nameplate_species(frame, name_key)
-        species_id = self._identify_sprite_crop(
-            sprite_crop, exclude_forms=allowed is None, allowed=allowed
+        species_evidence = self._identify_sprite_evidence(
+            sprite_crop,
+            exclude_forms=allowed is None,
+            allowed=allowed,
         )
+        species_id = str(species_evidence["species_id"])
         species_id = self._canon_species(species_id, mega_to_base)
+        species_candidates = []
+        for candidate in species_evidence.get("species_candidates") or []:
+            row = dict(candidate)
+            row["species_id"] = self._canon_species(
+                str(row.get("species_id") or "unknown"), mega_to_base
+            )
+            species_candidates.append(row)
 
         return {
             "species_id": species_id,
+            "species_confidence": species_evidence.get("species_confidence", 0.0),
+            "species_confidence_kind": species_evidence.get(
+                "species_confidence_kind", "unavailable"
+            ),
+            "species_margin": species_evidence.get("species_margin"),
+            "species_candidates": species_candidates,
             "name": name,
             "hp_text": hp["hp_text"],
             "hp": hp["hp"],
             "max_hp": hp["max_hp"],
             "hp_percent": hp["hp_percent"],
             "hp_bar_present": bool(hp.get("hp_bar_present", False)),
+            "hp_confidence": float(hp.get("hp_confidence") or 0.0),
+            "hp_source": str(hp.get("hp_source") or "unavailable"),
         }
 
     def extract_battle_data(self, frame: np.ndarray) -> dict[str, Any]:
@@ -1100,3 +1381,212 @@ class PerceptionModule:
         if not m:
             return None
         return {"selected": int(m.group(1)), "required": int(m.group(2)), "text": text}
+
+    def _preview_selection_digit(
+        self,
+        frame: np.ndarray,
+        slot_index: int,
+        *,
+        layout: str = "standing_by",
+    ) -> dict[str, Any]:
+        """Read the large numbered badge on one manually selected preview row.
+
+        The badge is intentionally cropped from the left edge of the card rather
+        than OCR'ing the species name or held-item icons.  Unselected rows have
+        no badge, so an empty result is meaningful.
+        """
+        spec = self.teampreview_regions.get(f"roster_slot_{slot_index}")
+        if not isinstance(spec, (list, tuple)) or len(spec) != 2:
+            return {
+                "slot": slot_index,
+                "layout": layout,
+                "order": None,
+                "text": "",
+                "status": "unavailable",
+            }
+        x, y = (int(spec[0]), int(spec[1]))
+        layout_spec = next(
+            (candidate for candidate in self._PREVIEW_BADGE_LAYOUTS if candidate[0] == layout),
+            None,
+        )
+        if layout_spec is None:
+            return {
+                "slot": slot_index,
+                "layout": layout,
+                "order": None,
+                "text": "",
+                "status": "unavailable",
+                "reason": "unknown_preview_badge_layout",
+            }
+        _, x_offset, y_offset, width, height = layout_spec
+        crop_box = [x + x_offset, y + y_offset, width, height]
+        crop = self._crop_box(frame, crop_box)
+        if crop is None or crop.size == 0 or not self.ocr_enabled:
+            return {
+                "slot": slot_index,
+                "layout": layout,
+                "order": None,
+                "text": "",
+                "status": "unavailable",
+                "crop_box": crop_box,
+            }
+        try:
+            text = self._ocr_crop(crop, allowlist="123456", paragraph=False)
+        except TypeError:
+            # Compatibility with small test/fallback perception providers that
+            # still expose the pre-v2 ``_ocr_crop(crop)`` signature. The crop is
+            # already badge-tight, so retrying without optional OCR kwargs stays
+            # sufficiently constrained.
+            try:
+                text = self._ocr_crop(crop)
+            except Exception as exc:  # OCR must never break the control loop.
+                return {
+                    "slot": slot_index,
+                    "layout": layout,
+                    "order": None,
+                    "text": "",
+                    "status": "error",
+                    "error": repr(exc),
+                    "crop_box": crop_box,
+                }
+        except Exception as exc:  # OCR must never break the control loop.
+            return {
+                "slot": slot_index,
+                "layout": layout,
+                "order": None,
+                "text": "",
+                "status": "error",
+                "error": repr(exc),
+                "crop_box": crop_box,
+            }
+        # Prefer a standalone digit; fall back to the first valid digit for OCR
+        # strings such as ``"1."`` or a stray confidence suffix.
+        standalone = re.findall(r"(?<!\d)([1-6])(?!\d)", text or "")
+        digits = standalone or re.findall(r"[1-6]", text or "")
+        order = int(digits[0]) if len(digits) == 1 else None
+        return {
+            "slot": slot_index,
+            "layout": layout,
+            "order": order,
+            "text": text,
+            "status": "ok" if order is not None else "unreadable",
+            "crop_box": crop_box,
+        }
+
+    def read_manual_preview_selection(
+        self,
+        frame: np.ndarray,
+        *,
+        expected: int | None = None,
+    ) -> dict[str, Any]:
+        """Recover the operator's numbered Bring-4 selection from final preview.
+
+        ``slots`` are physical roster rows (1--6) sorted by the on-screen order
+        badges.  A result is ``ready`` only when exactly the required number of
+        unique badges ``1..N`` is visible.  This is deliberately fail-closed:
+        the preview model recommendation is never substituted for a manual pick.
+        """
+        counter = self._read_preview_counter(frame)
+        required = int(counter.get("required") or 0) if counter else 0
+        if required <= 0 and expected is not None:
+            required = int(expected)
+        if required <= 0:
+            # Doubles is the only live manual-shadow use today, but returning a
+            # pending result allows callers to keep polling until OCR sees N/M.
+            required = 4
+
+        # Read both layouts.  A layout is a candidate only when it independently
+        # yields one complete, unique 1..N permutation; this prevents a stray
+        # digit from the species/item panel in the other layout from being used.
+        layout_reads: dict[str, list[dict[str, Any]]] = {}
+        valid_layouts: list[dict[str, Any]] = []
+        for layout_name, *_ in self._PREVIEW_BADGE_LAYOUTS:
+            row_reads = [
+                self._preview_selection_digit(frame, slot, layout=layout_name)
+                for slot in range(1, 7)
+            ]
+            layout_reads[layout_name] = row_reads
+            ordered = [
+                row
+                for row in row_reads
+                if isinstance(row.get("order"), int)
+                and 1 <= int(row["order"]) <= required
+            ]
+            orders = [int(row["order"]) for row in ordered]
+            if len(ordered) == required and set(orders) == set(range(1, required + 1)):
+                valid_layouts.append(
+                    {
+                        "layout": layout_name,
+                        "rows": row_reads,
+                        "ordered": ordered,
+                        "orders": orders,
+                    }
+                )
+
+        # Keep the legacy ``rows`` shape useful for diagnostics when no layout
+        # is valid; callers can inspect both full attempts via ``layouts``.
+        row_reads = layout_reads.get(
+            "standing_by",
+            [self._preview_selection_digit(frame, slot) for slot in range(1, 7)],
+        )
+        selected_count = int(counter.get("selected") or 0) if counter else 0
+        if not counter:
+            selected_count = max(
+                (len(candidate["ordered"]) for candidate in valid_layouts),
+                default=0,
+            )
+        diagnostic_ordered = valid_layouts[0]["ordered"] if valid_layouts else []
+        result: dict[str, Any] = {
+            "status": "pending",
+            "required": required,
+            "selected": selected_count,
+            "counter": counter,
+            "rows": row_reads,
+            "selected_rows": [int(row["slot"]) for row in diagnostic_ordered],
+            "layouts": {
+                name: rows for name, rows in layout_reads.items()
+            },
+        }
+        if counter and selected_count < required:
+            result["reason"] = "selection_in_progress"
+            return result
+        if not valid_layouts:
+            result["reason"] = "selection_badge_count"
+            if any(
+                sum(
+                    1
+                    for row in rows
+                    if isinstance(row.get("order"), int)
+                    and 1 <= int(row["order"]) <= required
+                )
+                > required
+                for rows in layout_reads.values()
+            ):
+                result["status"] = "unavailable"
+            return result
+
+        # More than one layout may be readable on an animation frame.  It is
+        # still safe when both describe the exact same physical permutation;
+        # differing permutations remain fail-closed as ambiguous.
+        permutations = {
+            tuple(sorted((int(row["slot"]), int(row["order"])) for row in candidate["ordered"]))
+            for candidate in valid_layouts
+        }
+        if len(permutations) != 1:
+            result["status"] = "unavailable"
+            result["reason"] = "selection_layout_ambiguous"
+            return result
+        chosen = valid_layouts[0]
+        ordered = sorted(chosen["ordered"], key=lambda row: int(row["order"]))
+        result["status"] = "ready"
+        result["slots"] = [int(row["slot"]) for row in ordered]
+        result["layout"] = chosen["layout"]
+        result["layout_candidates"] = [candidate["layout"] for candidate in valid_layouts]
+        # Keep the badge order canonical in the returned payload even though
+        # ``row_reads`` is collected in physical (top-to-bottom) slot order.
+        result["order"] = [int(row["order"]) for row in ordered]
+        return result
+
+    # Descriptive alias used by callers that do not distinguish manual from
+    # model-selected preview rows.
+    read_preview_selection = read_manual_preview_selection

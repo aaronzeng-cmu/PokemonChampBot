@@ -25,7 +25,11 @@ from src.doubles.battle.move_order import (
 from src.doubles.data.action_codec import format_log_action_pair
 from src.doubles.data.action_space_spec import ACTION_SIZE
 from src.doubles.battle.move_order import apply_joint_slot1_mask_numpy
-from src.doubles.data.live_log_bridge import encode_live_as_log, pick_masked_live_log_actions
+from src.doubles.data.live_log_bridge import (
+    encode_live_as_log,
+    model_action_outputs,
+    pick_masked_live_log_actions,
+)
 from src.doubles.data.log_action_mask import pick_masked_log_actions
 from src.core.data.state_tokenizer import (
     TRAJECTORY_DEPTH,
@@ -215,13 +219,23 @@ def audit_rl_env_on_battle(vgc_env, battle) -> dict:
             audit_rl_env_on_battle._model = model
             audit_rl_env_on_battle._device = device
         x = th.as_tensor(ref_obs, dtype=th.long).unsqueeze(0).to(device)
-        with th.no_grad():
-            l0, l1 = model(x)
+        l0, l1, conditional = model_action_outputs(model, x)
         bc_pred = pick_masked_log_actions(
-            l0[0], l1[0], view=view, side="p1", sample_kind=sample_kind
+            l0[0],
+            l1[0],
+            view=view,
+            side="p1",
+            sample_kind=sample_kind,
+            conditional_logits1=(conditional[0] if conditional is not None else None),
         )
         live_pred = pick_masked_live_log_actions(
-            l0[0], l1[0], battle=battle, view=view, side="p1", sample_kind=sample_kind
+            l0[0],
+            l1[0],
+            battle=battle,
+            view=view,
+            side="p1",
+            sample_kind=sample_kind,
+            conditional_logits1=(conditional[0] if conditional is not None else None),
         )
         pred = {
             "bc_pred": bc_pred,
@@ -480,10 +494,15 @@ def run_trace_rl_alignment(
             report.tensor_matches += 1
 
         x = torch.as_tensor(stacked, dtype=torch.long).unsqueeze(0).to(device)
-        with torch.no_grad():
-            l0, l1 = model(x)
+        l0, l1, conditional = model_action_outputs(model, x)
         live_pred = pick_masked_live_log_actions(
-            l0[0], l1[0], battle=fake, view=view, side="p1", sample_kind=sample_kind
+            l0[0],
+            l1[0],
+            battle=fake,
+            view=view,
+            side="p1",
+            sample_kind=sample_kind,
+            conditional_logits1=(conditional[0] if conditional is not None else None),
         )
         if parser_sample is not None and parser_sample.view_state is not None:
             bc_pred = pick_masked_log_actions(
@@ -492,6 +511,9 @@ def run_trace_rl_alignment(
                 view=parser_sample.view_state,
                 side="p1",
                 sample_kind=parser_sample.sample_kind,
+                conditional_logits1=(
+                    conditional[0] if conditional is not None else None
+                ),
             )
             pred_match = live_pred == bc_pred
         else:

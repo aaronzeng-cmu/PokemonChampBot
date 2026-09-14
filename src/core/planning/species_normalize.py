@@ -281,8 +281,6 @@ def resolve_pikalytics_candidates(
 
     if base in _BASE_ALIASES:
         for alias in _BASE_ALIASES[base]:
-            if item_mapped and alias == base and alias != item_mapped:
-                continue
             candidates.append(alias)
     elif not item_mapped:
         candidates.append(base)

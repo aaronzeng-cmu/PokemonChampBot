@@ -60,7 +60,11 @@ def main() -> None:
     from src.cv_bridge.bc_policy import BCPolicy
 
     policy = BCPolicy("models/bc_transformer_latest.pt", device="cpu")
-    ca0, ca1 = policy(obs, masks)
+    ca0, ca1 = policy(
+        obs,
+        masks,
+        roster_species=list(tracker.state.team_roster.get("p1", [])),
+    )
     print(f"\nBC action: slot1={ca0}  slot2={ca1}  (0 == pass)")
 
     ok = (ca0 != 0 or ca1 != 0) and all(

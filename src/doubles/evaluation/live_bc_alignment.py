@@ -13,6 +13,7 @@ from config.settings import BC_MODEL_PATH
 from src.doubles.data.action_codec import decode_log_slot_action, format_log_action_pair
 from src.doubles.data.live_log_bridge import (
     encode_live_as_log,
+    model_action_outputs,
     pick_masked_dual_force_actions,
     pick_masked_live_log_actions,
 )
@@ -87,14 +88,6 @@ def _match_live_decision(
     for d in candidates:
         if any(d.get("force_switch") or []):
             return d
-    return None
-
-
-def _forced_switch_suffix(view: BattleLogState, side: str) -> str | None:
-    for suffix in ("a", "b"):
-        mon = view.mons.get(f"{side}{suffix}")
-        if mon is not None and (mon.fainted or mon.hp <= 0):
-            return suffix
     return None
 
 
@@ -258,8 +251,7 @@ def build_live_bridge_parity_report(
 
         fake = _FakeBattle(tag=tag, turn=turn, force_switch=fs)
         x = torch.as_tensor(stacked, dtype=torch.long).unsqueeze(0).to(device)
-        with torch.no_grad():
-            l0, l1 = model(x)
+        l0, l1, conditional = model_action_outputs(model, x)
         dual_force = len(fs) >= 2 and fs[0] and fs[1]
         if dual_force:
             live_pred = pick_masked_dual_force_actions(
@@ -277,7 +269,13 @@ def build_live_bridge_parity_report(
             pred_matches += 1
         else:
             live_pred = pick_masked_live_log_actions(
-                l0[0], l1[0], battle=fake, view=view, side="p1", sample_kind=sample_kind
+                l0[0],
+                l1[0],
+                battle=fake,
+                view=view,
+                side="p1",
+                sample_kind=sample_kind,
+                conditional_logits1=(conditional[0] if conditional is not None else None),
             )
             if parser_sample is not None and parser_sample.view_state is not None:
                 bc_pred = pick_masked_log_actions(
@@ -286,6 +284,9 @@ def build_live_bridge_parity_report(
                     view=parser_sample.view_state,
                     side="p1",
                     sample_kind=parser_sample.sample_kind,
+                    conditional_logits1=(
+                        conditional[0] if conditional is not None else None
+                    ),
                 )
                 bc_label = format_log_action_pair(
                     parser_sample.view_state, "p1", *bc_pred
@@ -380,12 +381,18 @@ def build_bc_audit_report(
         forced = _forced_switch_suffix(view, side) if kind == "force_switch" else None
 
         x = torch.as_tensor(sample.tokens, dtype=torch.long).unsqueeze(0).to(device)
-        with torch.no_grad():
-            logits0, logits1 = model(x)
+        logits0, logits1, conditional = model_action_outputs(model, x)
         row0, row1 = logits0[0], logits1[0]
-        raw0, raw1 = int(row0.argmax().item()), int(row1.argmax().item())
+        raw0 = int(row0.argmax().item())
+        raw1_row = conditional[0, raw0] if conditional is not None else row1
+        raw1 = int(raw1_row.argmax().item())
         pred0, pred1 = pick_masked_log_actions(
-            row0, row1, view=view, side=side, sample_kind=kind
+            row0,
+            row1,
+            view=view,
+            side=side,
+            sample_kind=kind,
+            conditional_logits1=(conditional[0] if conditional is not None else None),
         )
 
         if 1 <= raw0 <= 6:

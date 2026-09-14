@@ -25,6 +25,7 @@ from src.doubles.battle.canonical_inference import (
     pick_masked_canonical_indices,
     submission_debug,
 )
+from src.doubles.data.live_log_bridge import model_action_outputs
 from poke_env.environment.doubles_env import DoublesEnv
 from src.doubles.players.max_damage_player import MaxDamagePlayer
 from src.doubles.players.transformer_player import TransformerPlayer
@@ -45,14 +46,19 @@ class AuditTransformerPlayer(TransformerPlayer):
             and int(battle.turn) >= 1
             and not (battle.wait and not any(battle.force_switch))
         ):
-            x = self._stacked_input(battle)
-            with torch.no_grad():
-                logits0, logits1 = self.model(x)
+            x, _, _, _, _ = self._stacked_input(battle)
+            logits0, logits1, conditional = model_action_outputs(self.model, x)
             row0 = logits0[0]
             row1 = logits1[0]
             raw0 = int(row0.argmax().item())
-            raw1 = int(row1.argmax().item())
-            ca0, ca1 = pick_masked_canonical_indices(battle, row0, row1)
+            raw1_row = conditional[0, raw0] if conditional is not None else row1
+            raw1 = int(raw1_row.argmax().item())
+            ca0, ca1 = pick_masked_canonical_indices(
+                battle,
+                row0,
+                row1,
+                conditional_logits1=(conditional[0] if conditional is not None else None),
+            )
             sub0 = submission_debug(battle, 0, ca0)
             sub1 = submission_debug(battle, 1, ca1)
 

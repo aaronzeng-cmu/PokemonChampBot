@@ -19,6 +19,9 @@ from src.core.data.perspective import (
 )
 from src.core.data.roster_profile import roster_species_key
 from src.cv_bridge.action_executor import BattleFormat
+from src.cv_bridge.perception_belief import PerceptionBeliefState
+from src.cv_bridge.control_faults import MaskConstructionError
+from src.cv_bridge.event_identity import canonicalize_event_side
 
 PlayerSide = Literal["p1", "p2"]
 
@@ -109,6 +112,8 @@ class LiveBattleTracker:
         self.opponent_side: PlayerSide = "p2" if player_side == "p1" else "p1"
         self.state = BattleLogState()
         self.last_ui_state: str = "UNKNOWN"
+        self.perception_belief = PerceptionBeliefState()
+        self.last_mask_fault: dict[str, Any] | None = None
         self._team_index: dict[str, int] = {}
         self._history: list[np.ndarray] = []
         self.ally_species: list[str] = []
@@ -132,16 +137,41 @@ class LiveBattleTracker:
         self._protect_streak: dict[str, tuple[str | None, int]] = {}
         # Recent protect move lines awaiting success/failure resolution (slot ids).
         self._pending_protect_slots: list[str] = []
+        # Switch commands can be followed by a forced replacement before the next
+        # command HUD confirms the new board. Treat the commanded incomer as active
+        # in that window so the party picker cannot select it again.
+        self._pending_commanded_switches: dict[str, str] = {}
+        # A pivot move's switch-out subtitle arrives before its replacement prompt.
+        # Keep that outgoing mon unavailable until the next authoritative HUD even
+        # though the log transition has already marked its slot inactive.
+        self._pending_switch_out_species: set[str] = set()
+        # A withdrawal subtitle may be visible while the replacement subtitle is
+        # missed.  Require two consecutive compatible HUD reads before changing
+        # the physical slot identity; an explicit sent-out event remains enough.
+        self._pending_replacement_slots: dict[str, str] = {}
+        self._pending_replacement_candidates: dict[str, tuple[str, int]] = {}
         # True once we've observed a full living active side (1 singles / 2 doubles).
         # Used so an empty pre-battle board is not treated as a forced replacement.
         self._seen_full_side: bool = False
         # Opponent just used Taunt; wait for "fell for the taunt" / "can't use … after
         # the taunt" before the next decision so status moves are masked correctly.
         self.taunt_resolution_pending: bool = False
+        # A compact opponent HUD can omit a bar for one or more frames while the
+        # sprite is still alive.  Keep a small per-slot debounce so a missing bar
+        # cannot erase a living identity; explicit faint/send-out events remain
+        # authoritative and bypass this guard.
+        self._missing_hud_frames: dict[str, int] = {}
+        # Once a send-out/log establishes the occupant of a physical slot, a
+        # weak sprite/name read must not silently rename it.  The mapping is
+        # battle-scoped and is deliberately updated only by authoritative
+        # send-out events (or a caller-marked strong HUD read).
+        self._authoritative_active: dict[str, str] = {}
 
     def reset(self) -> None:
         self.state = BattleLogState()
         self.last_ui_state = "UNKNOWN"
+        self.perception_belief.clear()
+        self.last_mask_fault = None
         self._team_index.clear()
         self._history.clear()
         self.ally_species.clear()
@@ -153,7 +183,13 @@ class LiveBattleTracker:
         self._choice_lock_species.clear()
         self._protect_streak.clear()
         self._pending_protect_slots.clear()
+        self._pending_commanded_switches.clear()
+        self._pending_switch_out_species.clear()
+        self._pending_replacement_slots.clear()
+        self._pending_replacement_candidates.clear()
         self.taunt_resolution_pending = False
+        self._missing_hud_frames.clear()
+        self._authoritative_active.clear()
         if self._known_team:
             self._seed_known_team()
 
@@ -171,7 +207,9 @@ class LiveBattleTracker:
         ):
             roster = self.state.team_roster.setdefault(side, [])
             for species in species_list:
-                if species and species != "unknown" and species not in roster:
+                if species and species != "unknown" and roster_species_key(species) not in {
+                    roster_species_key(existing) for existing in roster
+                }:
                     roster.append(species)
 
     def record_brought_ally(self, brought_species: list[str]) -> None:
@@ -187,6 +225,11 @@ class LiveBattleTracker:
         ]
         roster = self.state.team_roster.setdefault(self.player_side, [])
         brought_set = self.state.brought_species.setdefault(self.player_side, set())
+        # Preview reads may be reconciled after the first complete 4/4 badge
+        # permutation.  The brought set is the exact selected subset, not an
+        # accumulator: remove the provisional roster before seeding the final
+        # one so stale slots cannot leak into switch masks or bench features.
+        brought_set.clear()
         for species in self.brought_ally:
             if species not in roster:
                 roster.append(species)
@@ -254,6 +297,8 @@ class LiveBattleTracker:
             mem.hp = hp
             mem.max_hp = mx
             mem.fainted = fainted
+            if fainted:
+                mem.focus_sash_survived = False
             mem.seen = True
             self._mon_memory[key] = mem
             for slot, mon in self.state.mons.items():
@@ -264,6 +309,7 @@ class LiveBattleTracker:
                     mon.max_hp = mx
                     mon.fainted = fainted
                     if fainted:
+                        mon.focus_sash_survived = False
                         mon.active = False
                         self.state.active.pop(slot, None)
 
@@ -299,6 +345,7 @@ class LiveBattleTracker:
                     mem = self._mon_from_profile(to_id_str(species), profile)
                 mem.hp = 0
                 mem.fainted = True
+                mem.focus_sash_survived = False
                 mem.seen = True
                 self._mon_memory[mem_key] = mem
                 for slot, mon in self.state.mons.items():
@@ -307,6 +354,7 @@ class LiveBattleTracker:
                     if mon.species and roster_species_key(mon.species) == key:
                         mon.hp = 0
                         mon.fainted = True
+                        mon.focus_sash_survived = False
                         mon.active = False
                         self.state.active.pop(slot, None)
         return self.needs_force_switch()
@@ -372,7 +420,10 @@ class LiveBattleTracker:
             if profile.get("item"):
                 mon.item = profile["item"]
                 mon.item_revealed = True
-            mon.can_mega = bool(profile.get("mega", False))
+            mon.can_mega = bool(
+                profile.get("mega", False)
+                and not self.state.team_mega_used.get(self.player_side, False)
+            )
         return mon
 
     def _apply_known_profile(self, mon: MonPerspective) -> None:
@@ -390,7 +441,7 @@ class LiveBattleTracker:
         if profile.get("ability"):
             mon.ability = profile["ability"]
             mon.ability_revealed = True
-        if profile.get("item"):
+        if profile.get("item") and not (mon.item_revealed and not mon.item):
             mon.item = profile["item"]
             mon.item_revealed = True
         known_max = int(profile.get("max_hp") or 0)
@@ -400,7 +451,9 @@ class LiveBattleTracker:
                 mon.hp = known_max
             mon.hp = min(mon.hp, known_max)
         if profile.get("mega") and not mon.mega and not mon.terastallized:
-            mon.can_mega = True
+            mon.can_mega = not self.state.team_mega_used.get(
+                self.player_side, False
+            )
 
     def end_turn(self) -> None:
         """Mirror training ``log_tracker._end_turn`` at each new decision point.
@@ -461,8 +514,17 @@ class LiveBattleTracker:
         mon.mega = False
         mon.terastallized = False
         mon.can_mega = False
+        mon.transformed_species = ""
+        mon.focus_sash_survived = False
         mon.volatiles = set()
         mon.move_disabled = []
+        # Identity-bound data must not leak from the outgoing slot occupant.
+        # Restore it from per-species memory (or our known profile) below.
+        mon.moves = []
+        mon.ability = ""
+        mon.ability_revealed = False
+        mon.item = ""
+        mon.item_revealed = False
 
         mem = self._mon_memory.get(self._mem_key(side, species))
         mon.status = mem.status if mem is not None else ""
@@ -485,19 +547,22 @@ class LiveBattleTracker:
             self._choice_lock_species.pop(suffix, None)
 
     def _reconcile_active_species(self, species: str) -> str | None:
-        """Snap a player-side perception read to one of our known 6 (closed set).
+        """Snap a player-side perception read to an eligible ally (closed set).
 
-        Our own actives are always a member of our known team, so a noisy sprite /
-        OCR read is mapped to the nearest known species. Reads that match nothing
-        (e.g. ``"unknown"`` or a foreign misread) return ``None`` so they never
-        clobber a good active or pollute the switch mask's on-field set.
+        Once team preview has selected a lineup, our own actives must be one of
+        those brought Pokemon -- not merely any member of the configured six. A
+        noisy icon read that resembles an unbrought teammate must therefore be
+        rejected; otherwise it pollutes ``brought_species`` and can make a greyed
+        party row look switch-legal. Before preview selection (for example in a
+        passive/manual run), fall back to the full known team.
         """
         if not species or species == "unknown":
             return None
         if not self.known_team_species:
             return species
         key = roster_species_key(species)
-        known_keys = {roster_species_key(s): s for s in self.known_team_species}
+        eligible = list(self.brought_ally) or list(self.known_team_species)
+        known_keys = {roster_species_key(s): s for s in eligible}
         if key in known_keys:
             return known_keys[key]
         import difflib
@@ -566,6 +631,77 @@ class LiveBattleTracker:
             self.state.mons[slot] = MonPerspective(slot=slot)
         return self.state.mons[slot]
 
+    @staticmethod
+    def _strong_positive_hud(slot_data: dict[str, Any]) -> bool:
+        """Return whether a positive HP read is strong enough to reopen a faint.
+
+        Ordinary positive bars are deliberately insufficient: stale opponent
+        sprites can be paired with a healthy-looking bar after a replacement.
+        Perception may explicitly mark a positively identified active with
+        ``strong_positive_hud``; otherwise require the high-confidence sprite,
+        HP bar, and OCR readings produced by :class:`PerceptionModule`.
+        """
+        if bool(slot_data.get("strong_positive_hud")):
+            return True
+        try:
+            species_confidence = float(slot_data.get("species_confidence") or 0.0)
+            hp_confidence = float(slot_data.get("hp_confidence") or 0.0)
+            margin = slot_data.get("species_margin")
+            margin_ok = margin is None or float(margin or 0.0) >= 0.15
+        except (TypeError, ValueError):
+            return False
+        return bool(
+            slot_data.get("hp_bar_present") is True
+            and str(slot_data.get("species_id") or "").strip()
+            and species_confidence >= 0.90
+            and hp_confidence >= 0.80
+            and margin_ok
+            and (slot_data.get("hp") is not None or slot_data.get("hp_percent") is not None)
+        )
+
+    def pending_replacement_for(self, slot: str, observed_species: str | None = None) -> bool:
+        """Return whether an observed identity is awaiting replacement confirmation.
+
+        This is intentionally a small public hook for the CV loop.  While a slot
+        is pending, a board read of the old withdrawn identity is harmless; a
+        different read is provisional until the tracker has seen it twice.
+        """
+        old = self._pending_replacement_slots.get(str(slot))
+        if not old:
+            return False
+        if observed_species is None:
+            return True
+        return roster_species_key(observed_species) != roster_species_key(old)
+
+    def _observe_pending_replacement(
+        self, slot: str, species: str
+    ) -> bool:
+        """Count compatible HUD reads and return true once identity is confirmed."""
+        old = self._pending_replacement_slots.get(slot)
+        if not old:
+            return True
+        if roster_species_key(species) == roster_species_key(old):
+            return False
+        key = roster_species_key(species)
+        previous, count = self._pending_replacement_candidates.get(slot, ("", 0))
+        count = count + 1 if previous == key else 1
+        self._pending_replacement_candidates[slot] = (key, count)
+        if count < 2:
+            return False
+        self._pending_replacement_slots.pop(slot, None)
+        self._pending_replacement_candidates.pop(slot, None)
+        return True
+
+    def confirm_reconciled_identity(self, slot: str, species: str) -> None:
+        """Accept an identity authorized by the command-HUD reconciler.
+
+        The ensuing perception update owns HP and switch memory; this only
+        resolves the old subtitle/pending identity authority.
+        """
+        self._authoritative_active[slot] = species
+        self._pending_replacement_slots.pop(slot, None)
+        self._pending_replacement_candidates.pop(slot, None)
+
     def _assign_team_index(self, slot: str, species: str) -> None:
         if species and species not in self._team_index:
             self._team_index[species] = len(self._team_index)
@@ -605,12 +741,36 @@ class LiveBattleTracker:
 
             side = self._remap_side(logical_side)
             slot = _slot_id(side, pos)
+            self.perception_belief.update(slot, slot_data)
             mon = self._ensure_mon(slot)
             prev_species = mon.species  # occupant before this read (switch detection)
 
             # No HP bar on a real command HUD ⇒ slot is empty (fainted and not yet
             # replaced, or never filled). Clear active without inventing a species.
             if hud_ok and slot_data.get("hp_bar_present") is False:
+                # Focus Sash is an explicit survival signal.  A brief empty/stale
+                # bar immediately after that subtitle must not turn the survivor
+                # into a faint; an explicit faint log or send-out remains
+                # authoritative.
+                if mon.focus_sash_survived:
+                    continue
+                # Opponent compact-HUD frames occasionally omit the HP bar while
+                # retaining a living sprite.  Do not turn that transient absence
+                # into a faint unless the read is explicitly zero/identified or
+                # persists for two consecutive command-HUD observations.
+                if side == self.opponent_side:
+                    hp_value, max_value = _hp_from_slot_data(slot_data)
+                    identified = bool(
+                        str(slot_data.get("species_id") or "").strip()
+                        or str(slot_data.get("name") or "").strip()
+                    )
+                    explicit_zero = max_value > 0 and hp_value <= 0
+                    if not identified and not explicit_zero:
+                        missing = self._missing_hud_frames.get(slot, 0) + 1
+                        self._missing_hud_frames[slot] = missing
+                        if missing < 2:
+                            continue
+                self._missing_hud_frames.pop(slot, None)
                 if mon.active or mon.species:
                     mon.active = False
                     mon.fainted = True
@@ -637,6 +797,48 @@ class LiveBattleTracker:
                 species = self._reconcile_active_species(species) or ""
 
             hp, max_hp = _hp_from_slot_data(slot_data)
+            strong_positive_hud = self._strong_positive_hud(slot_data)
+            profile_replacement_confirmed = False
+            if species and slot.startswith(self.player_side) and max_hp > 0:
+                profile = self._known_team.get(roster_species_key(species)) or {}
+                profile_max_hp = int(profile.get("max_hp") or 0)
+                # Our own profile carries exact max HP, so a matching replacement
+                # HUD is already corroborated even when the replacement subtitle
+                # was missed.  Opponent slots still require the two-read debounce.
+                profile_replacement_confirmed = profile_max_hp > 0 and max_hp == profile_max_hp
+            if (
+                species
+                and slot in self._pending_replacement_slots
+                and roster_species_key(species)
+                != roster_species_key(self._pending_replacement_slots[slot])
+                and not profile_replacement_confirmed
+                # In production our side always has a loaded team contract,
+                # so an own-side replacement can be checked against its exact
+                # profile HP.  Keep legacy/unit-test trackers without a team
+                # contract permissive: their explicit own switch event is the
+                # only available corroboration.
+                and not (slot.startswith(self.player_side) and not self.known_team_species)
+                and not self._observe_pending_replacement(slot, species)
+            ):
+                # Keep the withdrawn identity in memory, but do not let one
+                # transitional sprite rename the physical slot.  The CV loop can
+                # treat this as pending evidence and wait for the next board read.
+                species = ""
+            elif profile_replacement_confirmed and slot in self._pending_replacement_slots:
+                self._pending_replacement_slots.pop(slot, None)
+                self._pending_replacement_candidates.pop(slot, None)
+            elif (
+                species
+                and slot.startswith(self.player_side)
+                and not self.known_team_species
+                and slot in self._pending_replacement_slots
+            ):
+                # Contract-free legacy/unit-test trackers have no profile HP to
+                # corroborate an own replacement. Their explicit switch event is
+                # the available evidence, so consume the pending latch once the
+                # new species is accepted.
+                self._pending_replacement_slots.pop(slot, None)
+                self._pending_replacement_candidates.pop(slot, None)
             if species and not self._accept_species_read(
                 mon,
                 species,
@@ -645,10 +847,19 @@ class LiveBattleTracker:
                 hp=hp,
                 max_hp=max_hp,
                 from_sprite=bool(sprite_id),
+                allow_faint_revival=strong_positive_hud,
             ):
                 species = ""
 
+            # A strong, positive HUD read is the one perception path allowed to
+            # establish a new identity without a parsed send-out line.  Ordinary
+            # sprite OCR remains observational and cannot overwrite an
+            # authoritative slot identity.
+            if species and strong_positive_hud:
+                self._authoritative_active[slot] = species
+
             if species:
+                self._missing_hud_frames.pop(slot, None)
                 # A different species now occupies this slot -> a switch happened.
                 # Match the training tracker: wipe the volatile state that belonged
                 # to the mon that left (boosts/turns/protect/last-move/gimmick) and
@@ -673,7 +884,20 @@ class LiveBattleTracker:
                             and roster_species_key(other_mon.species)
                             == roster_species_key(species)
                         ):
+                            # This is a left/right correction, not two independent
+                            # species renames.  Clear the partner slot's identity-
+                            # bound state before assigning our previous occupant;
+                            # otherwise a switch-in popup observed before the first
+                            # HUD (for example Incineroar's Intimidate) leaks onto
+                            # the other lead when log order and HUD order disagree.
+                            self._reset_volatiles_on_switch_in(
+                                other_mon,
+                                other_slot,
+                                side,
+                                prev_species,
+                            )
                             other_mon.species = prev_species
+                            self._assign_team_index(other_slot, prev_species)
                             self.state.active[other_slot] = prev_species
                             break
                 mon.species = species
@@ -687,10 +911,12 @@ class LiveBattleTracker:
                     "ANIMATION",
                 }
                 brought = self.state.brought_species.setdefault(side, set())
-                brought.add(species)
+                brought.add(roster_species_key(species))
                 roster = self.state.team_roster.setdefault(side, [])
                 if species not in roster:
                     roster.append(species)
+                if side == self.player_side and ui_state == "TURN_DECISION":
+                    self._pending_commanded_switches.pop(pos, None)
 
             if max_hp > 0:
                 # Empty-slot noise often reads 0% with a rejected species id; do not
@@ -705,7 +931,11 @@ class LiveBattleTracker:
                     pass
                 else:
                     self._apply_hp_read(
-                        mon, hp=hp, max_hp=max_hp, species=species or mon.species
+                        mon,
+                        hp=hp,
+                        max_hp=max_hp,
+                        species=species or mon.species,
+                        allow_faint_revival=strong_positive_hud,
                     )
 
             # Overlay our known team data (move list, ability, item, exact max HP)
@@ -722,17 +952,52 @@ class LiveBattleTracker:
                 self.battle_format = "doubles"
 
         self._remember_actives()
+        self._reconcile_active_identities()
         # Track whether we've ever had a full living side (for needs_force_switch).
         expected = 2 if self.battle_format == "doubles" else 1
         if self.living_active_count() >= expected:
             self._seen_full_side = True
+        if hud_ok and ui_state == "TURN_DECISION":
+            self._pending_switch_out_species.clear()
         return self.state
+
+    def _reconcile_active_identities(self) -> None:
+        """Enforce one monotonic identity per physical active slot.
+
+        OCR and event subtitles are asynchronous: a stale icon can remain after
+        a faint, while a replacement can arrive before its ``sent out`` line is
+        recognized.  Reconcile the complete side after every perception merge so
+        a fainted species cannot be resurrected in a second slot and stale
+        ``state.active`` entries cannot keep ghost targets alive.
+        """
+        for side in (self.player_side, self.opponent_side):
+            seen: dict[str, str] = {}
+            for slot in (f"{side}a", f"{side}b"):
+                mon = self.state.mons.get(slot)
+                if mon is None:
+                    self.state.active.pop(slot, None)
+                    continue
+                if mon.fainted or mon.hp <= 0 or not mon.active or not mon.species:
+                    mon.active = False
+                    self.state.active.pop(slot, None)
+                    continue
+                key = roster_species_key(mon.species)
+                previous = seen.get(key)
+                if previous is not None:
+                    # Keep the first positively latched physical identity and
+                    # clear a duplicate stale slot.  A later explicit sent-out
+                    # event will assign the replacement to the vacated slot.
+                    mon.active = False
+                    self.state.active.pop(slot, None)
+                    continue
+                seen[key] = slot
+                self.state.active[slot] = mon.species
 
     def _active_slots_for_side(self, side: str) -> list[str]:
         return [
             slot
             for slot, mon in self.state.mons.items()
-            if slot.startswith(side) and mon.active
+            if slot.startswith(side) and mon.active and not mon.fainted and mon.hp > 0
         ]
 
     def living_active_count(self, side: str | None = None) -> int:
@@ -779,19 +1044,26 @@ class LiveBattleTracker:
         return self._has_legal_bench_replacement()
 
     def active_species_keys(self, side: str | None = None) -> set[str]:
-        """Roster keys of our on-field (active, non-fainted) mons.
+        """Roster keys effectively unavailable as switch targets on ``side``.
 
-        Used to veto a voluntary switch whose target is already on the field -- the
-        game silently rejects selecting an active mon, which otherwise stalls the
-        switch sequence.
+        Usually this is just the current board. For our side it also incorporates
+        switch commands not yet confirmed by a command HUD and a pivoting mon that
+        has left the board but cannot be selected as its own replacement.
         """
         side = side or self.player_side
-        out: set[str] = set()
+        by_suffix: dict[str, str] = {}
         for slot, mon in self.state.mons.items():
             if not slot.startswith(side):
                 continue
             if mon.active and not mon.fainted and mon.species:
-                out.add(roster_species_key(mon.species))
+                by_suffix[slot[len(side):]] = roster_species_key(mon.species)
+        if side == self.player_side:
+            for suffix, target in self._pending_commanded_switches.items():
+                by_suffix.pop(suffix, None)
+                by_suffix[suffix] = target
+        out = {species for species in by_suffix.values() if species}
+        if side == self.player_side:
+            out.update(self._pending_switch_out_species)
         return out
 
     def _resolve_active_slot(self, target_id: str, is_opponent: bool) -> str | None:
@@ -813,7 +1085,7 @@ class LiveBattleTracker:
                     return slot
         # 3. Inactive mon on that side (log line arrived before sprite latch).
         for slot, mon in self.state.mons.items():
-            if not slot.startswith(side) or not mon.species:
+            if not slot.startswith(side) or not mon.species or mon.fainted:
                 continue
             if roster_species_key(mon.species) == target_key:
                 return slot
@@ -835,7 +1107,7 @@ class LiveBattleTracker:
         actives = [
             (slot, mon)
             for slot, mon in self.state.mons.items()
-            if mon.active and mon.species
+            if mon.active and not mon.fainted and mon.hp > 0 and mon.species
         ]
         for slot, mon in actives:
             if roster_species_key(mon.species) == target_key:
@@ -845,9 +1117,47 @@ class LiveBattleTracker:
                 if mon.species in target_id or target_id in mon.species:
                     return slot
         for slot, mon in self.state.mons.items():
-            if mon.species and roster_species_key(mon.species) == target_key:
+            if (
+                mon.species
+                and not mon.fainted
+                and roster_species_key(mon.species) == target_key
+            ):
                 return slot
         return None
+
+    def _resolve_unique_species_slot(self, target_id: str) -> str | None:
+        """Resolve an exact species across both sides when the OCR omits side text.
+
+        Champions sometimes prints ``Raichu fainted!`` instead of ``The opposing
+        Raichu fainted!``.  Prefer a unique exact identity over the parser's side
+        hint, but decline mirror matches so a same-species matchup remains safe.
+        """
+        target_key = roster_species_key(target_id)
+        if not target_key or len(target_key) < 3:
+            return None
+        active = [
+            slot
+            for slot, mon in self.state.mons.items()
+            if mon.active
+            and not mon.fainted
+            and mon.hp > 0
+            and mon.species
+            and roster_species_key(mon.species) == target_key
+        ]
+        if len(active) == 1:
+            return active[0]
+        if len(active) > 1:
+            return None
+        known = [
+            slot
+            for slot, mon in self.state.mons.items()
+            if (
+                mon.species
+                and not mon.fainted
+                and roster_species_key(mon.species) == target_key
+            )
+        ]
+        return known[0] if len(known) == 1 else None
 
     def _accept_species_read(
         self,
@@ -859,6 +1169,7 @@ class LiveBattleTracker:
         hp: int,
         max_hp: int,
         from_sprite: bool = False,
+        allow_faint_revival: bool = False,
     ) -> bool:
         """Whether a new sprite/name read may replace the slot's current species.
 
@@ -868,8 +1179,74 @@ class LiveBattleTracker:
         already fainted / left.
         """
         prev = mon.species
+        authoritative = self._authoritative_active.get(mon.slot)
+        if (
+            authoritative
+            and from_sprite
+            and not allow_faint_revival
+            and roster_species_key(authoritative) != roster_species_key(species)
+            and side != self.player_side
+        ):
+            # A two-lead send-out can be OCR'd in the opposite left/right order.
+            # Preserve that established identity correction when the observed
+            # species is the partner slot's authoritative occupant; otherwise a
+            # weak icon is not allowed to rename the physical slot.
+            partner_match = any(
+                other_slot != mon.slot
+                and other_slot.startswith(side)
+                and roster_species_key(self._authoritative_active.get(other_slot, ""))
+                == roster_species_key(species)
+                for other_slot in (f"{side}a", f"{side}b")
+            )
+            if not partner_match:
+                return False
+        # Faint is terminal for a battle-scoped identity.  Even a high-confidence
+        # stale HUD read must not resurrect the same species; only a different
+        # species arriving through an explicit send-out path may occupy the slot.
+        if (
+            mon.fainted
+            and prev
+            and roster_species_key(prev) == roster_species_key(species)
+            and not allow_faint_revival
+        ):
+            return False
+        if not allow_faint_revival:
+            # A roster species that has already been explicitly fainted cannot
+            # appear in a different physical slot merely because a stale sprite
+            # was retained there (including an otherwise empty slot). Showdown's
+            # Species Clause makes duplicate species an invalid explanation;
+            # only a send-out or strong HUD may reopen the identity.
+            species_key = roster_species_key(species)
+            # The physical slot may already have been overwritten by the
+            # replacement. Preserve the battle-scoped faint in per-species
+            # memory so a stale HUD cannot resurrect the old occupant on the
+            # next frame (the Jordan/Sneasler ghost regression).
+            if any(
+                memory_mon.fainted
+                and memory_key.startswith(f"{side}:")
+                and memory_mon.species
+                and roster_species_key(memory_mon.species) == species_key
+                for memory_key, memory_mon in self._mon_memory.items()
+            ):
+                return False
+            if any(
+                other_slot != mon.slot
+                and other_slot.startswith(side)
+                and other_mon.fainted
+                and other_mon.species
+                and roster_species_key(other_mon.species) == species_key
+                for other_slot, other_mon in self.state.mons.items()
+            ):
+                return False
         if not prev or roster_species_key(prev) == roster_species_key(species):
+            if mon.fainted and not allow_faint_revival:
+                # A stale sprite/HP read must not resurrect a known faint.  The
+                # explicit send-out path (or a caller-marked strong HUD read)
+                # is the only safe way to reopen the slot.
+                return False
             return True
+        if mon.fainted and not allow_faint_revival:
+            return False
         if mon.fainted or not mon.active or mon.hp <= 0:
             return True
 
@@ -959,6 +1336,7 @@ class LiveBattleTracker:
         hp: int,
         max_hp: int,
         species: str | None,
+        allow_faint_revival: bool = False,
     ) -> None:
         """Update HP without resurrecting a fainted mon from a junk 0% bar."""
         if max_hp <= 0:
@@ -966,18 +1344,24 @@ class LiveBattleTracker:
         if mon.fainted and hp <= 0:
             return
         if mon.fainted and hp > 0:
-            # Only revive when the read is for the same species (or slot was empty).
-            if species and mon.species and roster_species_key(species) != roster_species_key(
-                mon.species
-            ):
+            # Positive bars alone are not enough: stale opponent HUD artwork has
+            # previously revived a fainted identity and created ghost targets.
+            if not allow_faint_revival:
                 return
             mon.fainted = False
             mon.active = True
+        if hp > 0:
+            # A positive read confirms that the one-transition Focus Sash guard is
+            # no longer needed; a later explicit zero may represent a real KO.
+            mon.focus_sash_survived = False
         mon.max_hp = max_hp
         mon.hp = max(0, min(hp, max_hp))
         mon.fainted = mon.hp <= 0
         if mon.fainted:
             mon.active = False
+            self.state.active.pop(mon.slot, None)
+        elif mon.active and mon.species:
+            self.state.active[mon.slot] = mon.species
         if mon.species:
             mon.seen = True
 
@@ -1017,6 +1401,18 @@ class LiveBattleTracker:
             return existing
 
         side = self.opponent_side if is_opponent else self.player_side
+        species_key = roster_species_key(species)
+        if any(
+            mon.species
+            and mon.fainted
+            and roster_species_key(mon.species) == species_key
+            for slot, mon in self.state.mons.items()
+            if slot.startswith(side)
+        ):
+            # A late/stale subtitle for a fainted species must not create a new
+            # active slot. Only the explicit ``sent_out`` path (or a caller
+            # supplied strong HUD observation) may reopen it.
+            return None
         positions = ("a", "b") if self.battle_format == "doubles" else ("a",)
         # Prefer an empty / fainted / inactive slot.
         target: str | None = None
@@ -1045,7 +1441,7 @@ class LiveBattleTracker:
         if species not in roster:
             roster.append(species)
         brought = self.state.brought_species.setdefault(side, set())
-        brought.add(species)
+        brought.add(roster_species_key(species))
         if side == self.player_side:
             self._apply_known_profile(mon)
         return target
@@ -1146,7 +1542,18 @@ class LiveBattleTracker:
         elif len(species_list) == 1:
             species = species_list[0]
             target: str | None = None
+            # A commanded switch is latched before its subtitle appears. Prefer
+            # that exact destination even while the outgoing sprite still occupies
+            # the slot; otherwise two apparently-live slots make a valid "Go!"
+            # announcement look unresolved.
+            if not is_opponent:
+                for suffix, pending_species in self._pending_commanded_switches.items():
+                    if roster_species_key(pending_species) == roster_species_key(species):
+                        target = f"{side}{suffix}"
+                        break
             for slot in slots:
+                if target is not None:
+                    break
                 mon = self.state.mons.get(slot)
                 if mon is None or not mon.species or mon.fainted or not mon.active:
                     target = slot
@@ -1154,6 +1561,16 @@ class LiveBattleTracker:
             if target is None and len(slots) == 1:
                 target = slots[0]
             if target is None:
+                # A board read may have latched the incomer before the subtitle.
+                # Treat the matching active announcement as an idempotent success.
+                if any(
+                    mon is not None
+                    and mon.active
+                    and not mon.fainted
+                    and roster_species_key(mon.species) == roster_species_key(species)
+                    for mon in (self.state.mons.get(slot) for slot in slots)
+                ):
+                    return True
                 # Both slots occupied by living actives — still record roster reveal.
                 roster = self.state.team_roster.setdefault(side, [])
                 brought = self.state.brought_species.setdefault(side, set())
@@ -1161,8 +1578,9 @@ class LiveBattleTracker:
                 if species not in roster:
                     roster.append(species)
                     changed = True
-                if species not in brought:
-                    brought.add(species)
+                species_key = roster_species_key(species)
+                if species_key not in brought:
+                    brought.add(species_key)
                     changed = True
                 return changed
             assignments = [(target, species)]
@@ -1170,13 +1588,36 @@ class LiveBattleTracker:
             return False
 
         changed = False
+        handled = False
         for slot, species in assignments:
+            # An explicit send-out is stronger than HUD corroboration and
+            # resolves a pending withdrawal immediately.
+            self._pending_replacement_slots.pop(slot, None)
+            self._pending_replacement_candidates.pop(slot, None)
             mon = self._ensure_mon(slot)
             prev = mon.species
             if prev and roster_species_key(prev) == roster_species_key(species):
-                if not mon.active or mon.fainted:
+                self._authoritative_active[slot] = species
+                handled = True
+                if mon.fainted:
+                    # An explicit send-out is authoritative.  OCR may repeat a
+                    # stale line, but a real replacement is the one safe event
+                    # that can reopen a battle-scoped identity after a faint.
+                    mon.fainted = False
+                    mon.active = True
+                    mon.transformed_species = ""
+                    mon.focus_sash_survived = False
+                    self.state.active[slot] = mon.species
+                    if mon.hp <= 0 and mon.max_hp > 0:
+                        mon.hp = mon.max_hp
+                    changed = True
+                    continue
+                if not mon.active:
                     mon.active = True
                     mon.fainted = False
+                    mon.transformed_species = ""
+                    mon.focus_sash_survived = False
+                    self.state.active[slot] = mon.species
                     if mon.hp <= 0 and mon.max_hp > 0:
                         mon.hp = mon.max_hp
                     changed = True
@@ -1184,9 +1625,11 @@ class LiveBattleTracker:
             if prev and roster_species_key(prev) != roster_species_key(species):
                 self._reset_volatiles_on_switch_in(mon, slot, side, species)
             mon.species = species
+            self._authoritative_active[slot] = species
             mon.active = True
             mon.seen = True
             mon.fainted = False
+            mon.focus_sash_survived = False
             if mon.max_hp <= 0:
                 mon.max_hp = 100
                 mon.hp = 100
@@ -1198,13 +1641,48 @@ class LiveBattleTracker:
             if species not in roster:
                 roster.append(species)
             brought = self.state.brought_species.setdefault(side, set())
-            brought.add(species)
+            brought.add(roster_species_key(species))
             if side == self.player_side:
                 self._apply_known_profile(mon)
             changed = True
-        return changed
+            handled = True
+        return changed or handled
 
-    def apply_log_event(self, event: dict[str, Any] | None) -> bool:
+    def _apply_switch_out(self, event: dict[str, Any]) -> bool:
+        """Persist and vacate a named active before its replacement arrives."""
+        target = str(event.get("target") or "")
+        if not target:
+            return False
+        is_opponent = bool(event.get("is_opponent", False))
+        slot = self._resolve_unique_species_slot(target)
+        if slot is None:
+            slot = self._resolve_active_slot(target, is_opponent)
+        if slot is None:
+            return False
+        mon = self.state.mons.get(slot)
+        if mon is None or not mon.species:
+            return False
+        if mon.species:
+            self._mon_memory[self._mem_key(slot[:2], mon.species)] = copy.deepcopy(mon)
+            self._pending_replacement_slots[slot] = roster_species_key(mon.species)
+            self._pending_replacement_candidates.pop(slot, None)
+            if slot.startswith(self.player_side):
+                suffix = slot[len(self.player_side):]
+                # A normal commanded switch makes its outgoing mon legal bench
+                # immediately. Only an uncommanded pivot must be barred from
+                # selecting itself in the replacement prompt it just created.
+                if suffix not in self._pending_commanded_switches:
+                    self._pending_switch_out_species.add(roster_species_key(mon.species))
+        mon.active = False
+        self.state.active.pop(slot, None)
+        # The old authoritative identity is no longer valid for this physical
+        # slot; a replacement may be established by a later send-out or two
+        # compatible HUD observations.
+        self._authoritative_active.pop(slot, None)
+        self._clear_pending_protect(slot)
+        return True
+
+    def _apply_log_event(self, event: dict[str, Any] | None) -> bool:
         """Mutate internal state from a battle_log_parser event dict.
 
         Returns ``True`` when the event changed state. Field-wide events (weather,
@@ -1232,10 +1710,35 @@ class LiveBattleTracker:
                 return True
             return False
 
+        # A single doubles subtitle can report both simultaneous faints. Apply
+        # each named target independently so replacement slots are both released
+        # before the subsequent send-out event.
+        if kind == "faint" and isinstance(event.get("targets"), list):
+            changed = False
+            for target_info in event["targets"]:
+                if not isinstance(target_info, dict) or not target_info.get("target"):
+                    continue
+                single = dict(event)
+                single.pop("targets", None)
+                single.update(target_info)
+                changed = self.apply_log_event(single) or changed
+            return changed
+
+        # ``move_failure`` is an explicit no-op for state mutation.  In
+        # particular, it must not reveal the blocked move, advance choice locks,
+        # or count as a successful Protect/attack.
+        if kind == "move_failure":
+            return True
+
         if kind == "ability_item":
             holder = str(event.get("holder") or "")
             name_id = str(event.get("name_id") or "")
             if not holder or not name_id:
+                return False
+            # Popup OCR can append a digit to a held-item name (for example
+            # ``focussash3``).  Fail closed before touching the mon; accepting it
+            # would poison item visibility and Choice/Focus-Sash behavior.
+            if event.get("subtype") == "item" and any(ch.isdigit() for ch in name_id):
                 return False
             slot = self._resolve_active_by_species(holder)
             if slot is None:
@@ -1269,8 +1772,38 @@ class LiveBattleTracker:
             # Idempotent success: already-known reveals still count as applied.
             return True if (changed or mon.ability_revealed or mon.item_revealed) else False
 
+        if kind == "transform":
+            user = str(event.get("user") or "")
+            transformed = roster_species_key(str(event.get("transformed_species") or ""))
+            if not user or not transformed:
+                return False
+            is_opp = bool(event.get("is_opponent", False))
+            slot = self._resolve_unique_species_slot(user)
+            if slot is None:
+                slot = self._resolve_active_slot(user, is_opp)
+            if slot is None and self._species_is_known(user, is_opponent=is_opp):
+                slot = self._ensure_species_slot(user, is_opponent=is_opp)
+            if slot is None:
+                return False
+            mon = self.state.mons[slot]
+            changed = mon.transformed_species != transformed
+            mon.transformed_species = transformed
+            # When the copied form is already visible on our board, its revealed
+            # move set is valid information for a transformed Ditto.  Preserve
+            # Ditto's roster species while copying only the temporary move view.
+            target_slot = self._resolve_unique_species_slot(transformed)
+            if target_slot is not None:
+                target_mon = self.state.mons.get(target_slot)
+                if target_mon is not None and target_mon.moves and mon.moves != target_mon.moves:
+                    mon.moves = list(target_mon.moves)
+                    self._refresh_move_disabled(mon)
+                    changed = True
+            return changed or bool(mon.transformed_species)
+
         if kind == "sent_out":
             return self._apply_sent_out(event)
+        if kind == "switch_out":
+            return self._apply_switch_out(event)
 
         if kind == "protect_fail":
             target = str(event.get("target") or "")
@@ -1283,7 +1816,25 @@ class LiveBattleTracker:
             pending = self._pending_protect_slots[-1] if self._pending_protect_slots else None
             if pending:
                 is_opp = pending.startswith(self.opponent_side)
-            return self._register_protect_fail(pending, is_opponent=is_opp)
+                return self._register_protect_fail(pending, is_opponent=is_opp)
+            # A bare "But it failed!" follows many moves, not only Protect.
+            # With no pending Protect it is still a recognized no-state-change
+            # message, so do not surface it as an unresolved live-state error.
+            return True
+
+        # Spread stat changes are displayed as one subtitle (for example,
+        # "Garchomp and Scovillain's accuracy fell"). Apply the canonical change
+        # to every named active instead of silently keeping only one target.
+        if kind == "stat_boost" and isinstance(event.get("targets"), list):
+            changed = False
+            for target_info in event["targets"]:
+                if not isinstance(target_info, dict) or not target_info.get("target"):
+                    continue
+                single = dict(event)
+                single.pop("targets", None)
+                single.update(target_info)
+                changed = self.apply_log_event(single) or changed
+            return changed
 
         is_opponent = bool(event.get("is_opponent", False))
         # Opponent Taunt names no target on the move line. Arm a wait even when the
@@ -1298,7 +1849,34 @@ class LiveBattleTracker:
         subject = str(event.get("target") or event.get("user") or "")
         if not subject:
             return False
-        slot = self._resolve_active_slot(subject, is_opponent)
+        if kind == "faint":
+            # Board perception can observe an empty HP panel before the faint
+            # subtitle reaches OCR.  In that ordering the species is already a
+            # monotonic inactive faint and active-slot resolution intentionally
+            # refuses to reopen it.  Treat the later matching subtitle as an
+            # idempotent confirmation instead of reporting an unresolved event.
+            side = self.opponent_side if is_opponent else self.player_side
+            species_key = roster_species_key(subject)
+            already_fainted = any(
+                slot.startswith(side)
+                and mon.species
+                and roster_species_key(mon.species) == species_key
+                and mon.fainted
+                and not mon.active
+                for slot, mon in self.state.mons.items()
+            )
+            if not already_fainted:
+                remembered = self._mon_memory.get(self._mem_key(side, subject))
+                already_fainted = bool(
+                    remembered is not None
+                    and remembered.fainted
+                    and not remembered.active
+                )
+            if already_fainted:
+                return True
+        slot = self._resolve_unique_species_slot(subject)
+        if slot is None:
+            slot = self._resolve_active_slot(subject, is_opponent)
         if slot is None and self._species_is_known(subject, is_opponent=is_opponent):
             # Faint / move / status for a known mon we have not sprite-latched yet.
             slot = self._ensure_species_slot(subject, is_opponent=is_opponent)
@@ -1306,20 +1884,54 @@ class LiveBattleTracker:
             # Pending Taunt still counts as handled for the wait latch.
             return kind == "move" and to_id_str(str(event.get("move", ""))) == "taunt" and is_opponent
         mon = self.state.mons[slot]
+        # A unique exact species match is stronger than a missing/garbled
+        # ``The opposing`` prefix.  Downstream Protect/Taunt bookkeeping should
+        # follow the resolved slot's actual side.
+        is_opponent = slot.startswith(self.opponent_side)
 
+        if kind == "stat_copy":
+            source = str(event.get("source") or "")
+            if not source:
+                return False
+            source_slot = self._resolve_unique_species_slot(source)
+            if source_slot is None:
+                source_slot = self._resolve_active_slot(
+                    source, bool(event.get("source_is_opponent", False))
+                )
+            source_mon = self.state.mons.get(source_slot) if source_slot else None
+            if source_mon is None:
+                return False
+            mon.boosts = dict(source_mon.boosts)
+            return True
         if kind == "stat_boost":
             amount = int(event.get("amount", 0))
+            set_to = event.get("set_to")
             changed = False
             for stat in event.get("stats", []):
-                new_val = max(-6, min(6, mon.boosts.get(stat, 0) + amount))
+                new_val = (
+                    max(-6, min(6, int(set_to)))
+                    if set_to is not None
+                    else max(-6, min(6, mon.boosts.get(stat, 0) + amount))
+                )
                 if new_val != mon.boosts.get(stat, 0):
                     changed = True
                 mon.boosts[stat] = new_val
             return changed
+        if kind == "stat_restore":
+            # White Herb restores only lowered stages; positive boosts remain.
+            for stat, amount in list(mon.boosts.items()):
+                if amount < 0:
+                    mon.boosts[stat] = 0
+            if to_id_str(str(event.get("item") or "")) == "whiteherb":
+                mon.item = ""
+                mon.item_revealed = True
+            return True
         if kind == "faint":
             mon.hp = 0
             mon.fainted = True
             mon.active = False
+            mon.transformed_species = ""
+            mon.focus_sash_survived = False
             # Persist the faint into per-species memory *now*: the mon may be
             # replaced before the next perception read, after which it only exists
             # as a bench token reconstructed from memory. Without this it reverts to
@@ -1330,12 +1942,39 @@ class LiveBattleTracker:
         if kind == "status":
             mon.status = str(event.get("status", ""))
             return True
+        if kind == "item_lost":
+            if to_id_str(str(event.get("item") or "")) == "focussash":
+                # Focus Sash's "hung on" subtitle is explicit evidence that the
+                # hit did not KO the mon.  Preserve a positive HP floor until the
+                # next positive HUD or an explicit faint/send-out event.
+                mon.focus_sash_survived = True
+                if mon.hp <= 0:
+                    mon.hp = 1
+                mon.fainted = False
+                mon.active = True
+            mon.item = ""
+            mon.item_revealed = True
+            if mon.species:
+                self._mon_memory[self._mem_key(slot[:2], mon.species)] = copy.deepcopy(mon)
+            return True
         if kind == "volatile":
             vol = to_id_str(str(event.get("volatile", "")))
             if not vol:
                 return False
             active = bool(event.get("active", True))
-            if active:
+            if vol == "disable":
+                # Only one move can be disabled at a time. Preserve a delimiter
+                # internally (to_id_str would erase it) so the exact move can be
+                # reconstructed when building move_disabled.
+                mon.volatiles = {
+                    item for item in mon.volatiles if not item.startswith("disable:")
+                }
+                if active:
+                    move = to_id_str(str(event.get("move", "")))
+                    if not move:
+                        return False
+                    mon.volatiles.add(f"disable:{move}")
+            elif active:
                 mon.volatiles.add(vol)
             else:
                 mon.volatiles.discard(vol)
@@ -1351,10 +1990,32 @@ class LiveBattleTracker:
         if kind == "mega_evolve":
             mon.mega = True
             mon.can_mega = False
+            side = slot[:2]
+            self.state.team_mega_used[side] = True
+            # A Champions team may carry more than one Mega Stone, but only one
+            # member may Mega Evolve per battle.  Clear the alternative now and
+            # keep it cleared when it later switches in via _apply_known_profile.
+            for other_slot, other in self.state.mons.items():
+                if other_slot.startswith(side) and other is not mon:
+                    other.can_mega = False
             return True
         if kind == "move":
             move_id = str(event.get("move", ""))
             if not move_id:
+                return False
+            # Do not let OCR invent an action vocabulary entry (for example the
+            # recurring ``jetlaqua`` read).  Unknown moves must remain visible in
+            # the audit as unresolved, but cannot mutate move reveals, choice
+            # locks, or last-move features.
+            try:
+                from src.cv_bridge.battle_log_parser import _load_move_vocab
+
+                move_vocab = _load_move_vocab()
+            except Exception:
+                move_vocab = frozenset()
+            # A missing vocabulary is also fail-closed: accepting arbitrary OCR
+            # here would let a parser/dependency failure invent a move identity.
+            if not move_vocab or to_id_str(move_id) not in move_vocab:
                 return False
             apply_reveal_move(mon, move_id)
             mon._turn_move_id = move_vocab_id(move_id)
@@ -1374,8 +2035,38 @@ class LiveBattleTracker:
                 if not is_opponent:
                     sp = roster_species_key(mon.species) if mon.species else None
                     self._protect_streak[slot[len(self.player_side):]] = (sp, 0)
+            # Manual/no-tap captures still produce an authoritative ``used``
+            # line.  Feed our own observed action through the same Choice-item
+            # lock path as a committed command so the next packet cannot suggest
+            # an illegal move after Brave Bird/other Choice-locked actions.
+            if not is_opponent and slot.startswith(self.player_side):
+                self.record_committed_move(slot[len(self.player_side):], move_id)
             return True
         return False
+
+    def _canonicalize_event_side(self, event: dict[str, Any]) -> dict[str, Any]:
+        """Correct OCR side flags from the closed rosters when unambiguous."""
+        return canonicalize_event_side(
+            event,
+            ally_species=(self.known_team_species + self.ally_species
+                          + list(self.state.team_roster.get(self.player_side, []))),
+            opponent_species=(self.enemy_species
+                              + list(self.state.team_roster.get(self.opponent_side, []))),
+        )
+
+    def apply_log_event(self, event: dict[str, Any] | None) -> bool:
+        """Apply an event, then reconcile both sides as one board.
+
+        Keeping the reconciliation outside individual event handlers is
+        important: a simultaneous faint, a side-less subtitle, and a replacement
+        can each arrive in separate OCR frames, but the model must only see the
+        resulting coherent board.
+        """
+        if isinstance(event, dict):
+            event = self._canonicalize_event_side(event)
+        applied = self._apply_log_event(event)
+        self._reconcile_active_identities()
+        return applied
 
     def _apply_side_condition(self, event: dict[str, Any]) -> bool:
         """Apply a side-wide condition (Safeguard, etc.) from log text."""
@@ -1384,7 +2075,22 @@ class LiveBattleTracker:
             return False
         is_opponent = bool(event.get("is_opponent", False))
         active = bool(event.get("active", True))
-        side_key = "p2" if is_opponent else self.player_side
+        side_key = self.opponent_side if is_opponent else self.player_side
+        suffix = side_key
+        turn_conditions = {
+            "tailwind": (f"tailwind_{suffix}", 4),
+            "reflect": (f"reflect_{suffix}", 5),
+            "lightscreen": (f"light_screen_{suffix}", 5),
+            "auroraveil": (f"aurora_veil_{suffix}", 5),
+        }
+        if cond in turn_conditions:
+            attr, turns = turn_conditions[cond]
+            setattr(self.state.field, attr, turns if active else 0)
+            if cond == "auroraveil":
+                screen_turns = turns if active else 0
+                setattr(self.state.field, f"reflect_{suffix}", screen_turns)
+                setattr(self.state.field, f"light_screen_{suffix}", screen_turns)
+            return True
         if cond == "safeguard":
             turns = 5 if active else 0
             if side_key == "p1":
@@ -1442,8 +2148,14 @@ class LiveBattleTracker:
             mon.move_disabled = []
             return
         taunted = "taunt" in mon.volatiles
+        disabled_moves = {
+            item.split(":", 1)[1]
+            for item in mon.volatiles
+            if item.startswith("disable:") and ":" in item
+        }
         mon.move_disabled = [
-            bool(taunted and is_status_move(mv)) for mv in moves[:4]
+            bool((taunted and is_status_move(mv)) or to_id_str(mv) in disabled_moves)
+            for mv in moves[:4]
         ]
 
     def to_battle_log_state(self) -> BattleLogState:
@@ -1599,6 +2311,16 @@ class LiveBattleTracker:
         masks = self._legal_action_masks(state=view, force_switch=force_switch)
         return obs, masks
 
+    def perception_belief_summary(self) -> dict[str, Any]:
+        """Return visual uncertainty aligned to the current living actives."""
+
+        active_slots = {
+            slot
+            for slot, mon in self.state.mons.items()
+            if mon.active and not mon.fainted and mon.hp > 0
+        }
+        return self.perception_belief.summary(active_slots=active_slots)
+
     def record_committed_move(self, suffix: str, move_name: str | None) -> None:
         """Latch what *we* just told an active to do, so the next decision's input
         and masks reflect it. Keyed on our own choice (100% reliable) rather than
@@ -1633,6 +2355,12 @@ class LiveBattleTracker:
         if to_id_str(mon.item or "") in _CHOICE_ITEMS:
             self._choice_lock_species[suffix] = species
             self._choice_lock_move[suffix] = mid
+
+    def record_committed_switch(self, suffix: str, target_species: str | None) -> None:
+        """Latch an intended incomer until the next command HUD confirms the board."""
+        target = roster_species_key(target_species or "")
+        if suffix in {"a", "b"} and target:
+            self._pending_commanded_switches[suffix] = target
 
     def choice_locked_move(self, suffix: str) -> str | None:
         """The move id this slot's Choice-item active is locked into, or None.
@@ -1688,14 +2416,15 @@ class LiveBattleTracker:
     ) -> None:
         """Zero out non-locked move actions for Choice-locked actives.
 
-        Switch (1-6) and pass (0) stay legal -- Choice only constrains moves. Move
-        *slot* numbering uses the full move list so it still lines up with the
-        executor's button mapping.
+        Switches (1-6) stay legal -- Choice only constrains moves. Pass (0) is
+        reserved for an empty/fainted partner slot. Move *slot* numbering uses
+        the full move list so it still lines up with the executor's button mapping.
         """
         from src.doubles.battle.move_order import (
             canonical_move_list,
             decode_move_action_index,
         )
+        from src.doubles.data.log_action_mask import _legal_move_indices_for_mon
 
         for suffix, key in (("a", "slot_a"), ("b", "slot_b")):
             locked = self.choice_locked_move(suffix)
@@ -1717,7 +2446,27 @@ class LiveBattleTracker:
                 move_slot, _toff, _mega, _tera = decode_move_action_index(idx)
                 if move_slot != locked_slot:
                     mask[idx] = False
-            if not mask.any():
+            if mask[7:].any():
+                continue
+
+            if mask[1:7].any():
+                # Pass is an internal placeholder, not a command accepted for a
+                # healthy live active. A Choice-locked mon whose move is disabled
+                # must switch when a bench option exists.
+                mask[0] = False
+                continue
+
+            # With no switch available, Champions accepts the locked unavailable
+            # move and automatically substitutes Struggle. Restore only that
+            # move's target variants so the executor triggers the game fallback
+            # instead of waiting for the server timer.
+            for idx in _legal_move_indices_for_mon(mon, ignore_disabled=True):
+                move_slot, _toff, _mega, _tera = decode_move_action_index(idx)
+                if move_slot == locked_slot:
+                    mask[idx] = True
+            if mask[7:].any():
+                mask[0] = False
+            elif not mask.any():
                 mask[0] = True
 
     def _legal_action_masks(
@@ -1731,6 +2480,7 @@ class LiveBattleTracker:
         Singles and doubles both reconstruct the same masks the BC eval path uses,
         so the CV decoder applies the identical legal-action filter before argmax.
         """
+        self.last_mask_fault = None
         view = state if state is not None else self._state_with_bench()
         if self.battle_format == "singles":
             try:
@@ -1740,8 +2490,23 @@ class LiveBattleTracker:
                 mask = singles_mask_for_eval(
                     view, side=self.player_side, sample_kind=sample_kind
                 )
-                return {"slot_a": mask} if mask is not None else None
-            except Exception:
+                if mask is None:
+                    raise MaskConstructionError(
+                        "mask_builder_returned_none",
+                        "singles mask builder returned no mask",
+                        battle_format=self.battle_format,
+                        force_switch=force_switch,
+                    )
+                return {"slot_a": mask}
+            except Exception as exc:
+                fault = exc if isinstance(exc, MaskConstructionError) else MaskConstructionError(
+                    "mask_construction_error",
+                    "singles legality mask construction failed",
+                    battle_format=self.battle_format,
+                    force_switch=force_switch,
+                    error=repr(exc),
+                )
+                self.last_mask_fault = fault.as_record()
                 return None
         try:
             from src.doubles.data.log_action_mask import (
@@ -1760,7 +2525,15 @@ class LiveBattleTracker:
             if not force_switch:
                 self._apply_choice_lock(view, masks)
             return masks
-        except Exception:
+        except Exception as exc:
+            fault = MaskConstructionError(
+                "mask_construction_error",
+                "doubles legality mask construction failed",
+                battle_format=self.battle_format,
+                force_switch=force_switch,
+                error=repr(exc),
+            )
+            self.last_mask_fault = fault.as_record()
             return None
 
     @property

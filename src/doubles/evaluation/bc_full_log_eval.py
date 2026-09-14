@@ -18,6 +18,7 @@ from src.core.training.mmap_dataset import (
     load_doubles_bc_data,
 )
 from src.doubles.data.action_space_spec import ACTION_UNKNOWN
+from src.doubles.data.live_log_bridge import model_action_outputs
 from src.doubles.data.log_action_mask import pick_masked_log_actions
 from src.doubles.data.replay_parser import find_sample_view_state
 from src.core.model.transformer_bot import load_model
@@ -111,7 +112,7 @@ def evaluate_bc_full_log(
     with torch.no_grad():
         for batch in loader:
             xb, by0, by1 = [t.to(device) for t in batch]
-            logits0, logits1 = model(xb)
+            logits0, logits1, conditional = model_action_outputs(model, xb)
 
             bsz = xb.size(0)
             for bi in range(bsz):
@@ -134,7 +135,15 @@ def evaluate_bc_full_log(
                 if view is None:
                     n_missing_log += 1
                     pred0 = int(logits0[bi].argmax().item())
-                    pred1 = int(logits1[bi].argmax().item())
+                    pred1 = int(
+                        (
+                            conditional[bi, pred0]
+                            if conditional is not None
+                            else logits1[bi]
+                        )
+                        .argmax()
+                        .item()
+                    )
                 else:
                     n_with_log += 1
                     pred0, pred1 = pick_masked_log_actions(
@@ -143,9 +152,20 @@ def evaluate_bc_full_log(
                         view=view,
                         side=m["side"],
                         sample_kind=sample_kind,
+                        conditional_logits1=(
+                            conditional[bi] if conditional is not None else None
+                        ),
                     )
                     raw0 = int(logits0[bi].argmax().item())
-                    raw1 = int(logits1[bi].argmax().item())
+                    raw1 = int(
+                        (
+                            conditional[bi, raw0]
+                            if conditional is not None
+                            else logits1[bi]
+                        )
+                        .argmax()
+                        .item()
+                    )
                     if pred0 != raw0 or pred1 != raw1:
                         masking_overrides += 1
 

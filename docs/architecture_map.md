@@ -1,98 +1,148 @@
-# Architecture Map
+# Architecture map
 
-Maps active packages to pipelines. Prefer this + [AGENT_HANDOFF.md](AGENT_HANDOFF.md) over archived path names.
+This map covers the supported Regulation M-C doubles pipeline. For current status
+and safety constraints, start with [AGENT_HANDOFF.md](AGENT_HANDOFF.md) and
+[DIRECT_READER_HANDOFF.md](DIRECT_READER_HANDOFF.md).
 
-**Layout (post monorepo merge):** `src/core/` (shared), `src/doubles/`, `src/singles/`, `src/cv_bridge/`. Older notes that cite `src/data/` or `src/model/` alone are obsolete.
+## Live runtime
 
----
-
-## Live CV bridge (Champions client → model → taps)
-
-| Module | Role |
-|--------|------|
-| `src/cv_bridge/emulator_bridge.py` | ADB screencap / tap |
-| `src/cv_bridge/perception.py` | UI state + OCR / sprite crops |
-| `src/cv_bridge/battle_log_parser.py` | Battle-log text → events |
-| `src/cv_bridge/state_tracker.py` | Live battle state for encoding / masks |
-| `src/cv_bridge/bc_policy.py` | BC checkpoint inference |
-| `src/cv_bridge/action_executor.py` | Tap recipes (moves, targets, force-switch, position L/R) |
-| `src/cv_bridge/shadow_loop.py` | Main observe / decide / execute loop |
-| `src/cv_bridge/deploy_session.py` | Session + per-battle logs |
-| `src/cv_bridge/species_classifier/` | Species CNN / closed-set matching |
-| `src/cv_bridge/ui_coordinates.json` | Calibrated ROIs and tap offsets |
-
-Data flow:
-
-```
-LDPlayer/ADB → frame → perception → tracker (+ log parser)
-                 → (39,24) tensor + 214-dim mask → BC → (ca0, ca1)
-                 → action_executor taps → ADB
+```text
+                 +-> OCR / sprite perception --------------------+
+Champions / ADB -+                                              |
+                 +-> passive direct reader -> guarded adapter ---+-> tracker
+                                                                    |
+                                      state tensor + legal masks <--+
+                                                                    |
+                                      BC/PPO canonical decoder <----+
+                                                                    |
+                                             shadow output or taps <-+
 ```
 
-Entrypoint: `python -m src.cv_bridge.shadow_loop …` (see README / handoff).
+The OCR route remains production. Direct-memory observations remain shadow-only
+until ownership, freshness, event completeness, legality, and lifecycle gates are
+complete.
 
----
+### Direct-memory reader
 
-## Active: Transformer Behavior Cloning (doubles)
+| Module | Responsibility |
+|---|---|
+| `src/cv_bridge/direct_reader.py` | Attach lifecycle, build/hash validation, bounded journals, screenshots, and failure handling |
+| `src/cv_bridge/direct_reader_memory.js` | Passive Frida reads of reviewed UI-owned state |
+| `src/cv_bridge/il2cpp_metadata.py` | Installed IL2CPP metadata parsing and type validation |
+| `src/cv_bridge/direct_ui_policy.py` | Explicit allowlist for bounded native UI traversal |
+| `src/cv_bridge/direct_hud_adapter.py` | Freshness- and integrity-gated HP/Battle Info normalization |
+| `src/cv_bridge/direct_observation.py` | Combined typed observation, snapshot-local ownership joins, history and popup candidates |
+| `src/cv_bridge/direct_text.py` | Direct subtitle/text evidence normalization |
+| `scripts/direct_reader_server.py` | Reader process entry point |
+| `scripts/capture_direct_text.ps1` | Short bounded capture wrapper |
+| `scripts/record_direct_battle.ps1` | Combined bounded battle recorder |
+| `scripts/replay_direct_observations.py` | Streaming replay into guarded observations |
+| `scripts/index_direct_battle.py` | Screenshot/evidence indexing |
+| `scripts/compare_direct_shadow.py` | Reviewed direct-versus-OCR shadow report |
 
-| Script / Module | Role |
-|-----------------|------|
-| `scripts/scrape_replays.py` | Download Showdown replay logs |
-| `scripts/parse_replays.py` | Parse logs → BC dataset |
-| `scripts/train_bc.py` | Supervised training → `models/bc_transformer_latest.pt` |
-| `scripts/evaluate_model.py` | Eval vs baselines |
-| `src/core/data/` / `src/doubles/data/` | Log tracker, tokenizer, masks, codecs |
-| `src/core/model/` / `src/doubles/model/` | BC / transformer nets |
-| `src/doubles/players/` | poke-env players (BC, random, max-damage) |
-| `src/doubles/battle/canonical_inference.py` | Live/training-aligned inference |
+Direct history and popup data are evidence, not authoritative tracker mutations.
+Direct observations currently expose `state_authority=false` and
+`command_ready=false`.
 
-Joint doubles action space: see [action_output_space.md](action_output_space.md). Live masks also use `src/doubles/data/log_action_mask.py`.
+### OCR and control bridge
 
----
+| Module | Responsibility |
+|---|---|
+| `src/cv_bridge/emulator_bridge.py` | ADB screenshots and taps |
+| `src/cv_bridge/frame_stream.py` | Single-owner buffered capture and archive timing |
+| `src/cv_bridge/perception.py` | UI state, HP/nameplate OCR, sprites, menus, and preview reads |
+| `src/cv_bridge/battle_log_parser.py` | Deterministic battle-text parsing |
+| `src/cv_bridge/battle_event_pipeline.py` | Evidence validation, semantic identity, and de-duplication |
+| `src/cv_bridge/state_tracker.py` | Live battle state, trajectory tensors, and masks |
+| `src/cv_bridge/bc_policy.py` | BC/PPO loading and canonical joint decoding |
+| `src/cv_bridge/action_executor.py` | Calibrated move, target, switch, and position tap plans |
+| `src/cv_bridge/shadow_loop.py` | Main observe/decide/execute loop |
+| `src/cv_bridge/deploy_session.py` | Per-session and per-battle audit logs |
 
-## Shared: Team Preview (Turn 0) + Knowledge
+`src/cv_bridge/temporal_observation.py`, `board_reconciliation.py`,
+`action_acknowledgement.py`, `control_faults.py`, and `frame_replay.py` provide the
+fail-closed temporal-control and replay layers around the core loop.
 
-| Module | Role |
-|--------|------|
-| `src/core/planning/` / `src/doubles/planning/` | Macro / belief / meta |
-| `src/core/teams/` | Team helpers |
-| Docs | [teampreview.md](teampreview.md), [mega_evolution.md](mega_evolution.md) |
+Runtime flow:
 
----
-
-## Singles (BSS)
-
-Parallel tree under `src/singles/` (battle, RL, evaluation, teams). Checkpoints: `models/singles_bc_transformer_latest.pt`, Maskable PPO singles zips.
-
----
-
-## RL curriculum (Maskable PPO)
-
-Active training entrypoints live under `src/doubles/rl/`, `src/singles/rl/`, and related `scripts/` / `src/training` if present. Stage zips: `models/maskable_ppo_stage*.zip`, `maskable_ppo_vgc_latest.zip`.
-
-Some older RL/ISMCTS code remains under `archive/` for reference only — see [archive/README.md](../archive/README.md).
-
----
-
-## Evaluation baselines
-
-| Script / Module | Role |
-|-----------------|------|
-| `scripts/smoke_connect.py` | One-battle Showdown connectivity |
-| `src/doubles/players/max_damage_player.py` | Greedy damage baseline |
-| `src/doubles/players/vgc_random_player.py` | Random legal moves |
-| `src/doubles/evaluation/` | Gauntlet / eval runners |
-
----
-
-## Data flow (BC)
-
-```
-scrape_replays → data/raw_logs/*.log
-parse_replays  → data/processed/bc_dataset.pt
-train_bc       → models/bc_transformer_latest.pt
-evaluate_model → logs/eval/…
-live shadow    → logs/cv_bridge/shadow/ + logs/deploy/session_*/
+```text
+frame/evidence -> perception -> event pipeline -> LiveBattleTracker
+               -> (39, 25) history + two 107-entry masks
+               -> BC/PPO canonical joint action
+               -> shadow record or ActionExecutor taps
 ```
 
-Turn 0: preview / macro bring-4. Turn 1+: BC masked `(ca0, ca1)` (or combo index in older training paths).
+## Policy and training
+
+| Path | Responsibility |
+|---|---|
+| `src/core/data/` | Shared battle state, perspectives, roster and token encoding |
+| `src/core/model/` | Transformer and preview models plus checkpoint contracts |
+| `src/core/training/` | Dataset, split, objective, and supervision contracts |
+| `src/doubles/data/` | Doubles replay parsing, action codecs, masks, and semantic actions |
+| `src/doubles/battle/` | Canonical inference, joint scoring, move order, and action utilities |
+| `src/doubles/players/` | poke-env BC and baseline players |
+| `src/doubles/rl/` | Doubles Maskable PPO environment and evaluation support |
+| `src/doubles/planning/` | Team preview, belief state, and bounded lookahead |
+| `teams/` | Live manifests, Showdown teams, opponent pools, and Regulation M-C metadata |
+
+Primary data flow:
+
+```text
+scripts/scrape_replays.py
+  -> scripts/parse_replays.py
+  -> data/processed/bc_dataset.pt
+  -> scripts/train_bc.py
+  -> models/bc_transformer_latest.pt
+  -> scripts/evaluate_model.py / src.cv_bridge.shadow_loop
+```
+
+The trained and live paths must share the same tokenizer, feature contract,
+legality masks, action indices, and canonical decoder. See
+[action_output_space.md](action_output_space.md) and
+[pipeline_alignment_audit.md](pipeline_alignment_audit.md).
+
+## Battle helper (passive analysis companion)
+
+A separate, display-only path for manual play. It consumes board snapshots and
+produces one `AnalysisSnapshot`; it never sends input and must not construct the
+action executor. Status and validation evidence live in
+[BATTLE_HELPER_PLAN.md](BATTLE_HELPER_PLAN.md) section 0.
+
+```text
+snapshot source                      analysis
+  observation_adapter.py  ->  service.py  ->  render.py / future PySide6 panel
+    tracker | direct reader        |
+    replay | manual spec           +-> speed.py / damage.py -> engine/ -> Node worker
+                                   |                            (pinned Champions sim)
+                                   +-> team_index.py + providers/ (local caches only)
+```
+
+| Path | Responsibility |
+|---|---|
+| `src/battle_helper/contracts.py` | Provenance-tagged facts, snapshots, candidates, bundles, scenarios |
+| `src/battle_helper/results.py` | Roll distributions, KO scope, speed profiles, `AnalysisSnapshot` |
+| `src/battle_helper/stats.py` | Champions stat formula, stat-system tagging, displayed-HP inversion |
+| `src/battle_helper/dex.py` | Pinned Champions dex bundle access and format legality |
+| `src/battle_helper/engine/` | Warm worker client and battle-context construction |
+| `src/battle_helper/speed.py` / `damage.py` | Effective Speed and action order; roll ladders and KO scope |
+| `src/battle_helper/team_index.py`, `providers/` | Offline public-team matching and metagame fallback |
+| `src/battle_helper/service.py`, `render.py` | Orchestration and the text view |
+| `tools/champions_engine/` | Node worker, dex dump, and differential reference dump |
+
+The helper owns its own richer representation and does **not** reuse the `(39, 25)`
+policy tensor, the 107-entry action masks, or the heuristic
+`damage_eval`/`belief_state` estimators.
+
+## Config
+
+| Path | Responsibility |
+|---|---|
+| `config/regulation.py` | Single `CURRENT_REGULATION` switch; derived Showdown IDs and cache names |
+| `config/settings.py` | Paths, training knobs, battle-helper cache/engine settings, and re-exports of the regulation switch |
+
+## Generated local state
+
+`data/`, `models/`, `logs/`, `runs/`, `tmp/`, `.tmp/`, and pytest basetemps are
+local artifacts, not source. Preserve reviewed direct-reader recordings under
+`logs/direct_reader/` unless a task explicitly targets them.

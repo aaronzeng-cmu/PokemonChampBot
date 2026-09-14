@@ -1,0 +1,59 @@
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 2 Atk / 32 SpD
+Calm Nature
+- Electro Shot
+- Dragon Pulse
+- Protect
+- Flash Cannon
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 2 Atk / 32 SpD
+Sassy Nature
+- Reflect
+- Parting Shot
+- Spirit Break
+- Light Screen
+
+Pelipper @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 2 Atk / 32 SpA
+Modest Nature
+- Weather Ball
+- Tailwind
+- Wide Guard
+- Hurricane
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Heat Wave
+- Hurricane
+- Weather Ball
+
+Venusaur @ Focus Sash
+Ability: Chlorophyll
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Sludge Bomb
+- Protect
+- Sleep Powder
+- Leaf Storm
+
+Swampert @ Swampertite
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Wave Crash
+- Ice Punch
+- Earthquake
+- Protect

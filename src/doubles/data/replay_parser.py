@@ -33,6 +33,7 @@ from src.doubles.planning.meta_database import MetaDatabase
 
 MIN_RATING = 1350
 MIN_TURN = 3
+PARSER_VERSION = "replay_parser_v2"
 
 
 @dataclass
@@ -45,6 +46,11 @@ class ParsedSample:
     turn: int
     side: str
     sample_kind: str = "turn"
+    # Full team-preview order for this perspective.  Flat switch labels are
+    # roster positions (1..6), while tokenized bench rows are only a compact
+    # four-row view; retaining this lineage prevents slot 5/6 from being
+    # decoded against the wrong bench entry.
+    roster_species: tuple[str, ...] = ()
     view_state: object | None = None  # BattleLogState after projection (debug)
     mask_slot0: np.ndarray | None = None
     mask_slot1: np.ndarray | None = None
@@ -118,6 +124,10 @@ def _emit_sample(
             turn=turn,
             side=side,
             sample_kind=sample_kind,
+            roster_species=tuple(
+                str(species)
+                for species in (getattr(view, "team_roster", {}).get(side, []) or [])
+            ),
             view_state=view if keep_view_state else None,
             mask_slot0=mask0,
             mask_slot1=mask1,
@@ -301,6 +311,7 @@ def build_dataset(samples: list[ParsedSample]) -> dict:
             "turn": s.turn,
             "side": s.side,
             "sample_kind": s.sample_kind,
+            "roster_species": list(s.roster_species),
         }
         for s in samples
     ]

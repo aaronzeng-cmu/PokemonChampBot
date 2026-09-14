@@ -14,7 +14,7 @@ from src.core.planning.dex_cache import build_dex_cache, save_dex_cache
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build teams/meta/dex_reg_ma.json")
+    parser = argparse.ArgumentParser(description="Build the Regulation M-C dex cache")
     parser.add_argument(
         "--showdown-data",
         type=Path,

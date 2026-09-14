@@ -1,4 +1,4 @@
-"""Singles action index layout (poke-env 0–21, BSS Reg M-A)."""
+"""Singles action index layout (poke-env 0–21, BSS Regulation M-C)."""
 
 from __future__ import annotations
 

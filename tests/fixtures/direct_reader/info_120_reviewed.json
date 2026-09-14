@@ -1,0 +1,70 @@
+{
+  "source_session": "20260910_194449_e39f669c",
+  "sequence": 345,
+  "reviewed_frame": "000087.png",
+  "payload": {
+    "sequence": 259,
+    "kind": "battle_info_candidate",
+    "deviceWallMs": 1789083975448,
+    "manager": "0x79653e180d20",
+    "controllerActive": true,
+    "panels": [
+      {
+        "panelIndex": 0,
+        "object": "0x79653d1790a0",
+        "labels": {
+          "Name": {
+            "object": "0x79652bee3800",
+            "owner": "0x79652a5f79b0",
+            "text": "Camerupt"
+          },
+          "_conditionText": {
+            "object": "0x79652ae66000",
+            "owner": "0x79652a5f7a00",
+            "text": ""
+          },
+          "_abilityText": {
+            "object": "0x79652ad6a800",
+            "owner": "0x79652a5f7690",
+            "text": "Solid Rock"
+          },
+          "_itemText": {
+            "object": "0x79652ad6a000",
+            "owner": "0x79652a5f7640",
+            "text": "Cameruptite"
+          }
+        },
+        "visibility": "unverified"
+      },
+      {
+        "panelIndex": 1,
+        "object": "0x796529b69280",
+        "labels": {
+          "Name": {
+            "object": "0x79652a5e7800",
+            "owner": "0x79652a5f7140",
+            "text": ""
+          },
+          "_conditionText": {
+            "object": "0x79652a5e2000",
+            "owner": "0x79652a5f7190",
+            "text": ""
+          },
+          "_abilityText": {
+            "object": "0x79652a2b9800",
+            "owner": "0x79652a742e10",
+            "text": ""
+          },
+          "_itemText": {
+            "object": "0x79652a2b9000",
+            "owner": "0x79652a742dc0",
+            "text": ""
+          }
+        },
+        "visibility": "unverified"
+      }
+    ],
+    "visibility": "unverified",
+    "stateAuthority": false
+  }
+}

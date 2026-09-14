@@ -1,37 +1,37 @@
-# Action Output Space (BC Transformer)
+# Action Output Space
 
-## Decision: single integer combo index
+The active doubles policy predicts one canonical action for each active Pokémon.
 
-**Date:** 2026-06-08
+## Model outputs
 
-VGC doubles requires simultaneous actions for Slot 1 (`pXa`) and Slot 2 (`pXb`). We encode the joint action as **one integer**:
+Each Transformer forward pass returns two logits tensors:
 
-```
-combo_index = slot0_action * 107 + slot1_action
-```
+- Slot A: 107 action scores
+- Slot B: 107 action scores
 
-| Constant | Value |
-|----------|-------|
-| `ACTION_SIZE` | 107 (poke-env Gen 9 doubles per-slot indices) |
-| `COMBO_VOCAB_SIZE` | 11,449 |
-
-### Per-slot index semantics (poke-env)
+The canonical per-slot indices follow poke-env's Gen 9 doubles layout:
 
 | Range | Meaning |
 |-------|---------|
-| 0 | Pass |
-| 1–6 | Switch to team slot |
-| 7–106 | Move (+ target offset), with mega/tera/dmax offsets |
+| `0` | Pass |
+| `1–6` | Switch to a roster slot |
+| `7–106` | Move slot, target, and optional transformation offset |
 
-### Why not dual labels?
+Training stores two labels and two 107-entry legality masks. Inference selects
+Slot A under its mask, rebuilds Slot B's mask with the selected Slot A action,
+then selects Slot B. That second masking step enforces joint constraints such as
+preventing both active Pokémon from switching to the same bench Pokémon.
 
-Two separate CE heads were prototyped earlier but the project spec prefers a **single master combo index** for simpler training targets and direct alignment with `enumerate_legal_combos` at inference (decode pair → find matching legal combo or mask).
+## Compatibility helpers
 
-### Inference masking
+`src/doubles/data/action_space_spec.py` retains `encode_combo` and
+`decode_combo` helpers because replay metadata, request auditing, and some
+poke-env team-preview utilities still serialize an action pair as
+`slot_a * 107 + slot_b`. This flattened value is not the model's output head.
 
-1. Model outputs logits over `COMBO_VOCAB_SIZE` (or dual-head decode → combo_index).
-2. Decode to `(slot0, slot1)`.
-3. Validate against `DoublesEnv.get_action_mask_individual` per slot.
-4. If joint-illegal, fall back to next-best legal combo.
+The executable sources of truth are:
 
-Logged copy: `logs/parser_sanity/action_space_decision.json`
+- `src/doubles/data/action_space_spec.py` for index semantics
+- `src/doubles/data/log_action_mask.py` for structured-state masks
+- `src/doubles/battle/canonical_inference.py` for poke-env translation
+- `src/cv_bridge/bc_policy.py` for live masked inference

@@ -133,6 +133,26 @@ def test_brought_team_uses_active_and_switches_without_preview_flags():
     assert [p.species for p in brought] == ["lead-a", "lead-b", "bench-a"]
 
 
+def test_brought_team_flattens_doubles_switch_slots_without_preview_flags():
+    from src.core.data.state_tokenizer import _brought_team_members
+
+    class _FakeBattle:
+        def __init__(self, switches):
+            self.available_switches = switches
+
+    team = [
+        _FakeMon(species="lead-a", active=True),
+        _FakeMon(species="fainted-lead", active=False),
+        _FakeMon(species="bench-a"),
+        _FakeMon(species="bench-b"),
+    ]
+    battle = _FakeBattle(switches=[[team[2], team[3]], [team[2], team[3]]])
+
+    brought = _brought_team_members(team, battle=battle)
+
+    assert [p.species for p in brought] == ["lead-a", "bench-a", "bench-b"]
+
+
 def test_live_bench_filters_unbrought_and_unrevealed():
     team = [
         _FakeMon(species="lead-a", active=True, selected=True),

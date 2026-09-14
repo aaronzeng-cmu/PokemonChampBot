@@ -15,19 +15,38 @@ import pytest
 
 from src.cv_bridge.ocr_utils import (
     get_hp_percentage_from_bar,
+    hp_bar_present,
     parse_hp_percent,
     parse_hp_text,
     preprocess_hp_crop,
 )
+from src.cv_bridge.perception import PerceptionModule
 
 _HP_DEBUG = Path("logs/cv_bridge/analysis/hp_debug")
 _SCREENSHOT = Path("logs/cv_bridge/screenshots/20260624_232432.png")
 _HP_REGIONS = {
     "player_active_hp_slot_a": (248, 1005, 156, 47),
     "player_active_hp_slot_b": (645, 1005, 155, 51),
-    "opp_active_hp_slot_a": (1312, 111, 138, 61),
-    "opp_active_hp_slot_b": (1720, 122, 124, 52),
+    "opp_active_hp_slot_a": (1200, 100, 250, 72),
+    "opp_active_hp_slot_b": (1600, 110, 250, 65),
 }
+
+_LOW_HP_SCREENSHOTS = (
+    (
+        Path(
+            "logs/deploy/session_20260826_181803/battles/battle_001/"
+            "screenshots/20260826_182701_turn_decision.png"
+        ),
+        (8.0, 54.0),
+    ),
+    (
+        Path(
+            "logs/deploy/session_20260826_175154/battles/battle_001/"
+            "screenshots/20260826_180008_move_selection.png"
+        ),
+        (1.0, None),
+    ),
+)
 
 
 @lru_cache(maxsize=1)
@@ -108,3 +127,53 @@ def test_bar_percentage_full_and_empty():
     half = np.zeros((20, 100, 3), dtype=np.uint8)
     half[:, :50, 1] = 255  # green left half
     assert 0.4 <= get_hp_percentage_from_bar(half) <= 0.6
+
+
+def test_hp_bar_presence_rejects_saturated_scenery_but_accepts_bar_band():
+    # Regression for a singleton-opponent capture: orange arena scenery filled
+    # 93% of the empty slot-A crop and used to resurrect a stale opponent at 99%.
+    scenery = np.full((52, 124, 3), (0, 165, 255), dtype=np.uint8)
+    assert hp_bar_present(scenery) is False
+
+    bar = np.zeros((52, 124, 3), dtype=np.uint8)
+    bar[14:28, :80, 1] = 255
+    assert hp_bar_present(bar) is True
+
+
+def test_expanded_opponent_panel_detects_low_hp_chrome_but_not_empty_scenery():
+    # The opponent crop intentionally includes stable red HUD chrome as well as
+    # the complete bar. At 1% HP the fill alone is too small for the old 4% area
+    # gate, while an actually empty slot has no HUD panel at all.
+    low_hp_panel = np.zeros((72, 250, 3), dtype=np.uint8)
+    low_hp_panel[0:18, 0:220, 2] = 255
+    low_hp_panel[28:38, 0:3, 2] = 255
+    assert hp_bar_present(low_hp_panel) is True
+
+    empty_panel = np.zeros((72, 250, 3), dtype=np.uint8)
+    assert hp_bar_present(empty_panel) is False
+
+
+@pytest.mark.parametrize(("screenshot", "expected"), _LOW_HP_SCREENSHOTS)
+def test_saved_low_hp_and_empty_opponent_panels(screenshot, expected):
+    """Exact regression for the 8% miss and the prior 1%-plus-empty board."""
+    if not screenshot.exists():
+        pytest.skip(f"Saved live regression frame unavailable: {screenshot}")
+    frame = cv2.imread(str(screenshot))
+    if frame is None:
+        pytest.skip(f"Saved live regression frame unreadable: {screenshot}")
+
+    class _HPReader:
+        ocr_enabled = True
+
+        @staticmethod
+        def _get_ocr_reader():
+            return _reader()
+
+    observed = []
+    for key in ("opp_active_hp_slot_a", "opp_active_hp_slot_b"):
+        x, y, w, h = _HP_REGIONS[key]
+        crop = frame[y : y + h, x : x + w]
+        result = PerceptionModule._read_enemy_hp(_HPReader(), crop)
+        observed.append(result["hp_percent"] if result["hp_bar_present"] else None)
+
+    assert tuple(observed) == expected

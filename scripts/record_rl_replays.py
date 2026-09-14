@@ -14,12 +14,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import torch
 from poke_env.ps_client.account_configuration import AccountConfiguration
-from sb3_contrib import MaskablePPO
 
 from config.settings import BATTLE_FORMAT, REPLAYS_DIR, USE_OPPONENT_TEAM_POOL
 from src.core.battle.replay_utils import keep_agent_replays
 from src.doubles.players.max_damage_player import MaxDamagePlayer
 from src.doubles.players.rl_replay_player import RLReplayPlayer
+from src.doubles.rl.ppo_compat import load_maskable_ppo
 from src.doubles.teams.team_pool import (
     load_agent_team,
     load_opponent_team_builder,
@@ -98,7 +98,7 @@ def main() -> None:
     print(f"Battles: {args.battles}", flush=True)
     print(f"Replays -> {out_dir.resolve()}", flush=True)
 
-    model = MaskablePPO.load(str(ckpt), device=args.device)
+    model = load_maskable_ppo(ckpt, device=args.device)
     agent = RLReplayPlayer(
         model,
         deterministic=not args.stochastic,

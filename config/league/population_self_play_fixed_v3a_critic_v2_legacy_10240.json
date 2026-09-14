@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "experiment_id": "reg_mb_fixed_v3a_critic_v2_legacy_10240",
+  "authoritative_regulation": "MC",
+  "deployment_target": "champions_live",
+  "simulator_pin": "config/simulator/pokemon_showdown.json",
+  "population_manifest": "config/league/reg_mb_population_self_play_v1.json",
+  "initial_bc_model": "models/experiments/bc_reg_mb_policy_v3a_pos_w1_5_typed_recovered.pt",
+  "typed_vocab": "config/datasets/reg_mb_typed_vocab_v2.json",
+  "mechanics_encoding": true,
+  "probe_manifest": "data/measurements/reg_mb_typed_v3/manifest.json",
+  "probe_source": "reg_mb_typed_v3",
+  "probe_report": "data/measurements/reg_mb_typed_v3/reports/v3a_validation_probes.json",
+  "probe_raw_logs": "data/raw_logs/reg_mb",
+  "probe_count": 24,
+  "learner_team": "teams/champions_live_team.txt",
+  "arms": [
+    {
+      "arm_id": "fixed_v3a_critic_v2_legacy",
+      "sampler": "fixed",
+      "fixed_opponent_id": "bc_v3a_parent"
+    }
+  ],
+  "seeds": [20260830, 20260831, 20260832],
+  "timesteps": 10240,
+  "ppo": {
+    "learning_rate": 5e-06,
+    "n_steps": 2048,
+    "batch_size": 256,
+    "ent_coef": 0.001,
+    "clip_range": 0.1,
+    "target_kl": 0.03,
+    "n_epochs": 2,
+    "critic_warmup_updates": 2,
+    "actor_lr_scale": 0.25,
+    "critic_lr_scale": 10.0,
+    "critic_extra_epochs": 2,
+    "anchor_kl_coef": 0.05,
+    "anchor_kl_budget": 0.08,
+    "anchor_kl_adapt_rate": 0.5,
+    "restore_best_validation": true
+  },
+  "reward": {
+    "mode": "legacy_dense",
+    "gamma": 0.99,
+    "cycle_penalty": 0.05,
+    "cycle_window": 4,
+    "timeout_penalty": -1.0
+  },
+  "snapshots": {"frequency": 10240},
+  "evaluation": {
+    "battles_per_member": 20,
+    "preview_mode": "coverage",
+    "max_battle_turns": 100,
+    "max_same_turn_decisions": 20,
+    "max_consecutive_state_cycles": 4,
+    "max_battle_seconds": 60.0,
+    "minimum_score_vs_v3a": 0.5,
+    "minimum_score_vs_max_damage": 0.5,
+    "minimum_member_ci_lower": 0.5,
+    "minimum_overall_ci_lower": 0.5,
+    "max_orientation_score_difference": 0.15,
+    "minimum_stratum_games": 2,
+    "minimum_stratum_score": 0.5,
+    "max_probe_joint_drop": 0.15,
+    "max_probe_slot_drop": 0.15
+  }
+}

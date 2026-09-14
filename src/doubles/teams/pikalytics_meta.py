@@ -1,9 +1,10 @@
-"""Fetch and parse Reg M-A meta stats from Pikalytics AI markdown endpoints."""
+"""Fetch and parse current-regulation meta stats from Pikalytics endpoints."""
 
 from __future__ import annotations
 
 import json
 import re
+import ssl
 import time
 import urllib.error
 import urllib.parse
@@ -12,8 +13,10 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from config.settings import BATTLE_FORMAT
+
 PIKALYTICS_BASE = "https://www.pikalytics.com"
-DEFAULT_FORMAT = "gen9championsvgc2026regmb"
+DEFAULT_FORMAT = BATTLE_FORMAT
 DEFAULT_BATTLE_RATING = "1760"
 USER_AGENT = "PokemonChampBot-PikalyticsFetcher/1.0 (+local research)"
 
@@ -103,12 +106,28 @@ class FormatMeta:
     source_url: str
 
 
+def _ssl_context() -> ssl.SSLContext | None:
+    try:
+        import certifi
+    except ImportError:
+        return None
+    return ssl.create_default_context(cafile=certifi.where())
+
+
+def _urlopen(req: urllib.request.Request, *, timeout: float):
+    kwargs: dict[str, Any] = {"timeout": timeout}
+    context = _ssl_context()
+    if context is not None:
+        kwargs["context"] = context
+    return urllib.request.urlopen(req, **kwargs)
+
+
 def _http_get(url: str, *, timeout: float = 60.0) -> str:
     req = urllib.request.Request(
         url,
         headers={"User-Agent": USER_AGENT, "Accept": "text/markdown,text/plain,*/*"},
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with _urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
 
@@ -117,7 +136,7 @@ def _http_get_json(url: str, *, timeout: float = 60.0) -> Any:
         url,
         headers={"User-Agent": USER_AGENT, "Accept": "application/json,*/*"},
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with _urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8", errors="ignore"))
 
 
@@ -187,7 +206,7 @@ def discover_species_from_battle_usage(
     data_date: str | None = None,
     rating: str = DEFAULT_BATTLE_RATING,
 ) -> list[str]:
-    """Species names from Pikalytics Battle Usage (typically ~250+ for Reg M-A)."""
+    """Species names from Pikalytics Battle Usage (typically 250+ entries)."""
     rows = fetch_battle_usage_list(
         format_code,
         data_date=data_date,
@@ -503,8 +522,6 @@ def discover_species_targets(
         from config.settings import PIKALYTICS_META_PATH
 
         pikalytics_path = PIKALYTICS_META_PATH
-        if not pikalytics_path.is_file():
-            pikalytics_path = pool_dir.parent / "meta" / "pikalytics_reg_ma.json"
         if pikalytics_path.is_file():
             cached = json.loads(pikalytics_path.read_text(encoding="utf-8"))
             for entry in cached.get("pokemon", {}).values():

@@ -1,6 +1,51 @@
 # Team preview (bring-4 / leads)
 
-Champions Reg M-A uses **4 Pokémon per side** with Open Team Sheets. OTS shares species, items, abilities, and moves before you commit — **not** fixed roster slots 1–2 as leads. Any **4 of 6** is legal; the `/team` digit order sets who leads turn 1.
+Champions Regulation M-C uses **4 Pokémon per side** with Open Team Sheets. OTS shares species, items, abilities, and moves before you commit — **not** fixed roster slots 1–2 as leads. Any **4 of 6** is legal; the `/team` digit order sets who leads turn 1.
+
+## Authoritative MB selector (2026-08-25)
+
+The original `models/preview_model.pt` is a legacy checkpoint: it was trained
+from the root replay collection before Regulation MB was made authoritative.
+Do not use its old MA metrics to judge MB preview quality.
+
+The corrected pipeline:
+
+1. parses only `data/raw_logs/reg_mb` and labels the source `reg_mb`;
+2. uses both player perspectives, while keeping both sides of a replay in the
+   same stable SHA-256 train/validation group;
+3. measures the legal output actually submitted (exact two-lead set, exact
+   bring-four set, and exact joint selection), not six independent `> 0.5`
+   threshold decisions;
+4. decodes all 90 legal two-lead/four-brought configurations jointly, enforcing
+   that both leads are in the brought set; and
+5. maps missing CV sprites to padding and repairs the known ally roster before
+   preview inference.
+
+Rebuild and compare without replacing production:
+
+```powershell
+conda activate PokemonChampBot
+python scripts/parse_teampreview.py --format doubles `
+  --input data/raw_logs/reg_mb `
+  --out data/processed/preview_reg_mb.pt `
+  --perspectives both --regulation reg_mb
+
+python scripts/train_preview.py --format doubles `
+  --dataset data/processed/preview_reg_mb.pt `
+  --out models/experiments/preview_reg_mb_v1.pt `
+  --seed 20260825
+
+python scripts/evaluate_preview.py `
+  --dataset data/processed/preview_reg_mb.pt `
+  --model models/preview_model.pt `
+  --model models/experiments/preview_reg_mb_v1.pt `
+  --out data/measurements/reg_mb_v1/reports/preview_mb_v1_comparison.json
+```
+
+V1 result on the fixed 933-perspective MB validation partition: legacy
+checkpoint 13.50% lead / 11.90% brought / 3.54% joint exact under its legacy
+decoder; MB V1 19.08% / 17.36% / 8.47% under constrained decoding. The MB
+checkpoint remains an experiment until the simulator preview canary passes.
 
 ## Showdown preview mechanics (not OTS rules)
 

@@ -57,7 +57,7 @@ def build_preview_prompt(
     our_species, opp_species = preview_roster_names(battle)
 
     lines = [
-        "You are a Gen 9 Pokémon Champions VGC Reg M-A coach.",
+        "You are a Gen 9 Pokémon Champions VGC Regulation M-C coach.",
         "Analyze team preview and return strict JSON matching this schema:",
         json.dumps(GAME_PLAN_SCHEMA),
         "",

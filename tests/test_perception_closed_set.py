@@ -71,9 +71,15 @@ def test_extract_slot_canonicalizes_megaevolved_active_to_base():
     }
     p._read_nameplate_species = lambda frame, key: None
     # The recognizer sees the mega sprite and returns the mega id...
-    p._identify_sprite_crop = (
-        lambda crop, *, exclude_forms=False, allowed=None: "floettemega"
-    )
+    p._identify_sprite_evidence = lambda *_args, **_kwargs: {
+        "species_id": "floettemega",
+        "species_confidence": 0.9,
+        "species_confidence_kind": "test",
+        "species_margin": 0.8,
+        "species_candidates": [
+            {"species_id": "floettemega", "confidence": 0.9}
+        ],
+    }
     slot = p._extract_slot(frame, "hp", "sprite", name_key="n")
     # ...but the tracked identity is the roster base.
     assert slot["species_id"] == "floetteeternal"

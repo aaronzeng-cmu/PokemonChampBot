@@ -123,7 +123,15 @@ def normalize_text(text: str) -> str:
 
 # Common OCR misreads of fixed battle-log phrases (applied before token fuzzy-match).
 _PHRASE_FIXES: tuple[tuple[re.Pattern[str], str], ...] = (
+    # EasyOCR sometimes separates the possessive suffix into ``' s``.  Repair
+    # the grammar before subject fuzzy-matching so the trailing ``s`` is not
+    # mistaken for part of the species name (``Ninetales' s`` -> Ninetales's).
+    (re.compile(r"(?i)'\s+s\b"), "'s"),
+    (re.compile(r"(?i)'\s*\$\s*"), "'s "),
     (re.compile(r"(?i)\bthe opposic\b"), "The opposing"),
+    (re.compile(r"(?i)^[’']?he\s+opposing\b"), "The opposing"),
+    (re.compile(r"(?i)^ne\s+opposing\b"), "The opposing"),
+    (re.compile(r"(?i)^Ile\s+opposing\b"), "The opposing"),
     (re.compile(r"(?i)\bthe opposin\b"), "The opposing"),
     (re.compile(r"(?i)\bthe opposi\b"), "The opposing"),
     (re.compile(r"(?i)\bthe oppos\b"), "The opposing"),
@@ -131,12 +139,22 @@ _PHRASE_FIXES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"(?i)\bthe foe s\b"), "The foe's"),
     (re.compile(r"(?i)\bcant\b"), "can't"),
     # Only fix "Its" -> "It's" for effectiveness lines; leave "its burn/poisoning" alone.
-    (re.compile(r"(?i)\bIts(?=\s+(?:super|not\s+very|mostly)\s+effective)"), "It's"),
+    (
+        re.compile(r"(?i)\bIts(?=\s+(?:super|not\s+very|mostly)\s+(?:in)?effective)"),
+        "It's",
+    ),
     (re.compile(r"(?i)\bZe opposing\b"), "The opposing"),
     (re.compile(r"(?i)\binstantlyl\b"), "instantly"),
     (re.compile(r"(?i)\bIrcineroar\b"), "Incineroar"),
+    (re.compile(r"(?i)\bNineraTes\b"), "Ninetales"),
     (re.compile(r"(?i)\bECeruledge\b"), "Ceruledge"),
-    (re.compile(r"(?i)\bGol Ninetales\b"), "Go! Ninetales"),
+    # EasyOCR regularly reads the fixed player switch-in prefix ``Go!`` as
+    # ``Gol`` or ``Got``. Normalize the template once instead of special-casing
+    # species.
+    (re.compile(r"(?i)^Gol(?=\s+[A-Za-z])"), "Go!"),
+    (re.compile(r"(?i)^Got(?=\s+[A-Za-z])"), "Go!"),
+    (re.compile(r"(?i)\s+&nd\s+"), " and "),
+    (re.compile(r"(?i)\btarted\s+to\b"), "started to"),
     # Digit-for-letter: "Kommo-0" from EasyOCR on the hyphenated name.
     (re.compile(r"(?i)\bKommo[- ]?0\b"), "Kommo-o"),
     (re.compile(r"(?i)\bshook off the tauntl\b"), "shook off the taunt"),
@@ -144,13 +162,74 @@ _PHRASE_FIXES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"(?i)\bsentout\b"), "sent out"),
     (re.compile(r"(?i)\bpoisoningl\b"), "poisoning"),
     (re.compile(r"(?i)\bencorel\b"), "encore"),
+    (re.compile(r"(?i)\bsuper\s+eftective\b"), "super effective"),
+    (re.compile(r"(?i)\balntedl?\b"), "fainted"),
+    (re.compile(r"(?i)\bfantedl?\b"), "fainted"),
+    (re.compile(r"(?i)\bralntedl?\b"), "fainted"),
+    # The faint subtitle can lose the leading f and glue to the species through
+    # an underscore ("Ninetale_Aalintedl"). Preserve the subject boundary.
+    (re.compile(r"(?i)[_ ]+a?alintedl?\b"), " fainted"),
+    (re.compile(r"(?i)\ballthe\b"), "all the"),
+    (re.compile(r"(?i)\bA?Yandstorm\b"), "Sandstorm"),
+    (re.compile(r"(?i)\bvore\s+off\b"), "wore off"),
+    (re.compile(r"(?i)\bsent\s+ut\b"), "sent out"),
+    (re.compile(r"(?i)\baddy\s+Waterl?\b"), "used Muddy Water"),
+    (
+        re.compile(r"(?i)\b(?:It'?s|Its)\s+sup\s+on\b"),
+        "It's super effective on",
+    ),
+    (
+        re.compile(r"(?i)\b(?:It'?s|Its)\s+ective\s+on\b"),
+        "It's effective on",
+    ),
+    (
+        re.compile(r"(?i)\bne\s+the\s+center\s+of\s+attentionl?\b"),
+        "became the center of attention",
+    ),
     (re.compile(r"(?i)\bprotected itselfl\b"), "protected itself"),
+    (re.compile(r"(?i)\bprotected itsem\b"), "protected itself"),
+    (re.compile(r"(?i)\bprotetted\b"), "protected"),
+    (re.compile(r"(?i)\balready asleepk\b"), "already asleep"),
+    (re.compile(r"(?i)\bacquracy\b"), "accuracy"),
+    (re.compile(r"(?i)^eflect\b"), "Reflect"),
+    (re.compile(r"(?i)\bfainte\b"), "fainted"),
     (re.compile(r"(?i)\bbut it failedl\b"), "But it failed"),
+    # The two short subtitle chunks can occasionally arrive in reverse order.
+    (re.compile(r"(?i)^it\s+failed[!l]?\s+but$"), "But it failed!"),
     (re.compile(r"(?i)\bsnow stoppedl\b"), "snow stopped"),
     # Mid-line triple-l on "fell" — use ``fell!`` so trailing-l normalization
     # does not turn end-of-string ``fell`` into ``fel!``.
     (re.compile(r"(?i)\bfelll\b"), "fell!"),
     (re.compile(r"(?i)\bpover\b"), "power"),
+    (re.compile(r"(?i)\bbufteted\b"), "buffeted"),
+    (re.compile(r"(?i)\bdrainedl\b"), "drained"),
+    # OCR can move the leading ``Sp.`` token to the end of a stat line.
+    (
+        re.compile(
+            r"(?i)^(?P<subject>.+?'s)\s+"
+            r"(?P<stat>Atk|Attack|Def|Defense|Defence)\s+"
+            r"(?P<adv>sharply|harshly|drastically|severely)\s+"
+            r"(?P<verb>rose|fell)[!l]?\s+Sp[.:]?$"
+        ),
+        r"\g<subject> Sp. \g<stat> \g<verb> \g<adv>!",
+    ),
+    (
+        re.compile(
+            r"(?i)^(?P<subject>.+?'s)\s+"
+            r"(?P<stat>Atk|Attack|Def|Defense|Defence)\s+"
+            r"(?P<verb>rose|fell)\s*"
+            r"(?P<adv>sharply|harshly|drastically|severely)?[!l]?\s+Sp[.:]?$"
+        ),
+        r"\g<subject> Sp. \g<stat> \g<verb> \g<adv>!",
+    ),
+    # Same subtitle-order artifact for type-reduction Berry messages.
+    (
+        re.compile(
+            r"(?i)^(?P<subject>.+?'s)\s+(?P<item>.+?)\s+"
+            r"lessened the damage it took[!l]?\s+Berry$"
+        ),
+        r"\g<subject> \g<item> Berry lessened the damage it took!",
+    ),
 )
 
 _MOVE_VOCAB: frozenset[str] | None = None
@@ -273,7 +352,19 @@ def _fuzzy_mons_list(
     extra = [to_id_str(h) for h in (species_hints or []) if h]
     out: list[str] = []
     for name in names:
-        fixed_id = _fuzzy_vocab_id(name, vocab, cutoff=0.68, extra=extra)
+        raw_id = to_id_str(name)
+        contextual_forms = [
+            hint for hint in extra
+            if raw_id
+            and hint != raw_id
+            and hint.startswith(raw_id)
+            and raw_id not in extra
+        ]
+        fixed_id = (
+            contextual_forms[0]
+            if len(contextual_forms) == 1
+            else _fuzzy_vocab_id(name, vocab, cutoff=0.68, extra=extra)
+        )
         if fixed_id and _norm_token(name) != fixed_id:
             out.append(_display_name_for_id(fixed_id, name))
         else:
@@ -325,6 +416,28 @@ def _fuzzy_sent_out_line(
     return m.group("pre") + body + "!"
 
 
+def _fuzzy_reordered_withdraw_line(
+    text: str, *, species_hints: Sequence[str] | None = None
+) -> str:
+    """Repair OCR that emits ``withdrew Pokemon Trainer`` chunk order."""
+    match = re.match(r"(?i)^withdrew\s+(?P<body>.+)$", text)
+    if not match:
+        return text
+    target = _trim_sentout_garbage(
+        match.group("body"), species_hints=species_hints
+    )
+    target_id = _fuzzy_vocab_id(
+        target,
+        _load_species_vocab(),
+        cutoff=0.68,
+        extra=species_hints,
+    )
+    if not target_id:
+        return text
+    display = _display_name_for_id(target_id, target)
+    return f"Trainer withdrew {display}!"
+
+
 def _fuzzy_move_in_line(text: str, *, move_hints: Sequence[str] | None = None) -> str:
     m = re.search(r"(?i)(.+?\s+used\s+)(.+)$", text)
     if not m:
@@ -332,7 +445,24 @@ def _fuzzy_move_in_line(text: str, *, move_hints: Sequence[str] | None = None) -
     prefix, move_raw = m.group(1), _strip_trailing_punct(m.group(2))
     vocab = _load_move_vocab()
     extra = [to_id_str(h) for h in (move_hints or []) if h]
-    fixed_id = _fuzzy_vocab_id(move_raw, vocab, cutoff=0.68, extra=extra)
+    raw_id = _norm_token(move_raw)
+    # An OCR crop can lose the leading word of a compound move while leaving a
+    # different, valid move name (``Rage Powder`` -> ``Powder``).  Prefer the one
+    # unique known move that extends that token when the short move itself is not
+    # present in the closed live context.
+    contextual_extensions = [
+        hint
+        for hint in extra
+        if len(raw_id) >= 4
+        and hint != raw_id
+        and raw_id not in extra
+        and hint.endswith(raw_id)
+    ]
+    fixed_id = (
+        contextual_extensions[0]
+        if len(contextual_extensions) == 1
+        else _fuzzy_vocab_id(move_raw, vocab, cutoff=0.68, extra=extra)
+    )
     if not fixed_id:
         return text
     # Reconstruct a human-readable move name from the id (parser re-normalizes).
@@ -349,8 +479,20 @@ def _fuzzy_species_subject(text: str, *, species_hints: Sequence[str] | None) ->
     # Trace copies an ability name from another mon — don't rewrite the subject.
     if re.search(r"(?i)\btraced\b", text):
         return text
+    # Psych Up-style messages name both a target and a source. Rewriting the whole
+    # leading possessive phrase would discard the source before it can be parsed.
+    if re.search(r"(?i)\bcopied\b.+?'s\s+stat\s+changes", text):
+        return text
     # "It's super/not very effective …" — the subject is "It", not a species.
     if re.match(r"(?i)^it['’]?s\s+", text):
+        return text
+    # The possessive subject in this closed ability template is the Pokemon
+    # after "power of". Do not fuzzy-rewrite the entire leading phrase.
+    if re.match(r"(?i)^the\s+power\s+of\s+", text):
+        return text
+    # Knock Off has an attacker before the possessive item holder; the generic
+    # possessive matcher would otherwise treat the entire prefix as one subject.
+    if re.search(r"(?i)\bknocked\s+off\b", text):
         return text
 
     hint_ids = [to_id_str(s) for s in species_hints if s]
@@ -358,10 +500,30 @@ def _fuzzy_species_subject(text: str, *, species_hints: Sequence[str] | None) ->
         return text
 
     def fix_subject(raw: str) -> str:
+        parts = re.split(r"\s+and\s+", raw, flags=re.IGNORECASE)
+        if len(parts) > 1:
+            return " and ".join(fix_subject(part) for part in parts)
         name, is_opponent = _split_subject(raw)
         if not name or len(_norm_token(name)) < 3:
             return raw
-        key = _fuzzy_vocab_id(name, frozenset(hint_ids), cutoff=0.65, extra=hint_ids)
+        raw_id = to_id_str(name)
+        contextual_forms = [
+            hint for hint in hint_ids
+            if raw_id
+            and hint != raw_id
+            and hint.startswith(raw_id)
+            and raw_id not in hint_ids
+        ]
+        key = (
+            contextual_forms[0]
+            if len(contextual_forms) == 1
+            else _fuzzy_vocab_id(
+                name,
+                frozenset(hint_ids),
+                cutoff=0.65,
+                extra=hint_ids,
+            )
+        )
         if not key:
             return raw
         fixed = _display_name_for_id(key, name)
@@ -369,15 +531,63 @@ def _fuzzy_species_subject(text: str, *, species_hints: Sequence[str] | None) ->
             return f"The opposing {fixed}"
         return fixed
 
+    # Keep both identities in the Instruct resolution line.  The generic
+    # possessive rule below otherwise treats the entire ``followed the opposing
+    # Oranguru`` prefix as one subject and drops the Pokémon that acted.
+    instruct_follow = re.match(
+        r"(?i)(?P<target>.+?)\s+followed\s+(?P<source>.+?)['’]s\s+instructions",
+        text,
+    )
+    if instruct_follow:
+        target = fix_subject(instruct_follow.group("target"))
+        source = fix_subject(instruct_follow.group("source"))
+        return (
+            text[: instruct_follow.start("target")]
+            + target
+            + " followed "
+            + source
+            + text[instruct_follow.end("source") :]
+        )
+
+    # Keep the possessive pronoun in "because it's paralyzed" out of the generic
+    # ``<subject>'s`` matcher below; only the leading Pokémon name is the subject.
+    immobilized = re.match(
+        r"(?i)(?P<subject>.+?)\s+couldn'?t move because (?:it['’]?s|it is) paraly[sz]ed",
+        text,
+    )
+    if immobilized:
+        subj = immobilized.group("subject")
+        fixed = fix_subject(subj)
+        return text[: immobilized.start("subject")] + fixed + text[immobilized.end("subject") :]
+
+    # Stop after the move-user boundary even when the subject is already clean.
+    # Otherwise a later generic possessive match can reinterpret King's Shield
+    # as ``<user> used King`` plus a possessive suffix.
+    used = re.match(r"(?i)(?P<subject>.+?)\s+used\s+", text)
+    if used:
+        subj = used.group("subject")
+        fixed = fix_subject(subj)
+        if fixed != subj:
+            return text[: used.start("subject")] + fixed + text[used.end("subject") :]
+        return text
+
     for pattern in (
         r"(?i)(?P<subject>.+?)'s\s+",
         r"(?i)(?P<subject>.+?)\s+fainted",
-        r"(?i)(?P<subject>.+?)\s+used\s+",
         r"(?i)(?P<subject>.+?)\s+protected\s+itself",
+        # Transform and Focus Sash subtitles put the species before a fixed
+        # phrase rather than a possessive verb.  Include those forms so a
+        # small OCR error (for example ``Excadrilt 0n``) is corrected using the
+        # closed live roster before state resolution.
+        r"(?i)(?P<subject>.+?)\s+transformed\s+into\s+",
+        r"(?i)(?P<subject>.+?)\s+(?:using|on\s+using)\s+(?:its|their)\s+focus\s+sash",
+        r"(?i)(?P<subject>.+?)\s+hung\s+on\s+using\s+(?:its|their)\s+focus\s+sash",
         r"(?i)(?P<subject>.+?)\s+(?:was|is)\s+(?:paralyzed|burned|poisoned|badly\s+poisoned|frozen)",
         r"(?i)(?P<subject>.+?)\s+fell\s+asleep",
+        r"(?i)(?P<subject>.+?)\s+is\s+fast\s+asleep",
         r"(?i)(?P<subject>.+?)'s\s+.+\s+reacting\s+to\s+",
         r"(?i)(?P<subject>.+?)\s+(?:has\s+)?mega[\s\-]?evolved",
+        r"(?i)(?P<subject>.+?)\s+(?:has\s+)?evolved\s+into\s+.+?\bmega\b",
     ):
         m = re.match(pattern, text)
         if m:
@@ -409,6 +619,7 @@ def refine_ocr_log_text(
     text = normalize_text(text)
     text = _fuzzy_species_subject(text, species_hints=species_hints)
     text = _fuzzy_sent_out_line(text, species_hints=species_hints)
+    text = _fuzzy_reordered_withdraw_line(text, species_hints=species_hints)
     text = _fuzzy_move_in_line(text, move_hints=move_hints)
     return text.strip()
 
@@ -456,7 +667,12 @@ def _resolve_stats(stats_blob: str, *, strict: bool = False) -> list[str]:
     With ``strict=True`` every chunk must map to a stat or the result is empty;
     used when guessing where a dropped-apostrophe subject ends.
     """
-    blob = stats_blob.lower().replace(" and ", ",").replace("&", ",")
+    blob = (
+        stats_blob.lower()
+        .replace(" and ", ",")
+        .replace(" ad ", ",")
+        .replace("&", ",")
+    )
     keys: list[str] = []
     for chunk in blob.split(","):
         if not chunk.strip():
@@ -472,17 +688,54 @@ def _resolve_stats(stats_blob: str, *, strict: bool = False) -> list[str]:
 
 
 def _parse_stat_change(norm: str) -> dict[str, Any] | None:
-    if "rose" not in norm and "fell" not in norm:
+    low_norm = norm.lower()
+    # On the live subtitle font EasyOCR can read the leading ``f`` in ``fell``
+    # as ``t`` or ``y``. This parser is already anchored to a possessive + known
+    # stat, so accepting ``tell``/``yell`` does not turn ordinary prose into a
+    # stat event.
+    if not any(verb in low_norm for verb in ("rose", "fell", "tell", "yell")):
         return None
     # Ignore "won't go any higher/lower" no-op messages.
     if "go any higher" in norm or "go any lower" in norm or "can't go" in norm:
         return None
 
+    def build_event(subject_blob: str, stats: list[str], amount: int) -> dict[str, Any] | None:
+        raw_subjects = [
+            part.strip()
+            for part in re.split(r"\s+and\s+", subject_blob, flags=re.IGNORECASE)
+            if part.strip()
+        ]
+        resolved: list[dict[str, Any]] = []
+        inherited_opponent = False
+        for raw_subject in raw_subjects:
+            target, is_opponent = _split_subject(raw_subject)
+            inherited_opponent = inherited_opponent or is_opponent
+            if not target:
+                continue
+            resolved.append(
+                {
+                    "target": to_id_str(target),
+                    "target_name": target,
+                    "is_opponent": is_opponent or inherited_opponent,
+                }
+            )
+        if not resolved:
+            return None
+        event: dict[str, Any] = {
+            "type": "stat_boost",
+            **resolved[0],
+            "stats": stats,
+            "amount": amount,
+        }
+        if len(resolved) > 1:
+            event["targets"] = resolved
+        return event
+
     adverbs = r"(?:sharply|harshly|drastically|severely)"
     structured = re.match(
         rf"^(?P<subject>.+?)'s\s+(?P<stats>.+?)\s+"
         rf"(?:(?P<adv_before>{adverbs})\s+)?"
-        rf"(?P<verb>rose|fell)!?"
+        rf"(?P<verb>rose|fell|tell|yell)!?"
         rf"(?:\s+(?P<adv_after>{adverbs}))?"
         rf"\s*$",
         norm,
@@ -495,18 +748,11 @@ def _parse_stat_change(norm: str) -> dict[str, Any] | None:
         magnitude = _MAGNITUDE_ADVERBS.get(adv.lower(), 1) if adv else 1
         stats = _resolve_stats(structured.group("stats"))
         if stats:
-            target, is_opponent = _split_subject(structured.group("subject"))
-            if target:
-                return {
-                    "type": "stat_boost",
-                    "target": to_id_str(target),
-                    "target_name": target,
-                    "is_opponent": is_opponent,
-                    "stats": stats,
-                    "amount": sign * magnitude,
-                }
+            event = build_event(structured.group("subject"), stats, sign * magnitude)
+            if event:
+                return event
 
-    sign = 1 if "rose" in norm else -1
+    sign = 1 if "rose" in low_norm else -1
     magnitude = 1
     for adverb, value in _MAGNITUDE_ADVERBS.items():
         if adverb in norm:
@@ -514,7 +760,12 @@ def _parse_stat_change(norm: str) -> dict[str, Any] | None:
             break
 
     # Remove verbs/adverbs to isolate "<subject>'s <stats>".
-    head = re.sub(r"\b(rose|fell|sharply|drastically|harshly|severely)\b", " ", norm)
+    head = re.sub(
+        r"\b(rose|fell|tell|yell|sharply|drastically|harshly|severely)\b",
+        " ",
+        norm,
+        flags=re.IGNORECASE,
+    )
     head = _strip_trailing_punct(re.sub(r"\s+", " ", head).strip())
 
     subject_blob = head
@@ -538,7 +789,20 @@ def _parse_stat_change(norm: str) -> dict[str, Any] | None:
     if not stats:
         return None
 
-    target, is_opponent = _split_subject(subject_blob)
+    return build_event(subject_blob, stats, sign * magnitude)
+
+
+def _parse_belly_drum_result(norm: str) -> dict[str, Any] | None:
+    """Belly Drum's result line sets Attack to its maximum stage."""
+    match = re.match(
+        r"(?P<subject>.+?)\s+cut\s+(?:its|their)\s+own\s+HP\s+and\s+"
+        r"maximi[sz]ed\s+(?:its|their)\s+Attack",
+        norm,
+        re.IGNORECASE,
+    )
+    if not match:
+        return None
+    target, is_opponent = _split_subject(match.group("subject"))
     if not target:
         return None
     return {
@@ -546,8 +810,34 @@ def _parse_stat_change(norm: str) -> dict[str, Any] | None:
         "target": to_id_str(target),
         "target_name": target,
         "is_opponent": is_opponent,
-        "stats": stats,
-        "amount": sign * magnitude,
+        "stats": ["atk"],
+        "amount": 0,
+        "set_to": 6,
+        "source": "belly_drum",
+    }
+
+
+def _parse_stat_copy(norm: str) -> dict[str, Any] | None:
+    """A target copies every current stat stage from another active Pokemon."""
+    match = re.match(
+        r"^(?P<target>.+?)\s+copied\s+(?P<source>.+?)'s\s+stat\s+changes!?$",
+        norm,
+        re.IGNORECASE,
+    )
+    if not match:
+        return None
+    target, is_opponent = _split_subject(match.group("target"))
+    source, source_is_opponent = _split_subject(match.group("source"))
+    if not target or not source:
+        return None
+    return {
+        "type": "stat_copy",
+        "target": to_id_str(target),
+        "target_name": target,
+        "is_opponent": is_opponent,
+        "source": to_id_str(source),
+        "source_name": source,
+        "source_is_opponent": source_is_opponent,
     }
 
 
@@ -557,7 +847,35 @@ def _parse_faint(norm: str) -> dict[str, Any] | None:
     m = re.match(r"(?P<subject>.+?)\s+fainted", norm, re.IGNORECASE)
     if not m:
         return None
-    target, is_opponent = _split_subject(m.group("subject"))
+    subject_blob = m.group("subject").strip()
+    # Doubles can announce both simultaneous faints in one subtitle. Resolve each
+    # identity independently; applying only the concatenated phrase creates an
+    # unresolvable ``pelipperandgarchomp`` slot and leaves replacements stale.
+    parts = [
+        re.sub(r"^(?:both|all)\s+", "", part.strip(), flags=re.IGNORECASE)
+        for part in re.split(r"\s+(?:and|&)\s+", subject_blob, flags=re.IGNORECASE)
+        if part.strip()
+    ]
+    if len(parts) > 1:
+        resolved: list[dict[str, Any]] = []
+        inherited_opponent = False
+        for part in parts:
+            target, is_opponent = _split_subject(part)
+            if not target:
+                continue
+            inherited_opponent = inherited_opponent or is_opponent
+            resolved.append(
+                {
+                    "target": to_id_str(target),
+                    "target_name": target,
+                    "is_opponent": is_opponent or inherited_opponent,
+                }
+            )
+        if not resolved:
+            return None
+        return {"type": "faint", **resolved[0], "targets": resolved}
+
+    target, is_opponent = _split_subject(subject_blob)
     if not target:
         return None
     return {
@@ -616,8 +934,90 @@ def _parse_flavor(norm: str) -> dict[str, Any] | None:
     tick = _parse_status_tick(norm)
     if tick:
         return tick
-    if re.search(r"(?i)\b(?:super|not\s+very|mostly)\s+effective\b", norm):
+    # Keep this distinct from generic recoil/damage text.  A confused mon's
+    # self-hit is an interruption of its intended action and must not be treated
+    # as evidence that the manually selected move executed successfully.
+    confusion_self_hit = re.match(
+        r"(?P<subject>.+?)\s+hurt\s+itself\s+in\s+(?:its|their)\s+confusion!?$",
+        norm,
+        re.IGNORECASE,
+    )
+    if confusion_self_hit:
+        target, is_opponent = _split_subject(confusion_self_hit.group("subject"))
+        if target:
+            return {
+                "type": "flavor",
+                "kind": "confusion_self_damage",
+                "target": to_id_str(target),
+                "target_name": target,
+                "is_opponent": is_opponent,
+            }
+        return {"type": "flavor", "kind": "confusion_self_damage"}
+    helping_hand = re.match(
+        r"(?P<user>.+?)\s+is\s+ready\s+to\s+help\s+(?P<target>.+?)!?$",
+        norm,
+        re.IGNORECASE,
+    )
+    if helping_hand:
+        user, is_opponent = _split_subject(helping_hand.group("user"))
+        target, target_is_opponent = _split_subject(
+            _strip_trailing_punct(helping_hand.group("target"))
+        )
+        if user and target:
+            return {
+                "type": "flavor",
+                "kind": "helping_hand_target",
+                "user": to_id_str(user),
+                "user_name": user,
+                "is_opponent": is_opponent,
+                "target": to_id_str(target),
+                "target_name": target,
+                "target_is_opponent": target_is_opponent,
+            }
+    wide_guard = re.match(
+        r"Wide\s+Guard\s+protected\s+(?P<subject>.+?)!?$",
+        norm,
+        re.IGNORECASE,
+    )
+    if wide_guard:
+        target, is_opponent = _split_subject(wide_guard.group("subject"))
+        if target:
+            return {
+                "type": "flavor",
+                "kind": "wide_guard_protected",
+                "target": to_id_str(target),
+                "target_name": target,
+                "is_opponent": is_opponent,
+            }
+        return {"type": "flavor", "kind": "wide_guard_protected"}
+    for pattern, kind in (
+        (r"(?P<subject>.+?)\s+flinched and couldn'?t move!?$", "flinch"),
+        (
+            r"(?P<subject>.+?)\s+couldn'?t move because (?:it['’]?s|it is) "
+            r"paraly[sz]ed!?$",
+            "fully_paralyzed",
+        ),
+    ):
+        interruption = re.match(pattern, norm, re.IGNORECASE)
+        if interruption:
+            target, is_opponent = _split_subject(interruption.group("subject"))
+            if target:
+                return {
+                    "type": "flavor",
+                    "kind": kind,
+                    "target": to_id_str(target),
+                    "target_name": target,
+                    "is_opponent": is_opponent,
+                }
+    if re.search(
+        r"(?i)\b(?:(?:super|extremely|not\s+very|mostly)\s+effective|"
+        r"mostly\s+ineffective|"
+        r"it['’]?s\s+effective\s+(?:on|against))\b",
+        norm,
+    ):
         return {"type": "flavor", "kind": "effectiveness"}
+    if re.search(r"(?i)\bdoesn'?t affect\b", norm):
+        return {"type": "flavor", "kind": "immunity"}
     if re.search(r"(?i)damaged by (?:the )?recoil", norm):
         return {"type": "flavor", "kind": "recoil"}
     if re.search(r"(?i)(?:avoided|evaded)\s+(?:the\s+)?attack", norm):
@@ -641,6 +1041,86 @@ def _parse_flavor(norm: str) -> dict[str, Any] | None:
         return {"type": "flavor", "kind": "crit"}
     if re.search(r"(?i)\b(?:hit|hits)\s+\d+\s+times?\b", norm):
         return {"type": "flavor", "kind": "multihit"}
+    if re.search(r"(?i)\bone[- ]hit\s+KO\b", norm):
+        return {"type": "flavor", "kind": "one_hit_ko"}
+    informational_rules = (
+        (
+            r"(?i)\bcheck your battle [ti]eam\b.{0,20}\b(?:then|and)\b.{0,12}\bsta(?:rt|nt)\b",
+            "prebattle_instruction",
+        ),
+        (r"(?i)\bmust\s+recharge\b", "recharge"),
+        (
+            r"(?i)^(?:poisoned|burned|paraly[sz]ed|asleep|frozen)$",
+            "status_ui_label",
+        ),
+        (r"(?i)\bbecame the center of attention\b", "redirection"),
+        (r"(?i)\bis buffeted by\b", "weather_damage"),
+        (r"(?i)\bhad (?:its|their) energy drained\b", "drain"),
+        (r"(?i)\bflinched and couldn'?t move\b", "flinch"),
+        (r"(?i)\bcouldn'?t move because (?:it['’]?s|it is) paraly[sz]ed\b", "fully_paralyzed"),
+        (r"(?i)\bHP is full\b", "hp_full"),
+        (r"(?i)\blost some of (?:its|their) HP\b", "hp_loss"),
+        (r"(?i)\b(?:absorbed light|took its attacker down with it)\b", "battle_message"),
+        (
+            r"(?i)\b(?:is\s+)?overflow(?:ing|s)\s+with .+ pow(?:er)?\b",
+            "battle_message",
+        ),
+        (r"(?i)\b(?:was not|wasn'?t) lowered\b", "stat_noop"),
+        (r"(?i)\bwon'?t go any (?:higher|lower)\b", "stat_noop"),
+        (r"(?i)\bis already (?:asleep|burned|poisoned|paralyzed|frozen)\b", "status_noop"),
+        (r"(?i)\byour time has run out\b", "battle_time_expired"),
+        # Recognized mechanics that the current stable 39x25 policy input does
+        # not encode. Acknowledge them explicitly so they remain visible in the
+        # battle log without being misreported as parser failures.
+        (r"(?i)\bdisguise\s+was\s+busted\b", "disguise_broken"),
+        (r"(?i)\bpointed stones\b", "stealth_rock"),
+        (r"(?i)\b(?:was seeded|health is sapped by leech seed)\b", "leech_seed"),
+        (r"(?i)\bwide guard now protects\b", "wide_guard"),
+        (r"(?i)\btransformed into the .+ type\b", "terastallize"),
+        (r"(?i)\bdrank down all the matcha\b", "matcha_gotcha_heal"),
+        (r"(?i)\bsurrounded itself with a veil of water\b", "aqua_ring_start"),
+        (r"(?i)\ba veil of water restored\b.+\bHP\b", "aqua_ring_heal"),
+        (r"(?i)\b(?:is hurt by infestation|is by infestation!?\s+hurt)\b", "infestation_damage"),
+        (r"(?i)\bspikes were scattered\b", "spikes"),
+        (r"(?i)\bwas hurt by the spikes\b", "spikes_damage"),
+        (r"(?i)\babsorbed electricity\b", "ability_effect"),
+        (r"(?i)\bcan act faster than normal\b", "ability_effect"),
+        (r"(?i)\btoo nervous to eat berr(?:y|ies)\b", "ability_effect"),
+        (r"(?i)\bhoping to take (?:its|their) attacker down with (?:it|them)\b", "battle_message"),
+        (r"(?i)\bunderwent a heroic transformation\b", "form_change"),
+        # Choice-lock + Disable, or exhausted PP, produces this immediately
+        # before Champions automatically substitutes Struggle.
+        (r"(?i)\bhas no moves left that (?:it|they) can use\b", "no_usable_moves"),
+        # This is a control-path failure, not a battle mechanic.  Keep it in the
+        # deterministic stream so deploy review can distinguish a missed input
+        # from Champions' normal no-usable-moves -> Struggle fallback.
+        (
+            r"(?i)(?:\bserver did not receive\b.{0,40}\binput\b|"
+            r"\b(?:move|action) was automatically chosen\b)",
+            "input_timeout",
+        ),
+    )
+    for pattern, kind in informational_rules:
+        if re.search(pattern, norm):
+            return {"type": "flavor", "kind": kind}
+    m = re.match(
+        r"(?P<subject>.+?)\s+is about to be attacked by (?:its|their)\s+(?P<item>.+?berry)",
+        norm,
+        re.IGNORECASE,
+    )
+    if m:
+        subject, is_opponent = _split_subject(m.group("subject"))
+        item = _strip_trailing_punct(m.group("item"))
+        if subject and item:
+            return {
+                "type": "flavor",
+                "kind": "item_activation",
+                "target": to_id_str(subject),
+                "target_name": subject,
+                "is_opponent": is_opponent,
+                "item": to_id_str(item),
+                "item_name": item,
+            }
     m = re.match(
         r"(?P<subject>.+?)'s\s+(?P<item>.+?)\s+lessened the damage it took",
         norm,
@@ -679,6 +1159,11 @@ def _parse_sent_out(norm: str) -> dict[str, Any] | None:
         m = re.match(r"^sent\s+out\s+(?P<mons>.+)$", norm, re.IGNORECASE)
         is_opponent = True
     if not m:
+        # OCR sometimes glues a noisy trainer/banner prefix directly to the fixed
+        # phrase ("E+]sent out Drampa"). The phrase itself is unambiguous.
+        m = re.match(r"^(?P<trainer>.*?)sent\s+out\s+(?P<mons>.+)$", norm, re.IGNORECASE)
+        is_opponent = True
+    if not m:
         m = re.match(r"go!\s*(?P<mons>.+)$", norm, re.IGNORECASE)
         is_opponent = False
     if not m:
@@ -691,6 +1176,152 @@ def _parse_sent_out(norm: str) -> dict[str, Any] | None:
         "is_opponent": is_opponent,
         "species": [to_id_str(n) for n in names],
         "species_names": names,
+    }
+
+
+def _parse_switch_out(norm: str) -> dict[str, Any] | None:
+    """Pokemon leaving the field before a replacement is announced.
+
+    Champions uses both ``Trainer withdrew Pokemon`` and ``Pokemon went back to
+    Trainer``.  Capturing this transition makes a following single ``sent out``
+    line unambiguous even when both HUD slots were occupied on the prior frame.
+    """
+    # Roar / Dragon Tail / similar phazing: Champions identifies the outgoing
+    # Pokemon before announcing the randomly selected replacement.
+    dragged = re.match(
+        r"(?P<subject>.+?)\s+was\s+dragged\s+out!?$",
+        norm,
+        re.IGNORECASE,
+    )
+    if dragged:
+        target, is_opponent = _split_subject(dragged.group("subject"))
+        if target:
+            return {
+                "type": "switch_out",
+                "target": to_id_str(target),
+                "target_name": target,
+                "is_opponent": is_opponent,
+                "forced": True,
+            }
+
+    m = re.match(
+        r"(?P<trainer>.+?)\s+withdrew\s+(?P<subject>.+?)!?$",
+        norm,
+        re.IGNORECASE,
+    )
+    if m:
+        target = _strip_trailing_punct(m.group("subject"))
+        if target:
+            return {
+                "type": "switch_out",
+                "target": to_id_str(target),
+                "target_name": target,
+                "is_opponent": True,
+            }
+
+    m = re.match(
+        r"(?P<subject>.+?)\s+went\s+back\s+to\s+.+$",
+        norm,
+        re.IGNORECASE,
+    )
+    if not m:
+        m = re.match(r"(?P<subject>.+?),?\s+come\s+back!?$", norm, re.IGNORECASE)
+    if not m:
+        return None
+    target, is_opponent = _split_subject(m.group("subject"))
+    if not target:
+        return None
+    return {
+        "type": "switch_out",
+        "target": to_id_str(target),
+        "target_name": target,
+        "is_opponent": is_opponent,
+    }
+
+
+def _parse_item_lost(norm: str) -> dict[str, Any] | None:
+    """Held item explicitly removed or consumed."""
+    m = re.match(
+        r".+?\s+knocked\s+off\s+(?P<subject>.+?)'s\s+(?P<item>.+?)!?$",
+        norm,
+        re.IGNORECASE,
+    )
+    if m:
+        subject = m.group("subject")
+        item = _strip_trailing_punct(m.group("item"))
+    else:
+        consumed = re.match(
+            r"(?P<subject>.+?)\s+hung\s+on\s+using\s+(?:its|their)\s+"
+            r"(?P<item>Focus\s+Sash)!?$",
+            norm,
+            re.IGNORECASE,
+        )
+        if not consumed:
+            # Subtitle chunks occasionally arrive reordered as
+            # ``Greninja on its Focus Sash! hung using``.
+            consumed = re.match(
+                r"(?P<subject>.+?)\s+on\s+(?:its|their)\s+"
+                r"(?P<item>Focus\s+Sash)[!l]?\s+hung\s+using!?$",
+                norm,
+                re.IGNORECASE,
+            )
+        if not consumed:
+            # Another observed ordering is
+            # ``Meowscarada on using its Focus Sash! hung``.
+            consumed = re.match(
+                r"(?P<subject>.+?)\s+on\s+using\s+(?:its|their)\s+"
+                r"(?P<item>Focus\s+Sash)[!l]?\s+hung!?$",
+                norm,
+                re.IGNORECASE,
+            )
+        if not consumed:
+            # Some Champions builds put ``using`` before the item and append
+            # ``on`` after ``hung`` (the Dee capture).  Accept harmless OCR
+            # punctuation around the fixed phrase.
+            consumed = re.match(
+                r"(?P<subject>.+?)\s+using\s+(?:its|their)\s+"
+                r"(?P<item>Focus\s+Sash)[!l]?\s+hung(?:\s+on)?[!l]?$",
+                norm,
+                re.IGNORECASE,
+            )
+        if not consumed:
+            return None
+        subject = consumed.group("subject")
+        item = _strip_trailing_punct(consumed.group("item"))
+    target, is_opponent = _split_subject(subject)
+    if not target or not item:
+        return None
+    return {
+        "type": "item_lost",
+        "target": to_id_str(target),
+        "target_name": target,
+        "is_opponent": is_opponent,
+        "item": to_id_str(item),
+        "item_name": item,
+    }
+
+
+def _parse_stat_restore(norm: str) -> dict[str, Any] | None:
+    """White Herb restoring a named Pokemon's lowered stat stages."""
+    m = re.match(
+        r"(?P<subject>.+?)\s+returned\s+(?:its|their)\s+stats?\s+to\s+normal"
+        r"(?:\s+using\s+(?:its|their)\s+(?P<item>White\s+Herb))?!?$",
+        norm,
+        re.IGNORECASE,
+    )
+    if not m:
+        return None
+    target, is_opponent = _split_subject(m.group("subject"))
+    if not target:
+        return None
+    item = m.group("item") or ""
+    return {
+        "type": "stat_restore",
+        "target": to_id_str(target),
+        "target_name": target,
+        "is_opponent": is_opponent,
+        "item": to_id_str(item),
+        "item_name": item,
     }
 
 
@@ -774,12 +1405,18 @@ def _parse_hospitality(norm: str) -> dict[str, Any] | None:
 def _parse_mega(norm: str) -> dict[str, Any] | None:
     # Classic: "Staraptor has Mega Evolved into Mega Staraptor!"
     m = re.match(r"(?P<subject>.+?)\s+(?:has\s+)?mega[\s\-]?evolved", norm, re.IGNORECASE)
+    if not m:
+        m = re.match(
+            r"(?P<subject>.+?)\s+(?:has\s+)?evolved\s+into\s+.+?\bmega\b",
+            norm,
+            re.IGNORECASE,
+        )
     stone: str | None = None
     if not m:
         # Champions mega-stone activation (often the only line we catch during the
         # animation): "The opposing Raichu's Raichunite Y is reacting to Logoo's Omni Ring!"
         m = re.match(
-            r"(?P<subject>.+?)'s\s+(?P<stone>.+?)\s+(?:is\s+)?reacting\s+to\s+.+\bomni\s*ring",
+            r"(?P<subject>.+?)'s\s+(?P<stone>.+?)\s+(?:is\s+)?reacting\s+to\s+(?:.+?\s+)?\bomni\s*(?:ring|diag\w*)",
             norm,
             re.IGNORECASE,
         )
@@ -802,21 +1439,165 @@ def _parse_mega(norm: str) -> dict[str, Any] | None:
     return event
 
 
-def _parse_move(norm: str) -> dict[str, Any] | None:
-    m = re.match(r"(?P<subject>.+?)\s+used\s+(?P<move>.+?)$", norm)
-    if not m:
+def _parse_move_failure(norm: str) -> dict[str, Any] | None:
+    """Parse an explicit failed/blocked move without treating it as executed.
+
+    Showdown emits lines such as ``Farigiraf can't use Fake Out!`` when Disable,
+    Taunt, Encore, or another restriction blocks a command.  The generic move
+    parser only looks for ``used``/``use`` and consequently used to classify the
+    subject as ``farigirafcant`` and reveal a move that never executed.
+    """
+    if "after the taunt" in norm.lower():
+        # This line is also a Taunt-resolution signal and is handled by the
+        # volatile parser below, which must retain the Taunt state.
         return None
-    user, is_opponent = _split_subject(m.group("subject"))
-    move = _strip_trailing_punct(m.group("move"))
+    match = re.match(
+        r"(?P<subject>.+?)\s+(?:can'?t|cannot|couldn'?t|could\s+not)\s+use\s+"
+        r"(?P<move>.+?)!?$",
+        norm,
+        re.IGNORECASE,
+    )
+    if not match:
+        match = re.match(
+            r"(?P<subject>.+?)\s+failed\s+to\s+use\s+(?P<move>.+?)!?$",
+            norm,
+            re.IGNORECASE,
+        )
+    if not match:
+        return None
+    user, is_opponent = _split_subject(match.group("subject"))
+    move = _strip_trailing_punct(match.group("move"))
+    # Some builds append a human-readable reason ("because it is disabled", …)
+    # after the move name. Keep only the named move for vocabulary/mask updates.
+    move = re.split(r"\s+(?:because|as)\s+", move, maxsplit=1, flags=re.IGNORECASE)[0]
     if not user or not move:
         return None
     return {
-        "type": "move",
+        "type": "move_failure",
         "user": to_id_str(user),
         "user_name": user,
         "is_opponent": is_opponent,
         "move": to_id_str(move),
         "move_name": move,
+    }
+
+
+def _parse_transform(norm: str) -> dict[str, Any] | None:
+    """Parse a battle-visible Transform without changing roster identity.
+
+    Showdown reports this as ``Ditto transformed into Camerupt!``.  The actor
+    remains Ditto for roster/faint reconciliation; the target is stored as the
+    temporary battle form by the live tracker.
+    """
+    match = re.match(
+        r"(?P<subject>.+?)\s+transformed\s+into\s+(?:the\s+)?(?P<form>.+?)!?$",
+        norm,
+        re.IGNORECASE,
+    )
+    if not match:
+        return None
+    user, is_opponent = _split_subject(match.group("subject"))
+    form = _strip_trailing_punct(match.group("form"))
+    # Tera messages use the same verb but end in ``<type> type``.  Let the
+    # existing informational parser handle those instead of inventing a species.
+    if not user or not form or re.search(r"\btype$", form, re.IGNORECASE):
+        return None
+    form_id = _fuzzy_vocab_id(form, _load_species_vocab(), cutoff=0.68)
+    if not form_id:
+        return None
+    return {
+        "type": "transform",
+        "user": to_id_str(user),
+        "user_name": user,
+        "is_opponent": is_opponent,
+        "transformed_species": form_id,
+        "transformed_species_name": form,
+    }
+
+
+def _parse_instruct_follow(norm: str) -> dict[str, Any] | None:
+    """Parse the confirmation emitted after Instruct resolves.
+
+    The line is not a second move.  Keeping the actor and instructor explicit
+    lets the live timeline explain what happened without inventing a move or
+    losing the target identity during OCR cleanup.
+    """
+    match = re.match(
+        r"(?P<target>.+?)\s+followed\s+(?P<source>.+?)['’]s\s+instructions!?$",
+        norm,
+        re.IGNORECASE,
+    )
+    if not match:
+        return None
+    target, target_is_opponent = _split_subject(match.group("target"))
+    source, source_is_opponent = _split_subject(match.group("source"))
+    if not target or not source:
+        return None
+    return {
+        "type": "flavor",
+        "kind": "instruct_followed",
+        "target": to_id_str(target),
+        "target_name": target,
+        "source": to_id_str(source),
+        "source_name": source,
+        "is_opponent": target_is_opponent,
+        "source_is_opponent": source_is_opponent,
+    }
+
+
+def _split_reordered_move(norm: str) -> tuple[str, bool, str, str] | None:
+    """Recover OCR lines shaped ``Pokemon Move used``.
+
+    A few live captures reorder the fixed ``used`` verb to the end (for example
+    ``Camerupt Heat Wavel used``).  Split only where the left side is a known
+    species and the right side resolves through the closed move vocabulary; a
+    generic ``subject + words`` heuristic would manufacture actions from flavor
+    text.
+    """
+    match = re.match(r"(?P<body>.+?)\s+use(?:d)?!?$", norm, re.IGNORECASE)
+    if not match:
+        return None
+    words = match.group("body").strip().split()
+    if len(words) < 2:
+        return None
+    species_vocab = _load_species_vocab()
+    move_vocab = _load_move_vocab()
+    for split in range(1, len(words)):
+        subject_raw = " ".join(words[:split]).strip()
+        move_raw = " ".join(words[split:]).strip()
+        subject, is_opponent = _split_subject(subject_raw)
+        subject_id = to_id_str(subject)
+        if not subject_id or subject_id not in species_vocab:
+            continue
+        move_id = _fuzzy_vocab_id(move_raw, move_vocab, cutoff=0.68)
+        if move_id:
+            return subject, is_opponent, move_raw, move_id
+    return None
+
+
+def _parse_move(norm: str) -> dict[str, Any] | None:
+    m = re.match(r"(?P<subject>.+?)\s+use(?:d)?\s+(?P<move>.+?)$", norm)
+    reordered = None if m else _split_reordered_move(norm)
+    if not m and reordered is None:
+        return None
+    if reordered is not None:
+        user, is_opponent, move, move_id = reordered
+    else:
+        user, is_opponent = _split_subject(m.group("subject"))
+        move = _strip_trailing_punct(m.group("move"))
+        move_id = to_id_str(move)
+    if not user or not move:
+        return None
+    move_name = move
+    if to_id_str(move) != move_id:
+        move_name = move_id.replace("-", " ").title()
+    return {
+        "type": "move",
+        "user": to_id_str(user),
+        "user_name": user,
+        "is_opponent": is_opponent,
+        "move": move_id,
+        "move_name": move_name,
     }
 
 
@@ -877,7 +1658,8 @@ def _parse_weather(norm: str) -> dict[str, Any] | None:
     if "effects of the weather disappeared" in low:
         return {"type": "weather", "weather": ""}
     if re.search(
-        r"(?:the\s+)?(?:snow|rain|sandstorm|hail|sunlight|sun|weather)\s+stopped",
+        r"(?:the\s+)?(?:snow|rain|sandstorm|hail|sunlight|sun|weather)\s+"
+        r"(?:stopped|subsided|ended|faded)",
         low,
     ):
         return {"type": "weather", "weather": ""}
@@ -889,6 +1671,12 @@ def _parse_weather(norm: str) -> dict[str, Any] | None:
 
 def _parse_terrain(norm: str) -> dict[str, Any] | None:
     low = norm.lower()
+    if "weirdness disappeared from the battlefield" in low:
+        return {"type": "terrain", "terrain": ""}
+    if "battlefield got weird" in low:
+        return {"type": "terrain", "terrain": "psychicterrain"}
+    if "electric current ran across the battlefield" in low:
+        return {"type": "terrain", "terrain": "electricterrain"}
     for fragment, terrain_id in _TERRAIN_RULES:
         if fragment in low and (
             "set" in low or "covered" in low or "got weird" in low or "terrain" in low
@@ -934,31 +1722,102 @@ def _parse_field_effect(norm: str) -> dict[str, Any] | None:
 def _parse_side_condition(norm: str) -> dict[str, Any] | None:
     """Side-wide conditions from log text (Safeguard, Toxic Spikes, etc.)."""
     low = norm.lower()
+    # Screens and Tailwind are encoded by the policy, so these messages are
+    # state-changing rather than merely informational.  Keep the patterns
+    # phrase-based to tolerate Champions' subtitle word-order/OCR variation.
+    side_is_opponent = bool(re.search(r"\bopposing\b", low))
+    if "tailwind" in low:
+        if any(word in low for word in ("started", "blew", "blowing", "whipped up")):
+            return {
+                "type": "side_condition",
+                "condition": "tailwind",
+                "is_opponent": side_is_opponent,
+                "active": True,
+            }
+        if any(phrase in low for phrase in ("petered out", "wore off", "stopped", "ended")):
+            return {
+                "type": "side_condition",
+                "condition": "tailwind",
+                "is_opponent": side_is_opponent,
+                "active": False,
+            }
+    for phrase, condition in (
+        ("aurora veil", "auroraveil"),
+        ("light screen", "lightscreen"),
+        ("reflect", "reflect"),
+    ):
+        if phrase not in low:
+            continue
+        active = not any(
+            ending in low
+            for ending in ("wore off", "faded", "disappeared", "ended")
+        )
+        if active and not any(
+            start in low
+            for start in ("made", "protected", "set up", "started", "stronger")
+        ):
+            continue
+        return {
+            "type": "side_condition",
+            "condition": condition,
+            "is_opponent": side_is_opponent,
+            "active": active,
+        }
+    if (
+        ("toxic spikes" in low or "poison spikes" in low)
+        and "scattered" in low
+    ):
+        if re.search(r"\b(?:your|the)\s+(?:team|side)[l!]?\b", low):
+            return {
+                "type": "side_condition",
+                "condition": "toxicspikes",
+                "is_opponent": False,
+                "active": True,
+            }
+        if "opposing" in low:
+            return {
+                "type": "side_condition",
+                "condition": "toxicspikes",
+                "is_opponent": True,
+                "active": True,
+            }
     rules: list[tuple[str, str, bool, bool]] = [
         (r"opposing side became cloaked in a mystical veil", "safeguard", True, True),
         (r"(?:your|the) team became cloaked in a mystical veil", "safeguard", False, True),
+        (
+            r"opposing side is no(?:t|w)? protected by the mystical veil.*longer",
+            "safeguard",
+            True,
+            False,
+        ),
+        (
+            r"(?:your|the) (?:team|side) is no(?:t|w)? protected by the mystical veil.*longer",
+            "safeguard",
+            False,
+            False,
+        ),
         (r"opposing side is protected by safeguard", "safeguard", True, True),
         (r"(?:your|the) team is protected by safeguard", "safeguard", False, True),
         (
-            r"toxic spikes were scattered (?:on the ground )?around (?:the )?opposing",
+            r"toxic spikes were scattered (?:on the ground )?(?:all )?around (?:the )?opposing",
             "toxicspikes",
             True,
             True,
         ),
         (
-            r"poison spikes were scattered (?:on the ground )?around (?:the )?opposing",
+            r"poison spikes were scattered (?:on the ground )?(?:all )?around (?:the )?opposing",
             "toxicspikes",
             True,
             True,
         ),
         (
-            r"toxic spikes were scattered (?:on the ground )?around (?:your|the) team",
+            r"toxic spikes were scattered (?:on the ground )?(?:all )?around (?:your|the) (?:team|side)",
             "toxicspikes",
             False,
             True,
         ),
         (
-            r"poison spikes were scattered (?:on the ground )?around (?:your|the) team",
+            r"poison spikes were scattered (?:on the ground )?(?:all )?around (?:your|the) (?:team|side)",
             "toxicspikes",
             False,
             True,
@@ -1000,8 +1859,61 @@ def _parse_side_condition(norm: str) -> dict[str, Any] | None:
 
 
 def _parse_status(norm: str) -> dict[str, Any] | None:
+    confusion_clear = re.match(
+        r"(?P<subject>.+?)\s+(?:(?:snapped\s+out\s+of|was\s+cured\s+of|"
+        r"is\s+no\s+longer\s+in)\s+(?:its\s+)?confusion|"
+        r"is\s+no\s+longer\s+confused)",
+        norm,
+        re.IGNORECASE,
+    )
+    if confusion_clear:
+        target, is_opponent = _split_subject(confusion_clear.group("subject"))
+        if target:
+            return {
+                "type": "volatile",
+                "target": to_id_str(target),
+                "target_name": target,
+                "is_opponent": is_opponent,
+                "volatile": "confusion",
+                "active": False,
+            }
+
     # Champions uses both "was burned" and "is frozen solid" phrasings; OCR may
     # also drop "solid" or misread "was" as "is".
+    clear = re.match(
+        r"(?P<subject>.+?)\s+(?:thawed\s+out|woke\s+up|was\s+cured|"
+        r"is\s+no\s+longer\s+(?:burned|poisoned|paralyzed|frozen|asleep))",
+        norm,
+        re.IGNORECASE,
+    )
+    if clear:
+        target, is_opponent = _split_subject(clear.group("subject"))
+        if target:
+            return {
+                "type": "status",
+                "target": to_id_str(target),
+                "target_name": target,
+                "is_opponent": is_opponent,
+                "status": "",
+            }
+
+    melted = re.match(
+        r"(?P<subject>.+?)'s\s+.+?\s+melted\s+the\s+ice",
+        norm,
+        re.IGNORECASE,
+    )
+    if melted:
+        target, is_opponent = _split_subject(melted.group("subject"))
+        if target:
+            return {
+                "type": "status",
+                "target": to_id_str(target),
+                "target_name": target,
+                "is_opponent": is_opponent,
+                "status": "",
+                "source": "self_thaw_move",
+            }
+
     rules = [
         (r"(?P<subject>.+?)\s+(?:was|is)\s+badly\s+poisoned", "tox"),
         (r"(?P<subject>.+?)\s+(?:was|is)\s+poisoned(?:\s+by\s+(?:the\s+)?toxic spikes)?", "psn"),
@@ -1009,6 +1921,8 @@ def _parse_status(norm: str) -> dict[str, Any] | None:
         (r"(?P<subject>.+?)\s+(?:was|is|got)\s+burned", "brn"),
         (r"(?P<subject>.+?)\s+(?:was|is)\s+frozen(?:\s+solid)?", "frz"),
         (r"(?P<subject>.+?)\s+fell\s+asleep", "slp"),
+        (r"(?P<subject>.+?)\s+is\s+fast\s+asleep", "slp"),
+        (r"(?P<subject>.+?)\s+slept\s+and\s+restored\s+(?:its|their)\s+HP", "slp"),
     ]
     for pattern, status in rules:
         m = re.match(pattern, norm)
@@ -1032,6 +1946,97 @@ def _parse_volatile(norm: str) -> dict[str, Any] | None:
     ``normalize_text`` turns that into ``taunt!``). Also
     ``"Ceruledge can't use Bulk Up after the taunt!"``.
     """
+    confusion_started = re.match(
+        r"(?P<subject>.+?)\s+(?:became|is|was)\s+confused",
+        norm,
+        re.IGNORECASE,
+    )
+    if confusion_started:
+        target, is_opponent = _split_subject(confusion_started.group("subject"))
+        if target:
+            return {
+                "type": "volatile",
+                "target": to_id_str(target),
+                "target_name": target,
+                "is_opponent": is_opponent,
+                "volatile": "confusion",
+                "active": True,
+            }
+
+    # Disable names the affected move when it starts, but only the Pokemon when
+    # it expires. Keep the move separate so the tracker can derive the per-move
+    # disabled flags consumed by the action mask.
+    disabled = re.match(
+        r"(?P<subject>.+?)'s\s+(?P<move>.+?)\s+was\s+disabled",
+        norm,
+        re.IGNORECASE,
+    )
+    if disabled:
+        target, is_opponent = _split_subject(disabled.group("subject"))
+        move = _strip_trailing_punct(disabled.group("move"))
+        if target and move:
+            return {
+                "type": "volatile",
+                "target": to_id_str(target),
+                "target_name": target,
+                "is_opponent": is_opponent,
+                "volatile": "disable",
+                "move": to_id_str(move),
+                "move_name": move,
+                "active": True,
+            }
+
+    disable_ended = re.match(
+        r"(?P<subject>.+?)'s\s+move\s+is\s+no\s+longer\s+disabled",
+        norm,
+        re.IGNORECASE,
+    )
+    if disable_ended:
+        target, is_opponent = _split_subject(disable_ended.group("subject"))
+        if target:
+            return {
+                "type": "volatile",
+                "target": to_id_str(target),
+                "target_name": target,
+                "is_opponent": is_opponent,
+                "volatile": "disable",
+                "active": False,
+            }
+
+    infestation_started = re.match(
+        r"(?P<subject>.+?)\s+has\s+been\s+afflicted\s+with\s+an?\s+infestation",
+        norm,
+        re.IGNORECASE,
+    )
+    if infestation_started:
+        target, is_opponent = _split_subject(infestation_started.group("subject"))
+        if target:
+            return {
+                "type": "volatile",
+                "target": to_id_str(target),
+                "target_name": target,
+                "is_opponent": is_opponent,
+                "volatile": "infestation",
+                "active": True,
+            }
+
+    infestation_ended = re.match(
+        r"(?P<subject>.+?)\s+was\s+freed\s+from\s+infestation",
+        norm,
+        re.IGNORECASE,
+    )
+    if infestation_ended:
+        target, is_opponent = _split_subject(infestation_ended.group("subject"))
+        if target:
+            return {
+                "type": "volatile",
+                "target": to_id_str(target),
+                "target_name": target,
+                "is_opponent": is_opponent,
+                "volatile": "infestation",
+                "active": False,
+            }
+
     rules = [
         # Start
         (r"(?P<subject>.+?)\s+fell\s+for\s+the\s+taunt", "taunt", True),
@@ -1052,6 +2057,7 @@ def _parse_volatile(norm: str) -> dict[str, Any] | None:
         (r"(?P<subject>.+?)\s+fell\s+for\s+the\s+encore", "encore", True),
         (r"(?P<subject>.+?)\s+(?:is\s+)?no\s+longer\s+encored", "encore", False),
         (r"(?P<subject>.+?)'s\s+encore\s+(?:ended|wore\s+off)", "encore", False),
+        (r"(?P<subject>.+?)\s+ended\s+(?:its|their)\s+encore", "encore", False),
     ]
     for pattern, volatile, active in rules:
         m = re.match(pattern, norm, re.IGNORECASE)
@@ -1099,6 +2105,20 @@ def _ability_ids() -> set[str]:
 
 def _parse_ability_activation(norm: str) -> dict[str, Any] | None:
     """Ability trigger lines in the battle log (e.g. Flash Fire boost)."""
+    mold = re.match(r"(?P<subject>.+?)\s+breaks\s+the\s+mold", norm, re.IGNORECASE)
+    if mold:
+        holder, is_opponent = _split_subject(mold.group("subject"))
+        if holder:
+            return {
+                "type": "ability_item",
+                "subtype": "ability",
+                "holder": to_id_str(holder),
+                "holder_name": holder,
+                "is_opponent": is_opponent,
+                "name": "Mold Breaker",
+                "name_id": "moldbreaker",
+            }
+
     # Flash Fire: "The power of Ceruledge's Fire-type moves rose!" (OCR: pover/rosel).
     m_ff = re.search(
         r"(?i)the\s+power\s+of\s+(?P<subject>.+?)'s\s+fire[\-\s]?type\s+moves\s+rose",
@@ -1117,9 +2137,30 @@ def _parse_ability_activation(norm: str) -> dict[str, Any] | None:
                 "name_id": "flashfire",
             }
 
+    # Champions' Fairy Aura line is frequently OCR-reordered as
+    # "radiating a aural fairy" even though the on-screen ability banner is
+    # unambiguous. Keep the mapping closed to this known ability.
+    m_fairy_aura = re.search(
+        r"(?i)(?P<subject>.+?)\s+is\s+radiating\s+(?:a\s+)?(?:fairy\s+aura|aural?\s+fairy)",
+        norm,
+    )
+    if m_fairy_aura:
+        holder, is_opponent = _split_subject(m_fairy_aura.group("subject"))
+        if holder:
+            return {
+                "type": "ability_item",
+                "subtype": "ability",
+                "holder": to_id_str(holder),
+                "holder_name": holder,
+                "is_opponent": is_opponent,
+                "name": "Fairy Aura",
+                "name_id": "fairyaura",
+            }
+
     patterns = (
         r"(?P<subject>.+?)'s\s+(?P<ability>.+?)\s+(?:boosted|raised|rose|was activated|activated)",
         r"the\s+(?P<ability>.+?)\s+(?:boosted|raised)\s+(?:the power of\s+)?(?P<subject>.+?)['']s",
+        r"(?P<subject>.+?)\s+is\s+exerting\s+(?:its\s+)?(?P<ability>.+?)$",
     )
     for pattern in patterns:
         m = re.search(pattern, norm, flags=re.IGNORECASE)
@@ -1155,14 +2196,22 @@ _PARSERS = (
     _parse_terrain,
     _parse_field_effect,
     _parse_side_condition,
+    _parse_stat_copy,
+    _parse_belly_drum_result,
     _parse_stat_change,
+    _parse_stat_restore,
     _parse_faint,
+    _parse_switch_out,
     _parse_sent_out,
+    _parse_item_lost,
     _parse_mega,
     _parse_protect,
     _parse_protect_fail,
     _parse_status,
     _parse_volatile,
+    _parse_move_failure,
+    _parse_transform,
+    _parse_instruct_follow,
     _parse_two_turn_move,
     _parse_trace,
     _parse_hospitality,
@@ -1176,6 +2225,7 @@ def parse_ability_item_popup(
     text: str | None,
     *,
     banner_side: str | None = None,
+    species_hints: Sequence[str] | None = None,
 ) -> dict[str, Any] | None:
     """Parse a mid-screen ability/item banner ("<Holder>'s <Name>").
 
@@ -1215,6 +2265,41 @@ def parse_ability_item_popup(
     if not holder or len(name) < 3:
         return None
 
+    # Popup crops occasionally include a one-character icon remnant before the
+    # holder (``Y Ninetales's Snow Warning``).  Snap only the holder through the
+    # closed species vocabulary; the ability/item half remains exact.
+    raw_holder_id = to_id_str(holder)
+    hint_ids = [to_id_str(item) for item in (species_hints or []) if item]
+    contextual_forms = [
+        hint for hint in hint_ids
+        if raw_holder_id
+        and hint != raw_holder_id
+        and hint.startswith(raw_holder_id)
+        and raw_holder_id not in hint_ids
+    ]
+    holder_id = (
+        contextual_forms[0]
+        if len(contextual_forms) == 1
+        else _fuzzy_vocab_id(
+            holder,
+            _load_species_vocab(),
+            cutoff=0.72,
+            extra=species_hints,
+        )
+    )
+    # A leading popup icon remnant (``Y Ninetales``) may prevent the contextual
+    # form check above, but full-dex fuzzy matching still recovers ``ninetales``.
+    # Prefer the one known regional form after that recovery.
+    if holder_id:
+        resolved_forms = [
+            hint for hint in hint_ids
+            if hint != holder_id and hint.startswith(holder_id) and holder_id not in hint_ids
+        ]
+        if len(resolved_forms) == 1:
+            holder_id = resolved_forms[0]
+    if holder_id:
+        holder = _display_name_for_id(holder_id, holder)
+
     if banner_side == "right" and not is_opponent:
         is_opponent = True
     elif banner_side == "left" and not any(
@@ -1230,6 +2315,11 @@ def parse_ability_item_popup(
     if not name_id:
         return None
     subtype = "ability" if name_id in abilities else "item"
+    # Held-item ids are a closed alphabetic vocabulary.  A trailing OCR digit
+    # (``Focus Sash 3`` -> ``focussash3``) must not be accepted as a new item:
+    # doing so would overwrite the active mon's item and distort later masks.
+    if subtype == "item" and re.search(r"\d", name_id):
+        return None
     return {
         "type": "ability_item",
         "subtype": subtype,

@@ -1,7 +1,18 @@
-"""Project-wide configuration for Champions VGC RL training."""
+"""Project-wide configuration for Pokémon Champions training and live play.
+
+Regulation identity lives in ``config.regulation`` (``CURRENT_REGULATION``).
+This module only derives paths and re-exports the switch.
+"""
 
 import os
 from pathlib import Path
+
+from .regulation import (
+    CURRENT_REGULATION,
+    REGULATION,
+    is_authoritative_regulation,
+    path_matches_current_regulation,
+)
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 
@@ -21,9 +32,11 @@ def _load_dotenv() -> None:
 
 _load_dotenv()
 
-TEAM_PATH = ROOT_DIR / "teams" / "reg_ma_team.txt"
+AUTHORITATIVE_REGULATION = CURRENT_REGULATION
+TEAM_PATH = ROOT_DIR / "teams" / REGULATION.team_filename
 SINGLES_TEAM_PATH = ROOT_DIR / "teams" / "singles_bss_team.txt"
 OPPONENT_POOL_DIR = ROOT_DIR / "teams" / "opponents"
+OPPONENT_CSV_CACHE = ROOT_DIR / "teams" / "sources" / REGULATION.opponent_csv_filename
 USE_OPPONENT_TEAM_POOL = True
 # Gradually expand opponent pool during training (file-backed; safe for SubprocVecEnv).
 OPPONENT_POOL_CURRICULUM = True
@@ -38,11 +51,12 @@ REPLAYS_DIR = ROOT_DIR / "logs" / "replays"
 
 # BC Transformer pipeline (active)
 DATA_DIR = ROOT_DIR / "data"
-RAW_LOGS_DIR = DATA_DIR / "raw_logs"
+RAW_LOGS_DIR = DATA_DIR / "raw_logs" / REGULATION.slug
 PROCESSED_DATA_DIR = DATA_DIR / "processed"
 BC_MODEL_PATH = MODELS_DIR / "bc_transformer_latest.pt"
 BC_TRAINING_LOG_DIR = ROOT_DIR / "logs" / "bc_training"
 BC_EVAL_LOG_DIR = ROOT_DIR / "logs" / "eval"
+EVAL_N_BATTLES = 50
 BC_DATASET_PATH = PROCESSED_DATA_DIR / "bc_dataset.pt"
 PREVIEW_DATASET_PATH = PROCESSED_DATA_DIR / "preview_dataset.pt"
 PREVIEW_MODEL_PATH = MODELS_DIR / "preview_model.pt"
@@ -50,7 +64,7 @@ PREVIEW_MODEL_PATH = MODELS_DIR / "preview_model.pt"
 # Singles BC pipeline
 META_DATA_DIR = DATA_DIR / "meta"
 SINGLES_META_DATABASE_PATH = META_DATA_DIR / "singles_meta_database.json"
-SINGLES_RAW_LOGS_DIR = DATA_DIR / "raw_logs_singles"
+SINGLES_RAW_LOGS_DIR = DATA_DIR / "raw_logs_singles" / REGULATION.slug
 SINGLES_BC_DATASET_PATH = PROCESSED_DATA_DIR / "singles_bc_dataset.pt"
 SINGLES_PREVIEW_DATASET_PATH = PROCESSED_DATA_DIR / "singles_preview_dataset.pt"
 SINGLES_BC_MODEL_PATH = MODELS_DIR / "singles_bc_transformer_latest.pt"
@@ -58,9 +72,13 @@ SINGLES_PREVIEW_MODEL_PATH = MODELS_DIR / "singles_preview_model.pt"
 SINGLES_OPPONENT_POOL_DIR = ROOT_DIR / "teams" / "singles_opponents"
 USE_SINGLES_OPPONENT_TEAM_POOL = True
 
-BATTLE_FORMAT = "gen9championsvgc2026regma"
-SINGLES_BATTLE_FORMAT = "gen9championsbssregmb"
-SINGLES_PIKALYTICS_FORMAT = "gen9championsbssregmb"
+BATTLE_FORMAT = REGULATION.doubles_format
+SINGLES_BATTLE_FORMAT = REGULATION.singles_format
+SINGLES_PIKALYTICS_FORMAT = REGULATION.singles_format
+
+
+# Maximum number of legal joint orders enumerated by poke-env helpers. The BC
+# model itself uses two 107-way heads rather than a flat combo vocabulary.
 MAX_COMBOS = 2048
 
 # Shuffle roster block order each battle so all 6 mons can be brought (Showdown
@@ -72,38 +90,35 @@ LEARN_TEAM_PREVIEW = True
 # Used only when LEARN_TEAM_PREVIEW is False (scripted fallback).
 DEFAULT_TEAM_PREVIEW = "/team 3456"
 
-# Reward when our side completes a mega evolution (active mega form count increases).
-MEGA_EVOLUTION_REWARD = 0.35
-
-# --- Legacy RL / ISMCTS (archived — see archive/README.md) ---
-# Training defaults
-N_ENV = 16
-PPO_DEVICE = "auto"  # auto | cuda | cpu
-PPO_LEARNING_RATE = 3e-4
-PPO_N_STEPS = 2048
-PPO_BATCH_SIZE = 256
-PPO_GAMMA = 0.99
-PPO_ENT_COEF = 0.01
-
-STAGE1_TIMESTEPS = 500_000
-STAGE2_TIMESTEPS = 1_000_000
-STAGE3_TIMESTEPS = 2_000_000
-
-# Periodic saves during model.learn (timesteps; 0 disables)
-CHECKPOINT_SAVE_FREQ = 50_000
-
-EVAL_N_BATTLES = 50
-
-# Meta / planning (generative hybrid bot)
+# Meta / planning
 META_DIR = ROOT_DIR / "teams" / "meta"
-PIKALYTICS_META_PATH = META_DIR / "pikalytics_reg_mb.json"
-DEX_CACHE_PATH = META_DIR / "dex_reg_mb.json"
+PIKALYTICS_META_PATH = META_DIR / REGULATION.pikalytics_filename
+DEX_CACHE_PATH = META_DIR / REGULATION.dex_filename
 SHOWDOWN_DATA_DIR = Path(
     os.environ.get(
         "SHOWDOWN_DATA_DIR",
         str(ROOT_DIR.parent / "pokemon-showdown" / "data"),
     )
 )
+SHOWDOWN_DIR = Path(os.environ.get("SHOWDOWN_DIR", str(SHOWDOWN_DATA_DIR.parent)))
+
+# Battle helper (manual-play companion). Generated caches live under an ignored
+# data path; only small fixtures belong in the repository.
+BATTLE_HELPER_DIR = DATA_DIR / "battle_helper"
+BATTLE_HELPER_DEX_PATH = BATTLE_HELPER_DIR / f"champions_dex_{REGULATION.slug}.json"
+# In-game Champions usage, including stat-point spread distributions, cached from
+# championsbattledata.com. Refreshed only by scripts/fetch_champions_battle_data.py.
+BATTLE_HELPER_BATTLE_DATA_PATH = BATTLE_HELPER_DIR / "champions_battle_data_doubles.json"
+CHAMPIONS_BATTLE_DATA_BASE = os.environ.get(
+    "CHAMPIONS_BATTLE_DATA_BASE", "https://championsbattledata.com"
+)
+BATTLE_HELPER_TEAM_INDEX_PATH = BATTLE_HELPER_DIR / f"team_index_{REGULATION.slug}.sqlite"
+BATTLE_HELPER_ENGINE_SCRIPT = ROOT_DIR / "tools" / "champions_engine" / "engine_worker.js"
+BATTLE_HELPER_NODE = os.environ.get("BATTLE_HELPER_NODE", "node")
+# Provisional budget from the plan: accepted snapshot -> rendered analysis.
+BATTLE_HELPER_LATENCY_BUDGET_MS = 250.0
+BATTLE_HELPER_ENGINE_TIMEOUT_S = 10.0
+BATTLE_HELPER_MAX_SNAPSHOT_AGE_NS = 2_500_000_000
 
 # DeepSeek macro strategist (API key via .env; empty = heuristic fallback)
 # NEVER commit .env — it is gitignored. Copy .env.example to .env locally.
@@ -118,23 +133,3 @@ DEEPSEEK_THINKING_ENABLED = os.environ.get("DEEPSEEK_THINKING_ENABLED", "true").
 )
 MACRO_STRATEGIST_ENABLED = True
 MACRO_STRATEGIST_FALLBACK = "heuristic"
-
-# ISMCTS tactician
-ISMCTS_DETERMINIZATIONS = 8
-ISMCTS_TIME_BUDGET_MS = 8000
-ISMCTS_USE_FAST_DAMAGE = True
-ISMCTS_RL_VALUE_MODEL = os.environ.get("ISMCTS_RL_VALUE_MODEL", "")
-ISMCTS_RL_VALUE_WEIGHT = float(os.environ.get("ISMCTS_RL_VALUE_WEIGHT", "0.2"))
-ISMCTS_VALUE_MLP_PATH = os.environ.get(
-    "ISMCTS_VALUE_MLP_PATH",
-    str(MODELS_DIR / "value_mlp.pt"),
-)
-
-# Meta Gauntlet evaluation (Pillar 2)
-GAUNTLET_GAMES_PER_TEAM = 2
-GAUNTLET_EQUAL_WEIGHTS = os.environ.get("GAUNTLET_EQUAL_WEIGHTS", "false").lower() in (
-    "1",
-    "true",
-    "yes",
-)
-GAUNTLET_OPPONENT_STATUS_CHANCE = 0.10

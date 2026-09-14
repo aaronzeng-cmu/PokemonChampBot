@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "league_id": "reg_mb_population_self_play_v1",
+  "sampler": "pfsp",
+  "promotion": {
+    "min_games_per_member": 20,
+    "parent_win_rate": 0.55,
+    "guardrail_win_rate": 0.5,
+    "overall_win_rate": 0.5
+  },
+  "members": [
+    {
+      "member_id": "bc_v3a_parent",
+      "kind": "bc",
+      "role": "parent",
+      "checkpoint": "models/experiments/bc_reg_mb_policy_v3a_pos_w1_5_typed_recovered.pt",
+      "team_mode": "mirror",
+      "weight": 2.0
+    },
+    {
+      "member_id": "bc_matched_flat",
+      "kind": "bc",
+      "role": "historical",
+      "checkpoint": "models/experiments/residual_matched_controls_7m_v1/matched_flat_s20260827.pt",
+      "team_mode": "mirror",
+      "weight": 1.25
+    },
+    {
+      "member_id": "ppo_v6_historical",
+      "kind": "ppo",
+      "role": "historical",
+      "checkpoint": "models/league/promoted/reg_mb_v2b_league_06_live_canary.zip",
+      "team_mode": "mirror",
+      "weight": 1.25
+    },
+    {
+      "member_id": "bc_v3a_pool_exploiter",
+      "kind": "bc",
+      "role": "exploiter",
+      "checkpoint": "models/experiments/bc_reg_mb_policy_v3a_pos_w1_5_typed_recovered.pt",
+      "team_mode": "pool",
+      "weight": 1.0
+    },
+    {
+      "member_id": "bc_matched_pool_exploiter",
+      "kind": "bc",
+      "role": "exploiter",
+      "checkpoint": "models/experiments/residual_matched_controls_7m_v1/matched_flat_s20260827.pt",
+      "team_mode": "pool",
+      "weight": 1.0
+    },
+    {
+      "member_id": "max_damage_pool",
+      "kind": "max_damage",
+      "role": "exploiter",
+      "team_mode": "pool",
+      "weight": 1.0
+    },
+    {
+      "member_id": "random_pool_guardrail",
+      "kind": "random",
+      "role": "guardrail",
+      "team_mode": "pool",
+      "weight": 0.5
+    },
+    {
+      "member_id": "random_mirror_guardrail",
+      "kind": "random",
+      "role": "guardrail",
+      "team_mode": "mirror",
+      "weight": 0.25
+    }
+  ]
+}

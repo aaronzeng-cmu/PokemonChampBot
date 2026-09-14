@@ -38,7 +38,7 @@
         {
           "path": "shared.perception_regions.opp_active_hp_slot_a",
           "title": "Opponent A — HP bar",
-          "hint": "HP bar for left opponent (often shows 100%)."
+          "hint": "Full HP bar plus percentage for the left opponent. Include the bar's left edge so 1–8% HP still has visible fill."
         },
         {
           "path": "shared.perception_regions.opp_active_sprite_slot_b",
@@ -48,7 +48,7 @@
         {
           "path": "shared.perception_regions.opp_active_hp_slot_b",
           "title": "Opponent B — HP bar",
-          "hint": "HP bar for right opponent."
+          "hint": "Full HP bar plus percentage for the right opponent. Include the bar's left edge so 1–8% HP still has visible fill."
         }
       ]
     },

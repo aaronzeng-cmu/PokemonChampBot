@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "name": "reg_mb_typed_ma_measurement_v1",
+  "authoritative_regulation": "reg_mb",
+  "seed": 20260827,
+  "authoritative_splits": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "sources": [
+    {
+      "name": "reg_mb_typed_v3",
+      "regulation": "reg_mb",
+      "mmap_dir": "data/experiments/reg_mb_typed_v3/bc_reg_mb_typed_mmap",
+      "role": "authoritative",
+      "enabled_by_default": true
+    },
+    {
+      "name": "reg_ma_typed_v1",
+      "regulation": "reg_ma",
+      "mmap_dir": "data/experiments/reg_ma_typed_v1/bc_reg_ma_typed_mmap",
+      "role": "pretrain",
+      "enabled_by_default": true,
+      "legacy_name": "MA",
+      "note": "Legacy MA is optional transfer data; it must share the MB typed/mechanics contract."
+    }
+  ]
+}

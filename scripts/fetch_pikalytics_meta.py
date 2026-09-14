@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download Reg M-A Pikalytics meta stats into teams/meta/."""
+"""Download Regulation M-C Pikalytics meta stats into teams/meta/."""
 
 from __future__ import annotations
 
@@ -13,7 +13,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from config.settings import (
     PIKALYTICS_META_PATH,
-    ROOT_DIR,
     SINGLES_META_DATABASE_PATH,
     SINGLES_PIKALYTICS_FORMAT,
 )
@@ -39,12 +38,9 @@ FORMAT_PRESETS = {
     },
 }
 
-DEFAULT_OUT = ROOT_DIR / "teams" / "meta" / "pikalytics_reg_ma.json"
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Fetch Pikalytics AI markdown meta stats for Reg M-A.",
+        description="Fetch Pikalytics AI markdown meta stats for Regulation M-C.",
     )
     parser.add_argument(
         "--format",

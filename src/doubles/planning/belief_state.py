@@ -68,7 +68,7 @@ class BeliefPokemon:
     mega_confirmed: bool = False
     mega_form: str | None = None
     pikalytics_key: str | None = None
-    # Reg M-A bring-4: seen 6 at preview, confirm each mon when it appears in battle.
+    # Regulation M-C bring-4: seen 6 at preview, confirm each mon when it appears.
     brought_prob: float = 0.0
     confirmed_brought: bool = False
     confirmed_absent: bool = False
@@ -311,7 +311,15 @@ class BeliefState:
             if top_ability:
                 mon.ability.collapse(top_ability)
         mon.mega_confirmed = True
-        mon.mega_form = mega_form or prior.pikalytics_key
+        if mega_form:
+            mon.mega_form = mega_form
+        elif item:
+            from src.core.planning.species_normalize import resolve_pikalytics_candidates
+
+            candidates = resolve_pikalytics_candidates(mon.species, item=item)
+            mon.mega_form = next((key for key in candidates if "-Mega" in key), None)
+        else:
+            mon.mega_form = prior.pikalytics_key
         mon.pikalytics_key = prior.pikalytics_key
         mon.preview_only = False
 

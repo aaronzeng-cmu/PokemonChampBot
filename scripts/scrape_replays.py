@@ -1,18 +1,53 @@
 #!/usr/bin/env python3
-"""Async scraper for gen9championsvgc2026regma Showdown replays."""
+"""Async scraper for configured Pokémon Champions Showdown replays."""
 
 from __future__ import annotations
 
 import argparse
 import asyncio
 import json
+import os
+import ssl
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import aiohttp
+# aiohttp 3.14 eagerly creates its verified SSL context at import time. Some
+# Windows certificate stores contain malformed third-party entries, causing
+# ``ssl.create_default_context()`` to fail before the scraper can run. Use the
+# environment's certifi bundle for this public HTTPS client on Windows, then
+# restore the process-global function immediately after importing aiohttp.
+if os.name == "nt":
+    try:
+        import certifi
+    except ImportError:
+        import aiohttp
+    else:
+        _original_create_default_context = ssl.create_default_context
+
+        def _certifi_default_context(
+            purpose: ssl.Purpose = ssl.Purpose.SERVER_AUTH,
+            *,
+            cafile: str | None = None,
+            capath: str | None = None,
+            cadata: str | bytes | None = None,
+        ) -> ssl.SSLContext:
+            return _original_create_default_context(
+                purpose,
+                cafile=cafile or certifi.where(),
+                capath=capath,
+                cadata=cadata,
+            )
+
+        ssl.create_default_context = _certifi_default_context
+        try:
+            import aiohttp
+        finally:
+            ssl.create_default_context = _original_create_default_context
+else:
+    import aiohttp
 from tqdm import tqdm
 
 from config.settings import BATTLE_FORMAT, RAW_LOGS_DIR, SINGLES_BATTLE_FORMAT, SINGLES_RAW_LOGS_DIR
@@ -29,14 +64,16 @@ FORMAT_TAGS = {
 
 
 async def fetch_json(session: aiohttp.ClientSession, url: str):
+    last_error: BaseException | None = None
     for attempt in range(5):
         try:
             async with session.get(url, timeout=aiohttp.ClientTimeout(total=30)) as resp:
                 resp.raise_for_status()
                 return await resp.json(content_type=None)
-        except (aiohttp.ClientError, asyncio.TimeoutError):
+        except (aiohttp.ClientError, asyncio.TimeoutError) as exc:
+            last_error = exc
             await asyncio.sleep(2 ** attempt)
-    return []
+    raise RuntimeError(f"Replay search failed after 5 attempts: {url}") from last_error
 
 
 async def fetch_text(session: aiohttp.ClientSession, url: str) -> str:
@@ -120,6 +157,25 @@ def _saved_uploadtime_bounds(manifest: dict) -> tuple[int | None, int | None]:
     if not saved_times:
         return None, None
     return min(saved_times), max(saved_times)
+
+
+def _write_json_atomic(path: Path, payload: dict) -> None:
+    """Write JSON without exposing readers to a partially written manifest."""
+    temp_path = path.with_name(f"{path.name}.tmp")
+    temp_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    temp_path.replace(path)
+
+
+def _set_and_validate_manifest_format(manifest: dict, battle_format: str) -> None:
+    """Prevent accidentally mixing different ladders in one replay directory."""
+    recorded = manifest.get("battle_format")
+    if recorded is not None and recorded != battle_format:
+        raise ValueError(
+            f"Replay directory is for {recorded!r}, not requested format "
+            f"{battle_format!r}. Choose a different --out directory."
+        )
+    manifest["schema_version"] = 2
+    manifest["battle_format"] = battle_format
 
 
 def _oldest_battle_report(manifest: dict) -> dict:
@@ -247,6 +303,7 @@ async def scrape(
     manifest: dict = {"entries": [], "stats": {}}
     if manifest_path.is_file():
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    _set_and_validate_manifest_format(manifest, battle_format)
 
     processed_ids = {e["id"] for e in manifest.get("entries", [])}
     saved_ids = {e["id"] for e in manifest.get("entries", []) if e.get("saved")}
@@ -272,8 +329,9 @@ async def scrape(
         }
         if phase is not None:
             stats["phase"] = phase
+        stats["updated_at_utc"] = datetime.now(tz=timezone.utc).isoformat()
         manifest["stats"] = stats
-        manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        _write_json_atomic(manifest_path, manifest)
 
     async with aiohttp.ClientSession() as session:
         pbar = tqdm(total=target_ids, desc="saved")
@@ -365,6 +423,7 @@ async def scrape(
             before_cursor = last_ut
 
         pbar.close()
+        _write_stats(phase="complete")
     return manifest
 
 
@@ -387,7 +446,7 @@ def main() -> None:
     parser.add_argument(
         "--battle-format",
         default=None,
-        help="Explicit Showdown format code override (e.g. gen9championsvgc2026regmb)",
+        help=f"Explicit Showdown format code override (default doubles: {BATTLE_FORMAT})",
     )
     args = parser.parse_args()
 

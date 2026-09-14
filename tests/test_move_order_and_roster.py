@@ -66,7 +66,7 @@ def test_faint_replacement_switch_not_labeled_as_turn_decision():
     fs = next(
         s for s in samples if s.turn == 3 and s.side == "p2" and s.sample_kind == "force_switch"
     )
-    assert fs.tokens.shape == (39, 24)
+    assert fs.tokens.shape == (39, 25)
     fs_text = format_log_action_pair(
         fs.view_state, "p2", fs.action_slot0, fs.action_slot1
     )
@@ -79,7 +79,7 @@ def test_trajectory_stacking_shape():
     samples = parse_log_file(path, skip_rating=True)
     assert samples
     for sample in samples:
-        assert sample.tokens.shape == (39, 24), sample.tokens.shape
+        assert sample.tokens.shape == (39, 25), sample.tokens.shape
 
 
 if __name__ == "__main__":

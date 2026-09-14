@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/smogon/pokemon-showdown",
+  "checkout_relative_to_repo": "../pokemon-showdown",
+  "commit": "aa6d5f0856d24679be8f5df167d1b528c2dcbd71",
+  "package_version": "0.11.11",
+  "dist_sha256": "9f45e9b8f8574c00ceef424ccd84298ce09aab9f17854839767612d38307f4e6",
+  "format_id": "gen9championsvgc2026regmc",
+  "state_api": {
+    "snapshot": "Battle.toJSON()",
+    "restore": "Battle.fromJSON()"
+  },
+  "note": "Update commit and package version together after a reviewed simulator change; state-fork reports record this pin."
+}

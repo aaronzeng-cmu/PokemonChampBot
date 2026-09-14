@@ -132,7 +132,7 @@ class VGCSingleAgentWrapper(gym.Env):
 
 
 class VGCObsWrapper(gym.ObservationWrapper):
-    """Ensure flat (39, 24) float observation for SB3."""
+    """Ensure a `(39, 25)` float observation for SB3."""
 
     def __init__(self, env: gym.Env):
         super().__init__(env)

@@ -1,0 +1,59 @@
+Aegislash @ Focus Sash
+Ability: Stance Change
+Level: 50
+EVs: 24 HP / 28 Atk / 14 Spe
+Jolly Nature
+- Poltergeist
+- Shadow Sneak
+- Close Combat
+- Swords Dance
+
+Venusaur @ Life Orb
+Ability: Chlorophyll
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Sludge Bomb
+- Earth Power
+- Leaf Storm
+- Protect
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 2 Atk / 32 Def
+Impish Nature
+- Throat Chop
+- Fake Out
+- Parting Shot
+- Flare Blitz
+
+Milotic @ Leftovers
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 2 Atk / 32 Def
+Bold Nature
+- Scald
+- Icy Wind
+- Recover
+- Protect
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Dragon Claw
+- Earthquake
+- Rock Slide
+- Stomping Tantrum
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 14 HP / 12 Def / 13 SpA / 13 SpD / 14 Spe
+Bold Nature
+- Heat Wave
+- Weather Ball
+- Ancient Power
+- Protect

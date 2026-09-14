@@ -1,0 +1,29 @@
+{
+  "ghost_after_replacement": [
+    {"type": "sent_out", "is_opponent": true, "species": ["sneasler", "rotomwash"]},
+    {"type": "faint", "is_opponent": true, "target": "sneasler"},
+    {"type": "sent_out", "is_opponent": true, "species": ["floetteeternal"]},
+    {"type": "move", "is_opponent": true, "user": "rotomwash", "move": "thunderbolt"}
+  ],
+  "invalid_ocr_move": {
+    "type": "move",
+    "is_opponent": true,
+    "user": "basculegion",
+    "move": "jetlaqua"
+  },
+  "candy_dee_parser_lines": {
+    "transform": [
+      "The opposing Ditto transformed into Camerupt!",
+      "The opposing Ditto transformed into Staraptor!"
+    ],
+    "wide_guard": [
+      "Wide Guard protected the opposing Gallade!",
+      "Wide Guard protected the opposing Excadrill!"
+    ],
+    "focus_sash_reordered": [
+      "The opposing Excadrill using its Focus Sash! hung on",
+      "The opposing Excadrilt 0n using its Focus Sashl hung"
+    ],
+    "invalid_item_popup": "Venusaur's Focus Sash 3"
+  }
+}

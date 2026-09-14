@@ -1,0 +1,1661 @@
+{
+  "source_recording": "logs\\cv_bridge\\raw_frames\\auto_20260908_091635",
+  "rows": [
+    {
+      "frame_id": 125,
+      "state": "TURN_DECISION",
+      "perception": {
+        "player_slot_a": {
+          "species_id": "floetteeternal",
+          "species_confidence": 0.9956116080284119,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.994678289804142,
+          "species_candidates": [
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.9956116080284119,
+              "raw_score": 0.9956116080284119,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.0009333182242698967,
+              "raw_score": 0.0009333182242698967,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 3.462689164734911e-06,
+              "raw_score": 3.462689164734911e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "floetteeternal",
+          "hp_text": "156/156",
+          "hp": 156,
+          "max_hp": 156,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.9886664152145386,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9882690514496062,
+          "species_candidates": [
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.9886664152145386,
+              "raw_score": 0.9886664152145386,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 0.0003973637649323791,
+              "raw_score": 0.0003973637649323791,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.00029743905179202557,
+              "raw_score": 0.00029743905179202557,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "ceruledge",
+          "hp_text": "181/181",
+          "hp": 181,
+          "max_hp": 181,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "farigiraf",
+          "species_confidence": 0.7800246477127075,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.7792799305752851,
+          "species_candidates": [
+            {
+              "species_id": "farigiraf",
+              "confidence": 0.7800246477127075,
+              "raw_score": 0.7800246477127075,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "charizard",
+              "confidence": 0.0007447171374224126,
+              "raw_score": 0.0007447171374224126,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "kingambit",
+              "confidence": 0.00030982185853645205,
+              "raw_score": 0.00030982185853645205,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "sneasler",
+          "species_confidence": 0.9171411991119385,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9169836992077762,
+          "species_candidates": [
+            {
+              "species_id": "sneasler",
+              "confidence": 0.9171411991119385,
+              "raw_score": 0.9171411991119385,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "farigiraf",
+              "confidence": 0.00015749990416225046,
+              "raw_score": 0.00015749990416225046,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "garchomp",
+              "confidence": 2.8003773877571803e-06,
+              "raw_score": 2.8003773877571803e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "floetteeternal",
+          "active": true,
+          "hp": 156,
+          "max_hp": 156,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "us_b": {
+          "species": "ceruledge",
+          "active": true,
+          "hp": 181,
+          "max_hp": 181,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "sneasler",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "farigiraf",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      }
+    },
+    {
+      "frame_id": 128,
+      "state": "MOVE_SELECTION",
+      "perception": {
+        "player_slot_a": {
+          "species_id": "floetteeternal",
+          "species_confidence": 0.9956580400466919,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9947434667847119,
+          "species_candidates": [
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.9956580400466919,
+              "raw_score": 0.9956580400466919,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.0009145732619799674,
+              "raw_score": 0.0009145732619799674,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 3.344847982589272e-06,
+              "raw_score": 3.344847982589272e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "floetteeternal",
+          "hp_text": "156/156",
+          "hp": 156,
+          "max_hp": 156,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.9887071847915649,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9883180739125237,
+          "species_candidates": [
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.9887071847915649,
+              "raw_score": 0.9887071847915649,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 0.0003891108790412545,
+              "raw_score": 0.0003891108790412545,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.0002946631866507232,
+              "raw_score": 0.0002946631866507232,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "ceruledge",
+          "hp_text": "181/181",
+          "hp": 181,
+          "max_hp": 181,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "farigiraf",
+          "species_confidence": 0.7970789670944214,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.7965048288460821,
+          "species_candidates": [
+            {
+              "species_id": "farigiraf",
+              "confidence": 0.7970789670944214,
+              "raw_score": 0.7970789670944214,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "charizard",
+              "confidence": 0.0005741382483392954,
+              "raw_score": 0.0005741382483392954,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "garchomp",
+              "confidence": 0.00024354887136723846,
+              "raw_score": 0.00024354887136723846,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "sneasler",
+          "species_confidence": 0.917293131351471,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9171352362609468,
+          "species_candidates": [
+            {
+              "species_id": "sneasler",
+              "confidence": 0.917293131351471,
+              "raw_score": 0.917293131351471,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "farigiraf",
+              "confidence": 0.00015789509052410722,
+              "raw_score": 0.00015789509052410722,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "garchomp",
+              "confidence": 2.7616708848654525e-06,
+              "raw_score": 2.7616708848654525e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "floetteeternal",
+          "active": true,
+          "hp": 156,
+          "max_hp": 156,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "us_b": {
+          "species": "ceruledge",
+          "active": true,
+          "hp": 181,
+          "max_hp": 181,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "farigiraf",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "sneasler",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      }
+    },
+    {
+      "frame_id": 416,
+      "state": "MOVE_SELECTION",
+      "perception": {
+        "player_slot_a": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.0010896094609051943,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.007265430875122547,
+          "species_candidates": [
+            {
+              "species_id": "incineroar",
+              "confidence": 0.022709302604198456,
+              "raw_score": 0.022709302604198456,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.015443871729075909,
+              "raw_score": 0.015443871729075909,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.0010896094609051943,
+              "raw_score": 0.0010896094609051943,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "floetteeternal",
+          "hp_text": "156/156",
+          "hp": 156,
+          "max_hp": 156,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.9909508228302002,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9906134068442043,
+          "species_candidates": [
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.9909508228302002,
+              "raw_score": 0.9909508228302002,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 0.0003374159859959036,
+              "raw_score": 0.0003374159859959036,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.0002578113053459674,
+              "raw_score": 0.0002578113053459674,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "ceruledge",
+          "hp_text": "181/1814",
+          "hp": 181,
+          "max_hp": 1814,
+          "hp_percent": 9.977949283351709,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "farigiraf",
+          "species_confidence": 0.7667156457901001,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.7657263141591102,
+          "species_candidates": [
+            {
+              "species_id": "farigiraf",
+              "confidence": 0.7667156457901001,
+              "raw_score": 0.7667156457901001,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "charizard",
+              "confidence": 0.0009893316309899092,
+              "raw_score": 0.0009893316309899092,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "kingambit",
+              "confidence": 0.00028032439877279103,
+              "raw_score": 0.00028032439877279103,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "blastoise",
+          "species_confidence": 0.0,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.027929959585890174,
+          "species_candidates": [
+            {
+              "species_id": "blastoise",
+              "confidence": 0.030733875930309296,
+              "raw_score": 0.030733875930309296,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "kingambit",
+              "confidence": 0.0028039163444191217,
+              "raw_score": 0.0028039163444191217,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "charizard",
+              "confidence": 0.00019274985243100673,
+              "raw_score": 0.00019274985243100673,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "40%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 40.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "floetteeternal",
+          "active": true,
+          "hp": 156,
+          "max_hp": 156,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "us_b": {
+          "species": "ceruledge",
+          "active": true,
+          "hp": 181,
+          "max_hp": 181,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "farigiraf",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "blastoise",
+          "active": true,
+          "hp": 40,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": true
+        }
+      }
+    },
+    {
+      "frame_id": 490,
+      "state": "MOVE_SELECTION",
+      "perception": {
+        "player_slot_a": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.0008372025331482291,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.009993365034461021,
+          "species_candidates": [
+            {
+              "species_id": "incineroar",
+              "confidence": 0.02879914455115795,
+              "raw_score": 0.02879914455115795,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.01880577951669693,
+              "raw_score": 0.01880577951669693,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.0008372025331482291,
+              "raw_score": 0.0008372025331482291,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "floetteeternal",
+          "hp_text": "119/156",
+          "hp": 119,
+          "max_hp": 156,
+          "hp_percent": 76.28205128205128,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "sinistcha",
+          "species_confidence": 0.9816133975982666,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9816129847567936,
+          "species_candidates": [
+            {
+              "species_id": "sinistcha",
+              "confidence": 0.9816133975982666,
+              "raw_score": 0.9816133975982666,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 4.128414730075747e-07,
+              "raw_score": 4.128414730075747e-07,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 2.3906764567982464e-07,
+              "raw_score": 2.3906764567982464e-07,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "sinistcha",
+          "hp_text": "148/178",
+          "hp": 148,
+          "max_hp": 178,
+          "hp_percent": 83.14606741573034,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "farigiraf",
+          "species_confidence": 0.7520410418510437,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.7509537648875266,
+          "species_candidates": [
+            {
+              "species_id": "farigiraf",
+              "confidence": 0.7520410418510437,
+              "raw_score": 0.7520410418510437,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "charizard",
+              "confidence": 0.0010872769635170698,
+              "raw_score": 0.0010872769635170698,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "kingambit",
+              "confidence": 0.0002993714006152004,
+              "raw_score": 0.0002993714006152004,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "blastoise",
+          "species_confidence": 0.0,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.02447217726148665,
+          "species_candidates": [
+            {
+              "species_id": "blastoise",
+              "confidence": 0.027726581320166588,
+              "raw_score": 0.027726581320166588,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "kingambit",
+              "confidence": 0.0032544040586799383,
+              "raw_score": 0.0032544040586799383,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "charizard",
+              "confidence": 0.00022958665795158595,
+              "raw_score": 0.00022958665795158595,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "40%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 40.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "floetteeternal",
+          "active": true,
+          "hp": 119,
+          "max_hp": 156,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "us_b": {
+          "species": "sinistcha",
+          "active": true,
+          "hp": 148,
+          "max_hp": 178,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "farigiraf",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "blastoise",
+          "active": true,
+          "hp": 40,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": true
+        }
+      }
+    },
+    {
+      "frame_id": 549,
+      "state": "MOVE_SELECTION",
+      "perception": {
+        "player_slot_a": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.0007183575071394444,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.009628832340240479,
+          "species_candidates": [
+            {
+              "species_id": "incineroar",
+              "confidence": 0.029673125594854355,
+              "raw_score": 0.029673125594854355,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.020044293254613876,
+              "raw_score": 0.020044293254613876,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.0007183575071394444,
+              "raw_score": 0.0007183575071394444,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "floetteeternal",
+          "hp_text": "156/156",
+          "hp": 156,
+          "max_hp": 156,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "sinistcha",
+          "species_confidence": 0.9826154708862305,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9826150478056945,
+          "species_candidates": [
+            {
+              "species_id": "sinistcha",
+              "confidence": 0.9826154708862305,
+              "raw_score": 0.9826154708862305,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 4.2308053593842487e-07,
+              "raw_score": 4.2308053593842487e-07,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 2.3909680635370023e-07,
+              "raw_score": 2.3909680635370023e-07,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "sinistcha",
+          "hp_text": "178/178",
+          "hp": 178,
+          "max_hp": 178,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "farigiraf",
+          "species_confidence": 0.7095978260040283,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.708197363303043,
+          "species_candidates": [
+            {
+              "species_id": "farigiraf",
+              "confidence": 0.7095978260040283,
+              "raw_score": 0.7095978260040283,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "charizard",
+              "confidence": 0.001400462700985372,
+              "raw_score": 0.001400462700985372,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "kingambit",
+              "confidence": 0.00044123968109488487,
+              "raw_score": 0.00044123968109488487,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "40%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 40.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "kingambit",
+          "species_confidence": 0.992643415927887,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9926354208482735,
+          "species_candidates": [
+            {
+              "species_id": "kingambit",
+              "confidence": 0.992643415927887,
+              "raw_score": 0.992643415927887,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "charizard",
+              "confidence": 7.99507961346535e-06,
+              "raw_score": 7.99507961346535e-06,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "farigiraf",
+              "confidence": 4.154716862103669e-06,
+              "raw_score": 4.154716862103669e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "floetteeternal",
+          "active": true,
+          "hp": 156,
+          "max_hp": 156,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "us_b": {
+          "species": "sinistcha",
+          "active": true,
+          "hp": 178,
+          "max_hp": 178,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "farigiraf",
+          "active": true,
+          "hp": 40,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "kingambit",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      }
+    },
+    {
+      "frame_id": 585,
+      "state": "MOVE_SELECTION",
+      "perception": {
+        "player_slot_a": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.0007043196237646043,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.008771909400820732,
+          "species_candidates": [
+            {
+              "species_id": "incineroar",
+              "confidence": 0.029094450175762177,
+              "raw_score": 0.029094450175762177,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.020322540774941444,
+              "raw_score": 0.020322540774941444,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.0007043196237646043,
+              "raw_score": 0.0007043196237646043,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "floetteeternal",
+          "hp_text": "156/156",
+          "hp": 156,
+          "max_hp": 156,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "sinistcha",
+          "species_confidence": 0.9826404452323914,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9826400000472688,
+          "species_candidates": [
+            {
+              "species_id": "sinistcha",
+              "confidence": 0.9826404452323914,
+              "raw_score": 0.9826404452323914,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 4.4518512254398956e-07,
+              "raw_score": 4.4518512254398956e-07,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 2.490457973181037e-07,
+              "raw_score": 2.490457973181037e-07,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "sinistcha",
+          "hp_text": "178/178",
+          "hp": 178,
+          "max_hp": 178,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "farigiraf",
+          "species_confidence": 0.7301613092422485,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.7289560098433867,
+          "species_candidates": [
+            {
+              "species_id": "farigiraf",
+              "confidence": 0.7301613092422485,
+              "raw_score": 0.7301613092422485,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "charizard",
+              "confidence": 0.0012052993988618255,
+              "raw_score": 0.0012052993988618255,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "kingambit",
+              "confidence": 0.0003684396215248853,
+              "raw_score": 0.0003684396215248853,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "40%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 40.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "kingambit",
+          "species_confidence": 0.9922869205474854,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9922782687008294,
+          "species_candidates": [
+            {
+              "species_id": "kingambit",
+              "confidence": 0.9922869205474854,
+              "raw_score": 0.9922869205474854,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "charizard",
+              "confidence": 8.651846655993722e-06,
+              "raw_score": 8.651846655993722e-06,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "farigiraf",
+              "confidence": 4.4713351599057205e-06,
+              "raw_score": 4.4713351599057205e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "floetteeternal",
+          "active": true,
+          "hp": 156,
+          "max_hp": 156,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "us_b": {
+          "species": "sinistcha",
+          "active": true,
+          "hp": 178,
+          "max_hp": 178,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "farigiraf",
+          "active": true,
+          "hp": 40,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "kingambit",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      }
+    },
+    {
+      "frame_id": 774,
+      "state": "MOVE_SELECTION",
+      "perception": {
+        "player_slot_a": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.0007961697992868721,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.011379251256585121,
+          "species_candidates": [
+            {
+              "species_id": "incineroar",
+              "confidence": 0.02978142909705639,
+              "raw_score": 0.02978142909705639,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.018402177840471268,
+              "raw_score": 0.018402177840471268,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.0007961697992868721,
+              "raw_score": 0.0007961697992868721,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "floetteeternal",
+          "hp_text": "113/156",
+          "hp": 113,
+          "max_hp": 156,
+          "hp_percent": 72.43589743589743,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.9909398555755615,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9906114993500523,
+          "species_candidates": [
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.9909398555755615,
+              "raw_score": 0.9909398555755615,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 0.0003283562255091965,
+              "raw_score": 0.0003283562255091965,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.00024237320758402348,
+              "raw_score": 0.00024237320758402348,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "ceruledge",
+          "hp_text": "181/181",
+          "hp": 181,
+          "max_hp": 181,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "sneasler",
+          "species_confidence": 0.9729607701301575,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.972949987195534,
+          "species_candidates": [
+            {
+              "species_id": "sneasler",
+              "confidence": 0.9729607701301575,
+              "raw_score": 0.9729607701301575,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "farigiraf",
+              "confidence": 1.078293462342117e-05,
+              "raw_score": 1.078293462342117e-05,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "garchomp",
+              "confidence": 1.7222380392922787e-06,
+              "raw_score": 1.7222380392922787e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "9%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 9.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "kingambit",
+          "species_confidence": 0.9914310574531555,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9914177087903226,
+          "species_candidates": [
+            {
+              "species_id": "kingambit",
+              "confidence": 0.9914310574531555,
+              "raw_score": 0.9914310574531555,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "charizard",
+              "confidence": 1.3348662832868285e-05,
+              "raw_score": 1.3348662832868285e-05,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "farigiraf",
+              "confidence": 4.516773969953647e-06,
+              "raw_score": 4.516773969953647e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "9%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 9.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "floetteeternal",
+          "active": true,
+          "hp": 113,
+          "max_hp": 156,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "us_b": {
+          "species": "ceruledge",
+          "active": true,
+          "hp": 181,
+          "max_hp": 181,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "sneasler",
+          "active": true,
+          "hp": 9,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "kingambit",
+          "active": true,
+          "hp": 9,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      }
+    },
+    {
+      "frame_id": 882,
+      "state": "MOVE_SELECTION",
+      "perception": {
+        "player_slot_a": {
+          "species_id": "incineroar",
+          "species_confidence": 0.9014065265655518,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9014041613252175,
+          "species_candidates": [
+            {
+              "species_id": "incineroar",
+              "confidence": 0.9014065265655518,
+              "raw_score": 0.9014065265655518,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 2.3652403342566686e-06,
+              "raw_score": 2.3652403342566686e-06,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 1.4962807881602203e-06,
+              "raw_score": 1.4962807881602203e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "incineroar",
+          "hp_text": "27/202",
+          "hp": 27,
+          "max_hp": 202,
+          "hp_percent": 13.366336633663366,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.9896649718284607,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9893229944282211,
+          "species_candidates": [
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.9896649718284607,
+              "raw_score": 0.9896649718284607,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 0.00034197740023955703,
+              "raw_score": 0.00034197740023955703,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.0002719131007324904,
+              "raw_score": 0.0002719131007324904,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "ceruledge",
+          "hp_text": "89/181",
+          "hp": 89,
+          "max_hp": 181,
+          "hp_percent": 49.171270718232044,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "sneasler",
+          "species_confidence": 0.9764974117279053,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9764887333085426,
+          "species_candidates": [
+            {
+              "species_id": "sneasler",
+              "confidence": 0.9764974117279053,
+              "raw_score": 0.9764974117279053,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "farigiraf",
+              "confidence": 8.678419362695422e-06,
+              "raw_score": 8.678419362695422e-06,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "garchomp",
+              "confidence": 1.3249898529466009e-06,
+              "raw_score": 1.3249898529466009e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "9%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 9.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "sneasler",
+          "species_confidence": 0.0046950108371675014,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.0009325048886239529,
+          "species_candidates": [
+            {
+              "species_id": "garchomp",
+              "confidence": 0.005627515725791454,
+              "raw_score": 0.005627515725791454,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "sneasler",
+              "confidence": 0.0046950108371675014,
+              "raw_score": 0.0046950108371675014,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "charizard",
+              "confidence": 0.004221383016556501,
+              "raw_score": 0.004221383016556501,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": null,
+          "hp_bar_present": false,
+          "hp_confidence": 0.0,
+          "hp_source": "unavailable"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "incineroar",
+          "active": true,
+          "hp": 27,
+          "max_hp": 202,
+          "fainted": false,
+          "status": "psn",
+          "volatiles": [],
+          "mega": false
+        },
+        "us_b": {
+          "species": "ceruledge",
+          "active": true,
+          "hp": 89,
+          "max_hp": 181,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "sneasler",
+          "active": true,
+          "hp": 9,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "kingambit",
+          "active": false,
+          "hp": 0,
+          "max_hp": 100,
+          "fainted": true,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      }
+    },
+    {
+      "frame_id": 887,
+      "state": "MOVE_SELECTION",
+      "perception": {
+        "player_slot_a": {
+          "species_id": "incineroar",
+          "species_confidence": 0.9121624231338501,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9121598823032855,
+          "species_candidates": [
+            {
+              "species_id": "incineroar",
+              "confidence": 0.9121624231338501,
+              "raw_score": 0.9121624231338501,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 2.5408305646124063e-06,
+              "raw_score": 2.5408305646124063e-06,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 1.4635455727329827e-06,
+              "raw_score": 1.4635455727329827e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "incineroar",
+          "hp_text": "27/202",
+          "hp": 27,
+          "max_hp": 202,
+          "hp_percent": 13.366336633663366,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.9806546568870544,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9802966491843108,
+          "species_candidates": [
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.9806546568870544,
+              "raw_score": 0.9806546568870544,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.0003580077027436346,
+              "raw_score": 0.0003580077027436346,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 0.00035792257403954864,
+              "raw_score": 0.00035792257403954864,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "ceruledge",
+          "hp_text": "89/181",
+          "hp": 89,
+          "max_hp": 181,
+          "hp_percent": 49.171270718232044,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "sneasler",
+          "species_confidence": 0.9780352115631104,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9780276748419965,
+          "species_candidates": [
+            {
+              "species_id": "sneasler",
+              "confidence": 0.9780352115631104,
+              "raw_score": 0.9780352115631104,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "farigiraf",
+              "confidence": 7.536721113865497e-06,
+              "raw_score": 7.536721113865497e-06,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "garchomp",
+              "confidence": 1.1721966757249902e-06,
+              "raw_score": 1.1721966757249902e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "9%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 9.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "sneasler",
+          "species_confidence": 0.004855392500758171,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.0009506084024906158,
+          "species_candidates": [
+            {
+              "species_id": "garchomp",
+              "confidence": 0.005806000903248787,
+              "raw_score": 0.005806000903248787,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "sneasler",
+              "confidence": 0.004855392500758171,
+              "raw_score": 0.004855392500758171,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "charizard",
+              "confidence": 0.003984474111348391,
+              "raw_score": 0.003984474111348391,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": null,
+          "hp_bar_present": false,
+          "hp_confidence": 0.0,
+          "hp_source": "unavailable"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "incineroar",
+          "active": true,
+          "hp": 27,
+          "max_hp": 202,
+          "fainted": false,
+          "status": "psn",
+          "volatiles": [],
+          "mega": false
+        },
+        "us_b": {
+          "species": "ceruledge",
+          "active": true,
+          "hp": 89,
+          "max_hp": 181,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "sneasler",
+          "active": true,
+          "hp": 9,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "kingambit",
+          "active": false,
+          "hp": 0,
+          "max_hp": 100,
+          "fainted": true,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      }
+    }
+  ]
+}

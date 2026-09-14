@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "session": "20260912_020931_e7ffb2dc",
+  "direct_cases": [
+    {
+      "id": "blizzard_opponent_side_mask",
+      "frame": "frames\\000028.png",
+      "checks": [
+        {"path": ["ui", "command_phase_candidate"], "expected": "target"},
+        {"path": ["ui", "target_selection", "owner", "name"], "expected": "Vanilluxe"},
+        {"path": ["ui", "target_selection", "owner", "battle_position_index_candidate"], "expected": 2},
+        {"path": ["ui", "target_selection", "owner", "battle_slot"], "expected": "a"},
+        {"path": ["ui", "native_pokemon", 0, "identity", "battle_slot"], "expected": "a"},
+        {"path": ["ui", "target_selection", "active_player_slots", "b", "name"], "expected": "Farigiraf"},
+        {"path": ["ui", "target_selection", "active_player_slots", "b", "battle_slot"], "expected": "b"},
+        {"path": ["ui", "target_selection", "move", "move_id"], "expected": 59},
+        {"path": ["ui", "target_selection", "move", "selection_position_values_raw"], "expected": [6]},
+        {"path": ["ui", "target_selection", "selectable_side_masks_candidate", "opponent"], "expected": 6},
+        {"path": ["ui", "target_selection", "selectable_side_masks_candidate", "player"], "expected": 0},
+        {"path": ["ui", "target_selection", "individual_target_legality"], "expected": null}
+      ]
+    },
+    {
+      "id": "psychic_fangs_other_positions",
+      "frame": "frames\\000093.png",
+      "checks": [
+        {"path": ["ui", "target_selection", "owner", "name"], "expected": "Farigiraf"},
+        {"path": ["ui", "target_selection", "owner", "battle_position_index_candidate"], "expected": 3},
+        {"path": ["ui", "target_selection", "owner", "battle_slot"], "expected": "b"},
+        {"path": ["ui", "native_pokemon", 1, "identity", "battle_slot"], "expected": "b"},
+        {"path": ["ui", "target_selection", "active_player_slots", "a", "name"], "expected": "Vanilluxe"},
+        {"path": ["ui", "target_selection", "active_player_slots", "a", "battle_slot"], "expected": "a"},
+        {"path": ["ui", "target_selection", "move", "move_id"], "expected": 706},
+        {"path": ["ui", "target_selection", "move", "selection_position_values_raw"], "expected": [4, 2, 16]},
+        {"path": ["ui", "target_selection", "selectable_side_masks_candidate", "opponent"], "expected": 6},
+        {"path": ["ui", "target_selection", "selectable_side_masks_candidate", "player"], "expected": 16}
+      ]
+    },
+    {
+      "id": "camerupt_post_switch_slot_remap",
+      "frame": "frames\\000153.png",
+      "checks": [
+        {"path": ["ui", "target_selection", "owner", "name"], "expected": "Camerupt"},
+        {"path": ["ui", "target_selection", "owner", "battle_slot"], "expected": "a"},
+        {"path": ["ui", "target_selection", "active_player_slots", "a", "name"], "expected": "Camerupt"},
+        {"path": ["ui", "target_selection", "active_player_slots", "b", "name"], "expected": "Farigiraf"},
+        {"path": ["ui", "native_pokemon", 0, "identity", "battle_slot"], "expected": null},
+        {"path": ["ui", "native_pokemon", 1, "identity", "battle_slot"], "expected": "b"},
+        {"path": ["ui", "native_pokemon", 2, "identity", "battle_slot"], "expected": "a"},
+        {"path": ["ui", "target_selection", "individual_target_legality"], "expected": null}
+      ]
+    },
+    {
+      "id": "camerupt_mega_selected",
+      "frame": "frames\\000150.png",
+      "checks": [
+        {"path": ["ui", "command_phase_candidate"], "expected": "move"},
+        {"path": ["ui", "mega_selection", "owner", "name"], "expected": "Camerupt"},
+        {"path": ["ui", "mega_selection", "special_active_candidate"], "expected": true},
+        {"path": ["ui", "mega_selection", "switch_on_candidate"], "expected": true},
+        {"path": ["ui", "mega_selection", "interactable_candidate"], "expected": true},
+        {"path": ["ui", "mega_selection", "can_mega_candidate"], "expected": true},
+        {"path": ["ui", "mega_selection", "mega_lock_candidate"], "expected": false},
+        {"path": ["ui", "mega_selection", "game_legal"], "expected": null}
+      ]
+    },
+    {
+      "id": "camerupt_post_mega_mode",
+      "frame": "frames\\000230.png",
+      "checks": [
+        {"path": ["ui", "native_pokemon", 2, "identity", "name"], "expected": "Camerupt"},
+        {"path": ["ui", "native_pokemon", 2, "current", "mega_mode"], "expected": true},
+        {"path": ["ui", "native_pokemon", 2, "current", "types"], "expected": ["fire", "ground"]},
+        {"path": ["ui", "state_authority"], "expected": false}
+      ]
+    }
+  ],
+  "ocr_cases": []
+}

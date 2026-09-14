@@ -7,12 +7,15 @@ import json
 import os
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal, Optional
 
 import cv2
 import numpy as np
+
+from src.cv_bridge.capture_codec import CAPTURE_BACKENDS, decode_raw_capture, decompress_capture
 
 Rotation = Literal["auto", "none", "90cw", "90ccw", "180"]
 
@@ -26,6 +29,7 @@ def _detect_ldplayer_adb() -> Optional[str]:
         return None
 
     search_roots = [
+        Path(r"C:\LDPlayer"),
         Path(r"C:\Program Files\LDPlayer"),
         Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "LDPlayer",
         Path(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")) / "LDPlayer",
@@ -106,7 +110,12 @@ class EmulatorBridge:
         connect_port: int = 5555,
         auto_connect: bool = True,
         rotation: Rotation = "auto",
+        capture_backend: str = "adb-png",
     ):
+        if capture_backend not in CAPTURE_BACKENDS:
+            raise ValueError(f"unsupported capture backend: {capture_backend}")
+        self.capture_backend = capture_backend
+        self.last_capture_metrics: dict = {}
         self.adb_path = _resolve_adb_path(adb_path)
         self.connect_host = connect_host
         self.connect_port = connect_port
@@ -144,36 +153,70 @@ class EmulatorBridge:
             return False
 
     def _capture_raw_screen(self) -> Optional[np.ndarray]:
+        metrics = self.last_capture_metrics = {
+            "backend": self.capture_backend, "success": False,
+        }
+        commands = {
+            "adb-png": ["exec-out", "screencap", "-p"],
+            "adb-raw": ["exec-out", "screencap"],
+            # A fixed remote pipeline, with no interpolated user input. gzip -1
+            # trades Android PNG encoding for fast lossless compression.
+            "adb-gzip": ["exec-out", "screencap | gzip -1"],
+        }
         try:
-            result = subprocess.run(
-                self.base_cmd + ["exec-out", "screencap", "-p"],
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                check=False,
-                timeout=30,
-            )
+            started = time.perf_counter()
+            try:
+                result = subprocess.run(
+                    self.base_cmd + commands[self.capture_backend],
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    check=False,
+                    timeout=30,
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                )
+            finally:
+                metrics["adb_elapsed_s"] = time.perf_counter() - started
+            metrics["payload_bytes"] = len(result.stdout)
             if result.returncode != 0 or not result.stdout:
-                return None
+                raise ValueError("ADB capture failed or returned no bytes")
 
-            buf = np.frombuffer(result.stdout, dtype=np.uint8)
-            image = cv2.imdecode(buf, cv2.IMREAD_COLOR)
+            payload = result.stdout
+            started = time.perf_counter()
+            if self.capture_backend == "adb-gzip":
+                payload = decompress_capture(payload)
+            metrics["decompress_s"] = time.perf_counter() - started
+            started = time.perf_counter()
+            if self.capture_backend == "adb-png":
+                image = cv2.imdecode(np.frombuffer(payload, dtype=np.uint8), cv2.IMREAD_COLOR)
+            else:
+                image = decode_raw_capture(payload)
+            metrics["decode_s"] = time.perf_counter() - started
             if image is None:
-                return None
+                raise ValueError("capture image could not be decoded")
 
             raw_height, raw_width = image.shape[:2]
             self._last_raw_size = (raw_width, raw_height)
             return image
-        except (subprocess.SubprocessError, OSError, ValueError):
+        except (subprocess.SubprocessError, OSError, ValueError, cv2.error) as exc:
+            metrics["error"] = f"{type(exc).__name__}: {exc}"
             return None
 
     def get_screen(self) -> Optional[np.ndarray]:
+        started = time.perf_counter()
         image = self._capture_raw_screen()
         if image is None:
+            self.last_capture_metrics["total_s"] = time.perf_counter() - started
             return None
         raw_height, raw_width = image.shape[:2]
         applied = _rotation_for_frame(self.rotation, raw_width, raw_height)
         self._last_applied_rotation = applied
-        return _rotate_image(image, applied)
+        rotation_started = time.perf_counter()
+        image = _rotate_image(image, applied)
+        self.last_capture_metrics.update(
+            rotate_s=time.perf_counter() - rotation_started,
+            total_s=time.perf_counter() - started, success=True,
+        )
+        return image
 
     def save_screenshot(
         self,
@@ -195,6 +238,15 @@ class EmulatorBridge:
         stem = f"{stamp}{suffix}"
         png_path = out_dir / f"{stem}.png"
         meta_path = out_dir / f"{stem}.meta.json"
+        # Wall-clock timestamps can repeat on coarse/frozen Windows clocks.
+        # Never overwrite an earlier capture; retain a deterministic suffix
+        # and keep the sidecar paired with the selected path.
+        index = 1
+        while png_path.exists() or meta_path.exists():
+            stem = f"{stamp}_{index}{suffix}"
+            png_path = out_dir / f"{stem}.png"
+            meta_path = out_dir / f"{stem}.meta.json"
+            index += 1
 
         if not cv2.imwrite(str(png_path), image):
             return None
@@ -472,6 +524,8 @@ def _run_offline_annotator(
 
 
 def _add_bridge_args(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--capture-backend", choices=CAPTURE_BACKENDS, default="adb-png",
+                        help="Screen transport; raw/gzip use lossless Android raw pixels.")
     parser.add_argument(
         "--adb-path",
         default=None,
@@ -527,6 +581,7 @@ def _build_bridge(args: argparse.Namespace) -> EmulatorBridge:
         connect_port=args.connect_port,
         auto_connect=not args.no_auto_connect,
         rotation=args.rotation,
+        capture_backend=args.capture_backend,
     )
 
 

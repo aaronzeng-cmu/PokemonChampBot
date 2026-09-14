@@ -17,11 +17,11 @@ from src.doubles.data.action_codec import format_log_action_pair
 from src.doubles.data.action_space_spec import TARGET_DEFAULT, log_action_space_decision
 from src.doubles.data.replay_parser import parse_log_file, sample_audit_dict
 from src.core.data.state_tokenizer import (
+    FIELD_LAST_MOVE_ID,
+    FIELD_PROTECT_COUNTER,
+    FIELD_TURNS_ACTIVE,
     N_FIELDS,
     STACKED_N_TOKENS,
-    TEMPORAL_LAST_MOVE_ID,
-    TEMPORAL_PROTECT_COUNTER,
-    TEMPORAL_TURNS_ACTIVE,
     encode_log_state,
     human_readable_state,
 )
@@ -208,9 +208,9 @@ def main() -> None:
             if not mon_hr.get("present"):
                 continue
             row = tokens[tok_idx]
-            ta = int(row[TEMPORAL_TURNS_ACTIVE])
-            pc = int(row[TEMPORAL_PROTECT_COUNTER])
-            lm = int(row[TEMPORAL_LAST_MOVE_ID])
+            ta = int(row[FIELD_TURNS_ACTIVE])
+            pc = int(row[FIELD_PROTECT_COUNTER])
+            lm = int(row[FIELD_LAST_MOVE_ID])
             temporal_checks.append(
                 {
                     "replay": sample.replay_id,
@@ -238,7 +238,10 @@ def main() -> None:
     if t6_p1 is None or t6_p1["turns_active"] < 1:
         raise SystemExit(f"Temporal audit failed: expected Farigiraf turns_active>=1 at T6, got {t6_p1}")
 
-    print(f"  tensor field count: {N_FIELDS} (temporal at indices 12-14)")
+    print(
+        f"  tensor field count: {N_FIELDS} "
+        f"(temporal at indices {FIELD_TURNS_ACTIVE}-{FIELD_LAST_MOVE_ID})"
+    )
     print(f"  temporal rows sampled: {len(temporal_checks)}")
     for row in temporal_checks[:8]:
         print(

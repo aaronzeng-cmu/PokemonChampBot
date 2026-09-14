@@ -14,6 +14,7 @@ from config.settings import BC_DATASET_PATH, BC_MODEL_PATH, RAW_LOGS_DIR
 from src.core.training.mmap_dataset import load_doubles_bc_data, open_doubles_mmap_store, DoublesMmapStore
 from src.doubles.data.action_codec import decode_log_slot_action, format_log_action_pair
 from src.doubles.data.action_space_spec import ACTION_UNKNOWN
+from src.doubles.data.live_log_bridge import model_action_outputs
 from src.doubles.data.log_action_mask import pick_masked_log_actions, slot_mask_for_eval
 from src.core.data.log_tracker import BattleLogState
 from src.doubles.data.replay_parser import find_sample_view_state
@@ -276,7 +277,7 @@ def generate_bc_examples(
                 true1 = int(y1[ds_idx])  # type: ignore[index]
                 m = meta_all[ds_idx]  # type: ignore[index]
                 shape = tuple(int(x) for x in tokens[ds_idx].shape)  # type: ignore[index]
-            logits0, logits1 = model(x)
+            logits0, logits1, conditional = model_action_outputs(model, x)
             row0 = logits0[0]
             row1 = logits1[0]
 
@@ -291,13 +292,21 @@ def generate_bc_examples(
                 sample_kind=sample_kind,
             )
             raw0 = int(row0.argmax().item())
-            raw1 = int(row1.argmax().item())
+            raw1_row = conditional[0, raw0] if conditional is not None else row1
+            raw1 = int(raw1_row.argmax().item())
             mask0 = slot_mask_for_eval(
                 view, side=m["side"], sample_kind=sample_kind, slot_suffix="a"
             )
             if view is not None:
                 pred0, pred1 = pick_masked_log_actions(
-                    row0, row1, view=view, side=m["side"], sample_kind=sample_kind
+                    row0,
+                    row1,
+                    view=view,
+                    side=m["side"],
+                    sample_kind=sample_kind,
+                    conditional_logits1=(
+                        conditional[0] if conditional is not None else None
+                    ),
                 )
             else:
                 pred0 = raw0
@@ -343,8 +352,11 @@ def generate_bc_examples(
                     view, side=m["side"], sample_kind=sample_kind, slot_suffix="a"
                 ),
             )
+            selected_row1 = (
+                conditional[0, pred0] if conditional is not None else row1
+            )
             top3_1 = _topk_choices(
-                row1,
+                selected_row1,
                 view=view,
                 side=m["side"],
                 slot_suffix="b",

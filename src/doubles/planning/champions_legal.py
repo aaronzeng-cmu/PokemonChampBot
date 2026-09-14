@@ -1,4 +1,4 @@
-"""Reg M-A legal species list from Pokémon Showdown Champions learnsets."""
+"""Regulation M-C legal species list from Pokémon Showdown Champions learnsets."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 from poke_env.data import GenData
 
-from config.settings import META_DIR, SHOWDOWN_DATA_DIR
+from config.settings import BATTLE_FORMAT, META_DIR, SHOWDOWN_DATA_DIR
 
 LEGAL_SPECIES_CACHE = META_DIR / "champions_legal_species.json"
 _LEARNSETS_PATH = SHOWDOWN_DATA_DIR / "mods" / "champions" / "learnsets.ts"
@@ -61,7 +61,7 @@ def load_legal_species_names(*, refresh: bool = False) -> list[str]:
 
     entries = build_legal_species_list()
     payload = {
-        "format": "gen9championsvgc2026regmb",
+        "format": BATTLE_FORMAT,
         "source": str(_LEARNSETS_PATH.resolve()),
         "count": len(entries),
         "species": entries,
@@ -74,7 +74,7 @@ def load_legal_species_names(*, refresh: bool = False) -> list[str]:
 def pikalytics_pokedex_url(
     species: str,
     *,
-    format_code: str = "gen9championsvgc2026regmb",
+    format_code: str = BATTLE_FORMAT,
     lang: str = "en",
 ) -> str:
     """Public Pikalytics pokedex page (HTML). AI markdown is linked from this page."""

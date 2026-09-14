@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "session": "20260912_020931_e7ffb2dc",
+  "field_policy_version": "a2-player-active-identity-hp-v1",
+  "own_team": [
+    "vanilluxe",
+    "farigiraf",
+    "camerupt",
+    "staraptor",
+    "kingambit",
+    "blastoise"
+  ],
+  "enemy_team": [
+    "rillaboom",
+    "talonflame",
+    "gholdengo"
+  ],
+  "tracker_cases": [
+    {
+      "id": "initial_target_state",
+      "frame": "frames\\000028.png",
+      "state": "TARGET_SELECTION",
+      "player_slots": {
+        "a": {
+          "species_id": "vanilluxe",
+          "hp": 103,
+          "max_hp": 178
+        },
+        "b": {
+          "species_id": "farigiraf",
+          "hp": 148,
+          "max_hp": 224
+        }
+      }
+    },
+    {
+      "id": "later_target_state",
+      "frame": "frames\\000093.png",
+      "state": "TARGET_SELECTION",
+      "player_slots": {
+        "a": {
+          "species_id": "vanilluxe",
+          "hp": 114,
+          "max_hp": 178
+        },
+        "b": {
+          "species_id": "farigiraf",
+          "hp": 162,
+          "max_hp": 224
+        }
+      }
+    },
+    {
+      "id": "post_switch_target_state",
+      "frame": "frames\\000153.png",
+      "state": "TARGET_SELECTION",
+      "player_slots": {
+        "a": {
+          "species_id": "camerupt",
+          "hp": 135,
+          "max_hp": 177
+        },
+        "b": {
+          "species_id": "farigiraf",
+          "hp": 21,
+          "max_hp": 224
+        }
+      }
+    }
+  ],
+  "annotation_basis": "Exact player names and HP values transcribed from the listed saved screenshots; target-screen ownership is covered by native_v4_review_v1.json.",
+  "state_authority": false,
+  "production_ready": false
+}

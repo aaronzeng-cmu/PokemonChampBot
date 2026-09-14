@@ -1,0 +1,861 @@
+{
+  "source": "auto_fast_21016_23741",
+  "preview_enemy": [
+    "staraptor",
+    "garchomp",
+    "whimsicott",
+    "orthworm",
+    "glimmora",
+    "kingambit"
+  ],
+  "accepted_sendout": [
+    "delphox",
+    "whimsicott"
+  ],
+  "rows": [
+    {
+      "frame_id": 294,
+      "slot_key": "opp_slot_b",
+      "state": "TURN_DECISION",
+      "perception": {
+        "player_slot_a": {
+          "species_id": "milotic",
+          "species_confidence": 0.9972865581512451,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9972831379029685,
+          "species_candidates": [
+            {
+              "species_id": "milotic",
+              "confidence": 0.9972865581512451,
+              "raw_score": 0.9972865581512451,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 3.420248276597704e-06,
+              "raw_score": 3.420248276597704e-06,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "sinistcha",
+              "confidence": 2.545034192280582e-07,
+              "raw_score": 2.545034192280582e-07,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "milotic",
+          "hp_text": "202/202",
+          "hp": 202,
+          "max_hp": 202,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "incineroar",
+          "species_confidence": 0.8691548705101013,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.869148794746252,
+          "species_candidates": [
+            {
+              "species_id": "incineroar",
+              "confidence": 0.8691548705101013,
+              "raw_score": 0.8691548705101013,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 6.075763849366922e-06,
+              "raw_score": 6.075763849366922e-06,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 3.3085502764151897e-06,
+              "raw_score": 3.3085502764151897e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "incineroar",
+          "hp_text": "202/202",
+          "hp": 202,
+          "max_hp": 202,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "whimsicott",
+          "species_confidence": 0.8255884051322937,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.8254108269902645,
+          "species_candidates": [
+            {
+              "species_id": "whimsicott",
+              "confidence": 0.8255884051322937,
+              "raw_score": 0.8255884051322937,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "glimmora",
+              "confidence": 0.00017757814202923328,
+              "raw_score": 0.00017757814202923328,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "orthworm",
+              "confidence": 0.00012207176769152284,
+              "raw_score": 0.00012207176769152284,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "orthworm",
+          "species_confidence": 8.340964268427342e-05,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.0033950268116313964,
+          "species_candidates": [
+            {
+              "species_id": "kingambit",
+              "confidence": 0.0036983266472816467,
+              "raw_score": 0.0036983266472816467,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "staraptor",
+              "confidence": 0.0003032998356502503,
+              "raw_score": 0.0003032998356502503,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "orthworm",
+              "confidence": 8.340964268427342e-05,
+              "raw_score": 8.340964268427342e-05,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "milotic",
+          "active": true,
+          "hp": 202,
+          "max_hp": 202,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "us_b": {
+          "species": "incineroar",
+          "active": true,
+          "hp": 202,
+          "max_hp": 202,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "delphox",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "whimsicott",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      },
+      "expanded_evidence": {
+        "species_id": "orthworm",
+        "species_confidence": 0.0,
+        "species_confidence_kind": "cnn_probability",
+        "species_margin": 0.031764544546604156,
+        "species_candidates": [
+          {
+            "species_id": "delphox",
+            "confidence": 0.0354628711938858,
+            "raw_score": 0.0354628711938858,
+            "score_kind": "probability"
+          },
+          {
+            "species_id": "kingambit",
+            "confidence": 0.0036983266472816467,
+            "raw_score": 0.0036983266472816467,
+            "score_kind": "probability"
+          },
+          {
+            "species_id": "staraptor",
+            "confidence": 0.0003032998356502503,
+            "raw_score": 0.0003032998356502503,
+            "score_kind": "probability"
+          }
+        ]
+      }
+    },
+    {
+      "frame_id": 590,
+      "slot_key": "opp_slot_a",
+      "state": "TURN_DECISION",
+      "perception": {
+        "player_slot_a": {
+          "species_id": "milotic",
+          "species_confidence": 0.9961444139480591,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.99613314747603,
+          "species_candidates": [
+            {
+              "species_id": "milotic",
+              "confidence": 0.9961444139480591,
+              "raw_score": 0.9961444139480591,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 1.1266472029092256e-05,
+              "raw_score": 1.1266472029092256e-05,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "sinistcha",
+              "confidence": 6.194391062308569e-07,
+              "raw_score": 6.194391062308569e-07,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "milotic",
+          "hp_text": "151/202",
+          "hp": 151,
+          "max_hp": 202,
+          "hp_percent": 74.75247524752476,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "incineroar",
+          "species_confidence": 0.8628323674201965,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.8628257417949499,
+          "species_candidates": [
+            {
+              "species_id": "incineroar",
+              "confidence": 0.8628323674201965,
+              "raw_score": 0.8628323674201965,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 6.625625246670097e-06,
+              "raw_score": 6.625625246670097e-06,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 3.418587311898591e-06,
+              "raw_score": 3.418587311898591e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "incineroar",
+          "hp_text": "176/202",
+          "hp": 176,
+          "max_hp": 202,
+          "hp_percent": 87.12871287128714,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "orthworm",
+          "species_confidence": 0.0,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.0015715943300165236,
+          "species_candidates": [
+            {
+              "species_id": "kingambit",
+              "confidence": 0.0019653800409287214,
+              "raw_score": 0.0019653800409287214,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "staraptor",
+              "confidence": 0.00039378571091219783,
+              "raw_score": 0.00039378571091219783,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "garchomp",
+              "confidence": 0.00021756671776529402,
+              "raw_score": 0.00021756671776529402,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "glimmora",
+          "species_confidence": 0.9556193351745605,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9554097964137327,
+          "species_candidates": [
+            {
+              "species_id": "glimmora",
+              "confidence": 0.9556193351745605,
+              "raw_score": 0.9556193351745605,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "orthworm",
+              "confidence": 0.00020953876082785428,
+              "raw_score": 0.00020953876082785428,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "whimsicott",
+              "confidence": 2.0933155610691756e-05,
+              "raw_score": 2.0933155610691756e-05,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "35%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 35.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "milotic",
+          "active": true,
+          "hp": 151,
+          "max_hp": 202,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "us_b": {
+          "species": "incineroar",
+          "active": true,
+          "hp": 176,
+          "max_hp": 202,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "delphox",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "glimmora",
+          "active": true,
+          "hp": 35,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      },
+      "expanded_evidence": {
+        "species_id": "orthworm",
+        "species_confidence": 0.0,
+        "species_confidence_kind": "cnn_probability",
+        "species_margin": 0.13763473299331963,
+        "species_candidates": [
+          {
+            "species_id": "delphox",
+            "confidence": 0.13960011303424835,
+            "raw_score": 0.13960011303424835,
+            "score_kind": "probability"
+          },
+          {
+            "species_id": "kingambit",
+            "confidence": 0.0019653800409287214,
+            "raw_score": 0.0019653800409287214,
+            "score_kind": "probability"
+          },
+          {
+            "species_id": "staraptor",
+            "confidence": 0.00039378571091219783,
+            "raw_score": 0.00039378571091219783,
+            "score_kind": "probability"
+          }
+        ]
+      }
+    },
+    {
+      "frame_id": 780,
+      "slot_key": "opp_slot_a",
+      "state": "TURN_DECISION",
+      "perception": {
+        "player_slot_a": {
+          "species_id": "milotic",
+          "species_confidence": 0.9959927201271057,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9959808228886686,
+          "species_candidates": [
+            {
+              "species_id": "milotic",
+              "confidence": 0.9959927201271057,
+              "raw_score": 0.9959927201271057,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 1.1897238437086344e-05,
+              "raw_score": 1.1897238437086344e-05,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "sinistcha",
+              "confidence": 6.652036290688557e-07,
+              "raw_score": 6.652036290688557e-07,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "milotic",
+          "hp_text": "139/202",
+          "hp": 139,
+          "max_hp": 202,
+          "hp_percent": 68.81188118811882,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "floetteeternal",
+          "species_confidence": 0.9079685807228088,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9057697895914316,
+          "species_candidates": [
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.9079685807228088,
+              "raw_score": 0.9079685807228088,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.00219879113137722,
+              "raw_score": 0.00219879113137722,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 2.7160533136338927e-05,
+              "raw_score": 2.7160533136338927e-05,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "floetteeternal",
+          "hp_text": "156/156",
+          "hp": 156,
+          "max_hp": 156,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "orthworm",
+          "species_confidence": 0.0005678129964508116,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.0003141047200188041,
+          "species_candidates": [
+            {
+              "species_id": "kingambit",
+              "confidence": 0.0008819177164696157,
+              "raw_score": 0.0008819177164696157,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "orthworm",
+              "confidence": 0.0005678129964508116,
+              "raw_score": 0.0005678129964508116,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "garchomp",
+              "confidence": 0.0004265078459866345,
+              "raw_score": 0.0004265078459866345,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "58%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 58.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "kingambit",
+          "species_confidence": 0.9581629037857056,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9570865823188797,
+          "species_candidates": [
+            {
+              "species_id": "kingambit",
+              "confidence": 0.9581629037857056,
+              "raw_score": 0.9581629037857056,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "staraptor",
+              "confidence": 0.0010763214668259025,
+              "raw_score": 0.0010763214668259025,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "garchomp",
+              "confidence": 2.427302570140455e-05,
+              "raw_score": 2.427302570140455e-05,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "milotic",
+          "active": true,
+          "hp": 139,
+          "max_hp": 202,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "us_b": {
+          "species": "floetteeternal",
+          "active": true,
+          "hp": 156,
+          "max_hp": 156,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "delphox",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": true
+        },
+        "opp_b": {
+          "species": "kingambit",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      },
+      "expanded_evidence": {
+        "species_id": "delphox",
+        "species_confidence": 0.6142761707305908,
+        "species_confidence_kind": "cnn_probability",
+        "species_margin": 0.6133942530141212,
+        "species_candidates": [
+          {
+            "species_id": "delphox",
+            "confidence": 0.6142761707305908,
+            "raw_score": 0.6142761707305908,
+            "score_kind": "probability"
+          },
+          {
+            "species_id": "kingambit",
+            "confidence": 0.0008819177164696157,
+            "raw_score": 0.0008819177164696157,
+            "score_kind": "probability"
+          },
+          {
+            "species_id": "orthworm",
+            "confidence": 0.0005678129964508116,
+            "raw_score": 0.0005678129964508116,
+            "score_kind": "probability"
+          }
+        ]
+      }
+    },
+    {
+      "frame_id": 927,
+      "slot_key": "opp_slot_a",
+      "state": "TURN_DECISION",
+      "perception": {
+        "player_slot_a": {
+          "species_id": "milotic",
+          "species_confidence": 0.9969218373298645,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9969176832355515,
+          "species_candidates": [
+            {
+              "species_id": "milotic",
+              "confidence": 0.9969218373298645,
+              "raw_score": 0.9969218373298645,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 4.154094312980305e-06,
+              "raw_score": 4.154094312980305e-06,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "sinistcha",
+              "confidence": 3.1980616199689393e-07,
+              "raw_score": 3.1980616199689393e-07,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "milotic",
+          "hp_text": "103/202",
+          "hp": 103,
+          "max_hp": 202,
+          "hp_percent": 50.99009900990099,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.0032216196414083242,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.029134361073374748,
+          "species_candidates": [
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.05022430419921875,
+              "raw_score": 0.05022430419921875,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "incineroar",
+              "confidence": 0.021089943125844002,
+              "raw_score": 0.021089943125844002,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.0032216196414083242,
+              "raw_score": 0.0032216196414083242,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "floetteeternal",
+          "hp_text": "16/156",
+          "hp": 16,
+          "max_hp": 156,
+          "hp_percent": 10.256410256410257,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "staraptor",
+          "species_confidence": 0.0,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 7.671932689845562e-05,
+          "species_candidates": [
+            {
+              "species_id": "kingambit",
+              "confidence": 0.0006574528524652123,
+              "raw_score": 0.0006574528524652123,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "orthworm",
+              "confidence": 0.0005807335255667567,
+              "raw_score": 0.0005807335255667567,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "garchomp",
+              "confidence": 0.0005022255354560912,
+              "raw_score": 0.0005022255354560912,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "39%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 39.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "kingambit",
+          "species_confidence": 0.9507712125778198,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9493416924960911,
+          "species_candidates": [
+            {
+              "species_id": "kingambit",
+              "confidence": 0.9507712125778198,
+              "raw_score": 0.9507712125778198,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "staraptor",
+              "confidence": 0.0014295200817286968,
+              "raw_score": 0.0014295200817286968,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "garchomp",
+              "confidence": 3.060327799175866e-05,
+              "raw_score": 3.060327799175866e-05,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "48%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 48.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "milotic",
+          "active": true,
+          "hp": 103,
+          "max_hp": 202,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "us_b": {
+          "species": "floetteeternal",
+          "active": true,
+          "hp": 16,
+          "max_hp": 156,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": true
+        },
+        "opp_a": {
+          "species": "delphox",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": true
+        },
+        "opp_b": {
+          "species": "kingambit",
+          "active": true,
+          "hp": 48,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      },
+      "expanded_evidence": {
+        "species_id": "delphox",
+        "species_confidence": 0.5936098098754883,
+        "species_confidence_kind": "cnn_probability",
+        "species_margin": 0.5929523570230231,
+        "species_candidates": [
+          {
+            "species_id": "delphox",
+            "confidence": 0.5936098098754883,
+            "raw_score": 0.5936098098754883,
+            "score_kind": "probability"
+          },
+          {
+            "species_id": "kingambit",
+            "confidence": 0.0006574528524652123,
+            "raw_score": 0.0006574528524652123,
+            "score_kind": "probability"
+          },
+          {
+            "species_id": "orthworm",
+            "confidence": 0.0005807335255667567,
+            "raw_score": 0.0005807335255667567,
+            "score_kind": "probability"
+          }
+        ]
+      }
+    }
+  ]
+}

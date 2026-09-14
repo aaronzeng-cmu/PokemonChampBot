@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+import random
 from poke_env.battle.double_battle import DoubleBattle
 from poke_env.environment.doubles_env import DoublesEnv
 from poke_env.player.battle_order import BattleOrder, DefaultBattleOrder
@@ -14,8 +15,12 @@ from src.doubles.teams.teampreview import random_teampreview_command
 
 
 class MaxDamagePlayer(Player):
+    def __init__(self, *args, random_seed: int | None = None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._rng = random.Random(random_seed)
+
     def teampreview(self, battle: DoubleBattle) -> str:
-        return random_teampreview_command(battle)
+        return random_teampreview_command(battle, rng=self._rng)
 
     def choose_move(self, battle: DoubleBattle) -> BattleOrder:
         if battle.wait:

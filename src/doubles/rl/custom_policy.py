@@ -23,7 +23,11 @@ from sb3_contrib.common.maskable.policies import MaskableActorCriticPolicy
 from src.doubles.battle.move_order import apply_joint_slot1_mask_torch
 from src.doubles.data.action_space_spec import ACTION_SIZE
 from src.core.data.state_tokenizer import N_FIELDS, STACKED_N_TOKENS
-from src.core.model.transformer_bot import VGCBehaviorCloner, load_model
+from src.core.model.transformer_bot import (
+    VGCBehaviorCloner,
+    assert_runtime_feature_contract,
+    load_model,
+)
 
 SLOT0_SIZE = ACTION_SIZE
 SLOT1_SIZE = ACTION_SIZE
@@ -48,6 +52,7 @@ class VGCSequentialMaskableDistribution(MaskableDistribution):
         self.action_dims = [SLOT0_SIZE, SLOT1_SIZE]
         self._logits0: th.Tensor | None = None
         self._logits1: th.Tensor | None = None
+        self._conditioned_logits1: th.Tensor | None = None
         self._mask0: th.Tensor | None = None
         self._mask1_base: th.Tensor | None = None
 
@@ -55,10 +60,20 @@ class VGCSequentialMaskableDistribution(MaskableDistribution):
         return nn.Linear(latent_dim, sum(self.action_dims))
 
     def proba_distribution(
-        self, action_logits: th.Tensor
+        self,
+        action_logits: th.Tensor,
+        conditioned_slot1_logits: th.Tensor | None = None,
     ) -> VGCSequentialMaskableDistribution:
         self._logits0 = action_logits[:, :SLOT0_SIZE]
         self._logits1 = action_logits[:, SLOT0_SIZE:]
+        if conditioned_slot1_logits is not None:
+            expected = (action_logits.shape[0], SLOT0_SIZE, SLOT1_SIZE)
+            if tuple(conditioned_slot1_logits.shape) != expected:
+                raise ValueError(
+                    "Expected conditioned slot-B logits with shape "
+                    f"{expected}, got {tuple(conditioned_slot1_logits.shape)}"
+                )
+        self._conditioned_logits1 = conditioned_slot1_logits
         return self
 
     def apply_masking(self, masks: np.ndarray | th.Tensor | None) -> None:
@@ -81,7 +96,9 @@ class VGCSequentialMaskableDistribution(MaskableDistribution):
         return dist
 
     def _joint_mask1_row(self, row: int, a0: int) -> th.Tensor:
-        assert self._mask1_base is not None and self._mask0 is not None
+        if self._mask1_base is None or self._mask0 is None:
+            assert self._logits1 is not None
+            return th.ones(SLOT1_SIZE, dtype=th.bool, device=self._logits1.device)
         force = bool(
             _infer_force_switch_batch(self._mask0, self._mask1_base)[row].item()
         )
@@ -91,9 +108,79 @@ class VGCSequentialMaskableDistribution(MaskableDistribution):
             force_switch=force,
         )
 
+    def _force_switch_rows(self) -> th.Tensor:
+        assert self._logits0 is not None
+        if self._mask0 is None or self._mask1_base is None:
+            return th.zeros(
+                self._logits0.shape[0],
+                dtype=th.bool,
+                device=self._logits0.device,
+            )
+        return _infer_force_switch_batch(self._mask0, self._mask1_base)
+
+    def _joint_mask1_selected(self, a0: th.Tensor) -> th.Tensor:
+        """Vectorized slot-B masks for one selected slot-A action per row."""
+        assert self._logits1 is not None
+        batch = a0.shape[0]
+        if self._mask1_base is None:
+            masks = th.ones(
+                (batch, SLOT1_SIZE),
+                dtype=th.bool,
+                device=self._logits1.device,
+            )
+        else:
+            masks = self._mask1_base.clone()
+        rows = th.arange(batch, device=a0.device)
+        switches = (a0 >= 1) & (a0 <= 6)
+        masks[rows[switches], a0[switches]] = False
+        mega = (a0 >= 27) & (a0 < 47)
+        masks[mega, 27:47] = False
+        forbid_double_pass = (a0 == 0) & ~self._force_switch_rows()
+        masks[forbid_double_pass, 0] = False
+        empty = ~masks.any(dim=1)
+        masks[empty, 0] = True
+        return masks
+
+    def _all_joint_masks1(self) -> th.Tensor:
+        """Vectorized ``[batch, action0, action1]`` joint legality masks."""
+        assert self._logits1 is not None
+        batch = self._logits1.shape[0]
+        if self._mask1_base is None:
+            masks = th.ones(
+                (batch, SLOT0_SIZE, SLOT1_SIZE),
+                dtype=th.bool,
+                device=self._logits1.device,
+            )
+        else:
+            masks = self._mask1_base[:, None, :].expand(
+                -1, SLOT0_SIZE, -1
+            ).clone()
+        switches = th.arange(1, 7, device=masks.device)
+        masks[:, switches, switches] = False
+        masks[:, 27:47, 27:47] = False
+        normal_rows = ~self._force_switch_rows()
+        masks[normal_rows, 0, 0] = False
+        empty = ~masks.any(dim=2)
+        masks[:, :, 0] |= empty
+        return masks
+
+    def _dist1_selected(self, a0: th.Tensor) -> MaskableCategorical:
+        assert self._logits1 is not None
+        if self._conditioned_logits1 is None:
+            logits = self._logits1
+        else:
+            rows = th.arange(a0.shape[0], device=a0.device)
+            logits = self._conditioned_logits1[rows, a0]
+        dist = MaskableCategorical(logits=logits)
+        dist.apply_masking(self._joint_mask1_selected(a0))
+        return dist
+
     def _dist1_row(self, row: int, a0: int) -> MaskableCategorical:
         assert self._logits1 is not None
-        logits = self._logits1[row : row + 1]
+        if self._conditioned_logits1 is None:
+            logits = self._logits1[row : row + 1]
+        else:
+            logits = self._conditioned_logits1[row, a0].unsqueeze(0)
         dist = MaskableCategorical(logits=logits)
         dist.apply_masking(self._joint_mask1_row(row, a0).unsqueeze(0))
         return dist
@@ -115,22 +202,36 @@ class VGCSequentialMaskableDistribution(MaskableDistribution):
 
     def sample(self) -> th.Tensor:
         assert self._logits0 is not None and self._logits1 is not None
-        batch = self._logits0.shape[0]
         dist0 = self._dist0()
         a0 = dist0.sample()
-        a1 = th.empty(batch, dtype=th.long, device=self._logits0.device)
-        for i in range(batch):
-            a1[i] = self._dist1_row(i, int(a0[i].item())).sample().squeeze(0)
+        a1 = self._dist1_selected(a0).sample()
         return th.stack([a0, a1], dim=1)
 
     def mode(self) -> th.Tensor:
+        """Return the true mode of the masked joint distribution.
+
+        Greedy slot-A then greedy slot-B is not necessarily the most probable
+        pair. Deterministic evaluation therefore maximizes
+        ``P(a0) * P(a1 | a0)`` over every legal pair, matching the V2b decoder.
+        """
         assert self._logits0 is not None and self._logits1 is not None
-        batch = self._logits0.shape[0]
         dist0 = self._dist0()
-        a0 = th.argmax(dist0.probs, dim=1)
-        a1 = th.empty(batch, dtype=th.long, device=self._logits0.device)
-        for i in range(batch):
-            a1[i] = th.argmax(self._dist1_row(i, int(a0[i].item())).probs, dim=1).squeeze(0)
+        if self._conditioned_logits1 is None:
+            logits1 = self._logits1[:, None, :].expand(-1, SLOT0_SIZE, -1)
+        else:
+            logits1 = self._conditioned_logits1
+        masks1 = self._all_joint_masks1()
+        huge_neg = th.tensor(-1e8, dtype=logits1.dtype, device=logits1.device)
+        masked_logits1 = th.where(masks1, logits1, huge_neg)
+        log_probs1 = th.log_softmax(masked_logits1, dim=2)
+        tiny = th.finfo(dist0.probs.dtype).tiny
+        log_probs0 = th.log(dist0.probs.clamp_min(tiny))
+        joint_log_probs = log_probs0[:, :, None] + log_probs1
+        flat = th.argmax(
+            joint_log_probs.reshape(joint_log_probs.shape[0], -1), dim=1
+        )
+        a0 = th.div(flat, SLOT1_SIZE, rounding_mode="floor")
+        a1 = flat.remainder(SLOT1_SIZE)
         return th.stack([a0, a1], dim=1)
 
     def log_prob(self, actions: th.Tensor) -> th.Tensor:
@@ -140,27 +241,51 @@ class VGCSequentialMaskableDistribution(MaskableDistribution):
         a1 = actions[:, 1]
         dist0 = self._dist0()
         lp0 = dist0.log_prob(a0)
-        batch = actions.shape[0]
-        lp1 = th.empty(batch, device=self._logits0.device, dtype=lp0.dtype)
-        for i in range(batch):
-            lp1[i] = self._dist1_row(i, int(a0[i].item())).log_prob(a1[i : i + 1])
+        lp1 = self._dist1_selected(a0).log_prob(a1)
         return lp0 + lp1
+
+    def joint_log_probs(self) -> th.Tensor:
+        """Return normalized log-probabilities for every legal action pair.
+
+        The tensor has shape ``[batch, slot0, slot1]`` and uses ``-inf`` for
+        illegal pairs.  Keeping this operation on the distribution makes it
+        possible to compare a PPO actor with a frozen BC anchor without
+        expanding each slot-B candidate into a separate batch row.
+        """
+        assert self._logits0 is not None and self._logits1 is not None
+        dist0 = self._dist0()
+        if self._conditioned_logits1 is None:
+            logits1 = self._logits1[:, None, :].expand(-1, SLOT0_SIZE, -1)
+        else:
+            logits1 = self._conditioned_logits1
+        masks1 = self._all_joint_masks1()
+        huge_neg = th.tensor(-1e8, dtype=logits1.dtype, device=logits1.device)
+        masked_logits1 = th.where(masks1, logits1, huge_neg)
+        log_probs1 = th.log_softmax(masked_logits1, dim=2)
+        tiny = th.finfo(dist0.probs.dtype).tiny
+        log_probs0 = th.log(dist0.probs.clamp_min(tiny))
+        joint = log_probs0[:, :, None] + log_probs1
+        legal = masks1
+        if self._mask0 is not None:
+            legal = legal & self._mask0[:, :, None]
+        return th.where(legal, joint, th.full_like(joint, -th.inf))
 
     def entropy(self) -> th.Tensor:
         assert self._logits0 is not None and self._logits1 is not None
         dist0 = self._dist0()
         h0 = dist0.entropy()
-        batch = self._logits0.shape[0]
-        h1 = th.zeros_like(h0)
-        for i in range(batch):
-            probs0 = dist0.probs[i]
-            legal = th.where(self._mask0[i])[0] if self._mask0 is not None else th.arange(SLOT0_SIZE, device=probs0.device)
-            ent = probs0.new_zeros(())
-            for a0_idx in legal:
-                a0_int = int(a0_idx.item())
-                p = probs0[a0_int]
-                ent = ent + p * self._dist1_row(i, a0_int).entropy().squeeze()
-            h1[i] = ent
+        if self._conditioned_logits1 is None:
+            logits1 = self._logits1[:, None, :].expand(-1, SLOT0_SIZE, -1)
+        else:
+            logits1 = self._conditioned_logits1
+        masks1 = self._all_joint_masks1()
+        huge_neg = th.tensor(-1e8, dtype=logits1.dtype, device=logits1.device)
+        masked_logits = th.where(masks1, logits1, huge_neg)
+        log_probs1 = th.log_softmax(masked_logits, dim=2)
+        probs1 = th.softmax(masked_logits, dim=2)
+        terms = th.where(masks1, probs1 * log_probs1, th.zeros_like(probs1))
+        conditional_h1 = -terms.sum(dim=2)
+        h1 = (dist0.probs * conditional_h1).sum(dim=1)
         return h0 + h1
 
 
@@ -173,12 +298,25 @@ class VGCFeaturesExtractor(BaseFeaturesExtractor):
         features_dim: int = 256,
         bc_model_path: str | Path | None = None,
     ):
-        super().__init__(observation_space, features_dim)
-        self.cloner = VGCBehaviorCloner()
         path = Path(bc_model_path or BC_MODEL_PATH)
         if path.is_file():
-            bc = load_model(path, device="cpu")
-            self.cloner.load_state_dict(bc.state_dict())
+            cloner = load_model(path, device="cpu")
+            # PPO consumes observations produced by the same process-global
+            # tokenizer as BC/live inference.  Typed/mechanics checkpoints
+            # must therefore fail closed when a trainer or evaluator forgot
+            # to activate their recorded representation contract.
+            assert_runtime_feature_contract(
+                cloner,
+                context=f"PPO seed checkpoint {path.resolve()}",
+            )
+        else:
+            cloner = VGCBehaviorCloner()
+        if cloner.action_space != "doubles":
+            raise ValueError(
+                f"Doubles PPO requires a doubles BC checkpoint, got {cloner.action_space!r}"
+            )
+        super().__init__(observation_space, cloner.config.d_model)
+        self.cloner = cloner
         self._obs_shape = (STACKED_N_TOKENS, N_FIELDS)
 
     def _obs_to_tokens(self, obs: th.Tensor) -> th.Tensor:
@@ -190,12 +328,9 @@ class VGCFeaturesExtractor(BaseFeaturesExtractor):
 
     def forward(self, observations: th.Tensor) -> th.Tensor:
         token_ids = self._obs_to_tokens(observations)
-        x = self.cloner._embed_tokens(token_ids)
-        batch = x.size(0)
-        cls = self.cloner.cls_token.expand(batch, -1, -1)
-        x = th.cat([cls, x], dim=1)
-        x = self.cloner.encoder(x)
-        return x[:, 0]
+        # Keep BC and PPO on the exact same encoder path. This is important
+        # for positional/temporal embeddings and future representation changes.
+        return self.cloner.encode_state(token_ids)
 
 
 class VGCBehaviorMaskablePolicy(MaskableActorCriticPolicy):
@@ -215,17 +350,40 @@ class VGCBehaviorMaskablePolicy(MaskableActorCriticPolicy):
         )
         if "net_arch" not in kwargs:
             kwargs["net_arch"] = dict(pi=[], vf=[64, 64])
+        # SB3's default orthogonal initialization recursively rewrites the
+        # pretrained feature extractor after it loads the BC checkpoint.
+        kwargs.setdefault("ortho_init", False)
         if "features_extractor_class" not in kwargs:
             kwargs["features_extractor_class"] = VGCFeaturesExtractor
         super().__init__(*args, **kwargs)
         self.action_dist = VGCSequentialMaskableDistribution()
 
+    def set_training_mode(self, mode: bool) -> None:
+        """Keep the pretrained Transformer deterministic during PPO updates.
+
+        PPO compares rollout log probabilities with probabilities recomputed
+        during optimization.  Rollouts run in evaluation mode, so enabling the
+        BC Transformer's dropout for optimization creates an artificial KL
+        divergence before any parameters have changed.  Evaluation mode only
+        disables stochastic layers; gradients still flow through the cloner.
+        """
+        super().set_training_mode(mode)
+        self.features_extractor.cloner.eval()
+
     def _get_action_dist_from_latent(self, latent_pi: th.Tensor) -> VGCSequentialMaskableDistribution:
         cloner = self.features_extractor.cloner
-        logits0 = cloner.head1(latent_pi)
-        logits1 = cloner.head2(latent_pi)
+        logits0 = cloner.slot0_logits_from_pooled(latent_pi)
+        logits1 = cloner.slot1_logits_from_pooled(latent_pi)
         action_logits = th.cat([logits0, logits1], dim=1)
-        return self.action_dist.proba_distribution(action_logits=action_logits)
+        conditioned = (
+            cloner.all_conditioned_slot1_logits(latent_pi)
+            if cloner.config.slot1_conditioned
+            else None
+        )
+        return self.action_dist.proba_distribution(
+            action_logits=action_logits,
+            conditioned_slot1_logits=conditioned,
+        )
 
 
 def init_bc_actor_weights(

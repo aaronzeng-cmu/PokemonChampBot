@@ -19,6 +19,8 @@ from typing import Any
 import cv2
 import numpy as np
 
+from src.cv_bridge.battle_event_pipeline import OCRCandidate
+
 _HP_FRACTION_RE = re.compile(r"(\d+)\s*/\s*(\d+)")
 _PERCENT_RE = re.compile(r"(\d+)\s*%")
 _DIGITS_RE = re.compile(r"\d+")
@@ -63,6 +65,37 @@ def _read_text(reader: Any, image: np.ndarray, allowlist: str, *, min_conf: floa
         return " ".join(str(line) for line in lines).strip()
     items = reader.readtext(image, allowlist=allowlist, detail=1)
     return " ".join(str(t) for (_b, t, c) in items if float(c) >= min_conf).strip()
+
+
+def _read_candidate(
+    reader: Any,
+    image: np.ndarray,
+    *,
+    min_conf: float = 0.0,
+    source: str,
+    allowlist: str | None = None,
+) -> OCRCandidate:
+    """Return OCR text together with a length-weighted token confidence."""
+
+    kwargs: dict[str, Any] = {"detail": 1}
+    if allowlist is not None:
+        kwargs["allowlist"] = allowlist
+    items = reader.readtext(image, **kwargs)
+    kept: list[tuple[str, float]] = []
+    for _box, raw_text, raw_confidence in items:
+        text = str(raw_text).strip()
+        confidence = float(raw_confidence)
+        if text and confidence >= min_conf:
+            kept.append((text, confidence))
+    if not kept:
+        return OCRCandidate(text="", confidence=None, source=source)
+    text = " ".join(token for token, _confidence in kept).strip()
+    total_chars = sum(max(1, len(token)) for token, _confidence in kept)
+    confidence = sum(
+        max(1, len(token)) * token_confidence
+        for token, token_confidence in kept
+    ) / total_chars
+    return OCRCandidate(text=text, confidence=float(confidence), source=source)
 
 
 def read_text_lines(
@@ -131,6 +164,62 @@ def read_battle_log_lines(
         return " ".join(str(line) for line in lines).strip()
     items = reader.readtext(rgb, detail=1)
     return " ".join(str(t) for (_b, t, c) in items if float(c) >= min_conf).strip()
+
+
+def read_battle_log_candidate(
+    frame_buffer: list[np.ndarray],
+    reader: Any,
+    *,
+    thresh: int = 200,
+    morph_close: bool = True,
+    scale: int = 2,
+    min_conf: float = 0.0,
+    source: str = "temporal_easyocr",
+) -> OCRCandidate:
+    """Detailed battle-log OCR retaining the confidence lost by the legacy API."""
+
+    frames = [frame for frame in frame_buffer if frame is not None and frame.size > 0]
+    if not frames:
+        return OCRCandidate(text="", confidence=None, source=source)
+
+    from src.cv_bridge.log_ocr_preprocess import preprocess_log_box_for_ocr
+
+    processed = preprocess_log_box_for_ocr(
+        frames,
+        thresh=thresh,
+        morph_close=morph_close,
+        scale=scale,
+    )
+    if processed is None:
+        return OCRCandidate(text="", confidence=None, source=source)
+    rgb = cv2.cvtColor(processed, cv2.COLOR_GRAY2RGB)
+    return _read_candidate(
+        reader,
+        rgb,
+        min_conf=min_conf,
+        source=source,
+    )
+
+
+def read_text_candidate(
+    cropped_image: np.ndarray | None,
+    reader: Any,
+    *,
+    scale: int = 2,
+    min_conf: float = 0.0,
+    source: str = "single_frame_easyocr",
+) -> OCRCandidate:
+    """Detailed single-frame OCR using the legacy light-text preprocessing."""
+
+    processed = preprocess_hp_crop(cropped_image, scale=scale)
+    if processed is None:
+        return OCRCandidate(text="", confidence=None, source=source)
+    return _read_candidate(
+        reader,
+        processed,
+        min_conf=min_conf,
+        source=source,
+    )
 
 
 def parse_hp_text(
@@ -222,16 +311,24 @@ def _hp_bar_colour_mask(cropped_image: np.ndarray) -> np.ndarray | None:
     return bright & (green | yellow | red)
 
 
-def hp_bar_present(cropped_image: np.ndarray, *, min_frac: float = 0.04) -> bool:
+def hp_bar_present(
+    cropped_image: np.ndarray,
+    *,
+    min_frac: float = 0.04,
+    max_frac: float = 0.75,
+) -> bool:
     """True when the crop contains a real HP bar (not an empty / missing slot).
 
     Empty opponent slots (one mon fainted, not yet replaced) have no bar chrome;
     colour-mask fill on those crops is noise and must not keep a stale active.
+    The upper bound rejects saturated scenery that fills almost the entire crop;
+    a real horizontal HP bar only occupies part of the configured rectangle.
     """
     bar_mask = _hp_bar_colour_mask(cropped_image)
     if bar_mask is None:
         return False
-    return float(bar_mask.mean()) >= min_frac
+    fraction = float(bar_mask.mean())
+    return min_frac <= fraction <= max_frac
 
 
 def get_hp_percentage_from_bar(cropped_image: np.ndarray) -> float:

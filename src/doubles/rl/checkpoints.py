@@ -6,6 +6,8 @@ from pathlib import Path
 
 from sb3_contrib import MaskablePPO
 
+from src.doubles.rl.ppo_compat import load_maskable_ppo
+
 RL_CHECKPOINTS_DIR = Path("models/rl_checkpoints")
 DEFAULT_BEST = RL_CHECKPOINTS_DIR / "best_wr86_steps200000_20260615_112649.zip"
 
@@ -26,5 +28,5 @@ def resolve_rl_checkpoint(path: Path | None) -> Path:
 
 def load_rl_checkpoint(path: Path | None, *, device: str) -> tuple[MaskablePPO, Path]:
     ckpt = resolve_rl_checkpoint(path)
-    model = MaskablePPO.load(str(ckpt), device=device)
+    model = load_maskable_ppo(ckpt, device=device)
     return model, ckpt

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "session": "20260912_233653_041e134d",
+  "direct_cases": [
+    {
+      "id": "voluntary_switch_context_native_owner",
+      "frame": "frames\\000093.png",
+      "checks": [
+        {"path": ["ui", "command_phase_candidate"], "expected": null},
+        {"path": ["ui", "team_context_menu", "visible_candidate"], "expected": true},
+        {"path": ["ui", "team_context_menu", "menu_kind_candidate"], "expected": "switch_in_cancel"},
+        {"path": ["ui", "team_context_menu", "switch_kind_candidate"], "expected": "voluntary"},
+        {"path": ["ui", "team_context_menu", "selected_pokemon", "name"], "expected": "Kingambit"},
+        {"path": ["ui", "team_context_menu", "selected_pokemon", "team_index"], "expected": 3},
+        {"path": ["ui", "team_context_menu", "selected_pokemon", "side"], "expected": "player"},
+        {"path": ["ui", "team_context_menu", "selected_pokemon", "group_index_candidate"], "expected": 3},
+        {"path": ["ui", "team_context_menu", "selected_pokemon_basis"], "expected": "change_overview_pokemon_native_reference_screen_reviewed_across_reordered_team_rows"},
+        {"path": ["ui", "team_context_menu", "choice_semantics_verified"], "expected": false},
+        {"path": ["ui", "team_context_menu", "state_authority"], "expected": false},
+        {"path": ["ui", "state_authority"], "expected": false}
+      ]
+    }
+  ],
+  "ocr_cases": []
+}

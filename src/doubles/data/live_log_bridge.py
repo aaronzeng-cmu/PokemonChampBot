@@ -8,6 +8,10 @@ import numpy as np
 import torch
 from poke_env.battle.double_battle import DoubleBattle
 
+from src.doubles.battle.joint_action_scorer import (
+    score_additive_legal_joint_actions,
+    score_autoregressive_legal_joint_actions,
+)
 from src.doubles.battle.move_order import (
     apply_joint_slot1_mask_numpy,
     canonical_force_switch_mask,
@@ -100,7 +104,10 @@ def _project_view(
     rosters,
     meta_db: MetaDatabase,
 ) -> BattleLogState:
-    rng = random.Random(stable_seed_int(replay_id, turn, side, sample_kind))
+    # The imputation seed is perspective-relative.  Including the literal
+    # side label here made mirrored p1/p2 packets sample different move
+    # priors for the same physical roster.
+    rng = random.Random(stable_seed_int(replay_id, turn, sample_kind))
     return project_first_person(
         state,
         side,
@@ -298,8 +305,9 @@ def pick_masked_live_log_actions(
     view: BattleLogState,
     side: str,
     sample_kind: str,
+    conditional_logits1: torch.Tensor | None = None,
 ) -> tuple[int, int]:
-    """BC-compatible masked argmax using log view state (+ poke-env intersection)."""
+    """BC-compatible legal joint scoring using log and poke-env state."""
     fs = list(effective_force_switch_flags(battle))
     if (
         sample_kind == "force_switch"
@@ -319,15 +327,31 @@ def pick_masked_live_log_actions(
         mask1 = log_turn_slot_mask(view, side, "b")
 
     mask0 = _intersect_with_live_mask(mask0, battle, 0)
-    a0 = pick_masked_argmax(logits0, mask0)
-    mask1_final = apply_joint_slot1_mask_numpy(
-        mask1,
-        a0_canonical=a0,
-        force_switch=(sample_kind == "force_switch"),
-    )
-    mask1_final = _intersect_with_live_mask(mask1_final, battle, 1)
-    a1 = pick_masked_argmax(logits1, mask1_final)
-    return a0, a1
+    force_switch = sample_kind == "force_switch"
+
+    def _slot1_mask(a0: int) -> np.ndarray:
+        constrained = apply_joint_slot1_mask_numpy(
+            mask1,
+            a0_canonical=a0,
+            force_switch=force_switch,
+        )
+        return _intersect_with_live_mask(constrained, battle, 1)
+
+    if conditional_logits1 is not None:
+        selected = score_autoregressive_legal_joint_actions(
+            logits0,
+            lambda a0: conditional_logits1[a0],
+            mask0,
+            _slot1_mask,
+        )
+    else:
+        selected = score_additive_legal_joint_actions(
+            logits0,
+            logits1,
+            mask0,
+            _slot1_mask,
+        )
+    return selected.actions
 
 
 def _pick_single_slot_force_switch(
@@ -337,6 +361,7 @@ def _pick_single_slot_force_switch(
     battle: DoubleBattle | None,
     view: BattleLogState,
     side: str,
+    conditional_logits1: torch.Tensor | None = None,
 ) -> tuple[int, int]:
     """
     One parser-style force_switch pick (single forced slot in view).
@@ -346,7 +371,12 @@ def _pick_single_slot_force_switch(
     """
     if battle is None:
         return pick_masked_log_actions(
-            logits0, logits1, view=view, side=side, sample_kind="force_switch"
+            logits0,
+            logits1,
+            view=view,
+            side=side,
+            sample_kind="force_switch",
+            conditional_logits1=conditional_logits1,
         )
 
     class _FakeBattle:
@@ -361,8 +391,102 @@ def _pick_single_slot_force_switch(
         forced_switch_battle_flags(view, side),
     )
     return pick_masked_live_log_actions(
-        logits0, logits1, battle=fake, view=view, side=side, sample_kind="force_switch"
+        logits0,
+        logits1,
+        battle=fake,
+        view=view,
+        side=side,
+        sample_kind="force_switch",
+        conditional_logits1=conditional_logits1,
     )
+
+
+def model_action_outputs(
+    model,
+    x: torch.Tensor,
+    *,
+    view: BattleLogState | None = None,
+    side: str = "p1",
+):
+    """Return slot logits plus optional ``[batch, a0, a1]`` conditionals.
+
+    Semantic checkpoints need the parsed view to build roster-aware candidate
+    matrices.  Flat checkpoints keep the original call contract.
+    """
+    return _model_action_outputs_with_view(model, x, view=view, side=side)
+
+
+def _model_action_outputs_with_view(
+    model,
+    x: torch.Tensor,
+    *,
+    view: BattleLogState | None = None,
+    side: str = "p1",
+):
+    """Internal implementation shared by live and force-switch paths."""
+    with torch.no_grad():
+        if bool(getattr(getattr(model, "config", None), "semantic_actions", False)):
+            if view is None:
+                raise ValueError("Semantic live inference requires a parsed log view")
+            from src.doubles.data.semantic_action import semantic_candidate_feature_tensors
+
+            vocab_path = getattr(model, "semantic_vocab_path", None)
+            roster = (getattr(view, "team_roster", {}) or {}).get(side, [])
+            f0, s0, m0 = semantic_candidate_feature_tensors(
+                x[0], actor_slot=0, vocab_path=vocab_path, roster_species=roster
+            )
+            f1, s1, m1 = semantic_candidate_feature_tensors(
+                x[0], actor_slot=1, vocab_path=vocab_path, roster_species=roster
+            )
+            features0 = torch.from_numpy(f0).to(x.device).unsqueeze(0)
+            features1 = torch.from_numpy(f1).to(x.device).unsqueeze(0)
+            species0 = torch.from_numpy(s0).to(x.device).unsqueeze(0)
+            moves0 = torch.from_numpy(m0).to(x.device).unsqueeze(0)
+            species1 = torch.from_numpy(s1).to(x.device).unsqueeze(0)
+            moves1 = torch.from_numpy(m1).to(x.device).unsqueeze(0)
+            pooled = model.encode_state(x)
+            if bool(getattr(model.config, "semantic_residual", False)):
+                logits0, logits1 = model(
+                    x,
+                    semantic_features0=features0,
+                    semantic_features1=features1,
+                    semantic_species_ids0=species0,
+                    semantic_move_ids0=moves0,
+                    semantic_species_ids1=species1,
+                    semantic_move_ids1=moves1,
+                )
+            else:
+                policy = model.semantic_policy
+                if policy is None:
+                    raise RuntimeError("Semantic checkpoint has no semantic policy")
+                logits0 = policy.slot0(
+                    pooled, features0, species_ids=species0, move_ids=moves0
+                )
+                logits1 = policy.slot1(
+                    pooled, features1, species_ids=species1, move_ids=moves1
+                )
+            # Build causal slot-B logits for each possible slot-A choice so the
+            # existing legal-joint scorer can choose a pair without reverting
+            # to a flat head.
+            conditional = model.all_conditioned_policy_slot1_logits(
+                pooled,
+                features1,
+                species_ids1=species1,
+                move_ids1=moves1,
+            )
+            return logits0, logits1, conditional
+        if bool(getattr(getattr(model, "config", None), "slot1_conditioned", False)):
+            pooled = model.encode_state(x)
+            logits0 = model.slot0_logits_from_pooled(pooled)
+            logits1 = model.slot1_logits_from_pooled(pooled)
+            conditional = model.all_conditioned_slot1_logits(pooled)
+            return logits0, logits1, conditional
+        logits0, logits1 = model(x)
+        return logits0, logits1, None
+
+
+# Compatibility for older internal callers; new code should use the public name.
+_model_action_outputs = model_action_outputs
 
 
 def pick_masked_dual_force_actions(
@@ -400,14 +524,24 @@ def pick_masked_dual_force_actions(
         snap = encoded[0]
         stacked = stack_trajectory(hist, snap, depth=TRAJECTORY_DEPTH)
         x = torch.as_tensor(stacked, dtype=torch.long).unsqueeze(0).to(device)
-        with torch.no_grad():
-            l0, l1 = model(x)
+        l0, l1, conditional = model_action_outputs(model, x, view=view, side=side)
         if kind == "force_switch":
             return _pick_single_slot_force_switch(
-                l0[0], l1[0], battle=battle, view=view, side=side
+                l0[0],
+                l1[0],
+                battle=battle,
+                view=view,
+                side=side,
+                conditional_logits1=(conditional[0] if conditional is not None else None),
             )
         return pick_masked_live_log_actions(
-            l0[0], l1[0], battle=battle, view=view, side=side, sample_kind=kind
+            l0[0],
+            l1[0],
+            battle=battle,
+            view=view,
+            side=side,
+            sample_kind=kind,
+            conditional_logits1=(conditional[0] if conditional is not None else None),
         )
 
     preds: list[int] = []
@@ -416,10 +550,14 @@ def pick_masked_dual_force_actions(
         snap = encode_log_state(view, side)
         stacked = stack_trajectory(hist, snap, depth=TRAJECTORY_DEPTH)
         x = torch.as_tensor(stacked, dtype=torch.long).unsqueeze(0).to(device)
-        with torch.no_grad():
-            l0, l1 = model(x)
+        l0, l1, conditional = model_action_outputs(model, x, view=view, side=side)
         a0, a1 = _pick_single_slot_force_switch(
-            l0[0], l1[0], battle=battle, view=view, side=side
+            l0[0],
+            l1[0],
+            battle=battle,
+            view=view,
+            side=side,
+            conditional_logits1=(conditional[0] if conditional is not None else None),
         )
         preds.append(a0 if idx == 0 else a1)
 

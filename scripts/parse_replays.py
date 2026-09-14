@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -22,6 +23,7 @@ from config.settings import (
 )
 from src.doubles.data.replay_parser import build_dataset, parse_log_file
 from src.core.training.mmap_dataset import mmap_dataset_dir, save_mmap_dataset
+from src.core.training.data_contract import build_feature_contract
 from src.singles.meta_database import load_meta_database
 from src.singles.replay_parser import build_singles_dataset, parse_singles_log_file
 
@@ -68,11 +70,26 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--skip-rating", action="store_true", help="For local HTML/log smoke tests")
     parser.add_argument(
+        "--typed-vocab",
+        type=Path,
+        default=None,
+        help="Opt-in collision-free field vocabulary JSON for representation ablations",
+    )
+    parser.add_argument(
+        "--mechanics-encoding",
+        action="store_true",
+        help="Opt-in compact generic volatile/tera mechanics bits",
+    )
+    parser.add_argument(
         "--include-html",
         action="store_true",
         help="Also parse .html replays anywhere under input dir",
     )
     args = parser.parse_args()
+    if args.typed_vocab is not None:
+        os.environ["POKEMON_TYPED_VOCAB"] = str(args.typed_vocab.resolve())
+    if args.mechanics_encoding:
+        os.environ["POKEMON_MECHANICS_ENCODING"] = "1"
 
     if args.format == "singles":
         input_dir = args.input or SINGLES_RAW_LOGS_DIR
@@ -116,9 +133,18 @@ def main() -> None:
 
     dataset = build_fn(all_samples)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    if args.format == "doubles":
+        dataset["feature_contract"] = build_feature_contract(
+            typed_vocab_path=args.typed_vocab,
+            mechanics_encoding=args.mechanics_encoding,
+        )
     torch.save(dataset, out_path, pickle_protocol=4)
     if args.format == "doubles":
-        mmap_path = save_mmap_dataset(dataset, mmap_dataset_dir(out_path))
+        mmap_path = save_mmap_dataset(
+            dataset,
+            mmap_dataset_dir(out_path),
+            contract=dataset["feature_contract"],
+        )
         print(f"Mmap dataset -> {mmap_path}", flush=True)
 
     sample_count = int(dataset["token_ids"].shape[0])

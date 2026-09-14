@@ -42,6 +42,11 @@ def test_context_audit_turn1_vs_turn2_diff():
     assert r1["slot_a"]["mask"]["move_actions"] > 0
     assert r1["slot_b"]["mask"]["move_actions"] > 0
     assert r1["history_len"] == 1
+    assert r1["model_input"]["schema_version"] == 1
+    assert r1["model_input"]["token_ids"] == obs1.astype("int64").tolist()
+    assert len(r1["model_input"]["slot_a_mask"]) == len(masks1["slot_a"])
+    assert len(r1["model_input"]["slot_b_mask"]) == len(masks1["slot_b"])
+    assert set(r1["model_input"]["slot_a_mask"]) <= {0, 1}
 
     t.record_committed_move("a", "icywind")
     t.record_committed_move("b", "bitterblade")

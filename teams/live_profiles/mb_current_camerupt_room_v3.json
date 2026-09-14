@@ -1,0 +1,80 @@
+{
+  "name": "Camerupt Room Live v3 (Protect / Low Kick)",
+  "format": "doubles",
+  "pokemon": [
+    {
+      "species": "staraptor",
+      "ability": "intimidate",
+      "item": "choicescarf",
+      "moves": [
+        "finalgambit",
+        "bravebird",
+        "closecombat",
+        "uturn"
+      ],
+      "max_hp": 192
+    },
+    {
+      "species": "camerupt",
+      "ability": "solidrock",
+      "item": "cameruptite",
+      "moves": [
+        "heatwave",
+        "earthpower",
+        "protect",
+        "ancientpower"
+      ],
+      "max_hp": 177,
+      "mega": true
+    },
+    {
+      "species": "farigiraf",
+      "ability": "armortail",
+      "item": "sitrusberry",
+      "moves": [
+        "protect",
+        "hypervoice",
+        "helpinghand",
+        "trickroom"
+      ],
+      "max_hp": 224
+    },
+    {
+      "species": "kingambit",
+      "ability": "defiant",
+      "item": "lifeorb",
+      "moves": [
+        "kowtowcleave",
+        "ironhead",
+        "lowkick",
+        "suckerpunch"
+      ],
+      "max_hp": 207
+    },
+    {
+      "species": "blastoise",
+      "ability": "raindish",
+      "item": "blastoisinite",
+      "moves": [
+        "fakeout",
+        "waterspout",
+        "aurasphere",
+        "darkpulse"
+      ],
+      "max_hp": 186,
+      "mega": true
+    },
+    {
+      "species": "vanilluxe",
+      "ability": "snowwarning",
+      "item": "never-meltice",
+      "moves": [
+        "blizzard",
+        "freezedry",
+        "protect",
+        "iceshard"
+      ],
+      "max_hp": 178
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Gymnasium doubles env with BC (39x24) observations and canonical action masks."""
+"""Legacy alignment-only doubles env; active training uses CleanVGCRLEnv."""
 
 from __future__ import annotations
 
@@ -69,8 +69,11 @@ def resolve_opponent_team(
 
 class VGCRLEnv(DoublesEnv):
     """
-  Doubles RL env: stacked BC token observations, canonical MultiDiscrete actions,
-  live-log-bridge action masks, dense battle rewards.
+    Legacy diagnostic env retained by ``scripts/audit_rl_env_alignment.py``.
+
+    Do not use this class for training or promotion evaluation. Active paths use
+    ``CleanVGCRLEnv`` so both players execute through the same learned-player
+    protocol and action contract.
     """
 
     def __init__(

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "authoritative_regulation": "MC",
+  "target_policy_id": "bc_flat_7m_s20260827",
+  "policies": [
+    {
+      "policy_id": "bc_flat_7m_s20260827",
+      "kind": "bc",
+      "role": "frozen_target",
+      "regulation": "MC",
+      "checkpoint": "models/experiments/architecture_ablation_7m_v1/flat_7m_s20260827.pt",
+      "checkpoint_sha256": "a0bc2593e53e6adb3f445b5269f820d68d3de601b2f290334570f66bae3a424a",
+      "decoder_contract": "normalized_autoregressive_joint_map",
+      "team_path": "teams/reg_mb_team.txt",
+      "team_sha256": "276b5121c01b2b049afba6c6fafa7db98e47f14e460d128958ea0d21037be3cd",
+      "orientations": ["p1", "p2"],
+      "notes": "Frozen exact target selected for final counterfactual confirmation; residual disabled."
+    },
+    {
+      "policy_id": "bc_v3a_typed_recovered",
+      "kind": "bc",
+      "role": "historical",
+      "regulation": "MC",
+      "checkpoint": "models/experiments/bc_reg_mb_policy_v3a_pos_w1_5_typed_recovered.pt",
+      "checkpoint_sha256": "0f2d6c29b8b1a82576815379ec0bed17450e7e0942b0e795a1c3f2ea964b9a1d",
+      "decoder_contract": "normalized_autoregressive_joint_map",
+      "team_path": "teams/reg_mb_team.txt",
+      "team_sha256": "276b5121c01b2b049afba6c6fafa7db98e47f14e460d128958ea0d21037be3cd",
+      "orientations": ["p1", "p2"],
+      "notes": "Recovered V3a typed flat checkpoint; historical opponent stratum only."
+    },
+    {
+      "policy_id": "bc_matched_mb_flat_s20260827",
+      "kind": "bc",
+      "role": "matched_mb_baseline",
+      "regulation": "MC",
+      "checkpoint": "models/experiments/residual_matched_controls_7m_v1/matched_flat_s20260827.pt",
+      "checkpoint_sha256": "3af71d548610c4bfd1d0375e593484085105018b67cad4f5606911cbed149598",
+      "decoder_contract": "normalized_autoregressive_joint_map",
+      "team_path": "teams/reg_mb_team.txt",
+      "team_sha256": "276b5121c01b2b049afba6c6fafa7db98e47f14e460d128958ea0d21037be3cd",
+      "orientations": ["p1", "p2"],
+      "notes": "Matched 500-update MB-only flat control initialized from recovered V3a; comparison baseline only."
+    },
+    {
+      "policy_id": "ppo_reg_mb_v2b_league06",
+      "kind": "ppo",
+      "role": "historical",
+      "regulation": "MC",
+      "checkpoint": "models/league/promoted/reg_mb_v2b_league_06_live_canary.zip",
+      "checkpoint_sha256": "5d05c8d665632844518031d81252ca0e5d3fbd7a42900c9ae1d55fe598b7dbde",
+      "decoder_contract": "normalized_autoregressive_joint_map",
+      "team_path": "teams/reg_mb_team.txt",
+      "team_sha256": "276b5121c01b2b049afba6c6fafa7db98e47f14e460d128958ea0d21037be3cd",
+      "orientations": ["p1", "p2"],
+      "notes": "Historical promoted PPO checkpoint; use only as an opponent-policy stratum."
+    },
+    {
+      "policy_id": "opponent:max-damage-v1",
+      "kind": "max_damage",
+      "role": "opponent",
+      "regulation": "MC",
+      "decoder_contract": "showdown_max_damage_v1",
+      "team_path": "teams/reg_mb_team.txt",
+      "team_sha256": "276b5121c01b2b049afba6c6fafa7db98e47f14e460d128958ea0d21037be3cd",
+      "orientations": ["p1", "p2"],
+      "notes": "Actual simulator MaxDamagePlayer adapter required; never substitute the base-power heuristic."
+    },
+    {
+      "policy_id": "builtin:legal-first-v1",
+      "kind": "heuristic",
+      "role": "canary_heuristic",
+      "regulation": "MC",
+      "decoder_contract": "builtin_legal_style_v1",
+      "orientations": ["p1", "p2"],
+      "notes": "Deterministic legal-first canary callback; not the frozen target policy."
+    },
+    {
+      "policy_id": "builtin:legal-last-v1",
+      "kind": "heuristic",
+      "role": "canary_heuristic",
+      "regulation": "MC",
+      "decoder_contract": "builtin_legal_style_v1",
+      "orientations": ["p1", "p2"],
+      "notes": "Deterministic legal-last canary callback; not the frozen target policy."
+    },
+    {
+      "policy_id": "builtin:legal-random-v1",
+      "kind": "random",
+      "role": "canary_guardrail",
+      "regulation": "MC",
+      "decoder_contract": "builtin_random_legal_v1",
+      "orientations": ["p1", "p2"],
+      "notes": "Seeded legal-random baseline for coverage checks only."
+    },
+    {
+      "policy_id": "builtin:legal-base-power-v1",
+      "kind": "heuristic",
+      "role": "canary_heuristic",
+      "regulation": "MC",
+      "decoder_contract": "builtin_legal_style_v1",
+      "orientations": ["p1", "p2"],
+      "notes": "Base-power heuristic; explicitly not the actual max-damage policy."
+    },
+    {
+      "policy_id": "builtin:legal-pivot-v1",
+      "kind": "heuristic",
+      "role": "canary_heuristic",
+      "regulation": "MC",
+      "decoder_contract": "builtin_legal_style_v1",
+      "orientations": ["p1", "p2"],
+      "notes": "Pivot-preferring legal canary callback; not a checkpoint policy."
+    }
+  ]
+}

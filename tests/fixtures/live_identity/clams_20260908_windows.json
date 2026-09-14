@@ -1,0 +1,8 @@
+[
+  {"start_frame_id": 276, "end_frame_id": 287, "decided": true,
+   "actives": {"us_a": "floetteeternal", "us_b": "ceruledge", "opp_a": "gholdengo", "opp_b": "milotic"}},
+  {"start_frame_id": 415, "end_frame_id": 422, "decided": true,
+   "actives": {"us_a": "floetteeternal", "us_b": "sinistcha", "opp_a": "gholdengo", "opp_b": "milotic"}},
+  {"start_frame_id": 784, "end_frame_id": 787, "decided": true,
+   "actives": {"us_a": "floetteeternal", "us_b": "sinistcha", "opp_a": "gholdengo", "opp_b": "staraptor"}}
+]

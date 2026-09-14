@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "session": "20260911_212139_64277abd",
+  "direct_cases": [
+    {
+      "id": "turn_5_complete_native_order",
+      "frame": "frames\\000140.png",
+      "checks": [
+        {"path": ["ui", "history", "selected_turn_candidate"], "expected": 5},
+        {"path": ["ui", "history", "entries_complete_candidate"], "expected": true},
+        {"path": ["ui", "history", "order_basis"], "expected": "native_data_list"},
+        {"path": ["ui", "history", "entries", 0, "native_order"], "expected": 0},
+        {"path": ["ui", "history", "entries", 21, "native_order"], "expected": 21},
+        {"path": ["ui", "history", "entries", 5, "hp_percent_transition_candidate", "before"], "expected": 56},
+        {"path": ["ui", "history", "entries", 5, "hp_percent_transition_candidate", "after"], "expected": 0},
+        {"path": ["ui", "history", "event_authority"], "expected": false}
+      ]
+    },
+    {
+      "id": "turn_4_complete_native_order",
+      "frame": "frames\\000143.png",
+      "checks": [
+        {"path": ["ui", "history", "selected_turn_candidate"], "expected": 4},
+        {"path": ["ui", "history", "entries_complete_candidate"], "expected": true},
+        {"path": ["ui", "history", "order_basis"], "expected": "native_data_list"},
+        {"path": ["ui", "history", "entries", 0, "native_order"], "expected": 0},
+        {"path": ["ui", "history", "entries", 12, "native_order"], "expected": 12},
+        {"path": ["ui", "history", "entries", 10, "hp_percent_transition_candidate", "before"], "expected": 76},
+        {"path": ["ui", "history", "entries", 10, "hp_percent_transition_candidate", "after"], "expected": 56},
+        {"path": ["ui", "history", "event_authority"], "expected": false}
+      ]
+    }
+  ],
+  "ocr_cases": []
+}

@@ -16,6 +16,10 @@ from poke_env.player.battle_order import (
 )
 from poke_env.player.player import Player
 
+from src.doubles.battle.joint_action_scorer import (
+    score_additive_legal_joint_actions,
+    score_autoregressive_legal_joint_actions,
+)
 from src.doubles.battle.move_order import (
     apply_joint_slot1_mask_torch,
     canonical_force_switch_mask,
@@ -67,6 +71,15 @@ def find_move_object_by_id(
     avail_ids = [to_id_str(m.id) for m in avail]
     known_moves = list(active_mon.moves.values())[:4]
     known_ids = [to_id_str(m.id) for m in known_moves]
+
+    # Showdown replaces the normal moves with a sole Struggle request when no
+    # usable move remains. Struggle has no trained canonical slot, so translating
+    # the policy's otherwise-legal move index by semantic id would fall through
+    # to PassBattleOrder and trigger an infinite "must make a move" rejection
+    # loop. There is no strategic choice in this request: return the requested
+    # Move and let the caller build exactly one SingleBattleOrder around it.
+    if len(avail) == 1 and avail_ids == ["struggle"] and "struggle" not in known_ids:
+        return avail[0]
 
     search_pool = (
         avail
@@ -170,8 +183,10 @@ def pick_masked_canonical_indices(
     battle: DoubleBattle,
     logits0: torch.Tensor,
     logits1: torch.Tensor,
+    *,
+    conditional_logits1: torch.Tensor | None = None,
 ) -> tuple[int, int]:
-    """Masked argmax in canonical action space (no poke-env remap)."""
+    """Additively score every legal canonical action pair."""
     force = any(effective_force_switch_flags(battle))
     masks: list[torch.Tensor] = []
     for pos in (0, 1):
@@ -182,19 +197,24 @@ def pick_masked_canonical_indices(
             ca = np.array(pokeenv_action_mask_to_canonical(battle, pos, pe), dtype=bool)
         masks.append(torch.as_tensor(ca, dtype=torch.bool, device=logits0.device))
 
-    def _pick(row: torch.Tensor, mask: torch.Tensor) -> int:
-        masked = row.clone()
-        masked[~mask] = -float("inf")
-        if not bool(mask.any()):
-            return ACTION_PASS
-        return int(masked.argmax().item())
-
-    a0 = _pick(logits0, masks[0])
-    mask1 = apply_joint_slot1_mask_torch(
+    slot1_mask = lambda a0: apply_joint_slot1_mask_torch(
         masks[1], a0_canonical=a0, force_switch=force
     )
-    a1 = _pick(logits1, mask1)
-    return a0, a1
+    if conditional_logits1 is not None:
+        selected = score_autoregressive_legal_joint_actions(
+            logits0,
+            lambda a0: conditional_logits1[a0],
+            masks[0],
+            slot1_mask,
+        )
+    else:
+        selected = score_additive_legal_joint_actions(
+            logits0,
+            logits1,
+            masks[0],
+            slot1_mask,
+        )
+    return selected.actions
 
 
 def canonical_indices_to_battle_order(

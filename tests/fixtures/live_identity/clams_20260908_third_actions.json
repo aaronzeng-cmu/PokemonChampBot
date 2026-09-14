@@ -1,0 +1,1019 @@
+{
+  "source": "auto_20260908_093747",
+  "windows": [
+    {
+      "decision_index": 1,
+      "frame_id": 200,
+      "expected_species": [
+        "floetteeternal",
+        "incineroar"
+      ],
+      "events": [
+        {
+          "frame_id": 232,
+          "text": "PDIWPZ withdrew Tyranitarl",
+          "event": {
+            "type": "switch_out",
+            "target": "tyranitar",
+            "target_name": "Tyranitar",
+            "is_opponent": true,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 235,
+          "text": "7DIWPX sent out Farigirafl",
+          "event": {
+            "type": "sent_out",
+            "is_opponent": true,
+            "species": [
+              "farigiraf"
+            ],
+            "species_names": [
+              "Farigiraf"
+            ],
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 238,
+          "text": "Floette' s Floettite is reacting to Clams's Omni Ringl",
+          "event": {
+            "type": "mega_evolve",
+            "target": "floetteeternal",
+            "target_name": "Floetteeternal",
+            "is_opponent": false,
+            "stone": "Floettite",
+            "stone_id": "floettite",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 249,
+          "text": "Floette has Evolved into Mega Floettel Mega",
+          "event": {
+            "type": "mega_evolve",
+            "target": "floetteeternal",
+            "target_name": "Floetteeternal",
+            "is_opponent": false,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 251,
+          "text": "Floette is radiating a aural fairy",
+          "event": {
+            "type": "ability_item",
+            "subtype": "ability",
+            "holder": "floette",
+            "holder_name": "Floette",
+            "is_opponent": false,
+            "name": "Fairy Aura",
+            "name_id": "fairyaura",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 253,
+          "text": "Incineroar used Fake Outl",
+          "event": {
+            "type": "move",
+            "user": "incineroar",
+            "user_name": "Incineroar",
+            "is_opponent": false,
+            "move": "fakeout",
+            "move_name": "Fake Out",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 255,
+          "text": "Incineroar cannot use Fake Outl",
+          "event": {
+            "type": "move_failure",
+            "user": "incineroar",
+            "user_name": "Incineroar",
+            "is_opponent": false,
+            "move": "fakeout",
+            "move_name": "Fake Out",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 257,
+          "text": "The opposing Excadrill used Iron Headl",
+          "event": {
+            "type": "move",
+            "user": "excadrill",
+            "user_name": "Excadrill",
+            "is_opponent": true,
+            "move": "ironhead",
+            "move_name": "Iron Head",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 260,
+          "text": "It's super eftective on Floettel",
+          "event": {
+            "type": "flavor",
+            "kind": "effectiveness",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 263,
+          "text": "Floette used Dazzling Gleam!",
+          "event": {
+            "type": "move",
+            "user": "floetteeternal",
+            "user_name": "Floetteeternal",
+            "is_opponent": false,
+            "move": "dazzlinggleam",
+            "move_name": "Dazzling Gleam",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 270,
+          "text": "Floette is buffeted by the sandstorm!",
+          "event": {
+            "type": "flavor",
+            "kind": "weather_damage",
+            "_applied": true
+          }
+        }
+      ],
+      "original_label": "partial",
+      "original_reasons": [
+        "blocked_move",
+        "target_unresolved"
+      ]
+    },
+    {
+      "decision_index": 2,
+      "frame_id": 276,
+      "expected_species": [
+        "floetteeternal",
+        "incineroar"
+      ],
+      "events": [
+        {
+          "frame_id": 299,
+          "text": "Floette used Protectl",
+          "event": {
+            "type": "move",
+            "user": "floetteeternal",
+            "user_name": "Floetteeternal",
+            "is_opponent": false,
+            "move": "protect",
+            "move_name": "Protect",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 302,
+          "text": "Floette protected itselfl",
+          "event": {
+            "type": "protect",
+            "target": "floetteeternal",
+            "target_name": "Floetteeternal",
+            "is_opponent": false,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 304,
+          "text": "The opposing Excadrill used High Horsepowerl",
+          "event": {
+            "type": "move",
+            "user": "excadrill",
+            "user_name": "Excadrill",
+            "is_opponent": true,
+            "move": "highhorsepower",
+            "move_name": "High Horsepower",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 307,
+          "text": "It's super effective on Incineroarl",
+          "event": {
+            "type": "flavor",
+            "kind": "effectiveness",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 310,
+          "text": "Incineroar used Parting Shotl",
+          "event": {
+            "type": "move",
+            "user": "incineroar",
+            "user_name": "Incineroar",
+            "is_opponent": false,
+            "move": "partingshot",
+            "move_name": "Parting Shot",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 313,
+          "text": "The opposing Farigiraf's Attack and Sp. Atk felll",
+          "event": {
+            "type": "stat_boost",
+            "target": "farigiraf",
+            "target_name": "Farigiraf",
+            "is_opponent": true,
+            "stats": [
+              "atk",
+              "spa"
+            ],
+            "amount": -1,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 315,
+          "text": "Incineroar went back to Clams!",
+          "event": {
+            "type": "switch_out",
+            "target": "incineroar",
+            "target_name": "Incineroar",
+            "is_opponent": false,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 326,
+          "text": "Gol Sinistchal",
+          "event": {
+            "type": "sent_out",
+            "is_opponent": false,
+            "species": [
+              "sinistcha"
+            ],
+            "species_names": [
+              "Sinistcha"
+            ],
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 332,
+          "text": "Floette drank down all the matcha that Sinistcha madel",
+          "event": {
+            "type": "flavor",
+            "kind": "matcha_gotcha_heal",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 334,
+          "text": "The opposing Farigiraf used Hyper Voicel",
+          "event": {
+            "type": "move",
+            "user": "farigiraf",
+            "user_name": "Farigiraf",
+            "is_opponent": true,
+            "move": "hypervoice",
+            "move_name": "Hyper Voice",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 338,
+          "text": "It doesn't affect Sinistcha_",
+          "event": {
+            "type": "flavor",
+            "kind": "immunity",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 340,
+          "text": "Floette is buffeted by the sandstorm!",
+          "event": {
+            "type": "flavor",
+            "kind": "weather_damage",
+            "_applied": true
+          }
+        }
+      ],
+      "original_label": "partial",
+      "original_reasons": [
+        "incomplete_joint_action",
+        "target_unresolved"
+      ]
+    },
+    {
+      "decision_index": 3,
+      "frame_id": 350,
+      "expected_species": [
+        "floetteeternal",
+        "sinistcha"
+      ],
+      "events": [
+        {
+          "frame_id": 371,
+          "text": "Floette, come backl",
+          "event": {
+            "type": "switch_out",
+            "target": "floette",
+            "target_name": "Floette",
+            "is_opponent": false,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 374,
+          "text": "Gol Ceruledgel",
+          "event": {
+            "type": "sent_out",
+            "is_opponent": false,
+            "species": [
+              "ceruledge"
+            ],
+            "species_names": [
+              "Ceruledge"
+            ],
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 377,
+          "text": "The opposing Excadrill used Iron Headl",
+          "event": {
+            "type": "move",
+            "user": "excadrill",
+            "user_name": "Excadrill",
+            "is_opponent": true,
+            "move": "ironhead",
+            "move_name": "Iron Head",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 381,
+          "text": "Its not very effective on Ceruledge",
+          "event": {
+            "type": "flavor",
+            "kind": "effectiveness",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 384,
+          "text": "Sinistcha used Matcha Gotchal",
+          "event": {
+            "type": "move",
+            "user": "sinistcha",
+            "user_name": "Sinistcha",
+            "is_opponent": false,
+            "move": "matchagotcha",
+            "move_name": "Matcha Gotcha",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 390,
+          "text": "The opposing Excadrill had its energy drainedl",
+          "event": {
+            "type": "flavor",
+            "kind": "drain",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 393,
+          "text": "The opposing Farigiraf used Psychic!",
+          "event": {
+            "type": "move",
+            "user": "farigiraf",
+            "user_name": "Farigiraf",
+            "is_opponent": true,
+            "move": "psychic",
+            "move_name": "Psychic",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 398,
+          "text": "Ceruledge is buffeted by the sandstorml",
+          "event": {
+            "type": "flavor",
+            "kind": "weather_damage",
+            "_applied": true
+          }
+        }
+      ],
+      "original_label": "partial",
+      "original_reasons": [
+        "actor_identity_unresolved"
+      ]
+    },
+    {
+      "decision_index": 4,
+      "frame_id": 405,
+      "expected_species": [
+        "ceruledge",
+        "sinistcha"
+      ],
+      "events": [
+        {
+          "frame_id": 416,
+          "text": "Sinistcha, come backl",
+          "event": {
+            "type": "switch_out",
+            "target": "sinistcha",
+            "target_name": "Sinistcha",
+            "is_opponent": false,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 419,
+          "text": "Gol Incineroarl",
+          "event": {
+            "type": "sent_out",
+            "is_opponent": false,
+            "species": [
+              "incineroar"
+            ],
+            "species_names": [
+              "Incineroar"
+            ],
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 423,
+          "text": "The opposing Excadrill and the opposing Farigiraf's Attack felll",
+          "event": {
+            "type": "stat_boost",
+            "target": "excadrill",
+            "target_name": "Excadrill",
+            "is_opponent": true,
+            "stats": [
+              "atk"
+            ],
+            "amount": -1,
+            "targets": [
+              {
+                "target": "excadrill",
+                "target_name": "Excadrill",
+                "is_opponent": true
+              },
+              {
+                "target": "farigiraf",
+                "target_name": "Farigiraf",
+                "is_opponent": true
+              }
+            ],
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 424,
+          "text": "The Ppposing Excadrill used High Horsepowerl",
+          "event": {
+            "type": "move",
+            "user": "excadrill",
+            "user_name": "Excadrill",
+            "is_opponent": true,
+            "move": "highhorsepower",
+            "move_name": "High Horsepower",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 425,
+          "text": "The opposing Excadrill used High Horsepowerl",
+          "event": {
+            "type": "move",
+            "user": "excadrill",
+            "user_name": "Excadrill",
+            "is_opponent": true,
+            "move": "highhorsepower",
+            "move_name": "High Horsepower",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 427,
+          "text": "It's super eftective on Ceruledgel",
+          "event": {
+            "type": "flavor",
+            "kind": "effectiveness",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 430,
+          "text": "Ceruledge used Bulk Upl",
+          "event": {
+            "type": "move",
+            "user": "ceruledge",
+            "user_name": "Ceruledge",
+            "is_opponent": false,
+            "move": "bulkup",
+            "move_name": "Bulk Up",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 433,
+          "text": "Ceruledge's Attack ad Defense rosel",
+          "event": {
+            "type": "stat_boost",
+            "target": "ceruledge",
+            "target_name": "Ceruledge",
+            "is_opponent": false,
+            "stats": [
+              "atk",
+              "def"
+            ],
+            "amount": 1,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 435,
+          "text": "The opposing Farigiraf used Psychicl",
+          "event": {
+            "type": "move",
+            "user": "farigiraf",
+            "user_name": "Farigiraf",
+            "is_opponent": true,
+            "move": "psychic",
+            "move_name": "Psychic",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 439,
+          "text": "Ceruledge faintedl",
+          "event": {
+            "type": "faint",
+            "target": "ceruledge",
+            "target_name": "Ceruledge",
+            "is_opponent": false,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 443,
+          "text": "Incineroar is buffeted by the sandstorm!",
+          "event": {
+            "type": "flavor",
+            "kind": "weather_damage",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 451,
+          "text": "Gol Floettel",
+          "event": {
+            "type": "sent_out",
+            "is_opponent": false,
+            "species": [
+              "floetteeternal"
+            ],
+            "species_names": [
+              "Floetteeternal"
+            ],
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 454,
+          "text": "Floette is radiating a fairy aural",
+          "event": {
+            "type": "ability_item",
+            "subtype": "ability",
+            "holder": "floette",
+            "holder_name": "Floette",
+            "is_opponent": false,
+            "name": "Fairy Aura",
+            "name_id": "fairyaura",
+            "_applied": true
+          }
+        }
+      ],
+      "original_label": "partial",
+      "original_reasons": [
+        "incomplete_joint_action"
+      ]
+    },
+    {
+      "decision_index": 5,
+      "frame_id": 457,
+      "expected_species": [
+        "floetteeternal",
+        "incineroar"
+      ],
+      "events": [
+        {
+          "frame_id": 471,
+          "text": "721'J7X withdrew Excadrilll",
+          "event": {
+            "type": "switch_out",
+            "target": "excadrill",
+            "target_name": "Excadrill",
+            "is_opponent": true,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 474,
+          "text": "POIUPX sent out Tyranitarl",
+          "event": {
+            "type": "sent_out",
+            "is_opponent": true,
+            "species": [
+              "tyranitar"
+            ],
+            "species_names": [
+              "Tyranitar"
+            ],
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 477,
+          "text": "Incineroar; come backl",
+          "event": {
+            "type": "switch_out",
+            "target": "incineroar",
+            "target_name": "Incineroar;",
+            "is_opponent": false,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 480,
+          "text": "Gol Sinistchal",
+          "event": {
+            "type": "sent_out",
+            "is_opponent": false,
+            "species": [
+              "sinistcha"
+            ],
+            "species_names": [
+              "Sinistcha"
+            ],
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 485,
+          "text": "Floette drank down all the matcha that Sinistcha madel",
+          "event": {
+            "type": "flavor",
+            "kind": "matcha_gotcha_heal",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 487,
+          "text": "Floette used Draining Kiss!",
+          "event": {
+            "type": "move",
+            "user": "floetteeternal",
+            "user_name": "Floetteeternal",
+            "is_opponent": false,
+            "move": "drainingkiss",
+            "move_name": "Draining Kiss",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 492,
+          "text": "The opposing Farigiraf had its energy drainedl",
+          "event": {
+            "type": "flavor",
+            "kind": "drain",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 493,
+          "text": "The opposing Farigiraf faintedl",
+          "event": {
+            "type": "faint",
+            "target": "farigiraf",
+            "target_name": "Farigiraf",
+            "is_opponent": true,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 497,
+          "text": "The sandstorm subsided.",
+          "event": {
+            "type": "weather",
+            "weather": "",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 504,
+          "text": "POI'JPX sent out Froslassl",
+          "event": {
+            "type": "sent_out",
+            "is_opponent": true,
+            "species": [
+              "froslass"
+            ],
+            "species_names": [
+              "Froslass"
+            ],
+            "_applied": true
+          }
+        }
+      ],
+      "original_label": "partial",
+      "original_reasons": [
+        "target_unresolved"
+      ]
+    },
+    {
+      "decision_index": 6,
+      "frame_id": 507,
+      "expected_species": [
+        "floetteeternal",
+        "sinistcha"
+      ],
+      "events": [
+        {
+          "frame_id": 541,
+          "text": "PDIWPX withdrew Tyranitarl",
+          "event": {
+            "type": "switch_out",
+            "target": "tyranitar",
+            "target_name": "Tyranitar",
+            "is_opponent": true,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 545,
+          "text": "POI'JPX sent out Excadrilll",
+          "event": {
+            "type": "sent_out",
+            "is_opponent": true,
+            "species": [
+              "excadrill"
+            ],
+            "species_names": [
+              "Excadrill"
+            ],
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 548,
+          "text": "The opposing Froslass's Froslassite is reacting to 7DI'JPZ's Omni Ringl",
+          "event": {
+            "type": "mega_evolve",
+            "target": "froslass",
+            "target_name": "Froslass",
+            "is_opponent": true,
+            "stone": "Froslassite",
+            "stone_id": "froslassite",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 558,
+          "text": "The opposing Froslass has Mega Evolved into Mega Froslass!",
+          "event": {
+            "type": "mega_evolve",
+            "target": "froslass",
+            "target_name": "Froslass",
+            "is_opponent": true,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 560,
+          "text": "It started to snowl",
+          "event": {
+            "type": "weather",
+            "weather": "snowscape",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 562,
+          "text": "Sinistcha used Protectl",
+          "event": {
+            "type": "move",
+            "user": "sinistcha",
+            "user_name": "Sinistcha",
+            "is_opponent": false,
+            "move": "protect",
+            "move_name": "Protect",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 565,
+          "text": "Sinistcha protected itselfl",
+          "event": {
+            "type": "protect",
+            "target": "sinistcha",
+            "target_name": "Sinistcha",
+            "is_opponent": false,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 567,
+          "text": "The opposing Froslass used Blizzardl",
+          "event": {
+            "type": "move",
+            "user": "froslass",
+            "user_name": "Froslass",
+            "is_opponent": true,
+            "move": "blizzard",
+            "move_name": "Blizzard",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 577,
+          "text": "Floette was frozen solidl",
+          "event": {
+            "type": "status",
+            "target": "floetteeternal",
+            "target_name": "Floetteeternal",
+            "is_opponent": false,
+            "status": "frz",
+            "_applied": true
+          }
+        }
+      ],
+      "original_label": "partial",
+      "original_reasons": [
+        "actor_identity_unresolved",
+        "incomplete_joint_action"
+      ]
+    },
+    {
+      "decision_index": 7,
+      "frame_id": 582,
+      "expected_species": [
+        "floetteeternal",
+        "sinistcha"
+      ],
+      "events": [
+        {
+          "frame_id": 633,
+          "text": "POIWPX sent out Tyranitarl",
+          "event": {
+            "type": "sent_out",
+            "is_opponent": true,
+            "species": [
+              "tyranitar"
+            ],
+            "species_names": [
+              "Tyranitar"
+            ],
+            "_applied": false
+          }
+        },
+        {
+          "frame_id": 636,
+          "text": "A sandstorm kicked upl",
+          "event": {
+            "type": "weather",
+            "weather": "sandstorm",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 638,
+          "text": "Sinistcha, come backl",
+          "event": {
+            "type": "switch_out",
+            "target": "sinistcha",
+            "target_name": "Sinistcha",
+            "is_opponent": false,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 641,
+          "text": "Gol Incineroar!",
+          "event": {
+            "type": "sent_out",
+            "is_opponent": false,
+            "species": [
+              "incineroar"
+            ],
+            "species_names": [
+              "Incineroar"
+            ],
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 645,
+          "text": "The opposing Excadrill and the opposing Tyranitar's Attack felll",
+          "event": {
+            "type": "stat_boost",
+            "target": "excadrill",
+            "target_name": "Excadrill",
+            "is_opponent": true,
+            "stats": [
+              "atk"
+            ],
+            "amount": -1,
+            "targets": [
+              {
+                "target": "excadrill",
+                "target_name": "Excadrill",
+                "is_opponent": true
+              },
+              {
+                "target": "tyranitar",
+                "target_name": "Tyranitar",
+                "is_opponent": true
+              }
+            ],
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 647,
+          "text": "Floette is frozen solidl",
+          "event": {
+            "type": "status",
+            "target": "floetteeternal",
+            "target_name": "Floetteeternal",
+            "is_opponent": false,
+            "status": "frz",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 649,
+          "text": "The opposing Excadrill used Iron Headl",
+          "event": {
+            "type": "move",
+            "user": "excadrill",
+            "user_name": "Excadrill",
+            "is_opponent": true,
+            "move": "ironhead",
+            "move_name": "Iron Head",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 652,
+          "text": "It's super effective on Floettel",
+          "event": {
+            "type": "flavor",
+            "kind": "effectiveness",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 654,
+          "text": "Floette faintedl",
+          "event": {
+            "type": "faint",
+            "target": "floetteeternal",
+            "target_name": "Floetteeternal",
+            "is_opponent": false,
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 658,
+          "text": "Incineroar is buffeted by the sandstorm!",
+          "event": {
+            "type": "flavor",
+            "kind": "weather_damage",
+            "_applied": true
+          }
+        },
+        {
+          "frame_id": 668,
+          "text": "The battle has ended due to a forfeit,",
+          "event": {
+            "type": "flavor",
+            "kind": "battle_end",
+            "_applied": true
+          }
+        }
+      ],
+      "original_label": "partial",
+      "original_reasons": [
+        "actor_identity_unresolved",
+        "incomplete_joint_action"
+      ]
+    }
+  ]
+}

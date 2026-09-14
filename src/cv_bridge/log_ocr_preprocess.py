@@ -86,6 +86,46 @@ def log_crop_has_text(
     return bright >= max(1, int(gray.size * min_frac))
 
 
+def log_crops_show_same_message(
+    left: np.ndarray | None,
+    right: np.ndarray | None,
+    *,
+    luma: int = DEFAULT_LOG_TEXT_LUMA,
+    min_overlap: float = 0.60,
+) -> bool:
+    """Whether two log crops appear to contain the same glyph layout.
+
+    The old rolling median accepted every non-empty crop.  When one message was
+    replaced immediately by another, their different glyphs were blended into a
+    synthetic image no OCR engine could read.  Comparing dilated bright-text masks
+    keeps small animation/sub-pixel shifts together while starting a fresh group
+    for a new sentence.
+    """
+
+    if left is None or right is None or left.size == 0 or right.size == 0:
+        return False
+    if left.shape[:2] != right.shape[:2]:
+        return False
+
+    def mask(image: np.ndarray) -> np.ndarray:
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY) if image.ndim == 3 else image
+        binary = (gray >= luma).astype(np.uint8)
+        kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
+        return cv2.dilate(binary, kernel, iterations=1).astype(bool)
+
+    a = mask(left)
+    b = mask(right)
+    count_a = int(np.count_nonzero(a))
+    count_b = int(np.count_nonzero(b))
+    if count_a == 0 or count_b == 0:
+        return False
+    intersection = int(np.count_nonzero(a & b))
+    overlap = intersection / max(1, min(count_a, count_b))
+    union = int(np.count_nonzero(a | b))
+    iou = intersection / max(1, union)
+    return overlap >= min_overlap and iou >= 0.80
+
+
 class LogFrameBuffer:
     """Rolling buffer of battle-log crops for temporal median blending."""
 
@@ -109,6 +149,8 @@ class LogFrameBuffer:
         if not log_crop_has_text(crop):
             self.clear()
             return False
+        if self._frames and not log_crops_show_same_message(self._frames[-1], crop):
+            self.clear()
         self.push(crop)
         return True
 

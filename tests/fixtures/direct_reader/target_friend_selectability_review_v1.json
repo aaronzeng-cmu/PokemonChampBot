@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "session": "20260912_020931_e7ffb2dc",
+  "direct_cases": [
+    {
+      "id": "helping_hand_selects_only_occupied_ally_without_target_index",
+      "frame": "frames\\000160.png",
+      "checks": [
+        {"path": ["ui", "target_selection", "owner", "name"], "expected": "Farigiraf"},
+        {"path": ["ui", "target_selection", "move", "move_id"], "expected": 270},
+        {"path": ["ui", "target_selection", "move", "target_scope_candidate"], "expected": "selected_friend_single"},
+        {"path": ["ui", "target_selection", "move", "selection_position_values_raw"], "expected": [16]},
+        {"path": ["ui", "target_selection", "individual_target_selectability_candidate", 0, "selectable_candidate"], "expected": false},
+        {"path": ["ui", "target_selection", "individual_target_selectability_candidate", 1, "selectable_candidate"], "expected": false},
+        {"path": ["ui", "target_selection", "individual_target_selectability_candidate", 2, "name"], "expected": "Camerupt"},
+        {"path": ["ui", "target_selection", "individual_target_selectability_candidate", 2, "side_candidate"], "expected": "player"},
+        {"path": ["ui", "target_selection", "individual_target_selectability_candidate", 2, "position_bit_candidate"], "expected": 16},
+        {"path": ["ui", "target_selection", "individual_target_selectability_candidate", 2, "occupied_candidate"], "expected": true},
+        {"path": ["ui", "target_selection", "individual_target_selectability_candidate", 2, "position_allowed_candidate"], "expected": true},
+        {"path": ["ui", "target_selection", "individual_target_selectability_candidate", 2, "selectable_candidate"], "expected": true},
+        {"path": ["ui", "target_selection", "individual_target_selectability_candidate", 3, "name"], "expected": "Farigiraf"},
+        {"path": ["ui", "target_selection", "individual_target_selectability_candidate", 3, "selectable_candidate"], "expected": false},
+        {"path": ["ui", "targets", 2, "index"], "expected": -1},
+        {"path": ["ui", "targets", 2, "target_validity_candidate"], "expected": null},
+        {"path": ["ui", "target_selection", "individual_target_legality"], "expected": null},
+        {"path": ["ui", "command_ready"], "expected": false},
+        {"path": ["ui", "state_authority"], "expected": false}
+      ]
+    }
+  ],
+  "ocr_cases": []
+}

@@ -8,6 +8,7 @@ import pytest
 
 from src.cv_bridge.log_ocr_preprocess import (
     LogFrameBuffer,
+    log_crops_show_same_message,
     preprocess_log_box_for_ocr,
 )
 
@@ -78,3 +79,18 @@ def test_log_frame_buffer_clear():
 
 def test_preprocess_empty_returns_none():
     assert preprocess_log_box_for_ocr([]) is None
+
+
+def test_log_frame_buffer_starts_fresh_when_sentence_changes():
+    first = _synthetic_log_frames(2, text="ATTACK", bg_seed=1)
+    second = _synthetic_log_frames(1, text="FAINTED", bg_seed=2)[0]
+    assert log_crops_show_same_message(first[0], first[1]) is True
+    assert log_crops_show_same_message(first[1], second) is False
+
+    buf = LogFrameBuffer(maxlen=8)
+    assert buf.push_if_text(first[0]) is True
+    assert buf.push_if_text(first[1]) is True
+    assert len(buf) == 2
+    assert buf.push_if_text(second) is True
+    # The new sentence must not be median-blended with the old one.
+    assert len(buf) == 1

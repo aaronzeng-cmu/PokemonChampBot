@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 from pathlib import Path
@@ -14,6 +15,7 @@ from config.settings import (
     OPPONENT_POOL_CURRICULUM,
     OPPONENT_POOL_DIR,
     OPPONENT_POOL_START_TEAMS,
+    ROOT_DIR,
     SHUFFLE_TEAM_ORDER,
     TEAM_PATH,
 )
@@ -62,8 +64,10 @@ class PoolTeambuilder(Teambuilder):
         team_exports: list[str],
         *,
         use_curriculum: bool | None = None,
+        rng: random.Random | None = None,
     ):
         self._exports = team_exports
+        self._rng = rng or random.Random()
         if use_curriculum is None:
             self._use_curriculum = OPPONENT_POOL_CURRICULUM
         else:
@@ -85,9 +89,11 @@ class PoolTeambuilder(Teambuilder):
 
     def yield_team(self) -> str:
         pool = self._active_exports()
-        export = random.choice(pool)
+        if not pool:
+            raise ValueError("Opponent team pool is empty")
+        export = self._rng.choice(pool)
         if SHUFFLE_TEAM_ORDER:
-            export = shuffle_showdown_team(export)
+            export = shuffle_showdown_team(export, rng=self._rng)
         return _packed_team(export)
 
     @classmethod
@@ -96,6 +102,7 @@ class PoolTeambuilder(Teambuilder):
         pool_dir: Path,
         *,
         use_curriculum: bool | None = None,
+        rng: random.Random | None = None,
     ) -> PoolTeambuilder:
         exports = []
         for path in sorted(pool_dir.glob("*.txt")):
@@ -104,7 +111,64 @@ class PoolTeambuilder(Teambuilder):
                 exports.append(text)
         if not exports:
             raise FileNotFoundError(f"No .txt teams in {pool_dir}")
-        return cls(exports, use_curriculum=use_curriculum)
+        return cls(exports, use_curriculum=use_curriculum, rng=rng)
+
+
+class ScheduledTeambuilder(Teambuilder):
+    """Replay a materialized sequence of packed teams deterministically."""
+
+    def __init__(self, teams: list[str], *, cycle: bool = True):
+        if not teams:
+            raise ValueError("A team schedule must contain at least one team")
+        self._teams = [str(team).strip() for team in teams if str(team).strip()]
+        if not self._teams:
+            raise ValueError("A team schedule must contain at least one non-empty team")
+        self._cycle = bool(cycle)
+        self._cursor = 0
+
+    @property
+    def team_count(self) -> int:
+        return len(self._teams)
+
+    @property
+    def cursor(self) -> int:
+        return self._cursor
+
+    def yield_team(self) -> str:
+        if self._cursor >= len(self._teams) and not self._cycle:
+            raise IndexError("Team schedule exhausted")
+        team = self._teams[self._cursor % len(self._teams)]
+        self._cursor += 1
+        return team
+
+
+def materialize_pool_schedule(
+    pool_dir: Path,
+    count: int,
+    *,
+    seed: int,
+    use_curriculum: bool = False,
+) -> list[str]:
+    """Materialize the exact pool teams consumed by a paired evaluation."""
+    if count <= 0:
+        raise ValueError("count must be positive")
+    exports: list[str] = []
+    for path in sorted(pool_dir.glob("*.txt")):
+        text = load_team_text(path)
+        if text:
+            exports.append(text)
+    if not exports:
+        raise FileNotFoundError(f"No .txt teams in {pool_dir}")
+    rng = random.Random(seed)
+    if use_curriculum:
+        exports = exports[: max(1, min(len(exports), read_pool_team_limit(len(exports))))]
+    result: list[str] = []
+    for _ in range(count):
+        export = rng.choice(exports)
+        if SHUFFLE_TEAM_ORDER:
+            export = shuffle_showdown_team(export, rng=rng)
+        result.append(_packed_team(export))
+    return result
 
 
 def load_opponent_team_builder(
@@ -112,6 +176,7 @@ def load_opponent_team_builder(
     use_pool: bool = True,
     pool_dir: Path | None = None,
     use_curriculum: bool | None = None,
+    rng: random.Random | None = None,
 ) -> Union[str, PoolTeambuilder]:
     """Agent uses fixed team; opponents sample from pool when available."""
     pool_dir = pool_dir or OPPONENT_POOL_DIR
@@ -120,14 +185,51 @@ def load_opponent_team_builder(
             return PoolTeambuilder.from_directory(
                 pool_dir,
                 use_curriculum=use_curriculum,
+                rng=rng,
             )
         except FileNotFoundError:
             pass
     return load_team_text(TEAM_PATH)
 
 
-def load_agent_team() -> str:
-    return load_team_text(TEAM_PATH)
+def load_agent_team(team_path: Path | None = None) -> str:
+    """Load the learner's fixed Showdown team, with an explicit per-run override."""
+    return load_team_text(team_path or TEAM_PATH)
+
+
+def candidate_team_path(
+    checkpoint: Path,
+    explicit: Path | None = None,
+) -> Path:
+    """Resolve a candidate-bound team, falling back for legacy checkpoints."""
+    if explicit is not None:
+        return explicit
+    metadata_paths = (
+        checkpoint.with_suffix(".metadata.json"),
+        checkpoint.with_suffix(".json"),
+    )
+    for metadata_path in metadata_paths:
+        if not metadata_path.is_file():
+            continue
+        try:
+            metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+            contract = metadata.get("behavior_contract", {})
+            recorded = contract.get("team")
+            if recorded:
+                resolved = Path(recorded)
+                resolved = resolved if resolved.is_absolute() else ROOT_DIR / resolved
+                expected_hash = contract.get("team_sha256")
+                if expected_hash and resolved.is_file():
+                    actual_hash = hashlib.sha256(resolved.read_bytes()).hexdigest()
+                    if actual_hash != expected_hash:
+                        raise ValueError(
+                            f"Candidate team hash mismatch for {resolved}: "
+                            f"expected {expected_hash}, got {actual_hash}"
+                        )
+                return resolved
+        except (json.JSONDecodeError, TypeError):
+            continue
+    return TEAM_PATH
 
 
 def opponent_pool_description(team: Union[str, PoolTeambuilder]) -> dict:

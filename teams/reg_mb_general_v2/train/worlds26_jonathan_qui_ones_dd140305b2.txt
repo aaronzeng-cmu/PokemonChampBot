@@ -1,0 +1,59 @@
+Incineroar @ Passho Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Flare Blitz
+- Darkest Lariat
+- Parting Shot
+- Fake Out
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 24 HP / 18 Def / 14 SpD / 10 Spe
+Modest Nature
+- Protect
+- Shadow Ball
+- Sludge Bomb
+- Substitute
+
+Swampert @ Leftovers
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Protect
+- Flip Turn
+- High Horsepower
+- Yawn
+
+Sneasler @ Focus Sash
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Protect
+- Dire Claw
+- Rock Slide
+- Close Combat
+
+Dragonite @ Life Orb
+Ability: Multiscale
+Level: 50
+EVs: 31 HP / 32 Atk / 3 SpD
+Adamant Nature
+- Protect
+- Superpower
+- Dragon Claw
+- Extreme Speed
+
+Ninetales-Alola @ Choice Scarf
+Ability: Snow Warning
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- Blizzard
+- Freeze-Dry
+- Icy Wind
+- Encore

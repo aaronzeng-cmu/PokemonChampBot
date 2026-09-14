@@ -21,12 +21,12 @@ from src.core.data.state_tokenizer import (
 )
 from src.doubles.battle.move_order import apply_joint_slot1_mask_numpy, is_mega_action
 from src.doubles.data.action_codec import decode_log_slot_action
-from src.doubles.data.log_action_mask import pick_masked_argmax
+from src.doubles.data.semantic_action import semantic_candidate_feature_tensors
 from src.doubles.evaluation.bc_examples import _topk_choices
 
 # Training parity notes (replay parser): turn N decision uses pre_turn_state after
-# |turn|N|, which runs _end_turn() when advancing from N-1. Live CV never calls
-# _end_turn(), so turns_active / protect_counter timing can diverge from turn 2+.
+# |turn|N|, which runs _end_turn() when advancing from N-1. ShadowLoop mirrors that
+# timing by updating the new board first and then calling tracker.end_turn().
 _TRAINING_PARITY_HINTS = (
     "turns_active should be (decision_index - 1) for mons that stayed in since lead",
     "last_move_id in history frame should reflect prior turn's committed move",
@@ -111,22 +111,102 @@ def _encoded_temporal(obs: np.ndarray) -> list[dict[str, Any]]:
 def _policy_preview(policy, obs: np.ndarray, masks: dict[str, np.ndarray] | None, view, side: str) -> dict[str, Any]:
     if policy is None or getattr(policy, "is_singles", False):
         return {}
+    contract = (
+        policy.contract_metadata() if hasattr(policy, "contract_metadata") else {}
+    )
+    if contract.get("policy_kind") == "ppo":
+        action = policy(obs, masks)
+        return {
+            "argmax_a": int(action[0]),
+            "argmax_b_joint": int(action[1]),
+            "decoder": contract.get("decoder"),
+        }
     try:
         x = torch.as_tensor(np.asarray(obs), dtype=torch.long, device=policy.device).unsqueeze(0)
+        roster = list(
+            (getattr(view, "team_roster", {}) or {}).get(side, [])
+        )
         with torch.no_grad():
-            logits0, logits1 = policy.model(x)
+            semantic = bool(
+                getattr(getattr(policy.model, "config", None), "semantic_actions", False)
+            )
+            conditioned = bool(
+                getattr(getattr(policy.model, "config", None), "slot1_conditioned", False)
+            )
+            if semantic:
+                vocab_path = getattr(policy.model, "semantic_vocab_path", None)
+                f0, s0, m0 = semantic_candidate_feature_tensors(
+                    x[0], actor_slot=0, vocab_path=vocab_path,
+                    roster_species=roster,
+                )
+                f1, s1, m1 = semantic_candidate_feature_tensors(
+                    x[0], actor_slot=1, vocab_path=vocab_path,
+                    roster_species=roster,
+                )
+                features0 = torch.from_numpy(f0).to(policy.device).unsqueeze(0)
+                features1 = torch.from_numpy(f1).to(policy.device).unsqueeze(0)
+                species0 = torch.from_numpy(s0).to(policy.device).unsqueeze(0)
+                moves0 = torch.from_numpy(m0).to(policy.device).unsqueeze(0)
+                species1 = torch.from_numpy(s1).to(policy.device).unsqueeze(0)
+                moves1 = torch.from_numpy(m1).to(policy.device).unsqueeze(0)
+                pooled = policy.model.encode_state(x)
+                if bool(getattr(policy.model.config, "semantic_residual", False)):
+                    logits0, logits1 = policy.model(
+                        x,
+                        semantic_features0=features0,
+                        semantic_features1=features1,
+                        semantic_species_ids0=species0,
+                        semantic_move_ids0=moves0,
+                        semantic_species_ids1=species1,
+                        semantic_move_ids1=moves1,
+                    )
+                    conditional_logits1 = policy.model.all_conditioned_policy_slot1_logits(
+                        pooled, features1, species_ids1=species1, move_ids1=moves1
+                    )
+                else:
+                    semantic_policy = policy.model.semantic_policy
+                    if semantic_policy is None:
+                        raise RuntimeError("Semantic checkpoint has no semantic policy")
+                    logits0 = semantic_policy.slot0(
+                        pooled, features0, species_ids=species0, move_ids=moves0
+                    )
+                    logits1 = semantic_policy.slot1(
+                        pooled, features1, species_ids=species1, move_ids=moves1
+                    )
+                    conditional_logits1 = policy.model.all_conditioned_semantic_slot1_logits(
+                        pooled, features1, species_ids1=species1, move_ids1=moves1
+                    )
+            elif conditioned:
+                pooled = policy.model.encode_state(x)
+                logits0 = policy.model.slot0_logits_from_pooled(pooled)
+                conditional_logits1 = policy.model.all_conditioned_slot1_logits(pooled)
+                logits1 = None
+            else:
+                logits0, logits1 = policy.model(x)
+                conditional_logits1 = None
         mask_a = masks.get("slot_a") if masks else None
         mask_b = masks.get("slot_b") if masks else None
-        ca0 = pick_masked_argmax(logits0[0], mask_a)
-        joint_b = apply_joint_slot1_mask_numpy(mask_b, a0_canonical=ca0, force_switch=False) if mask_b is not None else None
-        ca1 = pick_masked_argmax(logits1[0], joint_b)
+        selected = policy._select(obs, masks, roster_species=roster)
+        if not isinstance(selected, tuple):
+            return {}
+        ca0, ca1 = selected
+        force_switch = policy._infer_force_switch(mask_a, mask_b)
+        joint_b = apply_joint_slot1_mask_numpy(
+            mask_b, a0_canonical=ca0, force_switch=force_switch
+        ) if mask_b is not None else None
+        row1 = (
+            conditional_logits1[0, ca0]
+            if conditional_logits1 is not None
+            else logits1[0]
+        )
         top_a = _topk_choices(logits0[0], view=view, side=side, slot_suffix="a", k=5, legal_mask=mask_a)
-        top_b = _topk_choices(logits1[0], view=view, side=side, slot_suffix="b", k=5, legal_mask=joint_b)
+        top_b = _topk_choices(row1, view=view, side=side, slot_suffix="b", k=5, legal_mask=joint_b)
         return {
             "top5_slot_a": [{"idx": c.index, "p": round(c.probability, 4), "label": c.label} for c in top_a],
             "top5_slot_b": [{"idx": c.index, "p": round(c.probability, 4), "label": c.label} for c in top_b],
             "argmax_a": ca0,
             "argmax_b_joint": ca1,
+            "decoder": policy.contract_metadata().get("decoder"),
         }
     except Exception as exc:
         return {"error": repr(exc)}
@@ -146,6 +226,20 @@ def build_context_report(
     side = tracker.player_side
     hr = human_readable_state(view, side)
     history_len = len(getattr(tracker, "_history", []))
+    model_input = {
+        "schema_version": 1,
+        "token_ids": np.asarray(obs, dtype=np.int64).tolist(),
+        "slot_a_mask": (
+            np.asarray(masks["slot_a"], dtype=np.uint8).tolist()
+            if masks is not None and masks.get("slot_a") is not None
+            else None
+        ),
+        "slot_b_mask": (
+            np.asarray(masks["slot_b"], dtype=np.uint8).tolist()
+            if masks is not None and masks.get("slot_b") is not None
+            else None
+        ),
+    }
     report: dict[str, Any] = {
         "decision_index": decision_index,
         "state_turn_field": int(view.turn),
@@ -155,6 +249,10 @@ def build_context_report(
         "trajectory_fingerprints": trajectory_frame_fingerprints(obs),
         "encoded_temporal": _encoded_temporal(obs),
         "obs_shape": list(obs.shape),
+        # Preserve the exact tensor and legal-action masks used by live inference.
+        # Human-readable state is useful for review, but cannot reproduce hashed
+        # categorical fields or historical frames exactly enough for training.
+        "model_input": model_input,
         "roster": list(view.team_roster.get(side, [])),
         "brought": list(view.brought_species.get(side, [])),
         "human_state": hr,
@@ -164,6 +262,8 @@ def build_context_report(
     }
     if masks:
         report["policy_preview"] = _policy_preview(policy, obs, masks, view, side)
+    if policy is not None and hasattr(policy, "contract_metadata"):
+        report["policy_contract"] = policy.contract_metadata()
     return report
 
 

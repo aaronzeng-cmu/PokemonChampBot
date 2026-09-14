@@ -1,0 +1,481 @@
+{
+  "session": "20260911_141404_e2b61e08",
+  "journal_sequence": 1463,
+  "reviewed_frame": "frames/000045.png",
+  "projected_fixture": true,
+  "graph": {
+    "nodes": [
+      {
+        "object": "0x75e48551a480",
+        "fields": {
+          "PKB.Battle.UserInterface.BattleMoveBtn.Name": {
+            "offset": 136,
+            "typeCode": 29,
+            "reference": {
+              "object": "0x75e47f47cec0"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.CurrentPowerPoint": {
+            "offset": 144,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e48551fcd0"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.MaxPowerPoint": {
+            "offset": 152,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e48551fd20"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.TypeIcon": {
+            "offset": 160,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e4853c1420"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.Effective": {
+            "offset": 176,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e48551fbe0"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn._index": {
+            "offset": 216,
+            "typeCode": 8,
+            "value": 3
+          },
+          "PKB.Battle.UserInterface.Button.BattleButton.<Select>k__BackingField": {
+            "offset": 72,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e485f5acc0",
+              "type": ".BattleMoveBtnSelectProcessor",
+              "opaque": true
+            }
+          }
+        },
+        "type": "PKB.Battle.UserInterface.BattleMoveBtn"
+      },
+      {
+        "object": "0x75e48551fd20",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60c2b5d90",
+        "text": {
+          "object": "0x75e4853c2000",
+          "owner": "0x75e48551fd20",
+          "text": "/8"
+        }
+      },
+      {
+        "object": "0x75e48551fcd0",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60c2b6500",
+        "text": {
+          "object": "0x75e4853c4800",
+          "owner": "0x75e48551fcd0",
+          "text": "7"
+        }
+      },
+      {
+        "object": "0x75e47f47cec0",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText[]",
+        "elements": [
+          {
+            "object": "0x75e48551fdc0"
+          },
+          {
+            "object": "0x75e48551fd70"
+          }
+        ]
+      },
+      {
+        "object": "0x75e48551fd70",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60c2b53a0",
+        "text": {
+          "object": "0x75e4853c2800",
+          "owner": "0x75e48551fd70",
+          "text": "Trick Room"
+        }
+      },
+      {
+        "object": "0x75e48551fdc0",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60f2fa960",
+        "text": {
+          "object": "0x75e485522000",
+          "owner": "0x75e48551fdc0",
+          "text": "Trick Room"
+        }
+      },
+      {
+        "object": "0x75e48550e120",
+        "fields": {
+          "PKB.Battle.UserInterface.BattleMoveBtn.Name": {
+            "offset": 136,
+            "typeCode": 29,
+            "reference": {
+              "object": "0x75e47f397000"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.CurrentPowerPoint": {
+            "offset": 144,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e48551ffa0"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.MaxPowerPoint": {
+            "offset": 152,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e47f399000"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.TypeIcon": {
+            "offset": 160,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e485520e40"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.Effective": {
+            "offset": 176,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e48551feb0"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn._index": {
+            "offset": 216,
+            "typeCode": 8,
+            "value": 2
+          },
+          "PKB.Battle.UserInterface.Button.BattleButton.<Select>k__BackingField": {
+            "offset": 72,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e485f5ad00",
+              "type": ".BattleMoveBtnSelectProcessor",
+              "opaque": true
+            }
+          }
+        },
+        "type": "PKB.Battle.UserInterface.BattleMoveBtn"
+      },
+      {
+        "object": "0x75e47f399000",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60f1918d0",
+        "text": {
+          "object": "0x75e48551d800",
+          "owner": "0x75e47f399000",
+          "text": "/20"
+        }
+      },
+      {
+        "object": "0x75e48551ffa0",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60f192040",
+        "text": {
+          "object": "0x75e48551d000",
+          "owner": "0x75e48551ffa0",
+          "text": "20"
+        }
+      },
+      {
+        "object": "0x75e47f397000",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText[]",
+        "elements": [
+          {
+            "object": "0x75e47f3990a0"
+          },
+          {
+            "object": "0x75e47f399050"
+          }
+        ]
+      },
+      {
+        "object": "0x75e47f399050",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60f190e70",
+        "text": {
+          "object": "0x75e48551b000",
+          "owner": "0x75e47f399050",
+          "text": "Helping Hand"
+        }
+      },
+      {
+        "object": "0x75e47f3990a0",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60f1907a0",
+        "text": {
+          "object": "0x75e48551b800",
+          "owner": "0x75e47f3990a0",
+          "text": "Helping Hand"
+        }
+      },
+      {
+        "object": "0x75e48550ed80",
+        "fields": {
+          "PKB.Battle.UserInterface.BattleMoveBtn.Name": {
+            "offset": 136,
+            "typeCode": 29,
+            "reference": {
+              "object": "0x75e47f47cac0"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.CurrentPowerPoint": {
+            "offset": 144,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e47f399280"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.MaxPowerPoint": {
+            "offset": 152,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e47f3992d0"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.TypeIcon": {
+            "offset": 160,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e485511870"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.Effective": {
+            "offset": 176,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e47f399190"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn._index": {
+            "offset": 216,
+            "typeCode": 8,
+            "value": 1
+          },
+          "PKB.Battle.UserInterface.Button.BattleButton.<Select>k__BackingField": {
+            "offset": 72,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e485f5ad40",
+              "type": ".BattleMoveBtnSelectProcessor",
+              "opaque": true
+            }
+          }
+        },
+        "type": "PKB.Battle.UserInterface.BattleMoveBtn"
+      },
+      {
+        "object": "0x75e47f3992d0",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60f2b7a10",
+        "text": {
+          "object": "0x75e485510000",
+          "owner": "0x75e47f3992d0",
+          "text": "/12"
+        }
+      },
+      {
+        "object": "0x75e47f399280",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60f2b8180",
+        "text": {
+          "object": "0x75e485514800",
+          "owner": "0x75e47f399280",
+          "text": "12"
+        }
+      },
+      {
+        "object": "0x75e47f47cac0",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText[]",
+        "elements": [
+          {
+            "object": "0x75e47f399370"
+          },
+          {
+            "object": "0x75e47f399320"
+          }
+        ]
+      },
+      {
+        "object": "0x75e47f399320",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60f2b6fb0",
+        "text": {
+          "object": "0x75e485510800",
+          "owner": "0x75e47f399320",
+          "text": "Hyper Voice"
+        }
+      },
+      {
+        "object": "0x75e47f399370",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60f2bf610",
+        "text": {
+          "object": "0x75e48550c000",
+          "owner": "0x75e47f399370",
+          "text": "Hyper Voice"
+        }
+      },
+      {
+        "object": "0x75e485502a20",
+        "fields": {
+          "PKB.Battle.UserInterface.BattleMoveBtn.Name": {
+            "offset": 136,
+            "typeCode": 29,
+            "reference": {
+              "object": "0x75e47f397140"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.CurrentPowerPoint": {
+            "offset": 144,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e47f399550"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.MaxPowerPoint": {
+            "offset": 152,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e47f3995a0"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.TypeIcon": {
+            "offset": 160,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e4855032a0"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn.Effective": {
+            "offset": 176,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e47f399460"
+            }
+          },
+          "PKB.Battle.UserInterface.BattleMoveBtn._index": {
+            "offset": 216,
+            "typeCode": 8,
+            "value": 0
+          },
+          "PKB.Battle.UserInterface.Button.BattleButton.<Select>k__BackingField": {
+            "offset": 72,
+            "typeCode": 18,
+            "reference": {
+              "object": "0x75e485f5ad80",
+              "type": ".BattleMoveBtnSelectProcessor",
+              "opaque": true
+            }
+          }
+        },
+        "type": "PKB.Battle.UserInterface.BattleMoveBtn"
+      },
+      {
+        "object": "0x75e47f3995a0",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60f2c04e0",
+        "text": {
+          "object": "0x75e485506800",
+          "owner": "0x75e47f3995a0",
+          "text": "/12"
+        }
+      },
+      {
+        "object": "0x75e47f399550",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60f2c0c50",
+        "text": {
+          "object": "0x75e485506000",
+          "owner": "0x75e47f399550",
+          "text": "12"
+        }
+      },
+      {
+        "object": "0x75e47f397140",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText[]",
+        "elements": [
+          {
+            "object": "0x75e47f399640"
+          },
+          {
+            "object": "0x75e47f3995f0"
+          }
+        ]
+      },
+      {
+        "object": "0x75e47f3995f0",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60f2bfaf0",
+        "text": {
+          "object": "0x75e485504000",
+          "owner": "0x75e47f3995f0",
+          "text": "Psychic Fangs"
+        }
+      },
+      {
+        "object": "0x75e47f399640",
+        "fields": {},
+        "type": "PKB.MessageStudio.MSText",
+        "cached": "0x75e60f2c80b0",
+        "text": {
+          "object": "0x75e485504800",
+          "owner": "0x75e47f399640",
+          "text": "Psychic Fangs"
+        }
+      }
+    ],
+    "truncated": false
+  },
+  "expected": [
+    [
+      "Psychic Fangs",
+      "12",
+      "/12"
+    ],
+    [
+      "Hyper Voice",
+      "12",
+      "/12"
+    ],
+    [
+      "Helping Hand",
+      "20",
+      "/20"
+    ],
+    [
+      "Trick Room",
+      "7",
+      "/8"
+    ]
+  ]
+}

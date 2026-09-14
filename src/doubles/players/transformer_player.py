@@ -8,12 +8,17 @@ import traceback
 from collections import deque
 from datetime import datetime, timezone
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Optional
 
 import numpy as np
 import torch
 from poke_env.battle.double_battle import DoubleBattle
-from poke_env.player.battle_order import BattleOrder, DefaultBattleOrder
+from poke_env.player.battle_order import (
+    BattleOrder,
+    DefaultBattleOrder,
+    ForfeitBattleOrder,
+)
 from poke_env.player.player import Player
 
 from config.settings import BATTLE_FORMAT, BC_MODEL_PATH, TEAM_PATH
@@ -23,12 +28,14 @@ from src.doubles.battle.canonical_inference import (
     submission_debug,
 )
 from src.doubles.battle.move_order import (
+    apply_joint_slot1_mask_numpy,
     classify_action_correction,
     format_live_canonical_action,
     is_true_fallback,
 )
 from src.doubles.data.live_log_bridge import (
     encode_live_as_log,
+    model_action_outputs,
     pick_masked_dual_force_actions,
     pick_masked_live_log_actions,
     slot_mask_for_live,
@@ -52,10 +59,38 @@ from src.doubles.evaluation.battle_inference_trace import (
     summarize_server_request,
     topk_live_choices,
 )
-from src.core.model.transformer_bot import load_model
+from src.core.model.transformer_bot import (
+    assert_runtime_feature_contract,
+    load_model,
+)
 from src.doubles.players.preview_orchestrator import PreviewOrchestrator
 
 _logger = logging.getLogger(__name__)
+
+
+def _legal_pair_for_masks(
+    pair: tuple[int, int],
+    masks: dict[str, np.ndarray],
+    force_switch: bool,
+) -> bool:
+    """Validate an action-reranker result against canonical joint masks."""
+
+    try:
+        a0, a1 = int(pair[0]), int(pair[1])
+        mask_a = np.asarray(masks["slot_a"], dtype=bool).reshape(-1)
+        mask_b = np.asarray(masks["slot_b"], dtype=bool).reshape(-1)
+    except (KeyError, TypeError, ValueError, IndexError):
+        return False
+    if mask_a.ndim != 1 or mask_b.ndim != 1:
+        return False
+    if not (0 <= a0 < mask_a.size and 0 <= a1 < mask_b.size and mask_a[a0]):
+        return False
+    legal_b = apply_joint_slot1_mask_numpy(
+        mask_b,
+        a0_canonical=a0,
+        force_switch=bool(force_switch),
+    )
+    return bool(legal_b[a1])
 
 
 class TransformerPlayer(Player):
@@ -70,7 +105,12 @@ class TransformerPlayer(Player):
         log_illegal_top1: bool = True,
         trace_inference: bool = False,
         trace_top_k: int = 5,
+        capture_input_packets: bool = False,
         capture_battle_log: bool = True,
+        max_same_turn_decisions: int | None = None,
+        max_battle_turns: int | None = None,
+        action_reranker: object | None = None,
+        rerank_policy: object | None = None,
         **kwargs,
     ):
         if team is None:
@@ -80,6 +120,13 @@ class TransformerPlayer(Player):
         path = Path(model_path or BC_MODEL_PATH)
         if path.is_file():
             self.model = load_model(path, device=device)
+            # A typed/mechanics checkpoint must be run with the same tokenizer
+            # settings that produced it. Contractless historical checkpoints
+            # remain supported by the compatibility loader.
+            assert_runtime_feature_contract(
+                self.model,
+                context=f"live checkpoint {path}",
+            )
         else:
             from src.core.model.transformer_bot import VGCBehaviorCloner
 
@@ -91,7 +138,20 @@ class TransformerPlayer(Player):
         self.illegal_top1_events: list[dict] = []
         self.trace_inference = trace_inference
         self.trace_top_k = trace_top_k
-        self.capture_battle_log = capture_battle_log or trace_inference
+        # Packet capture is an explicit diagnostic because a full battle trace
+        # can contain hundreds of (39, 25) tensors.  When enabled, each
+        # inference record carries the exact observation and canonical masks so
+        # another policy can be evaluated offline on the same packet.
+        self.capture_input_packets = bool(capture_input_packets)
+        # Protocol capture is part of the authoritative model input, not merely
+        # optional observability. Disabling it silently switches _stacked_input
+        # to the less-complete encode_battle fallback and changes legality masks.
+        if not capture_battle_log:
+            _logger.warning(
+                "capture_battle_log=False is deprecated; protocol capture remains "
+                "enabled because inference depends on it"
+            )
+        self.capture_battle_log = True
         self._inference_traces: dict[str, list[dict]] = {}
         self._protocol_logs: dict[str, list[str]] = {}
         self._protocol_cursor: dict[str, int] = {}
@@ -101,6 +161,34 @@ class TransformerPlayer(Player):
         self._pending_snapshot: dict[str, np.ndarray] = {}
         self._meta_db = MetaDatabase(live_fetch=False)
         self._log_views: dict[str, object] = {}
+        self.max_same_turn_decisions = max_same_turn_decisions
+        self.max_battle_turns = (
+            None if max_battle_turns is None else int(max_battle_turns)
+        )
+        if self.max_battle_turns is not None and self.max_battle_turns <= 0:
+            raise ValueError("max_battle_turns must be positive or None")
+        self._same_turn_decisions: dict[str, tuple[int, int]] = {}
+        self._same_turn_limit_hits: set[str] = set()
+        self._turn_limit_hits: set[str] = set()
+        # Optional simulator-only decision hook.  It receives the exact
+        # V3a baseline action plus the same packet/masks used for inference
+        # and may return a replacement action and an audit trace.  The hook is
+        # intentionally opt-in so ordinary BC and CV execution remain
+        # unchanged; live tap code never sets it.
+        self.action_reranker = action_reranker
+        self.rerank_policy = rerank_policy
+
+    def pop_same_turn_limit_hit(self, battle_tag: str) -> bool:
+        hit = battle_tag in self._same_turn_limit_hits
+        self._same_turn_limit_hits.discard(battle_tag)
+        return hit
+
+    def pop_turn_limit_hit(self, battle_tag: str) -> bool:
+        """Return and clear whether this player forfeited at its turn cap."""
+
+        hit = battle_tag in self._turn_limit_hits
+        self._turn_limit_hits.discard(battle_tag)
+        return hit
 
     def teampreview(self, battle: DoubleBattle) -> str:
         cmd = self.preview.teampreview(battle)
@@ -175,6 +263,24 @@ class TransformerPlayer(Player):
         self._pending_snapshot.clear()
         return out
 
+    def reset_battles(self) -> None:
+        """Clear finished poke-env battles and their protocol/input caches."""
+        tags = tuple(self._battles)
+        super().reset_battles()
+        for tag in tags:
+            self._trajectory_history.pop(tag, None)
+            self._inference_traces.pop(tag, None)
+            self._protocol_logs.pop(tag, None)
+            self._protocol_cursor.pop(tag, None)
+            self._teampreview_cmds.pop(tag, None)
+            self._decision_counters.pop(tag, None)
+            self._last_trajectory_push_turn.pop(tag, None)
+            self._pending_snapshot.pop(tag, None)
+            self._log_views.pop(tag, None)
+            self._same_turn_decisions.pop(tag, None)
+            self._same_turn_limit_hits.discard(tag)
+            self._turn_limit_hits.discard(tag)
+
     def _events_since_last_decision(self, battle: DoubleBattle) -> list[str]:
         tag = battle.battle_tag
         log = self._protocol_logs.get(tag, [])
@@ -217,6 +323,12 @@ class TransformerPlayer(Player):
             self._trajectory_history[tag] = deque(maxlen=TRAJECTORY_DEPTH)
         return self._trajectory_history[tag]
 
+    @staticmethod
+    def _protocol_side(battle: DoubleBattle) -> str:
+        """Return this client's actual Showdown side for global protocol logs."""
+        role = getattr(battle, "player_role", None)
+        return role if role in ("p1", "p2") else "p1"
+
     def _commit_trajectory(self, battle: DoubleBattle, snapshot: np.ndarray) -> None:
         if any(battle.force_switch):
             return
@@ -241,10 +353,11 @@ class TransformerPlayer(Player):
     ) -> tuple[torch.Tensor, list[str], object | None, str, np.ndarray]:
         tag = battle.battle_tag
         protocol = self._protocol_logs.get(tag, [])
+        side = self._protocol_side(battle)
         encoded = encode_live_as_log(
             battle,
             protocol_lines=protocol,
-            side="p1",
+            side=side,
             meta_db=self._meta_db,
         )
         if encoded is not None:
@@ -303,12 +416,203 @@ class TransformerPlayer(Player):
         mask = slot_mask_for_live(
             battle,
             view,
-            side="p1",
+            side=self._protocol_side(battle),
             sample_kind=sample_kind,
             slot_suffix=suffix,
             slot0_pred=slot0_pred,
         )
         return torch.as_tensor(mask, dtype=torch.bool, device=self.device)
+
+    @staticmethod
+    def _battle_roster_fallback(
+        battle: DoubleBattle,
+        side: str,
+    ) -> list[str]:
+        """Return a stable roster for rerankers when protocol parsing is absent.
+
+        Normal Showdown inference uses ``BattleLogState.team_roster``.  A
+        simulator-backed player can reach the same decision before the
+        protocol tracker has seen a ``|poke|`` line, so expose poke-env's team
+        insertion order as a conservative fallback.  This is used only for
+        semantic switch identity; ordinary move candidates do not depend on
+        the opponent roster.
+        """
+
+        team = getattr(battle, "team", None) if side == "p1" else None
+        if side != getattr(battle, "player_role", None):
+            team = getattr(battle, "opponent_team", None)
+        if not isinstance(team, dict):
+            return []
+        species: list[str] = []
+        for mon in team.values():
+            value = getattr(mon, "species", None) or getattr(mon, "_species", None)
+            if value:
+                species.append(str(value))
+        return species
+
+    def _reranker_state(
+        self,
+        battle: DoubleBattle,
+        view: object | None,
+    ) -> object:
+        """Give an optional action reranker the same roster context as CV."""
+
+        if view is not None and hasattr(view, "team_roster"):
+            return view
+        side = self._protocol_side(battle)
+        other = "p2" if side == "p1" else "p1"
+        return SimpleNamespace(
+            team_roster={
+                side: self._battle_roster_fallback(battle, side),
+                other: self._battle_roster_fallback(battle, other),
+            }
+        )
+
+    def _apply_action_reranker(
+        self,
+        battle: DoubleBattle,
+        *,
+        baseline: tuple[int, int],
+        obs: np.ndarray,
+        mask0: torch.Tensor,
+        mask1: torch.Tensor,
+        view: object | None,
+    ) -> tuple[tuple[int, int], dict[str, object] | None]:
+        """Apply the opt-in simulator hook, always failing back to V3a.
+
+        This boundary deliberately catches adapter errors.  A research
+        canary must never turn a candidate-generation problem into a battle
+        forfeit, and the ordinary ``TransformerPlayer`` path has no hook at
+        all.  The returned trace is embedded in the inference packet so battle
+        reports can count overrides and inspect every score.
+        """
+
+        reranker = self.action_reranker
+        if reranker is None:
+            return baseline, None
+        trace: dict[str, object]
+        masks = {
+            "slot_a": mask0.detach().cpu().numpy().astype(bool),
+            "slot_b": mask1.detach().cpu().numpy().astype(bool),
+        }
+        policy = self.rerank_policy or self
+        try:
+            result = reranker.rerank(
+                baseline,
+                policy,
+                np.asarray(obs),
+                masks,
+                self._reranker_state(battle, view),
+                player_side=self._protocol_side(battle),
+                force_switch=bool(any(battle.force_switch)),
+                # Some simulator/test battle doubles do not expose a tag.  A
+                # missing tag must not turn an otherwise valid reranker call
+                # into a fail-closed fallback; the adapter will use its
+                # deterministic default battle key in that case.
+                perception_belief={
+                    "battle_tag": getattr(battle, "battle_tag", None)
+                    or getattr(battle, "battle_id", None)
+                },
+            )
+            if not isinstance(result, tuple) or len(result) != 2:
+                raise ValueError("action reranker must return (action, trace)")
+            selected, raw_trace = result
+            if not isinstance(selected, tuple) or len(selected) != 2:
+                raise ValueError(f"action reranker returned invalid action: {selected!r}")
+            selected_pair = (int(selected[0]), int(selected[1]))
+            if not _legal_pair_for_masks(selected_pair, masks, bool(any(battle.force_switch))):
+                raise ValueError(f"action reranker returned illegal action: {selected_pair!r}")
+            trace = dict(raw_trace) if isinstance(raw_trace, dict) else {}
+            trace.setdefault("baseline", list(baseline))
+            trace.setdefault("selected", list(selected_pair))
+            trace.setdefault("selected_action", list(selected_pair))
+            try:
+                def _showdown_choice(pair: object) -> str | None:
+                    if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+                        return None
+                    try:
+                        order = canonical_indices_to_battle_order(
+                            battle, int(pair[0]), int(pair[1])
+                        )
+                        choice = str(order).strip()
+                        # poke-env's order string is a websocket command,
+                        # whereas the pinned state-fork bridge accepts the
+                        # choice payload after ``/choose``.  Keep the exact
+                        # payload in traces so queued override events can be
+                        # passed directly to CounterfactualCandidate.
+                        if choice.lower().startswith("/choose "):
+                            choice = choice[len("/choose ") :].strip()
+                        return choice
+                    except Exception:
+                        return None
+
+                baseline_choice = _showdown_choice(baseline)
+                selected_choice = _showdown_choice(selected_pair)
+                if baseline_choice:
+                    trace.setdefault("baseline_showdown_choice", baseline_choice)
+                if selected_choice:
+                    trace.setdefault("selected_showdown_choice", selected_choice)
+                trace.setdefault(
+                    "baseline_readable",
+                    [
+                        format_live_canonical_action(battle, 0, baseline[0]),
+                        format_live_canonical_action(battle, 1, baseline[1]),
+                    ],
+                )
+                trace.setdefault(
+                    "selected_readable",
+                    [
+                        format_live_canonical_action(battle, 0, selected_pair[0]),
+                        format_live_canonical_action(battle, 1, selected_pair[1]),
+                    ],
+                )
+                ungated = trace.get("ungated_selected")
+                if isinstance(ungated, (list, tuple)) and len(ungated) == 2:
+                    trace.setdefault(
+                        "ungated_selected_readable",
+                        [
+                            format_live_canonical_action(battle, 0, int(ungated[0])),
+                            format_live_canonical_action(battle, 1, int(ungated[1])),
+                        ],
+                    )
+                    ungated_choice = _showdown_choice(ungated)
+                    if ungated_choice:
+                        trace.setdefault("ungated_showdown_choice", ungated_choice)
+                for candidate in trace.get("candidates", []) or []:
+                    if not isinstance(candidate, dict):
+                        continue
+                    if "action0" in candidate and "action1" in candidate:
+                        candidate_choice = _showdown_choice(
+                            [candidate["action0"], candidate["action1"]]
+                        )
+                        if candidate_choice:
+                            candidate.setdefault("showdown_choice", candidate_choice)
+                        candidate.setdefault(
+                            "readable",
+                            [
+                                format_live_canonical_action(
+                                    battle, 0, int(candidate["action0"])
+                                ),
+                                format_live_canonical_action(
+                                    battle, 1, int(candidate["action1"])
+                                ),
+                            ],
+                        )
+            except Exception:
+                # Readable labels are diagnostic only; a formatter mismatch
+                # must never change the selected legal action.
+                pass
+            return selected_pair, trace
+        except Exception as exc:  # noqa: BLE001 - safety boundary for research hook
+            trace = {
+                "activated": False,
+                "changed": False,
+                "baseline": list(baseline),
+                "selected": list(baseline),
+                "reason": "reranker_error",
+                "error": repr(exc),
+            }
+            return baseline, trace
 
     def _log_illegal_top1(
         self,
@@ -355,6 +659,8 @@ class TransformerPlayer(Player):
         raw0: int,
         raw1: int,
         trajectory_frames: list[str] | None = None,
+        observation: np.ndarray | None = None,
+        shadow_adapter: dict[str, object] | None = None,
     ) -> None:
         tag = battle.battle_tag
         idx = self._decision_counters.get(tag, 0) + 1
@@ -388,8 +694,7 @@ class TransformerPlayer(Player):
         true_fb0 = is_true_fallback(battle, 0, raw0, ca0, force_switch=force)
         true_fb1 = is_true_fallback(battle, 1, raw1, ca1, force_switch=force)
 
-        self._inference_traces.setdefault(tag, []).append(
-            {
+        record = {
                 "decision_index": idx,
                 "kind": "inference",
                 "battle_tag": tag,
@@ -406,9 +711,44 @@ class TransformerPlayer(Player):
                 "any_fallback": true_fb0 or true_fb1,
                 "any_correction": raw0 != ca0 or raw1 != ca1,
             }
-        )
+        if self.capture_input_packets and observation is not None:
+            record["packet"] = {
+                "observation": np.asarray(observation).tolist(),
+                "mask": np.concatenate(
+                    [
+                        mask0.detach().cpu().numpy().astype(bool),
+                        mask1.detach().cpu().numpy().astype(bool),
+                    ]
+                ).tolist(),
+                "action": [int(ca0), int(ca1)],
+            }
+        if shadow_adapter is not None:
+            # Keep simulator canary traces separate from the BC logits.  The
+            # adapter's candidate rows are already JSON-safe and are copied by
+            # the caller before persistence.
+            record["shadow_adapter"] = json.loads(
+                json.dumps(shadow_adapter, default=str)
+            )
+        self._inference_traces.setdefault(tag, []).append(record)
 
     def choose_move(self, battle: DoubleBattle) -> BattleOrder:
+        if (
+            self.max_battle_turns is not None
+            and int(battle.turn) >= self.max_battle_turns
+        ):
+            self._turn_limit_hits.add(battle.battle_tag)
+            return ForfeitBattleOrder()
+        if self.max_same_turn_decisions is not None:
+            tag = battle.battle_tag
+            turn = int(battle.turn)
+            previous_turn, previous_count = self._same_turn_decisions.get(
+                tag, (-1, 0)
+            )
+            count = previous_count + 1 if previous_turn == turn else 1
+            self._same_turn_decisions[tag] = (turn, count)
+            if count > self.max_same_turn_decisions:
+                self._same_turn_limit_hits.add(tag)
+                return ForfeitBattleOrder()
         if battle.wait and not any(battle.force_switch):
             if self.trace_inference:
                 tag = battle.battle_tag
@@ -442,13 +782,14 @@ class TransformerPlayer(Player):
 
     def _choose_move_impl(self, battle: DoubleBattle) -> BattleOrder:
         x, trajectory_frames, view, sample_kind, snapshot = self._stacked_input(battle)
-        with torch.no_grad():
-            logits0, logits1 = self.model(x)
+        side = self._protocol_side(battle)
+        logits0, logits1, conditional_logits1 = model_action_outputs(
+            self.model, x, view=view, side=side
+        )
 
         row0 = logits0[0]
         row1 = logits1[0]
         raw0 = int(row0.argmax().item())
-        raw1 = int(row1.argmax().item())
 
         fs = list(battle.force_switch)
         dual_force = len(fs) >= 2 and fs[0] and fs[1]
@@ -457,7 +798,7 @@ class TransformerPlayer(Player):
                 self.model,
                 battle=battle,
                 protocol_lines=self._protocol_logs.get(battle.battle_tag, []),
-                side="p1",
+                side=side,
                 meta_db=self._meta_db,
                 history=list(self._history_for(battle)),
                 last_push_turn=self._last_trajectory_push_turn.get(battle.battle_tag),
@@ -469,16 +810,54 @@ class TransformerPlayer(Player):
                 row1,
                 battle=battle,
                 view=view,
-                side="p1",
+                side=side,
                 sample_kind=sample_kind,
+                conditional_logits1=(
+                    conditional_logits1[0]
+                    if conditional_logits1 is not None
+                    else None
+                ),
             )
         else:
-            ca0, ca1 = pick_masked_canonical_indices(battle, row0, row1)
+            ca0, ca1 = pick_masked_canonical_indices(
+                battle,
+                row0,
+                row1,
+                conditional_logits1=(
+                    conditional_logits1[0]
+                    if conditional_logits1 is not None
+                    else None
+                ),
+            )
+
+        if conditional_logits1 is not None:
+            row1 = conditional_logits1[0, ca0]
+        raw1 = int(row1.argmax().item())
 
         mask0 = self._canonical_mask(battle, 0, view=view, sample_kind=sample_kind)
         mask1 = self._canonical_mask(
             battle, 1, view=view, sample_kind=sample_kind, slot0_pred=ca0
         )
+
+        shadow_adapter_trace: dict[str, object] | None = None
+        if self.action_reranker is not None:
+            baseline_action = (int(ca0), int(ca1))
+            # ``mask1`` above is conditioned on the selected slot-A action for
+            # submission diagnostics.  Candidate generation must see the raw
+            # slot-B legality mask so the reranker can apply the joint mask to
+            # every alternative slot-A candidate.
+            rerank_mask1 = self._canonical_mask(
+                battle, 1, view=view, sample_kind=sample_kind
+            )
+            reranked_action, shadow_adapter_trace = self._apply_action_reranker(
+                battle,
+                baseline=baseline_action,
+                obs=x.squeeze(0).detach().cpu().numpy(),
+                mask0=mask0,
+                mask1=rerank_mask1,
+                view=view,
+            )
+            ca0, ca1 = reranked_action
 
         self._log_illegal_top1(
             battle, slot=0, raw_top1=raw0, picked=ca0, mask=mask0
@@ -499,6 +878,8 @@ class TransformerPlayer(Player):
                 raw0=raw0,
                 raw1=raw1,
                 trajectory_frames=trajectory_frames,
+                observation=x.squeeze(0).detach().cpu().numpy(),
+                shadow_adapter=shadow_adapter_trace,
             )
 
         order = canonical_indices_to_battle_order(battle, ca0, ca1)

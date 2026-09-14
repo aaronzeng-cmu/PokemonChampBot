@@ -1,4 +1,4 @@
-"""Download Reg M-A Showdown teams from public paste sources."""
+"""Download Regulation M-C Showdown teams from VGCPastes."""
 
 from __future__ import annotations
 
@@ -6,8 +6,8 @@ import csv
 import io
 import json
 import re
+import ssl
 import time
-import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -19,15 +19,6 @@ from src.doubles.teams.champions_format import convert_export_to_champions
 POKEPAST_ID_RE = re.compile(r"pokepast\.es/([A-Za-z0-9]+)")
 TEAM_ID_RE = re.compile(r"^PC(\d+)$", re.IGNORECASE)
 USER_AGENT = "PokemonChampBot-TeamFetcher/1.0 (+local research)"
-
-SMOGON_SAMPLE_THREAD = (
-    "https://www.smogon.com/forums/threads/"
-    "champions-vgc-regulation-m-a-sample-teams.3782777/"
-)
-SMOGON_METAGAME_THREAD = (
-    "https://www.smogon.com/forums/threads/"
-    "vgc-reg-m-a-metagame-discussion-thread.3780373/"
-)
 
 VGC_PASTES_SHEET_ID = "1axlwmzPA49rYkqXh7zHvAtSP-TKbM0ijGYBPRflLSWw"
 VGC_PASTES_CHAMPIONS_GID = "791705272"
@@ -48,9 +39,21 @@ class FetchedTeam:
     description: str = ""
 
 
+def _ssl_context() -> ssl.SSLContext | None:
+    try:
+        import certifi
+    except ImportError:
+        return None
+    return ssl.create_default_context(cafile=certifi.where())
+
+
 def _http_get(url: str, *, timeout: float = 60.0) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    kwargs: dict = {"timeout": timeout}
+    context = _ssl_context()
+    if context is not None:
+        kwargs["context"] = context
+    with urllib.request.urlopen(req, **kwargs) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
 
@@ -73,37 +76,6 @@ def validate_showdown_export(text: str) -> str:
     if len(mons) != 6:
         raise ValueError(f"expected 6 Pokémon, found {len(mons)}")
     return text.strip() + "\n"
-
-
-def discover_pokepast_ids_from_html(html: str) -> list[str]:
-    return sorted(set(POKEPAST_ID_RE.findall(html)))
-
-
-def discover_smogon_sample_thread() -> list[str]:
-    html = _http_get(SMOGON_SAMPLE_THREAD)
-    return discover_pokepast_ids_from_html(html)
-
-
-def discover_smogon_metagame_thread(*, max_pages: int = 150) -> list[str]:
-    ids: list[str] = []
-    seen: set[str] = set()
-    for page in range(1, max_pages + 1):
-        url = SMOGON_METAGAME_THREAD if page == 1 else f"{SMOGON_METAGAME_THREAD}page-{page}"
-        try:
-            html = _http_get(url)
-        except urllib.error.HTTPError as exc:
-            if exc.code == 404:
-                break
-            raise
-        found = discover_pokepast_ids_from_html(html)
-        new = [pid for pid in found if pid not in seen]
-        if not new and page > 3:
-            break
-        for pid in new:
-            seen.add(pid)
-            ids.append(pid)
-        time.sleep(0.25)
-    return ids
 
 
 def _replica_status_is_yes(value: str) -> bool:
@@ -193,18 +165,6 @@ def discover_vgcpastes_newest(
     return unique
 
 
-def load_url_list(path: Path) -> list[str]:
-    if not path.is_file():
-        return []
-    urls = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line or line.startswith("#"):
-            continue
-        urls.append(line)
-    return urls
-
-
 def paste_id_from_url(url: str) -> str | None:
     match = POKEPAST_ID_RE.search(url)
     return match.group(1) if match else None
@@ -250,25 +210,6 @@ def dedupe_by_packed(teams: list[FetchedTeam]) -> list[FetchedTeam]:
         seen.add(packed)
         unique.append(team)
     return unique
-
-
-def collect_paste_ids(
-    *,
-    extra_urls_file: Path | None,
-    max_pages: int,
-) -> dict[str, list[str]]:
-    ids: dict[str, list[str]] = {
-        "smogon_sample": discover_smogon_sample_thread(),
-        "smogon_metagame": discover_smogon_metagame_thread(max_pages=max_pages),
-    }
-    manual: list[str] = []
-    if extra_urls_file is not None:
-        for url in load_url_list(extra_urls_file):
-            pid = paste_id_from_url(url)
-            if pid:
-                manual.append(pid)
-    ids["manual_urls"] = manual
-    return ids
 
 
 def _save_teams(out_dir: Path, all_teams: list[FetchedTeam]) -> list[dict]:
@@ -383,59 +324,10 @@ def fetch_opponent_teams(
     *,
     out_dir: Path,
     target: int = 50,
-    max_pages: int = 150,
-    extra_urls_file: Path | None = None,
-    source: str = "vgcpastes",
     csv_cache: Path | None = None,
 ) -> dict:
-    if source == "vgcpastes":
-        return fetch_opponent_teams_from_vgcpastes(
-            out_dir=out_dir,
-            target=target,
-            csv_cache=csv_cache,
-        )
-
-    out_dir.mkdir(parents=True, exist_ok=True)
-    id_buckets = collect_paste_ids(
-        extra_urls_file=extra_urls_file,
-        max_pages=max_pages,
+    return fetch_opponent_teams_from_vgcpastes(
+        out_dir=out_dir,
+        target=target,
+        csv_cache=csv_cache,
     )
-
-    ordered_ids: list[tuple[str, str]] = []
-    seen: set[str] = set()
-    for src, paste_ids in id_buckets.items():
-        for paste_id in paste_ids:
-            if paste_id in seen:
-                continue
-            seen.add(paste_id)
-            ordered_ids.append((src, paste_id))
-
-    all_teams: list[FetchedTeam] = []
-    all_errors: list[str] = []
-    for src, paste_id in ordered_ids:
-        batch, errors = fetch_from_paste_ids([paste_id], source=src)
-        all_teams.extend(batch)
-        all_errors.extend(errors)
-        all_teams = dedupe_by_packed(all_teams)
-        if len(all_teams) >= target:
-            break
-
-    all_teams = all_teams[:target]
-    saved = _save_teams(out_dir, all_teams)
-
-    manifest = {
-        "target": target,
-        "saved": len(saved),
-        "discovered_ids": {k: len(v) for k, v in id_buckets.items()},
-        "errors": all_errors,
-        "sources": {
-            "smogon_sample_thread": SMOGON_SAMPLE_THREAD,
-            "smogon_metagame_thread": SMOGON_METAGAME_THREAD,
-        },
-        "teams": saved,
-    }
-    (out_dir / "manifest.json").write_text(
-        json.dumps(manifest, indent=2),
-        encoding="utf-8",
-    )
-    return manifest

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "session": "20260911_212139_64277abd",
+  "direct_cases": [
+    {
+      "id": "move_menu_vanilluxe",
+      "frame": "frames\\000120.png",
+      "checks": [
+        {"path": ["ui", "moves", 0, "owner", "name"], "expected": "Vanilluxe"},
+        {"path": ["ui", "moves", 0, "name"], "expected": "Blizzard"},
+        {"path": ["ui", "moves", 0, "pp"], "expected": 8},
+        {"path": ["ui", "moves", 0, "max_pp"], "expected": 8},
+        {"path": ["ui", "moves", 0, "native_move", "move_id"], "expected": 59},
+        {"path": ["ui", "moves", 0, "native_move", "target_scope_candidate"], "expected": "opponent_all"},
+        {"path": ["ui", "moves", 1, "name"], "expected": "Freeze-Dry"},
+        {"path": ["ui", "moves", 1, "pp"], "expected": 20},
+        {"path": ["ui", "moves", 2, "name"], "expected": "Protect"},
+        {"path": ["ui", "moves", 2, "native_move", "target_scope_candidate"], "expected": "oneself"},
+        {"path": ["ui", "moves", 3, "name"], "expected": "Ice Shard"},
+        {"path": ["ui", "moves", 3, "pp"], "expected": 20}
+      ]
+    },
+    {
+      "id": "target_scope_blizzard",
+      "frame": "frames\\000123.png",
+      "checks": [
+        {"path": ["ui", "command_phase_candidate"], "expected": "target"},
+        {"path": ["ui", "target_selection", "owner", "name"], "expected": "Vanilluxe"},
+        {"path": ["ui", "target_selection", "move", "move_id"], "expected": 59},
+        {"path": ["ui", "target_selection", "move", "target_scope_candidate"], "expected": "opponent_all"},
+        {"path": ["ui", "target_selection", "individual_target_legality"], "expected": null}
+      ]
+    },
+    {
+      "id": "battle_info_vanilluxe",
+      "frame": "frames\\000129.png",
+      "checks": [
+        {"path": ["ui", "native_pokemon", 3, "identity", "name"], "expected": "Vanilluxe"},
+        {"path": ["ui", "native_pokemon", 3, "current", "hp"], "expected": 178},
+        {"path": ["ui", "native_pokemon", 3, "current", "max_hp"], "expected": 178},
+        {"path": ["ui", "native_pokemon", 3, "current", "types"], "expected": ["ice"]},
+        {"path": ["ui", "native_pokemon", 3, "current", "status"], "expected": "none"},
+        {"path": ["ui", "battle_info_state", "pokemon", "name"], "expected": "Vanilluxe"},
+        {"path": ["ui", "battle_info_state", "stat_multiplier_text", "defense"], "expected": "×1.0"},
+        {"path": ["ui", "battle_info_state", "selected_effect_description_candidate"], "expected": "Boosts the Defense stats of Ice-type Pokémon by\n50%."},
+        {"path": ["info", 0, "ability_text"], "expected": "Snow Warning"},
+        {"path": ["info", 0, "item_text"], "expected": "Never-Melt Ice"}
+      ]
+    },
+    {
+      "id": "history_turn_5",
+      "frame": "frames\\000140.png",
+      "checks": [
+        {"path": ["ui", "history", "selected_turn_candidate"], "expected": 5},
+        {"path": ["ui", "history", "entries", 5, "subject_candidate", "species_no"], "expected": 981},
+        {"path": ["ui", "history", "entries", 5, "hp_percent_transition_candidate", "before"], "expected": 56},
+        {"path": ["ui", "history", "entries", 5, "hp_percent_transition_candidate", "after"], "expected": 0},
+        {"path": ["ui", "history", "entries", 12, "subject_candidate", "species_no"], "expected": 768},
+        {"path": ["ui", "history", "entries", 12, "hp_percent_transition_candidate", "before"], "expected": 78},
+        {"path": ["ui", "history", "entries", 12, "hp_percent_transition_candidate", "after"], "expected": 0}
+      ]
+    },
+    {
+      "id": "history_turn_4",
+      "frame": "frames\\000143.png",
+      "checks": [
+        {"path": ["ui", "history", "selected_turn_candidate"], "expected": 4},
+        {"path": ["ui", "history", "entries", 10, "subject_candidate", "species_no"], "expected": 981},
+        {"path": ["ui", "history", "entries", 10, "hp_percent_transition_candidate", "before"], "expected": 76},
+        {"path": ["ui", "history", "entries", 10, "hp_percent_transition_candidate", "after"], "expected": 56}
+      ]
+    },
+    {
+      "id": "popup_snow_warning",
+      "popup_sequence": 2246,
+      "checks": [
+        {"path": ["popup_events", 0, "holder_text"], "expected": "Vanilluxe"},
+        {"path": ["popup_events", 0, "revealed_name"], "expected": "Snow Warning"},
+        {"path": ["popup_events", 0, "animation_state_candidate"], "expected": 2}
+      ]
+    },
+    {
+      "id": "popup_lum_berry",
+      "popup_sequence": 3149,
+      "checks": [
+        {"path": ["popup_events", 0, "holder_text"], "expected": "Grimmsnarl"},
+        {"path": ["popup_events", 0, "revealed_name"], "expected": "Lum Berry"},
+        {"path": ["popup_events", 0, "animation_state_candidate"], "expected": 2}
+      ]
+    }
+  ],
+  "ocr_cases": [
+    {
+      "id": "legacy_active_hud",
+      "frame": "frames\\000120.png",
+      "reader": "battle_data",
+      "own_team": ["farigiraf", "camerupt", "blastoisemega", "vanilluxe", "staraptor", "kingambit"],
+      "enemy_team": ["golisopod", "meowstic", "grimmsnarl", "archaludon"],
+      "checks": [
+        {"path": ["player_slot_a", "species_id"], "expected": "vanilluxe"},
+        {"path": ["player_slot_a", "hp"], "expected": 178},
+        {"path": ["player_slot_a", "max_hp"], "expected": 178},
+        {"path": ["player_slot_b", "species_id"], "expected": "camerupt"},
+        {"path": ["player_slot_b", "hp"], "expected": 177},
+        {"path": ["opp_slot_a", "species_id"], "expected": "grimmsnarl"},
+        {"path": ["opp_slot_b", "species_id"], "expected": "archaludon"}
+      ]
+    },
+    {
+      "id": "legacy_popup_snow_warning",
+      "frame": "frames\\000116.png",
+      "reader": "popup",
+      "checks": [
+        {"path": [0, "holder"], "expected": "Vanilluxe"},
+        {"path": [0, "ability"], "expected": "Snow Warning"}
+      ]
+    },
+    {
+      "id": "legacy_popup_lum_berry",
+      "frame": "frames\\000178.png",
+      "reader": "popup",
+      "checks": [
+        {"path": [0, "holder"], "expected": "Grimmsnarl"},
+        {"path": [0, "ability"], "expected": "Lum Berry"}
+      ]
+    }
+  ]
+}

@@ -23,9 +23,13 @@ from src.core.model.transformer_bot import load_model
 from src.core.data.perspective import move_vocab_id
 from src.cv_bridge.model_context_audit import build_context_report, format_context_report
 from src.cv_bridge.state_tracker import LiveBattleTracker
+from src.doubles.battle.joint_action_scorer import (
+    score_additive_legal_joint_actions,
+    score_autoregressive_legal_joint_actions,
+)
 from src.doubles.battle.move_order import apply_joint_slot1_mask_numpy
 from src.doubles.data.action_codec import decode_log_slot_action
-from src.doubles.data.log_action_mask import pick_masked_argmax
+from src.doubles.data.live_log_bridge import model_action_outputs
 from src.doubles.evaluation.bc_examples import _topk_choices
 
 
@@ -79,14 +83,22 @@ def _apply_turn1_actions(t: LiveBattleTracker) -> None:
 
 def _predict(model, device, obs: np.ndarray, masks: dict[str, np.ndarray], view, side: str) -> dict:
     x = torch.as_tensor(obs, dtype=torch.long, device=device).unsqueeze(0)
-    with torch.no_grad():
-        l0, l1 = model(x)
+    l0, l1, conditional = model_action_outputs(model, x)
     ma, mb = masks["slot_a"], masks["slot_b"]
-    ca0 = pick_masked_argmax(l0[0], ma)
-    mb_joint = apply_joint_slot1_mask_numpy(mb, a0_canonical=ca0, force_switch=False)
-    ca1 = pick_masked_argmax(l1[0], mb_joint)
+    slot1_mask = lambda a0: apply_joint_slot1_mask_numpy(
+        mb, a0_canonical=a0, force_switch=False
+    )
+    if conditional is not None:
+        selected = score_autoregressive_legal_joint_actions(
+            l0[0], lambda a0: conditional[0, a0], ma, slot1_mask
+        )
+    else:
+        selected = score_additive_legal_joint_actions(l0[0], l1[0], ma, slot1_mask)
+    ca0, ca1 = selected.actions
+    mb_joint = slot1_mask(ca0)
+    selected_row1 = conditional[0, ca0] if conditional is not None else l1[0]
     top_a = _topk_choices(l0[0], view=view, side=side, slot_suffix="a", k=3, legal_mask=ma)
-    top_b = _topk_choices(l1[0], view=view, side=side, slot_suffix="b", k=3, legal_mask=mb_joint)
+    top_b = _topk_choices(selected_row1, view=view, side=side, slot_suffix="b", k=3, legal_mask=mb_joint)
     return {
         "ca0": ca0,
         "ca1": ca1,

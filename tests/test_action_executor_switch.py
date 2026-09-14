@@ -37,6 +37,30 @@ def test_rage_powder_taps_self_even_with_foe_offset():
         assert seq.taps[-1].label == f"target.{self_key}"
 
 
+def test_helping_hand_taps_partner_even_with_stale_foe_offset():
+    ex = _executor()
+    moves = ["psychicfangs", "hypervoice", "helpinghand", "trickroom"]
+    ca = encode_move_action_index(moves, "helpinghand", TARGET_OPP_SLOT_A)
+
+    left = ex._plan_doubles_slot(ca, slot=0, move_names=moves)
+    right = ex._plan_doubles_slot(ca, slot=1, move_names=moves)
+    assert left.taps[-1].label == "target.ally_slot_b"
+    assert right.taps[-1].label == "target.ally_slot_a"
+
+
+def test_default_spread_move_can_target_occupied_right_foe():
+    ex = _executor()
+    moves = ["muddywater", "lifedew", "hypnosis", "coil"]
+    ca = encode_move_action_index(moves, "muddywater", 0)
+    seq = ex._plan_doubles_slot(
+        ca,
+        slot=1,
+        move_names=moves,
+        default_foe_target="opp_slot_b",
+    )
+    assert seq.taps[-1].label == "target.opp_slot_b"
+
+
 def test_doubles_switch_uses_teampreview_roster_and_relative_popup():
     ex = _executor()
     seq = ex._plan_switch("switch_bench_3")
@@ -70,27 +94,27 @@ def test_switch_popup_offset_varies_with_bench_row():
     assert row1 != row6
 
 
-def test_force_popup_tap_is_row_relative_with_upward_flip_on_low_rows():
-    # Rows 1-3: popup below the row (+91y). Rows 4-6: popup flips above (-83y) because
-    # there is no room below — a downward offset would miss the popup; a second row tap
-    # would hit Cancel (calibrated from switch_pos4 capture).
+def test_force_popup_tap_is_row_relative_with_upward_flip_below_brought_rows():
+    # The four brought rows open downward. Only rows 5-6 of a six-mon layout need
+    # to flip above. Row 4 was confirmed from the 2026-08-21 autonomous capture.
     ex = _executor()
     force = ex.coords["shared"]["battle"]["force_switch"]
     below = force["popup_offset"]["below"]["switch_in"]
     above = force["popup_offset"]["above"]["switch_in"]
 
-    for row in (1, 2, 3):
+    for row in (1, 2, 3, 4):
         tap = ex.switch_row_confirm_taps(row)[-1]
         sx, sy = force[f"slot_{row}"]
         assert (tap.x, tap.y) == (sx + below[0], sy + below[1]), row
 
-    row3 = ex.switch_row_confirm_taps(3)[-1]
     row4 = ex.switch_row_confirm_taps(4)[-1]
+    row5 = ex.switch_row_confirm_taps(5)[-1]
     sx4, sy4 = force["slot_4"]
-    assert (row4.x, row4.y) == (sx4 + above[0], sy4 + above[1])
-    # Calibrated from 20260629_234436_switch_pos4.png (cyan Switch in highlight).
-    assert (row4.x, row4.y) == (378, 604)  # slot_4 (258,688) + (120,-84)
-    assert row4.y < row3.y  # flipped upward vs row 3 downward popup
+    sx5, sy5 = force["slot_5"]
+    assert (row4.x, row4.y) == (sx4 + below[0], sy4 + below[1])
+    assert (row4.x, row4.y) == (398, 779)
+    assert (row5.x, row5.y) == (sx5 + above[0], sy5 + above[1])
+    assert row5.y < sy5
 
 
 def test_all_party_rows_use_single_select_then_switch_in():
@@ -107,18 +131,16 @@ def test_all_party_rows_use_single_select_then_switch_in():
         assert taps[1].label == "switch.switch_in"
 
 
-def test_row4_cancel_is_below_switch_in_on_flipped_popup():
-    """Row-4 popup flips above the row: Switch in at -83y, Cancel at +25y."""
+def test_row4_popup_opens_below_selected_row():
+    """The fourth brought row has room for both buttons beneath it."""
     ex = _executor()
     sx, sy = ex.coords["shared"]["battle"]["force_switch"]["slot_4"]
     switch_in = ex.switch_row_confirm_taps(4)[-1]
     cancel = ex.party_cancel_tap(4)
-    assert (switch_in.x, switch_in.y) == (sx + 120, sy - 84)
-    assert (cancel.x, cancel.y) == (sx + 120, sy + 25)
+    assert (switch_in.x, switch_in.y) == (sx + 140, sy + 91)
+    assert (cancel.x, cancel.y) == (sx + 140, sy + 178)
     assert cancel.y > switch_in.y
-    # Cancel must not land on the row tap (that was the old bug: second row tap
-    # hit Cancel). Switch in must sit above the row.
-    assert switch_in.y < sy
+    assert switch_in.y > sy
     assert cancel.y != sy or cancel.x != sx
 
 

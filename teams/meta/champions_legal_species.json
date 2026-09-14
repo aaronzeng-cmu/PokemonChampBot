@@ -1,6 +1,6 @@
 {
-  "format": "gen9championsvgc2026regma",
-  "count": 215,
+  "format": "gen9championsvgc2026regmc",
+  "count": 263,
   "species": [
     {
       "id": "abomasnow",
@@ -48,6 +48,11 @@
       "pikalytics_slug": "Ampharos"
     },
     {
+      "id": "annihilape",
+      "name": "Annihilape",
+      "pikalytics_slug": "Annihilape"
+    },
+    {
       "id": "appletun",
       "name": "Appletun",
       "pikalytics_slug": "Appletun"
@@ -61,6 +66,11 @@
       "id": "arbok",
       "name": "Arbok",
       "pikalytics_slug": "Arbok"
+    },
+    {
+      "id": "arboliva",
+      "name": "Arboliva",
+      "pikalytics_slug": "Arboliva"
     },
     {
       "id": "arcanine",
@@ -123,6 +133,11 @@
       "pikalytics_slug": "Banette"
     },
     {
+      "id": "barbaracle",
+      "name": "Barbaracle",
+      "pikalytics_slug": "Barbaracle"
+    },
+    {
       "id": "basculegion",
       "name": "Basculegion",
       "pikalytics_slug": "Basculegion"
@@ -136,6 +151,11 @@
       "id": "bastiodon",
       "name": "Bastiodon",
       "pikalytics_slug": "Bastiodon"
+    },
+    {
+      "id": "baxcalibur",
+      "name": "Baxcalibur",
+      "pikalytics_slug": "Baxcalibur"
     },
     {
       "id": "beartic",
@@ -156,6 +176,11 @@
       "id": "blastoise",
       "name": "Blastoise",
       "pikalytics_slug": "Blastoise"
+    },
+    {
+      "id": "blaziken",
+      "name": "Blaziken",
+      "pikalytics_slug": "Blaziken"
     },
     {
       "id": "camerupt",
@@ -191,6 +216,11 @@
       "id": "chimecho",
       "name": "Chimecho",
       "pikalytics_slug": "Chimecho"
+    },
+    {
+      "id": "cinderace",
+      "name": "Cinderace",
+      "pikalytics_slug": "Cinderace"
     },
     {
       "id": "clawitzer",
@@ -253,6 +283,11 @@
       "pikalytics_slug": "Ditto"
     },
     {
+      "id": "dragalge",
+      "name": "Dragalge",
+      "pikalytics_slug": "Dragalge"
+    },
+    {
       "id": "dragapult",
       "name": "Dragapult",
       "pikalytics_slug": "Dragapult"
@@ -266,6 +301,11 @@
       "id": "drampa",
       "name": "Drampa",
       "pikalytics_slug": "Drampa"
+    },
+    {
+      "id": "eelektross",
+      "name": "Eelektross",
+      "pikalytics_slug": "Eelektross"
     },
     {
       "id": "emboar",
@@ -296,6 +336,16 @@
       "id": "excadrill",
       "name": "Excadrill",
       "pikalytics_slug": "Excadrill"
+    },
+    {
+      "id": "falinks",
+      "name": "Falinks",
+      "pikalytics_slug": "Falinks"
+    },
+    {
+      "id": "farfetchd",
+      "name": "Farfetch\u2019d",
+      "pikalytics_slug": "Farfetch\u2019d"
     },
     {
       "id": "farigiraf",
@@ -373,6 +423,11 @@
       "pikalytics_slug": "Gengar"
     },
     {
+      "id": "gholdengo",
+      "name": "Gholdengo",
+      "pikalytics_slug": "Gholdengo"
+    },
+    {
       "id": "glaceon",
       "name": "Glaceon",
       "pikalytics_slug": "Glaceon"
@@ -391,6 +446,16 @@
       "id": "gliscor",
       "name": "Gliscor",
       "pikalytics_slug": "Gliscor"
+    },
+    {
+      "id": "gogoat",
+      "name": "Gogoat",
+      "pikalytics_slug": "Gogoat"
+    },
+    {
+      "id": "golisopod",
+      "name": "Golisopod",
+      "pikalytics_slug": "Golisopod"
     },
     {
       "id": "golurk",
@@ -418,9 +483,19 @@
       "pikalytics_slug": "Gourgeist-Super"
     },
     {
+      "id": "grapploct",
+      "name": "Grapploct",
+      "pikalytics_slug": "Grapploct"
+    },
+    {
       "id": "greninja",
       "name": "Greninja",
       "pikalytics_slug": "Greninja"
+    },
+    {
+      "id": "grimmsnarl",
+      "name": "Grimmsnarl",
+      "pikalytics_slug": "Grimmsnarl"
     },
     {
       "id": "gyarados",
@@ -458,6 +533,11 @@
       "pikalytics_slug": "Houndoom"
     },
     {
+      "id": "houndstone",
+      "name": "Houndstone",
+      "pikalytics_slug": "Houndstone"
+    },
+    {
       "id": "hydrapple",
       "name": "Hydrapple",
       "pikalytics_slug": "Hydrapple"
@@ -473,9 +553,24 @@
       "pikalytics_slug": "Incineroar"
     },
     {
+      "id": "indeedee",
+      "name": "Indeedee",
+      "pikalytics_slug": "Indeedee"
+    },
+    {
+      "id": "indeedeef",
+      "name": "Indeedee-F",
+      "pikalytics_slug": "Indeedee-F"
+    },
+    {
       "id": "infernape",
       "name": "Infernape",
       "pikalytics_slug": "Infernape"
+    },
+    {
+      "id": "inteleon",
+      "name": "Inteleon",
+      "pikalytics_slug": "Inteleon"
     },
     {
       "id": "jolteon",
@@ -553,9 +648,19 @@
       "pikalytics_slug": "Lycanroc-Midnight"
     },
     {
+      "id": "mabosstiff",
+      "name": "Mabosstiff",
+      "pikalytics_slug": "Mabosstiff"
+    },
+    {
       "id": "machamp",
       "name": "Machamp",
       "pikalytics_slug": "Machamp"
+    },
+    {
+      "id": "malamar",
+      "name": "Malamar",
+      "pikalytics_slug": "Malamar"
     },
     {
       "id": "mamoswine",
@@ -571,6 +676,11 @@
       "id": "maushold",
       "name": "Maushold",
       "pikalytics_slug": "Maushold"
+    },
+    {
+      "id": "mawile",
+      "name": "Mawile",
+      "pikalytics_slug": "Mawile"
     },
     {
       "id": "medicham",
@@ -598,6 +708,11 @@
       "pikalytics_slug": "Meowstic-F"
     },
     {
+      "id": "metagross",
+      "name": "Metagross",
+      "pikalytics_slug": "Metagross"
+    },
+    {
       "id": "milotic",
       "name": "Milotic",
       "pikalytics_slug": "Milotic"
@@ -613,6 +728,11 @@
       "pikalytics_slug": "Morpeko"
     },
     {
+      "id": "mrmime",
+      "name": "Mr. Mime",
+      "pikalytics_slug": "Mr. Mime"
+    },
+    {
       "id": "mrrime",
       "name": "Mr. Rime",
       "pikalytics_slug": "Mr. Rime"
@@ -621,6 +741,11 @@
       "id": "mudsdale",
       "name": "Mudsdale",
       "pikalytics_slug": "Mudsdale"
+    },
+    {
+      "id": "musharna",
+      "name": "Musharna",
+      "pikalytics_slug": "Musharna"
     },
     {
       "id": "ninetales",
@@ -648,6 +773,11 @@
       "pikalytics_slug": "Orthworm"
     },
     {
+      "id": "overqwil",
+      "name": "Overqwil",
+      "pikalytics_slug": "Overqwil"
+    },
+    {
       "id": "palafin",
       "name": "Palafin",
       "pikalytics_slug": "Palafin"
@@ -663,9 +793,29 @@
       "pikalytics_slug": "Passimian"
     },
     {
+      "id": "pawmot",
+      "name": "Pawmot",
+      "pikalytics_slug": "Pawmot"
+    },
+    {
       "id": "pelipper",
       "name": "Pelipper",
       "pikalytics_slug": "Pelipper"
+    },
+    {
+      "id": "perrserker",
+      "name": "Perrserker",
+      "pikalytics_slug": "Perrserker"
+    },
+    {
+      "id": "persian",
+      "name": "Persian",
+      "pikalytics_slug": "Persian"
+    },
+    {
+      "id": "persianalola",
+      "name": "Persian-Alola",
+      "pikalytics_slug": "Persian-Alola"
     },
     {
       "id": "pidgeot",
@@ -676,6 +826,11 @@
       "id": "pikachu",
       "name": "Pikachu",
       "pikalytics_slug": "Pikachu"
+    },
+    {
+      "id": "pincurchin",
+      "name": "Pincurchin",
+      "pikalytics_slug": "Pincurchin"
     },
     {
       "id": "pinsir",
@@ -703,9 +858,19 @@
       "pikalytics_slug": "Primarina"
     },
     {
+      "id": "pyroar",
+      "name": "Pyroar",
+      "pikalytics_slug": "Pyroar"
+    },
+    {
       "id": "quaquaval",
       "name": "Quaquaval",
       "pikalytics_slug": "Quaquaval"
+    },
+    {
+      "id": "qwilfish",
+      "name": "Qwilfish",
+      "pikalytics_slug": "Qwilfish"
     },
     {
       "id": "raichu",
@@ -731,6 +896,11 @@
       "id": "rhyperior",
       "name": "Rhyperior",
       "pikalytics_slug": "Rhyperior"
+    },
+    {
+      "id": "rillaboom",
+      "name": "Rillaboom",
+      "pikalytics_slug": "Rillaboom"
     },
     {
       "id": "roserade",
@@ -778,6 +948,11 @@
       "pikalytics_slug": "Sableye"
     },
     {
+      "id": "salamence",
+      "name": "Salamence",
+      "pikalytics_slug": "Salamence"
+    },
+    {
       "id": "salazzle",
       "name": "Salazzle",
       "pikalytics_slug": "Salazzle"
@@ -798,14 +973,29 @@
       "pikalytics_slug": "Sandaconda"
     },
     {
+      "id": "sceptile",
+      "name": "Sceptile",
+      "pikalytics_slug": "Sceptile"
+    },
+    {
       "id": "scizor",
       "name": "Scizor",
       "pikalytics_slug": "Scizor"
     },
     {
+      "id": "scolipede",
+      "name": "Scolipede",
+      "pikalytics_slug": "Scolipede"
+    },
+    {
       "id": "scovillain",
       "name": "Scovillain",
       "pikalytics_slug": "Scovillain"
+    },
+    {
+      "id": "scrafty",
+      "name": "Scrafty",
+      "pikalytics_slug": "Scrafty"
     },
     {
       "id": "serperior",
@@ -841,6 +1031,11 @@
       "id": "sinistchamasterpiece",
       "name": "Sinistcha-Masterpiece",
       "pikalytics_slug": "Sinistcha-Masterpiece"
+    },
+    {
+      "id": "sirfetchd",
+      "name": "Sirfetch\u2019d",
+      "pikalytics_slug": "Sirfetch\u2019d"
     },
     {
       "id": "skarmory",
@@ -893,6 +1088,16 @@
       "pikalytics_slug": "Spiritomb"
     },
     {
+      "id": "squawkabilly",
+      "name": "Squawkabilly",
+      "pikalytics_slug": "Squawkabilly"
+    },
+    {
+      "id": "staraptor",
+      "name": "Staraptor",
+      "pikalytics_slug": "Staraptor"
+    },
+    {
       "id": "starmie",
       "name": "Starmie",
       "pikalytics_slug": "Starmie"
@@ -911,6 +1116,16 @@
       "id": "stunfiskgalar",
       "name": "Stunfisk-Galar",
       "pikalytics_slug": "Stunfisk-Galar"
+    },
+    {
+      "id": "swalot",
+      "name": "Swalot",
+      "pikalytics_slug": "Swalot"
+    },
+    {
+      "id": "swampert",
+      "name": "Swampert",
+      "pikalytics_slug": "Swampert"
     },
     {
       "id": "sylveon",
@@ -943,6 +1158,11 @@
       "pikalytics_slug": "Tauros-Paldea-Combat"
     },
     {
+      "id": "thievul",
+      "name": "Thievul",
+      "pikalytics_slug": "Thievul"
+    },
+    {
       "id": "tinkaton",
       "name": "Tinkaton",
       "pikalytics_slug": "Tinkaton"
@@ -971,6 +1191,16 @@
       "id": "toxicroak",
       "name": "Toxicroak",
       "pikalytics_slug": "Toxicroak"
+    },
+    {
+      "id": "toxtricity",
+      "name": "Toxtricity",
+      "pikalytics_slug": "Toxtricity"
+    },
+    {
+      "id": "toxtricitylowkey",
+      "name": "Toxtricity-Low-Key",
+      "pikalytics_slug": "Toxtricity-Low-Key"
     },
     {
       "id": "trevenant",
@@ -1028,6 +1258,11 @@
       "pikalytics_slug": "Victreebel"
     },
     {
+      "id": "vileplume",
+      "name": "Vileplume",
+      "pikalytics_slug": "Vileplume"
+    },
+    {
       "id": "vivillon",
       "name": "Vivillon",
       "pikalytics_slug": "Vivillon"
@@ -1063,6 +1298,11 @@
       "pikalytics_slug": "Whimsicott"
     },
     {
+      "id": "wigglytuff",
+      "name": "Wigglytuff",
+      "pikalytics_slug": "Wigglytuff"
+    },
+    {
       "id": "wyrdeer",
       "name": "Wyrdeer",
       "pikalytics_slug": "Wyrdeer"
@@ -1079,8 +1319,8 @@
     }
   ],
   "sample_urls": [
-    "https://www.pikalytics.com/pokedex/gen9championsvgc2026regma/Abomasnow?l=en",
-    "https://www.pikalytics.com/pokedex/gen9championsvgc2026regma/Kingambit?l=en",
-    "https://www.pikalytics.com/pokedex/gen9championsvgc2026regma/Mimikyu?l=en"
+    "https://www.pikalytics.com/pokedex/gen9championsvgc2026regmc/Abomasnow?l=en",
+    "https://www.pikalytics.com/pokedex/gen9championsvgc2026regmc/Kingambit?l=en",
+    "https://www.pikalytics.com/pokedex/gen9championsvgc2026regmc/Mimikyu?l=en"
   ]
 }

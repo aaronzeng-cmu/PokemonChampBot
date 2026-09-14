@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "session": "20260912_214542_dd1b3251",
+  "direct_cases": [
+    {
+      "id": "farigiraf_turn_team_screen",
+      "frame": "frames\\000114.png",
+      "checks": [
+        {"path": ["ui", "command_phase_candidate"], "expected": "team_screen"},
+        {"path": ["ui", "team_screen", "overview_open_candidate"], "expected": true},
+        {"path": ["ui", "team_screen", "change_timing_code_candidate"], "expected": 0},
+        {"path": ["ui", "team_screen", "player_poke_pos_code_candidate"], "expected": 1},
+        {"path": ["ui", "team_screen", "switch_capability"], "expected": null},
+        {"path": ["ui", "team_screen", "options", 0, "name"], "expected": "Farigiraf"},
+        {"path": ["ui", "team_screen", "options", 0, "team_index"], "expected": 2},
+        {"path": ["ui", "team_screen", "options", 1, "name"], "expected": "Staraptor"},
+        {"path": ["ui", "team_screen", "options", 3, "name"], "expected": "Kingambit"},
+        {"path": ["ui", "switch_selection"], "expected": null},
+        {"path": ["ui", "state_authority"], "expected": false}
+      ]
+    },
+    {
+      "id": "staraptor_turn_team_screen",
+      "frame": "frames\\000138.png",
+      "checks": [
+        {"path": ["ui", "command_phase_candidate"], "expected": "team_screen"},
+        {"path": ["ui", "team_screen", "overview_open_candidate"], "expected": true},
+        {"path": ["ui", "team_screen", "change_timing_code_candidate"], "expected": 0},
+        {"path": ["ui", "team_screen", "player_poke_pos_code_candidate"], "expected": 1},
+        {"path": ["ui", "team_screen", "switch_capability"], "expected": null},
+        {"path": ["ui", "team_screen", "options", 0, "name"], "expected": "Farigiraf"},
+        {"path": ["ui", "team_screen", "options", 1, "name"], "expected": "Staraptor"},
+        {"path": ["ui", "team_screen", "options", 3, "name"], "expected": "Kingambit"},
+        {"path": ["ui", "switch_selection"], "expected": null}
+      ]
+    },
+    {
+      "id": "kingambit_switch_confirmation_visual_only",
+      "frame": "frames\\000141.png",
+      "checks": [
+        {"path": ["ui", "command_phase_candidate"], "expected": null},
+        {"path": ["ui", "team_screen"], "expected": null},
+        {"path": ["ui", "switch_selection"], "expected": null},
+        {"path": ["ui", "state_authority"], "expected": false}
+      ]
+    }
+  ],
+  "ocr_cases": []
+}

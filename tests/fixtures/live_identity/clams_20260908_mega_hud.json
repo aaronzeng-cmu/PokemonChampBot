@@ -1,0 +1,1103 @@
+{
+  "source_recording": "logs\\cv_bridge\\raw_frames\\auto_20260908_003435",
+  "rows": [
+    {
+      "frame_id": 276,
+      "perception": {
+        "player_slot_a": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.0007811420946381986,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.011344389989972115,
+          "species_candidates": [
+            {
+              "species_id": "incineroar",
+              "confidence": 0.02959323301911354,
+              "raw_score": 0.02959323301911354,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.018248843029141426,
+              "raw_score": 0.018248843029141426,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.0007811420946381986,
+              "raw_score": 0.0007811420946381986,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "floetteeternal",
+          "hp_text": "156/156",
+          "hp": 156,
+          "max_hp": 156,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.9898756146430969,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9895291703287512,
+          "species_candidates": [
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.9898756146430969,
+              "raw_score": 0.9898756146430969,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 0.00034644431434571743,
+              "raw_score": 0.00034644431434571743,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.0002677455195225775,
+              "raw_score": 0.0002677455195225775,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "ceruledge",
+          "hp_text": "79/181",
+          "hp": 79,
+          "max_hp": 181,
+          "hp_percent": 43.646408839779006,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "gholdengo",
+          "species_confidence": 0.9742181897163391,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9741491784952814,
+          "species_candidates": [
+            {
+              "species_id": "gholdengo",
+              "confidence": 0.9742181897163391,
+              "raw_score": 0.9742181897163391,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "milotic",
+              "confidence": 6.901122105773538e-05,
+              "raw_score": 6.901122105773538e-05,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "tyranitar",
+              "confidence": 1.2281257113500033e-06,
+              "raw_score": 1.2281257113500033e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "milotic",
+          "species_confidence": 0.9900844097137451,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9900536081877362,
+          "species_candidates": [
+            {
+              "species_id": "milotic",
+              "confidence": 0.9900844097137451,
+              "raw_score": 0.9900844097137451,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "gholdengo",
+              "confidence": 3.0801526008872315e-05,
+              "raw_score": 3.0801526008872315e-05,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "staraptor",
+              "confidence": 4.2788687437678163e-07,
+              "raw_score": 4.2788687437678163e-07,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "floetteeternal",
+          "active": true,
+          "hp": 156,
+          "max_hp": 156,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": true
+        },
+        "us_b": {
+          "species": "ceruledge",
+          "active": true,
+          "hp": 181,
+          "max_hp": 181,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "gholdengo",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "milotic",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      }
+    },
+    {
+      "frame_id": 278,
+      "perception": {
+        "player_slot_a": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.0007737636915408075,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.010890372097492218,
+          "species_candidates": [
+            {
+              "species_id": "incineroar",
+              "confidence": 0.029644541442394257,
+              "raw_score": 0.029644541442394257,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.01875416934490204,
+              "raw_score": 0.01875416934490204,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.0007737636915408075,
+              "raw_score": 0.0007737636915408075,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "floetteeternal",
+          "hp_text": "156/156",
+          "hp": 156,
+          "max_hp": 156,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.9899398684501648,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9895981304289307,
+          "species_candidates": [
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.9899398684501648,
+              "raw_score": 0.9899398684501648,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 0.0003417380212340504,
+              "raw_score": 0.0003417380212340504,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.0002665526408236474,
+              "raw_score": 0.0002665526408236474,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "ceruledge",
+          "hp_text": "79/181",
+          "hp": 79,
+          "max_hp": 181,
+          "hp_percent": 43.646408839779006,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "gholdengo",
+          "species_confidence": 0.9763107895851135,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.976243681179767,
+          "species_candidates": [
+            {
+              "species_id": "gholdengo",
+              "confidence": 0.9763107895851135,
+              "raw_score": 0.9763107895851135,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "milotic",
+              "confidence": 6.710840534651652e-05,
+              "raw_score": 6.710840534651652e-05,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "tyranitar",
+              "confidence": 1.179587684418948e-06,
+              "raw_score": 1.179587684418948e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "milotic",
+          "species_confidence": 0.9905481934547424,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9905199123659258,
+          "species_candidates": [
+            {
+              "species_id": "milotic",
+              "confidence": 0.9905481934547424,
+              "raw_score": 0.9905481934547424,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "gholdengo",
+              "confidence": 2.8281088816584088e-05,
+              "raw_score": 2.8281088816584088e-05,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "staraptor",
+              "confidence": 4.260846253600903e-07,
+              "raw_score": 4.260846253600903e-07,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "floetteeternal",
+          "active": true,
+          "hp": 156,
+          "max_hp": 156,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": true
+        },
+        "us_b": {
+          "species": "ceruledge",
+          "active": true,
+          "hp": 181,
+          "max_hp": 181,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "gholdengo",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "milotic",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      }
+    },
+    {
+      "frame_id": 415,
+      "perception": {
+        "player_slot_a": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.0007231183699332178,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.012623511254787445,
+          "species_candidates": [
+            {
+              "species_id": "incineroar",
+              "confidence": 0.030657853931188583,
+              "raw_score": 0.030657853931188583,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.01803434267640114,
+              "raw_score": 0.01803434267640114,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.0007231183699332178,
+              "raw_score": 0.0007231183699332178,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "floetteeternal",
+          "hp_text": "156/156",
+          "hp": 156,
+          "max_hp": 156,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "sinistcha",
+          "species_confidence": 0.9830003976821899,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9830000125600975,
+          "species_candidates": [
+            {
+              "species_id": "sinistcha",
+              "confidence": 0.9830003976821899,
+              "raw_score": 0.9830003976821899,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 3.851220924389054e-07,
+              "raw_score": 3.851220924389054e-07,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 2.2656705311874248e-07,
+              "raw_score": 2.2656705311874248e-07,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "sinistcha",
+          "hp_text": "150/178",
+          "hp": 150,
+          "max_hp": 178,
+          "hp_percent": 84.26966292134831,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "gholdengo",
+          "species_confidence": 0.9797435998916626,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.979681528522633,
+          "species_candidates": [
+            {
+              "species_id": "gholdengo",
+              "confidence": 0.9797435998916626,
+              "raw_score": 0.9797435998916626,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "milotic",
+              "confidence": 6.207136902958155e-05,
+              "raw_score": 6.207136902958155e-05,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "tyranitar",
+              "confidence": 1.0102357919095084e-06,
+              "raw_score": 1.0102357919095084e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "90%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 90.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "milotic",
+          "species_confidence": 0.985816478729248,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9857864093282842,
+          "species_candidates": [
+            {
+              "species_id": "milotic",
+              "confidence": 0.985816478729248,
+              "raw_score": 0.985816478729248,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "gholdengo",
+              "confidence": 3.0069400963839144e-05,
+              "raw_score": 3.0069400963839144e-05,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "staraptor",
+              "confidence": 7.697390742578136e-07,
+              "raw_score": 7.697390742578136e-07,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "52%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 52.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "floetteeternal",
+          "active": true,
+          "hp": 86,
+          "max_hp": 156,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": true
+        },
+        "us_b": {
+          "species": "sinistcha",
+          "active": true,
+          "hp": 150,
+          "max_hp": 178,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "gholdengo",
+          "active": true,
+          "hp": 90,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "milotic",
+          "active": true,
+          "hp": 52,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      }
+    },
+    {
+      "frame_id": 784,
+      "perception": {
+        "player_slot_a": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.0009136117296293378,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.012595650739967823,
+          "species_candidates": [
+            {
+              "species_id": "incineroar",
+              "confidence": 0.027483245357871056,
+              "raw_score": 0.027483245357871056,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.014887594617903233,
+              "raw_score": 0.014887594617903233,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.0009136117296293378,
+              "raw_score": 0.0009136117296293378,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "floetteeternal",
+          "hp_text": "147/156",
+          "hp": 147,
+          "max_hp": 156,
+          "hp_percent": 94.23076923076923,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "sinistcha",
+          "species_confidence": 0.9852073192596436,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9852069580178977,
+          "species_candidates": [
+            {
+              "species_id": "sinistcha",
+              "confidence": 0.9852073192596436,
+              "raw_score": 0.9852073192596436,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 3.612417458498385e-07,
+              "raw_score": 3.612417458498385e-07,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 1.9105451087852998e-07,
+              "raw_score": 1.9105451087852998e-07,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "sinistcha",
+          "hp_text": "94/178",
+          "hp": 94,
+          "max_hp": 178,
+          "hp_percent": 52.80898876404494,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "gholdengo",
+          "species_confidence": 0.9732664823532104,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9732007831189549,
+          "species_candidates": [
+            {
+              "species_id": "gholdengo",
+              "confidence": 0.9732664823532104,
+              "raw_score": 0.9732664823532104,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "milotic",
+              "confidence": 6.569923425558954e-05,
+              "raw_score": 6.569923425558954e-05,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "tyranitar",
+              "confidence": 1.1626441391854314e-06,
+              "raw_score": 1.1626441391854314e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "22%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 22.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "staraptor",
+          "species_confidence": 0.9835991859436035,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9835921424096341,
+          "species_candidates": [
+            {
+              "species_id": "staraptor",
+              "confidence": 0.9835991859436035,
+              "raw_score": 0.9835991859436035,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "excadrill",
+              "confidence": 7.0435339694086e-06,
+              "raw_score": 7.0435339694086e-06,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "tyranitar",
+              "confidence": 6.484186087618582e-06,
+              "raw_score": 6.484186087618582e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "floetteeternal",
+          "active": true,
+          "hp": 141,
+          "max_hp": 156,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": true
+        },
+        "us_b": {
+          "species": "sinistcha",
+          "active": true,
+          "hp": 94,
+          "max_hp": 178,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "gholdengo",
+          "active": true,
+          "hp": 22,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "staraptor",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      }
+    },
+    {
+      "frame_id": 786,
+      "perception": {
+        "player_slot_a": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.0009160275221802294,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.012372822500765324,
+          "species_candidates": [
+            {
+              "species_id": "incineroar",
+              "confidence": 0.027148855850100517,
+              "raw_score": 0.027148855850100517,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.014776033349335194,
+              "raw_score": 0.014776033349335194,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.0009160275221802294,
+              "raw_score": 0.0009160275221802294,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "floetteeternal",
+          "hp_text": "147/156",
+          "hp": 147,
+          "max_hp": 156,
+          "hp_percent": 94.23076923076923,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "sinistcha",
+          "species_confidence": 0.9849698543548584,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9849694806052298,
+          "species_candidates": [
+            {
+              "species_id": "sinistcha",
+              "confidence": 0.9849698543548584,
+              "raw_score": 0.9849698543548584,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 3.7374962857938954e-07,
+              "raw_score": 3.7374962857938954e-07,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 1.968802934015912e-07,
+              "raw_score": 1.968802934015912e-07,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "sinistcha",
+          "hp_text": "94/178",
+          "hp": 94,
+          "max_hp": 178,
+          "hp_percent": 52.80898876404494,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "gholdengo",
+          "species_confidence": 0.9728830456733704,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9728088559786556,
+          "species_candidates": [
+            {
+              "species_id": "gholdengo",
+              "confidence": 0.9728830456733704,
+              "raw_score": 0.9728830456733704,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "milotic",
+              "confidence": 7.418969471473247e-05,
+              "raw_score": 7.418969471473247e-05,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "tyranitar",
+              "confidence": 1.3017914852753165e-06,
+              "raw_score": 1.3017914852753165e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "22%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 22.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "staraptor",
+          "species_confidence": 0.9831476211547852,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9831403168659563,
+          "species_candidates": [
+            {
+              "species_id": "staraptor",
+              "confidence": 0.9831476211547852,
+              "raw_score": 0.9831476211547852,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "excadrill",
+              "confidence": 7.3042888288910035e-06,
+              "raw_score": 7.3042888288910035e-06,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "tyranitar",
+              "confidence": 6.420024419639958e-06,
+              "raw_score": 6.420024419639958e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "floetteeternal",
+          "active": true,
+          "hp": 141,
+          "max_hp": 156,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": true
+        },
+        "us_b": {
+          "species": "sinistcha",
+          "active": true,
+          "hp": 94,
+          "max_hp": 178,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "gholdengo",
+          "active": true,
+          "hp": 22,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "staraptor",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      }
+    },
+    {
+      "frame_id": 790,
+      "perception": {
+        "player_slot_a": {
+          "species_id": "ceruledge",
+          "species_confidence": 0.0009043398895300925,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.013887332752346992,
+          "species_candidates": [
+            {
+              "species_id": "incineroar",
+              "confidence": 0.028815820813179016,
+              "raw_score": 0.028815820813179016,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "floetteeternal",
+              "confidence": 0.014928488060832024,
+              "raw_score": 0.014928488060832024,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 0.0009043398895300925,
+              "raw_score": 0.0009043398895300925,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "floetteeternal",
+          "hp_text": "147/156",
+          "hp": 147,
+          "max_hp": 156,
+          "hp_percent": 94.23076923076923,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "player_slot_b": {
+          "species_id": "sinistcha",
+          "species_confidence": 0.984566867351532,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9845664810252401,
+          "species_candidates": [
+            {
+              "species_id": "sinistcha",
+              "confidence": 0.984566867351532,
+              "raw_score": 0.984566867351532,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ninetalesalola",
+              "confidence": 3.8632629184576217e-07,
+              "raw_score": 3.8632629184576217e-07,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "ceruledge",
+              "confidence": 2.02673462013081e-07,
+              "raw_score": 2.02673462013081e-07,
+              "score_kind": "probability"
+            }
+          ],
+          "name": "sinistcha",
+          "hp_text": "94/178",
+          "hp": 94,
+          "max_hp": 178,
+          "hp_percent": 52.80898876404494,
+          "hp_bar_present": true,
+          "hp_confidence": 0.9,
+          "hp_source": "ally_fraction_ocr"
+        },
+        "opp_slot_a": {
+          "species_id": "gholdengo",
+          "species_confidence": 0.9737026691436768,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9736328433136805,
+          "species_candidates": [
+            {
+              "species_id": "gholdengo",
+              "confidence": 0.9737026691436768,
+              "raw_score": 0.9737026691436768,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "milotic",
+              "confidence": 6.982582999626175e-05,
+              "raw_score": 6.982582999626175e-05,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "tyranitar",
+              "confidence": 1.032449063131935e-06,
+              "raw_score": 1.032449063131935e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "22%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 22.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        },
+        "opp_slot_b": {
+          "species_id": "staraptor",
+          "species_confidence": 0.9838172197341919,
+          "species_confidence_kind": "cnn_probability",
+          "species_margin": 0.9838103657725696,
+          "species_candidates": [
+            {
+              "species_id": "staraptor",
+              "confidence": 0.9838172197341919,
+              "raw_score": 0.9838172197341919,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "excadrill",
+              "confidence": 6.853961622255156e-06,
+              "raw_score": 6.853961622255156e-06,
+              "score_kind": "probability"
+            },
+            {
+              "species_id": "tyranitar",
+              "confidence": 5.988196335238172e-06,
+              "raw_score": 5.988196335238172e-06,
+              "score_kind": "probability"
+            }
+          ],
+          "name": null,
+          "hp_text": "100%",
+          "hp": null,
+          "max_hp": null,
+          "hp_percent": 100.0,
+          "hp_bar_present": true,
+          "hp_confidence": 0.85,
+          "hp_source": "enemy_percent_ocr"
+        }
+      },
+      "actives": {
+        "us_a": {
+          "species": "floetteeternal",
+          "active": true,
+          "hp": 141,
+          "max_hp": 156,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": true
+        },
+        "us_b": {
+          "species": "sinistcha",
+          "active": true,
+          "hp": 94,
+          "max_hp": 178,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_a": {
+          "species": "gholdengo",
+          "active": true,
+          "hp": 22,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        },
+        "opp_b": {
+          "species": "staraptor",
+          "active": true,
+          "hp": 100,
+          "max_hp": 100,
+          "fainted": false,
+          "status": "",
+          "volatiles": [],
+          "mega": false
+        }
+      }
+    }
+  ]
+}

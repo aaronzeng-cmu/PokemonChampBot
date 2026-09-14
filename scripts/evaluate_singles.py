@@ -59,7 +59,7 @@ def main() -> None:
         "--format",
         type=str,
         default=SINGLES_BATTLE_FORMAT,
-        help="Showdown battle format (default: gen9championsbssregma)",
+        help=f"Showdown battle format (default: {SINGLES_BATTLE_FORMAT})",
     )
     parser.add_argument("--device", type=str, default="cpu")
     parser.add_argument(

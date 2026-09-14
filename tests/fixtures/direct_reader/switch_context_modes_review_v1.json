@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "session": "20260912_225903_500f0875",
+  "direct_cases": [
+    {
+      "id": "forced_switch_context_menu",
+      "frame": "frames\\000155.png",
+      "checks": [
+        {"path": ["ui", "command_phase_candidate"], "expected": null},
+        {"path": ["ui", "team_context_menu", "visible_candidate"], "expected": true},
+        {"path": ["ui", "team_context_menu", "menu_label_code_candidate"], "expected": 2},
+        {"path": ["ui", "team_context_menu", "menu_kind_candidate"], "expected": "switch_in_cancel"},
+        {"path": ["ui", "team_context_menu", "active_button_count_candidate"], "expected": 2},
+        {"path": ["ui", "team_context_menu", "input_enabled_candidate"], "expected": true},
+        {"path": ["ui", "team_context_menu", "change_timing_code_candidate"], "expected": 2},
+        {"path": ["ui", "team_context_menu", "switch_kind_candidate"], "expected": "forced_replacement"},
+        {"path": ["ui", "team_context_menu", "selected_pokemon"], "expected": null},
+        {"path": ["ui", "team_context_menu", "choice_semantics_verified"], "expected": false},
+        {"path": ["ui", "state_authority"], "expected": false}
+      ]
+    },
+    {
+      "id": "voluntary_switch_context_menu",
+      "frame": "frames\\000182.png",
+      "checks": [
+        {"path": ["ui", "command_phase_candidate"], "expected": null},
+        {"path": ["ui", "team_context_menu", "visible_candidate"], "expected": true},
+        {"path": ["ui", "team_context_menu", "menu_label_code_candidate"], "expected": 2},
+        {"path": ["ui", "team_context_menu", "menu_kind_candidate"], "expected": "switch_in_cancel"},
+        {"path": ["ui", "team_context_menu", "active_button_count_candidate"], "expected": 2},
+        {"path": ["ui", "team_context_menu", "input_enabled_candidate"], "expected": true},
+        {"path": ["ui", "team_context_menu", "change_timing_code_candidate"], "expected": 0},
+        {"path": ["ui", "team_context_menu", "switch_kind_candidate"], "expected": "voluntary"},
+        {"path": ["ui", "team_context_menu", "selected_pokemon"], "expected": null},
+        {"path": ["ui", "team_context_menu", "choice_semantics_verified"], "expected": false},
+        {"path": ["ui", "state_authority"], "expected": false}
+      ]
+    }
+  ],
+  "ocr_cases": []
+}

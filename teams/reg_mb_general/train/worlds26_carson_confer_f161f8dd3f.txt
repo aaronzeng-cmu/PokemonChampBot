@@ -1,0 +1,59 @@
+Lycanroc-Dusk @ Focus Sash
+Ability: Tough Claws
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Adamant Nature
+- Accelerock
+- Protect
+- Rock Slide
+- Close Combat
+
+Scovillain @ Scovillainite
+Ability: Moody
+Level: 50
+EVs: 32 HP / 2 Atk / 32 SpD
+Bold Nature
+- Giga Drain
+- Overheat
+- Protect
+- Rage Powder
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Sucker Punch
+- Kowtow Cleave
+- Protect
+- Swords Dance
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Gunk Shot
+- Fake Out
+- Protect
+- Close Combat
+
+Froslass @ Froslassite
+Ability: Cursed Body
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Thunderbolt
+
+Basculegion-M @ Mystic Water
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Wave Crash
+- Protect
+- Last Respects
+- Aqua Jet

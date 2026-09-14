@@ -1,0 +1,16 @@
+---
+description: Keep ranked regulation in config/regulation.py; do not hardcode format IDs
+alwaysApply: true
+---
+
+# Current regulation switch
+
+Ranked Champions regulation is a single Python constant:
+
+- **Switch:** `CURRENT_REGULATION` in `config/regulation.py`
+- **Derived:** Showdown format IDs, team/meta/replay paths, live-team status, lookahead estimator ID
+- **Re-export:** `config.settings.AUTHORITATIVE_REGULATION`, `BATTLE_FORMAT`, `TEAM_PATH`, etc.
+
+When adding battle, scrape, corpus, live-team, or policy-registry code, import those values. Do not hardcode `MC`, `MB`, `reg_mc`, or `gen9championsvgc2026regmc`.
+
+Frozen historical recipes (`config/datasets/reg_mb_*`, old measurement reports) stay as snapshots. Update them only when rerunning that work.

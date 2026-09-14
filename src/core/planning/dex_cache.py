@@ -9,6 +9,8 @@ from typing import Any
 
 from poke_env.data import to_id_str
 
+from config.settings import BATTLE_FORMAT
+
 _ENTRY_START_RE = re.compile(r"^\t([a-z0-9]+):\s*\{", re.MULTILINE)
 _STRING_FIELD_RE = re.compile(r'^\s*(?:name|type|category|shortDesc):\s*"([^"]*)"', re.MULTILINE)
 _BASE_POWER_RE = re.compile(r"^\s*basePower:\s*(\d+)", re.MULTILINE)
@@ -115,7 +117,7 @@ def build_dex_cache(showdown_data_dir: Path) -> dict[str, Any]:
             abilities_out[ability_id] = parsed
 
     return {
-        "format": "gen9championsvgc2026regma",
+        "format": BATTLE_FORMAT,
         "source": str(data_dir.resolve()),
         "moves": moves_out,
         "abilities": abilities_out,

@@ -8,6 +8,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from src.cv_bridge.control_faults import issue_taxonomy
+
 
 @dataclass
 class DeploySession:
@@ -31,6 +33,7 @@ class DeploySession:
         live: bool,
         team_path: str | None,
         max_battles: int | None,
+        metadata: dict[str, Any] | None = None,
     ) -> DeploySession:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
         session_dir = root / f"session_{stamp}"
@@ -43,15 +46,18 @@ class DeploySession:
             team_path=team_path,
             max_battles=max_battles,
         )
+        session_payload: dict[str, Any] = {
+            "started_utc": datetime.now(timezone.utc).isoformat(),
+            "battle_format": battle_format,
+            "live": live,
+            "team_path": team_path,
+            "max_battles": max_battles,
+        }
+        if metadata:
+            session_payload.update(metadata)
         sess._write_json(
             session_dir / "session.json",
-            {
-                "started_utc": datetime.now(timezone.utc).isoformat(),
-                "battle_format": battle_format,
-                "live": live,
-                "team_path": team_path,
-                "max_battles": max_battles,
-            },
+            session_payload,
         )
         return sess
 
@@ -88,6 +94,9 @@ class DeploySession:
         battle_dir: Path | None = None,
         **extra: Any,
     ) -> None:
+        taxonomy = issue_taxonomy(category)
+        for key, value in taxonomy.items():
+            extra.setdefault(key, value)
         record = {
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             "category": category,
@@ -143,9 +152,15 @@ class DeploySession:
 
     def _write_session_summary(self) -> None:
         by_cat: dict[str, int] = {}
+        by_domain: dict[str, int] = {}
+        by_disposition: dict[str, int] = {}
         for row in self._session_issues:
             cat = str(row.get("category") or "unknown")
             by_cat[cat] = by_cat.get(cat, 0) + 1
+            domain = str(row.get("fault_domain") or "unclassified")
+            disposition = str(row.get("fault_disposition") or "unclassified")
+            by_domain[domain] = by_domain.get(domain, 0) + 1
+            by_disposition[disposition] = by_disposition.get(disposition, 0) + 1
         self._write_json(
             self.session_dir / "session_summary.json",
             {
@@ -153,6 +168,8 @@ class DeploySession:
                 "battles_completed": self.battles_completed,
                 "issues_total": len(self._session_issues),
                 "issues_by_category": by_cat,
+                "issues_by_domain": by_domain,
+                "issues_by_disposition": by_disposition,
             },
         )
 

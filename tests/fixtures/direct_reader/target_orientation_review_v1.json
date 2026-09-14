@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "session": "20260912_233653_041e134d",
+  "direct_cases": [
+    {
+      "id": "camerupt_self_position_group",
+      "frame": "frames\\000108.png",
+      "checks": [
+        {"path": ["ui", "target_selection", "owner", "name"], "expected": "Camerupt"},
+        {"path": ["ui", "target_selection", "move", "move_id"], "expected": 182},
+        {"path": ["ui", "target_selection", "move", "target_scope_candidate"], "expected": "oneself"},
+        {"path": ["ui", "target_selection", "move", "selection_position_values_raw"], "expected": [4]},
+        {"path": ["ui", "target_selection", "selectable_side_masks_candidate", "opponent"], "expected": 0},
+        {"path": ["ui", "target_selection", "selectable_side_masks_candidate", "player"], "expected": 4},
+        {"path": ["ui", "command_ready"], "expected": false}
+      ]
+    },
+    {
+      "id": "hyper_voice_opponent_position_group",
+      "frame": "frames\\000174.png",
+      "checks": [
+        {"path": ["ui", "target_selection", "owner", "name"], "expected": "Farigiraf"},
+        {"path": ["ui", "target_selection", "move", "move_id"], "expected": 304},
+        {"path": ["ui", "target_selection", "move", "target_scope_candidate"], "expected": "opponent_all"},
+        {"path": ["ui", "target_selection", "move", "selection_position_values_raw"], "expected": [48]},
+        {"path": ["ui", "target_selection", "selectable_side_masks_candidate", "opponent"], "expected": 48},
+        {"path": ["ui", "target_selection", "selectable_side_masks_candidate", "player"], "expected": 0},
+        {"path": ["ui", "command_ready"], "expected": false}
+      ]
+    },
+    {
+      "id": "kingambit_other_targets_exclude_self",
+      "frame": "frames\\000278.png",
+      "checks": [
+        {"path": ["ui", "command_phase_candidate"], "expected": "target"},
+        {"path": ["ui", "target_selection", "owner", "name"], "expected": "Kingambit"},
+        {"path": ["ui", "target_selection", "owner", "battle_slot"], "expected": "b"},
+        {"path": ["ui", "target_selection", "move", "move_id"], "expected": 869},
+        {"path": ["ui", "target_selection", "move", "target_scope_candidate"], "expected": "selected_other_single"},
+        {"path": ["ui", "target_selection", "move", "selection_position_values_raw"], "expected": [32, 16, 2]},
+        {"path": ["ui", "target_selection", "selectable_side_masks_candidate", "opponent"], "expected": 48},
+        {"path": ["ui", "target_selection", "selectable_side_masks_candidate", "player"], "expected": 2},
+        {"path": ["ui", "target_selection", "individual_target_legality"], "expected": null},
+        {"path": ["ui", "command_ready"], "expected": false},
+        {"path": ["ui", "state_authority"], "expected": false}
+      ]
+    }
+  ],
+  "ocr_cases": []
+}

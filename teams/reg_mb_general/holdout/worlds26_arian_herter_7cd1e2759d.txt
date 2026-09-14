@@ -1,0 +1,59 @@
+Sinistcha @ Colbur Berry
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Bold Nature
+- Matcha Gotcha
+- Life Dew
+- Trick Room
+- Rage Powder
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 17 Def / 15 SpD / 2 Spe
+Careful Nature
+- Reflect
+- Spirit Break
+- Parting Shot
+- Light Screen
+
+Basculegion-M @ Mystic Water
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Protect
+
+Pelipper @ Life Orb
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 2 Atk / 32 SpA
+Modest Nature
+- Hurricane
+- Protect
+- Tailwind
+- Weather Ball
+
+Swampert @ Swampertite
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Wave Crash
+- Earthquake
+- Ice Punch
+- Protect
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 3 HP / 14 Def / 23 SpA / 26 SpD
+Bold Nature
+- Dragon Pulse
+- Flash Cannon
+- Electro Shot
+- Protect

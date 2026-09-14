@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Compare BC-example decoding vs live inference decoding on a synthetic
-turn-1 state built from reg_ma_team.txt (Charizard + Whimsicott leads).
+turn-1 state built from the configured Regulation M-C team.
 """
 
 from __future__ import annotations
@@ -23,6 +23,7 @@ from src.doubles.battle.move_order import (
 )
 from src.doubles.data.action_codec import decode_log_slot_action, format_log_action_pair
 from src.doubles.data.action_space_spec import target_offset_label
+from src.doubles.data.live_log_bridge import model_action_outputs
 from src.doubles.data.log_action_mask import (
     log_turn_slot_mask,
     pick_masked_log_actions,
@@ -75,7 +76,7 @@ def _mon(
     )
 
 
-def build_reg_ma_turn1_log_state(
+def build_reg_mb_turn1_log_state(
     *,
     leads: tuple[str, str] = ("charizard", "whimsicott"),
     opp: tuple[str, str] = ("kangaskhan", "farigiraf"),
@@ -191,19 +192,27 @@ def _compare_decoders(state: BattleLogState, indices: list[int]) -> list[str]:
 
 
 def main() -> None:
-    state = build_reg_ma_turn1_log_state()
+    state = build_reg_mb_turn1_log_state()
     snapshot = encode_log_state(state, "p1")
     stacked = stack_trajectory([], snapshot, depth=TRAJECTORY_DEPTH)
     x = torch.as_tensor(stacked, dtype=torch.long).unsqueeze(0)
 
     device = "cpu"
     model = load_model(BC_MODEL_PATH, device=device)
-    with torch.no_grad():
-        logits0, logits1 = model(x.to(device))
+    logits0, logits1, conditional = model_action_outputs(model, x.to(device))
 
     row0, row1 = logits0[0], logits1[0]
-    raw0, raw1 = int(row0.argmax().item()), int(row1.argmax().item())
-    pred0, pred1 = pick_masked_log_actions(row0, row1, view=state, side="p1", sample_kind="turn")
+    raw0 = int(row0.argmax().item())
+    raw1_row = conditional[0, raw0] if conditional is not None else row1
+    raw1 = int(raw1_row.argmax().item())
+    pred0, pred1 = pick_masked_log_actions(
+        row0,
+        row1,
+        view=state,
+        side="p1",
+        sample_kind="turn",
+        conditional_logits1=(conditional[0] if conditional is not None else None),
+    )
 
     mask0 = slot_mask_for_eval(state, side="p1", sample_kind="turn", slot_suffix="a")
     mask1 = slot_mask_for_eval(
@@ -215,7 +224,7 @@ def main() -> None:
     )
 
     lines: list[str] = [
-        "BC vs Live Decode Simulation — reg_ma_team turn 1",
+        "BC vs Live Decode Simulation — Regulation M-C team, turn 1",
         f"Team file: {TEAM_PATH}",
         f"Model: {BC_MODEL_PATH}",
         "",

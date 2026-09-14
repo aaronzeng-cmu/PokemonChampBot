@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from typing import Literal
 
 import numpy as np
@@ -15,6 +16,7 @@ from src.core.data.log_tracker import BattleLogState
 from src.core.data.roster_profile import roster_species_key
 from src.doubles.data.mega_state import live_can_mega_for_pos, live_can_mega_for_singles
 from src.core.data.perspective import MonPerspective, boost_id, hash_token, move_vocab_id, status_id
+from src.core.data.typed_vocab import typed_token
 
 _UNKNOWN_ITEM = "unknown_item"
 
@@ -64,6 +66,12 @@ FLAG_FAINTED = 4
 FLAG_ACTIVE = 8
 FLAG_ITEM_REVEALED = 16
 FLAG_CAN_MEGA = 32
+FLAG_TERASTALLIZED = 64
+FLAG_ILLUSION_BROKEN = 128
+FLAG_VOLATILE_CONTROL = 256
+FLAG_VOLATILE_PROTECT = 512
+FLAG_VOLATILE_DAMAGE = 1024
+FLAG_VOLATILE_LOCK = 2048
 
 DECISION_FORCE_SWITCH = 1
 
@@ -127,6 +135,27 @@ def _move_disabled_flags(mon: MonPerspective, moves: list[str]) -> list[int]:
     return flags
 
 
+def _mechanics_flags(mon: MonPerspective) -> int:
+    """Compact generic mechanics bits used by the opt-in representation ablation."""
+    if os.environ.get("POKEMON_MECHANICS_ENCODING", "") not in {"1", "true", "yes"}:
+        return 0
+    flags = 0
+    if mon.terastallized:
+        flags |= FLAG_TERASTALLIZED
+    if mon.illusion_broken:
+        flags |= FLAG_ILLUSION_BROKEN
+    volatile = {str(v).casefold().replace("-", "") for v in mon.volatiles}
+    if volatile & {"taunt", "encore", "disable", "torment", "imprison", "confusion"}:
+        flags |= FLAG_VOLATILE_CONTROL
+    if volatile & {"protect", "endure", "detect", "banefulbunker", "wideguard", "quickguard"}:
+        flags |= FLAG_VOLATILE_PROTECT
+    if volatile & {"leechseed", "curse", "perishsong", "yawn", "nightmare", "partiallytrapped"}:
+        flags |= FLAG_VOLATILE_DAMAGE
+    if volatile & {"choicelock", "mustrecharge", "twoturnmove", "lockedmove"}:
+        flags |= FLAG_VOLATILE_LOCK
+    return flags
+
+
 def _encode_mon_token(
     mon: MonPerspective | None,
     *,
@@ -139,7 +168,7 @@ def _encode_mon_token(
     if mon is None:
         return out
 
-    out[FIELD_SPECIES] = hash_token(mon.species)
+    out[FIELD_SPECIES] = typed_token(mon.species, "species")
 
     if is_ours:
         ability = mon.ability if mon.ability_revealed else ""
@@ -150,15 +179,15 @@ def _encode_mon_token(
         item = mon.visible_item()
         moves = canonical_move_list(mon.visible_moves())
 
-    out[FIELD_ABILITY] = hash_token(ability)
-    out[FIELD_ITEM] = hash_token(item)
+    out[FIELD_ABILITY] = typed_token(ability, "ability")
+    out[FIELD_ITEM] = typed_token(item, "item")
     out[FIELD_HP] = int(mon.hp_fraction * 20)
     out[FIELD_STATUS] = status_id(mon.status)
     for i, stat in enumerate(STAT_NAMES):
         out[FIELD_BOOST_START + i] = boost_id(mon.boosts.get(stat, 0))
 
     for j, move in enumerate(moves[:4]):
-        out[FIELD_MOVE_START + j] = hash_token(move)
+        out[FIELD_MOVE_START + j] = typed_token(move, "move")
     for j, flag in enumerate(_move_disabled_flags(mon, moves)):
         out[FIELD_MOVE_DISABLED_START + j] = flag
 
@@ -175,6 +204,7 @@ def _encode_mon_token(
         flags |= FLAG_ITEM_REVEALED
     if is_ours and mon.can_mega:
         flags |= FLAG_CAN_MEGA
+    flags |= _mechanics_flags(mon)
     out[FIELD_FLAGS] = flags
 
     if include_temporal:
@@ -500,11 +530,19 @@ def _brought_team_members(
                 if pid not in seen:
                     pool.append(p)
                     seen.add(pid)
-        for p in battle.available_switches:
-            pid = id(p)
-            if pid not in seen:
-                pool.append(p)
-                seen.add(pid)
+        # Singles exposes a flat list; doubles exposes one list per active slot.
+        # Normalize both shapes before merging switches into paste-order members.
+        for slot_switches in battle.available_switches:
+            candidates = (
+                slot_switches
+                if isinstance(slot_switches, (list, tuple))
+                else (slot_switches,)
+            )
+            for p in candidates:
+                pid = id(p)
+                if pid not in seen:
+                    pool.append(p)
+                    seen.add(pid)
         if pool:
             pool.sort(key=lambda p: team_list.index(p))
             if max_bring is not None:

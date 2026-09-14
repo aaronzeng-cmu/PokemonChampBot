@@ -1,4 +1,4 @@
-"""Normalize Showdown exports for Pokémon Champions (Reg M-A) stat points."""
+"""Normalize Showdown exports for Pokémon Champions stat points."""
 
 from __future__ import annotations
 

@@ -1,0 +1,241 @@
+{
+  "comment": "Reviewed boards used to pin the Python aggregation layer to the Champions simulator. Regenerate expectations with tools/champions_engine/dump_reference.js.",
+  "boards": [
+    {
+      "board_id": "neutral_no_field",
+      "sides": [
+        [
+          {
+            "entity_id": "us:0",
+            "species": "Kingambit",
+            "nature": "Adamant",
+            "stat_points": {"hp": 32, "atk": 32, "def": 0, "spa": 0, "spd": 1, "spe": 0},
+            "item": "Chople Berry",
+            "ability": "Defiant",
+            "moves": ["Kowtow Cleave", "Low Kick", "Sucker Punch", "Protect"],
+            "state": {}
+          },
+          {
+            "entity_id": "us:1",
+            "species": "Whimsicott",
+            "nature": "Timid",
+            "stat_points": {"hp": 16, "atk": 0, "def": 8, "spa": 10, "spd": 0, "spe": 32},
+            "item": "Focus Sash",
+            "ability": "Prankster",
+            "moves": ["Tailwind", "Moonblast", "Encore", "Helping Hand"],
+            "state": {}
+          }
+        ],
+        [
+          {
+            "entity_id": "them:0",
+            "species": "Rillaboom",
+            "nature": "Adamant",
+            "stat_points": {"hp": 16, "atk": 32, "def": 0, "spa": 0, "spd": 8, "spe": 10},
+            "item": "Life Orb",
+            "ability": "Grassy Surge",
+            "moves": ["Grassy Glide", "Wood Hammer", "U-turn", "Fake Out"],
+            "state": {}
+          },
+          {
+            "entity_id": "them:1",
+            "species": "Incineroar",
+            "nature": "Adamant",
+            "stat_points": {"hp": 24, "atk": 26, "def": 6, "spa": 0, "spd": 10, "spe": 0},
+            "item": "Sitrus Berry",
+            "ability": "Intimidate",
+            "moves": ["Flare Blitz", "Knock Off", "Fake Out", "Parting Shot"],
+            "state": {}
+          }
+        ]
+      ],
+      "field": {},
+      "side_conditions": [{}, {}],
+      "queries": [
+        {"query_id": "kowtow_rillaboom", "attacker": "us:0", "target": "them:0", "move": "Kowtow Cleave"},
+        {"query_id": "kowtow_incineroar", "attacker": "us:0", "target": "them:1", "move": "Kowtow Cleave"},
+        {"query_id": "sucker_incineroar", "attacker": "us:0", "target": "them:1", "move": "Sucker Punch"},
+        {"query_id": "moonblast_rillaboom", "attacker": "us:1", "target": "them:0", "move": "Moonblast"},
+        {"query_id": "flareblitz_kingambit", "attacker": "them:1", "target": "us:0", "move": "Flare Blitz"},
+        {"query_id": "woodhammer_kingambit", "attacker": "them:0", "target": "us:0", "move": "Wood Hammer"},
+        {"query_id": "grassyglide_whimsicott", "attacker": "them:0", "target": "us:1", "move": "Grassy Glide"},
+        {"query_id": "kowtow_crit", "attacker": "us:0", "target": "them:0", "move": "Kowtow Cleave", "crit": true}
+      ]
+    },
+    {
+      "board_id": "grassy_terrain_tailwind_boosts",
+      "sides": [
+        [
+          {
+            "entity_id": "us:0",
+            "species": "Kingambit",
+            "nature": "Adamant",
+            "stat_points": {"hp": 32, "atk": 32, "def": 0, "spa": 0, "spd": 1, "spe": 0},
+            "item": "Chople Berry",
+            "ability": "Defiant",
+            "moves": ["Kowtow Cleave", "Low Kick", "Sucker Punch", "Protect"],
+            "state": {"boosts": {"atk": 1}, "hp": 168}
+          },
+          {
+            "entity_id": "us:1",
+            "species": "Garchomp",
+            "nature": "Jolly",
+            "stat_points": {"hp": 12, "atk": 24, "def": 0, "spa": 0, "spd": 2, "spe": 28},
+            "item": "Life Orb",
+            "ability": "Rough Skin",
+            "moves": ["Earthquake", "Dragon Claw", "Rock Slide", "Protect"],
+            "state": {"status": "brn"}
+          }
+        ],
+        [
+          {
+            "entity_id": "them:0",
+            "species": "Rillaboom",
+            "nature": "Adamant",
+            "stat_points": {"hp": 16, "atk": 32, "def": 0, "spa": 0, "spd": 8, "spe": 10},
+            "item": "Assault Vest",
+            "ability": "Grassy Surge",
+            "moves": ["Grassy Glide", "Wood Hammer", "U-turn", "Fake Out"],
+            "state": {"boosts": {"def": 2}}
+          },
+          {
+            "entity_id": "them:1",
+            "species": "Sneasler",
+            "nature": "Jolly",
+            "stat_points": {"hp": 8, "atk": 32, "def": 0, "spa": 0, "spd": 0, "spe": 26},
+            "item": "Focus Sash",
+            "ability": "Poison Touch",
+            "moves": ["Close Combat", "Dire Claw", "Fake Out", "Protect"],
+            "state": {}
+          }
+        ]
+      ],
+      "field": {"terrain": "grassyterrain", "terrain_duration": 3},
+      "side_conditions": [{"tailwind": 3, "reflect": 4}, {}],
+      "queries": [
+        {"query_id": "grassyglide_kingambit", "attacker": "them:0", "target": "us:0", "move": "Grassy Glide"},
+        {"query_id": "grassyglide_priority", "attacker": "them:0", "target": "us:0", "move": "Grassy Glide"},
+        {"query_id": "earthquake_spread", "attacker": "us:1", "target": "them:0", "move": "Earthquake", "spread_hit": true},
+        {"query_id": "earthquake_single", "attacker": "us:1", "target": "them:0", "move": "Earthquake", "spread_hit": false},
+        {"query_id": "kowtow_boosted", "attacker": "us:0", "target": "them:0", "move": "Kowtow Cleave"},
+        {"query_id": "closecombat_kingambit", "attacker": "them:1", "target": "us:0", "move": "Close Combat"},
+        {"query_id": "dragonclaw_burned", "attacker": "us:1", "target": "them:1", "move": "Dragon Claw"}
+      ]
+    },
+    {
+      "board_id": "mega_charizard_sun",
+      "sides": [
+        [
+          {
+            "entity_id": "us:0",
+            "species": "Charizard",
+            "nature": "Modest",
+            "stat_points": {"hp": 14, "atk": 0, "def": 13, "spa": 11, "spd": 0, "spe": 13},
+            "item": "Charizardite Y",
+            "ability": "Blaze",
+            "moves": ["Heat Wave", "Solar Beam", "Weather Ball", "Protect"],
+            "state": {"mega": true}
+          },
+          {
+            "entity_id": "us:1",
+            "species": "Whimsicott",
+            "nature": "Timid",
+            "stat_points": {"hp": 16, "atk": 0, "def": 8, "spa": 10, "spd": 0, "spe": 32},
+            "item": "Focus Sash",
+            "ability": "Prankster",
+            "moves": ["Tailwind", "Moonblast", "Encore", "Helping Hand"],
+            "state": {}
+          }
+        ],
+        [
+          {
+            "entity_id": "them:0",
+            "species": "Rillaboom",
+            "nature": "Adamant",
+            "stat_points": {"hp": 16, "atk": 32, "def": 0, "spa": 0, "spd": 8, "spe": 10},
+            "item": "Life Orb",
+            "ability": "Grassy Surge",
+            "moves": ["Grassy Glide", "Wood Hammer", "U-turn", "Fake Out"],
+            "state": {}
+          },
+          {
+            "entity_id": "them:1",
+            "species": "Pelipper",
+            "nature": "Modest",
+            "stat_points": {"hp": 20, "atk": 0, "def": 8, "spa": 26, "spd": 4, "spe": 8},
+            "item": "Focus Sash",
+            "ability": "Drizzle",
+            "moves": ["Hurricane", "Weather Ball", "Tailwind", "Protect"],
+            "state": {}
+          }
+        ]
+      ],
+      "field": {"weather": "sunnyday", "weather_duration": 5},
+      "side_conditions": [{}, {}],
+      "queries": [
+        {"query_id": "heatwave_sun_spread", "attacker": "us:0", "target": "them:0", "move": "Heat Wave", "spread_hit": true},
+        {"query_id": "weatherball_sun", "attacker": "us:0", "target": "them:0", "move": "Weather Ball"},
+        {"query_id": "solarbeam_sun", "attacker": "us:0", "target": "them:1", "move": "Solar Beam"},
+        {"query_id": "hurricane_into_zard", "attacker": "them:1", "target": "us:0", "move": "Hurricane"},
+        {"query_id": "woodhammer_into_zard", "attacker": "them:0", "target": "us:0", "move": "Wood Hammer"}
+      ]
+    },
+    {
+      "board_id": "trick_room_paralysis_scarf",
+      "sides": [
+        [
+          {
+            "entity_id": "us:0",
+            "species": "Farigiraf",
+            "nature": "Relaxed",
+            "stat_points": {"hp": 32, "atk": 0, "def": 24, "spa": 4, "spd": 6, "spe": 0},
+            "item": "Electric Seed",
+            "ability": "Armor Tail",
+            "moves": ["Trick Room", "Psychic", "Helping Hand", "Protect"],
+            "state": {}
+          },
+          {
+            "entity_id": "us:1",
+            "species": "Kingambit",
+            "nature": "Adamant",
+            "stat_points": {"hp": 32, "atk": 32, "def": 0, "spa": 0, "spd": 1, "spe": 0},
+            "item": "Chople Berry",
+            "ability": "Defiant",
+            "moves": ["Kowtow Cleave", "Low Kick", "Sucker Punch", "Protect"],
+            "state": {}
+          }
+        ],
+        [
+          {
+            "entity_id": "them:0",
+            "species": "Sneasler",
+            "nature": "Jolly",
+            "stat_points": {"hp": 8, "atk": 32, "def": 0, "spa": 0, "spd": 0, "spe": 26},
+            "item": "Choice Scarf",
+            "ability": "Poison Touch",
+            "moves": ["Close Combat", "Dire Claw", "Fake Out", "Protect"],
+            "state": {}
+          },
+          {
+            "entity_id": "them:1",
+            "species": "Salamence",
+            "nature": "Jolly",
+            "stat_points": {"hp": 8, "atk": 30, "def": 0, "spa": 0, "spd": 0, "spe": 28},
+            "item": "Life Orb",
+            "ability": "Intimidate",
+            "moves": ["Dragon Claw", "Earthquake", "Rock Slide", "Protect"],
+            "state": {"status": "par"}
+          }
+        ]
+      ],
+      "field": {"pseudo_weather": {"trickroom": 4}},
+      "side_conditions": [{}, {"tailwind": 2}],
+      "queries": [
+        {"query_id": "psychic_sneasler", "attacker": "us:0", "target": "them:0", "move": "Psychic"},
+        {"query_id": "kowtow_salamence", "attacker": "us:1", "target": "them:1", "move": "Kowtow Cleave"},
+        {"query_id": "closecombat_farigiraf", "attacker": "them:0", "target": "us:0", "move": "Close Combat"},
+        {"query_id": "dragonclaw_lifeorb", "attacker": "them:1", "target": "us:0", "move": "Dragon Claw"}
+      ]
+    }
+  ]
+}

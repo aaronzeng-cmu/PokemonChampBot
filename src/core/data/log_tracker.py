@@ -3,12 +3,18 @@
 from __future__ import annotations
 
 import re
+import random
 from dataclasses import dataclass, field as dc_field
 from typing import Literal
 
 from poke_env.data import to_id_str
 
-from src.core.data.perspective import MonPerspective, apply_reveal_move, move_vocab_id
+from src.core.data.perspective import (
+    MonPerspective,
+    apply_reveal_move,
+    move_vocab_id,
+    stable_seed_int,
+)
 
 _PROTECT_MOVE_IDS = frozenset(
     {
@@ -488,19 +494,31 @@ def project_first_person(
             reconcile_illusion_roster(view, side, rosters)
         apply_can_mega_flags(view, side)
 
-    if side == "p1" and meta_db is not None:
+    if meta_db is not None:
+        # Move imputation is part of the first-person observation contract,
+        # not a p1-only behavior.  The old guard created a systematic
+        # orientation leak: p1 received four imputed moves while p2 retained
+        # only whatever had been revealed in the log.
         if deterministic_moves:
-            from src.doubles.data.meta_move_imputation import impute_p1_mon_moves_deterministic
+            from src.doubles.data.meta_move_imputation import impute_mon_moves_deterministic
 
             for slot, mon in view.mons.items():
-                if slot.startswith("p1"):
-                    impute_p1_mon_moves_deterministic(mon, meta_db)
+                if slot.startswith(side):
+                    impute_mon_moves_deterministic(mon, meta_db)
         elif rng is not None:
-            from src.doubles.data.meta_move_imputation import impute_p1_mon_moves
+            from src.doubles.data.meta_move_imputation import impute_mon_moves
 
+            # Derive a stable child RNG per roster member.  Using one shared
+            # stream made the result depend on dictionary/side iteration
+            # order, so the same physical roster could receive different
+            # imputed moves after a p1/p2 mirror.
+            base_seed = rng.getrandbits(64)
             for slot, mon in view.mons.items():
-                if slot.startswith("p1"):
-                    impute_p1_mon_moves(mon, meta_db, rng)
+                if slot.startswith(side):
+                    local_rng = random.Random(
+                        stable_seed_int(base_seed, mon.species, mon.team_index, slot[-1])
+                    )
+                    impute_mon_moves(mon, meta_db, local_rng)
 
     from src.core.data.move_utils import canonical_move_list
 

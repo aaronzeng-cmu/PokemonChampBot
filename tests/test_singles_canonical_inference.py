@@ -37,7 +37,7 @@ def _team_mon(species: str, *, active: bool = False, selected: bool = False) -> 
 
 
 def _mock_battle_bring3() -> Battle:
-    battle = Battle("tag", "gen9championsbssregma", None, None)
+    battle = Battle("tag", "gen9championsbssregmc", None, None)
     lucario = _team_mon("lucario", selected=False)
     rotom = _team_mon("rotomwash", selected=False)
     floette = _team_mon("floetteeternal", active=True, selected=True)

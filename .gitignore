@@ -9,9 +9,17 @@ __pycache__/
 build/
 dist/
 .pytest_cache/
+.pytest-tmp*/
+.pytest_tmp*/
+_pytest-tmp*/
+_pytest_tmp*/
+ProjectsFunPokemonChampBot.pytest-tmp*/
 .mypy_cache/
 .ruff_cache/
 .ipynb_checkpoints/
+tmp/
+.tmp/
+.test-artifacts/
 
 # ─────────────────────────────────────────────────────────────
 # Virtual environments
@@ -48,6 +56,21 @@ data/raw_logs/*
 !data/raw_logs/.gitkeep
 data/raw_logs_singles/*
 !data/raw_logs_singles/.gitkeep
+data/measurements/*
+!data/measurements/.gitkeep
+data/experiments/*
+!data/experiments/.gitkeep
+data/meta/*.json
+!data/meta/.gitkeep
+
+# Battle-helper generated caches: pinned Champions dex bundle and the local
+# public-team index (rebuild with scripts/refresh_battle_helper_data.py).
+data/battle_helper/*
+!data/battle_helper/.gitkeep
+
+# Local live-decision / battle-event annotation dumps (not source).
+data/cv/*
+!data/cv/.gitkeep
 
 # Generated CV sprite-match cache (rebuild via sprite_matcher.build_index)
 src/cv_bridge/assets/icon_index.pkl
@@ -56,6 +79,12 @@ src/cv_bridge/assets/icon_index.pkl
 # scripts/train_species_classifier.py — multi-hundred-MB, do NOT upload)
 data/species_cls/
 runs/
+
+# One-off local command captures and downloaded trainer scratch.
+/_tmp_*.log
+/_tmp_dense*/
+/showdown_eval.*.log
+/Ultralytics/
 
 # ─────────────────────────────────────────────────────────────
 # Pokémon Showdown server / Node

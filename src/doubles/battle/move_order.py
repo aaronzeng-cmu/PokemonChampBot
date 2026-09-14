@@ -9,6 +9,10 @@ from poke_env.data import to_id_str
 from poke_env.environment.doubles_env import DoublesEnv
 
 from src.core.data.move_utils import canonical_move_list
+from src.doubles.battle.joint_action_scorer import (
+    score_additive_legal_joint_actions,
+    score_autoregressive_legal_joint_actions,
+)
 from src.doubles.data.action_space_spec import (
     ACTION_PASS,
     ACTION_SIZE,
@@ -17,6 +21,42 @@ from src.doubles.data.action_space_spec import (
     target_offset_label,
 )
 from src.doubles.data.mega_state import live_can_mega_for_pos
+
+
+FIRST_ACTIVE_TURN_ONLY_MOVES = frozenset(
+    {"fakeout", "firstimpression", "matblock"}
+)
+
+
+def is_first_active_turn_only_move(move_name: str) -> bool:
+    """Whether a move fails after its user's first active turn."""
+    return to_id_str(move_name) in FIRST_ACTIVE_TURN_ONLY_MOVES
+
+
+def _pokeenv_move_allowed_this_active_turn(
+    battle: DoubleBattle,
+    pos: int,
+    action_idx: int,
+) -> bool:
+    """Apply semantic turn legality that Showdown still permits selecting."""
+    if action_idx <= 6:
+        return True
+    mon = battle.active_pokemon[pos]
+    if mon is None:
+        return True
+
+    # Every move/gimmick block is 20 actions (4 slots x 5 targets).
+    move_pos = ((action_idx - 7) % 20) // 5
+    moves = pokeenv_move_list(battle, pos)
+    if move_pos < 0 or move_pos >= len(moves):
+        return True
+    if not is_first_active_turn_only_move(moves[move_pos]):
+        return True
+
+    # poke-env defines first_turn as _active_turns == 1 and increments the
+    # counter at end-turn. Use its public property so all Showdown-backed
+    # training, evaluation, and inference paths share the server convention.
+    return bool(getattr(mon, "first_turn", False))
 
 
 def pokeenv_move_list(battle: DoubleBattle, pos: int) -> list[str]:
@@ -139,7 +179,9 @@ def pokeenv_action_mask_to_canonical(
 
     out = [False] * ACTION_SIZE
     for pe_idx, legal in enumerate(pokeenv_mask):
-        if not legal:
+        if not legal or not _pokeenv_move_allowed_this_active_turn(
+            battle, pos, pe_idx
+        ):
             continue
         ca_idx = remap_pokeenv_action_to_canonical(pe_idx, battle, pos)
         if 0 <= ca_idx < ACTION_SIZE:
@@ -175,7 +217,7 @@ def _valid_orders_slot_profile(
 
 def _force_switch_from_valid_orders(battle: DoubleBattle) -> tuple[bool, bool]:
     """Infer per-slot force-switch from Showdown-valid joint orders."""
-    if battle.teampreview:
+    if bool(getattr(battle, "teampreview", False)):
         return (False, False)
     s0, m0, p0 = _valid_orders_slot_profile(battle, 0)
     s1, m1, p1 = _valid_orders_slot_profile(battle, 1)
@@ -200,7 +242,7 @@ def effective_force_switch_flags(battle: DoubleBattle) -> tuple[bool, bool]:
     if any(battle.force_switch):
         return tuple(bool(x) for x in battle.force_switch)
 
-    if battle.teampreview:
+    if bool(getattr(battle, "teampreview", False)):
         return (False, False)
 
     if not hasattr(battle, "valid_orders"):
@@ -418,11 +460,10 @@ def pick_masked_canonical_actions(
     battle: DoubleBattle,
     logits0: torch.Tensor,
     logits1: torch.Tensor,
+    *,
+    conditional_logits1: torch.Tensor | None = None,
 ) -> tuple[int, int, int, int]:
-    """
-    Masked argmax in canonical (alphabetical) action space, then remap to poke-env.
-    Returns (canonical0, canonical1, pokeenv0, pokeenv1).
-    """
+    """Score legal canonical pairs, then remap the winner to poke-env."""
     force = any(battle.force_switch)
     masks: list[torch.Tensor] = []
     for pos in (0, 1):
@@ -433,20 +474,24 @@ def pick_masked_canonical_actions(
             ca = np.array(pokeenv_action_mask_to_canonical(battle, pos, pe), dtype=bool)
         masks.append(torch.as_tensor(ca, dtype=torch.bool, device=logits0.device))
 
-    def _pick(row: torch.Tensor, mask: torch.Tensor) -> int:
-        masked = row.clone()
-        masked[~mask] = -float("inf")
-        if not bool(mask.any()):
-            return 0
-        return int(masked.argmax().item())
-
-    a0 = _pick(logits0, masks[0])
-    mask1 = apply_joint_slot1_mask_torch(
-        masks[1],
-        a0_canonical=a0,
-        force_switch=force,
+    slot1_mask = lambda a0: apply_joint_slot1_mask_torch(
+        masks[1], a0_canonical=a0, force_switch=force
     )
-    a1 = _pick(logits1, mask1)
+    if conditional_logits1 is not None:
+        selected = score_autoregressive_legal_joint_actions(
+            logits0,
+            lambda a0: conditional_logits1[a0],
+            masks[0],
+            slot1_mask,
+        )
+    else:
+        selected = score_additive_legal_joint_actions(
+            logits0,
+            logits1,
+            masks[0],
+            slot1_mask,
+        )
+    a0, a1 = selected.actions
     pe0 = remap_canonical_action_to_pokeenv(a0, battle, 0)
     pe1 = remap_canonical_action_to_pokeenv(a1, battle, 1)
     return a0, a1, pe0, pe1
