@@ -12,7 +12,6 @@ import torch
 
 from config.regulation import REGULATION
 from src.doubles.planning.matrix_game import solve_bayesian_matrix_game, solve_matrix_game
-from src.doubles.selfplay.actor_search import Species
 from src.doubles.selfplay.md_channel_session import (
     SLOT_SIZE,
     champions_vgc_action_table,
@@ -21,14 +20,14 @@ from src.doubles.selfplay.md_channel_session import (
 )
 from src.doubles.selfplay.native_slot_policy import SlotObservation
 from src.doubles.selfplay.native_slot_policy_v2 import NativeSlotPolicyV2
-from src.doubles.selfplay.restricted_capability import ROOT
+from src.doubles.selfplay.common import ROOT
 from src.doubles.selfplay.slot_v2_search import (
     SearchBridge,
     SearchConfig,
     SlotV2MatrixSearcher,
     build_roster_point_prior,
-    build_training_point_prior,
     default_training_point_prior,
+    Species,
 )
 
 
@@ -36,8 +35,6 @@ W256_CKPT = ROOT / 'cluster_artifacts/md_tranche_v2_5m_85md_seed0/final.pt'
 if not W256_CKPT.exists():
     W256_CKPT = ROOT / 'cluster_artifacts/w256_10m_seed0/final.pt'
 MD_ROSTER_V2 = ROOT / 'data/reg_md/md_train_roster_v2.json'
-ROSTER_921 = ROOT / 'tmp/m4-goal-slot-v2-engaging-bundle-04/stage/data/roster_921.json'
-CORPUS_TRAIN = ROOT / 'tmp/selfplay-p1b-build-05/corpus-train.json'
 MD_MANIFEST = ROOT / 'data/reg_md/showdown_fa76963_manifest.json'
 MD_DEX = ROOT / 'data/reg_md/showdown_dex_fa76963.json'
 MD_DEV_POOL = ROOT / 'data/reg_md/md_dev_pool_v1.json'
@@ -166,7 +163,7 @@ def test_default_training_point_prior_covers_md_newcomers():
     assert roster_packed.isdisjoint(dev_packed)
 
 
-@pytest.mark.skipif(not (W256_CKPT.exists() and (MD_ROSTER_V2.exists() or ROSTER_921.exists())), reason='Requires checkpoint and roster')
+@pytest.mark.skipif(not (W256_CKPT.exists() and MD_ROSTER_V2.exists()), reason='Requires checkpoint and roster')
 def test_post_preview_hidden_state_invariance_suite():
     """Verify identical search distributions under identical visible inputs across ALL 5 hidden-state classes:
     1. Hidden EVs + disjoint unrevealed back-line
@@ -236,7 +233,7 @@ def test_post_preview_hidden_state_invariance_suite():
         assert abs(r_h1['search_value'] - r_h2['search_value']) < 1e-6
 
 
-@pytest.mark.skipif(not (W256_CKPT.exists() and (MD_ROSTER_V2.exists() or ROSTER_921.exists())), reason='Requires checkpoint and roster')
+@pytest.mark.skipif(not (W256_CKPT.exists() and MD_ROSTER_V2.exists()), reason='Requires checkpoint and roster')
 def test_slow_bridge_enforces_real_decision_deadline_with_usable_fallback():
     """Intentionally slow bridge cells (30 ms/cell x 64 cells = 1.92 s) must abort inside 180 ms deadline
     and return a legal, usable base-policy fallback."""

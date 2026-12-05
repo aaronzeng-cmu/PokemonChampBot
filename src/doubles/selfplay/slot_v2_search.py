@@ -24,16 +24,89 @@ import time
 import numpy as np
 import torch
 
+from collections import defaultdict
+
 from config.regulation import REGULATION
-from scripts.selfplay_native_teacher import _index
 from src.doubles.planning.matrix_game import solve_bayesian_matrix_game
-from src.doubles.selfplay.actor_search import PointPrior, Species
+from src.doubles.selfplay.common import ROOT, require
 from src.doubles.selfplay.native_slot_policy import SlotObservation
 from src.doubles.selfplay.pikapro_env import FORMAT
-from src.doubles.selfplay.restricted_capability import ROOT, require
 
 
 SEARCH_BRIDGE_JS = ROOT / 'scripts/selfplay_m5_search_bridge.js'
+STATS = ('hp', 'atk', 'def', 'spa', 'spd', 'spe')
+NATURES = {'adamant': 'atk', 'bold': 'def', 'brave': 'atk', 'calm': 'spd', 'careful': 'spd', 'gentle': 'spd',
+           'hasty': 'spe', 'impish': 'def', 'jolly': 'spe', 'lax': 'def', 'lonely': 'atk', 'mild': 'spa',
+           'modest': 'spa', 'naive': 'spe', 'naughty': 'atk', 'quiet': 'spa', 'rash': 'spa', 'relaxed': 'def',
+           'sassy': 'spd', 'timid': 'spe'}
+
+
+def boost(nature):
+    return NATURES.get(str(nature).lower().replace(' ', ''))
+
+
+class PointPrior:
+    """Stat-point allocations seen in training teams, by species, nature boost and overall."""
+
+    @staticmethod
+    def _norm(species: str) -> str:
+        return ''.join(ch for ch in str(species).lower() if ch.isalnum())
+
+    def __init__(self, sets):
+        self.by_species, self.by_species_norm, self.by_boost, self.all = (
+            defaultdict(list), defaultdict(list), defaultdict(list), [],
+        )
+        for s in sets:
+            points = {k: int(s['points'][k]) for k in STATS}
+            require(sum(points.values()) <= 66 and max(points.values()) <= 32, 'Unexpected Champions stat points')
+            self.all.append(points)
+            self.by_species[s['species']].append(points)
+            self.by_species_norm[self._norm(s['species'])].append(points)
+            self.by_boost[boost(s['nature'])].append(points)
+        require(self.all, 'Empty stat-point prior')
+
+    def sample(self, species, nature, rng):
+        for pool in (
+            self.by_species.get(species),
+            self.by_species_norm.get(self._norm(species)),
+            self.by_boost.get(boost(nature)),
+            self.all,
+        ):
+            if pool:
+                return dict(rng.choice(pool))
+
+
+class Species:
+    """Map a displayed or sheet species to its base species. Species clause makes it unique per team."""
+
+    def __init__(self, dex):
+        self.base = {r['id']: r['base_species'] for r in dex['species']}
+
+    def __call__(self, name):
+        key = ''.join(ch for ch in str(name).lower() if ch.isalnum())
+        return self.base.get(key, key)
+
+
+def _index(command, view, pk):
+    """Encode a visible Showdown choice in native stable roster-row coordinates."""
+    space = view.space
+    if command.startswith('team '):
+        return space.encode(pk.Choice.team([int(position)-1 for position in command.removeprefix('team ')]))
+    rows = {member._m['team_pos']: member.row for member in view.team.values()}
+    actions = []
+    for command_part in command.split(', '):
+        kind, *words = command_part.split()
+        if kind == 'pass':
+            actions.append(pk.SlotAction('pass'))
+        elif kind == 'switch':
+            actions.append(pk.SlotAction('switch', rows[int(words[0])-1]))
+        else:
+            require(kind == 'move', 'Unknown typed command: ' + command_part)
+            move, *flags = words
+            target = int(flags.pop(0)) if flags and flags[0].lstrip('-').isdigit() else None
+            gimmick = flags[0] if flags else None
+            actions.append(pk.SlotAction('move', int(move)-1, target=target, gimmick=gimmick))
+    return space.encode(pk.Choice.from_actions(actions))
 
 
 @dataclass(frozen=True)
@@ -117,18 +190,6 @@ class SearchBridge:
         self.close()
 
 
-def build_training_point_prior(roster_path: Path, corpus_train_path: Path) -> PointPrior:
-    """Build a Champions stat-point prior strictly from the 921 training teams (zero eval leakage)."""
-    roster_packed = set(json.loads(roster_path.read_text(encoding='utf-8'))['packed_teams'])
-    corpus_teams = json.loads(corpus_train_path.read_text(encoding='utf-8'))['teams']
-    sets = []
-    for row in corpus_teams:
-        if row['packed_team'] in roster_packed:
-            sets.extend(row['sets'])
-    require(len(sets) >= 5000, f'Expected training sets from 921 teams, got {len(sets)}')
-    return PointPrior(sets)
-
-
 def build_roster_point_prior(roster_path: Path, dex_path: Path | None = None) -> PointPrior:
     """Build a Champions stat-point prior strictly from a training roster's packed teams (zero eval leakage).
 
@@ -186,10 +247,9 @@ def default_training_point_prior() -> PointPrior:
         cand = reg_dir / name
         if cand.is_file():
             return build_roster_point_prior(cand, dex_path=dex_path)
-    return build_training_point_prior(
-        ROOT / 'tmp/m4-goal-slot-v2-engaging-bundle-04/stage/data/roster_921.json',
-        ROOT / 'tmp/selfplay-p1b-build-05/corpus-train.json',
-    )
+    raise FileNotFoundError(
+        f'No {REGULATION.compact}_train_roster_v2/v1.json under {reg_dir}; '
+        'build one with scripts/build_md_v2_datasets.py before enabling search.')
 
 
 def sample_actor_visible_worlds(public_info: dict, searcher: int, prior: PointPrior,

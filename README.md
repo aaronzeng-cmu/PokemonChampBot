@@ -1,181 +1,106 @@
 # PokemonChampBot
 
-PokemonChampBot is a VGC Doubles & Singles AI and live companion for Pokémon Champions (currently active on **Regulation M-D**, `CURRENT_REGULATION = "MD"` in [config/regulation.py](config/regulation.py), pinned to Showdown `fa76963` and PyPI `pikapro==0.3.0`).
+VGC Doubles and Singles AI and live companion tools for Pokémon Champions, on **Regulation M-D**
+(`CURRENT_REGULATION = "MD"` in [config/regulation.py](config/regulation.py); Showdown `fa76963`,
+`pikapro==0.3.0`).
 
-Active runtime paths:
+| Pipeline | What it does | Start |
+|---|---|---|
+| **Switch live advisor** | Reads a docked Switch through OBS Virtual Camera, tracks the battle with CV and a 420-class species CNN, and shows top-3 moves from the promoted self-play policy on a web HUD. Read-only, never sends input. | `scripts\start_switch_advisor.bat` |
+| **Web exhibition** | Showdown-backed battle site where people play the bot; SQLite scoreboard; optional OTS search. | `scripts\start_exhibition.bat` |
+| **Self-play training** | PPO self-play on `pikapro`, cluster bundle, Showdown qualification and search gates. | [docs/SELFPLAY.md](docs/SELFPLAY.md) |
+| **Battle Helper** | Desktop damage/speed companion fed by a passive emulator memory reader; portable Windows build. | `scripts\start_battle_helper_lean.cmd` |
+| **Singles** | BC transformer and MaskablePPO Singles players on local Showdown. | `scripts/verify_singles_baselines.py` |
 
-- **Switch 1.3.0 live read-only shadow advisor (`scripts/start_switch_advisor.bat`):** Reads docked Nintendo Switch 1080p60 capture (UGREEN 25854 via OBS Virtual Camera) using calibrated Switch CV + a 420-class Reg M-D species CNN (`src/cv_bridge/assets/species_cls.pt`) and emits Top-3 recommendations from the promoted `NativeSlotPolicyV2` (`20.97M`-game M-D self-play policy) on a dark web HUD (`http://127.0.0.1:8788`). Strictly read-only (`no_input_shadow_only`).
-- **Personal-site VGC Exhibition (`scripts/run_exhibition_server.py`):** Showdown-like local/deployable web exhibition backed by pinned Showdown and SQLite, supporting both instant policy-only play (`md_tranche_v2_5m_85md_seed0_policy`) and qualified OTS simultaneous Bayesian matrix search (`--search`, `md_tranche_v2_5m_85md_seed0_search`).
-- **Legacy Android/emulator OCR bridge & passive direct-memory reader:** Preserved for Battle Helper and emulator replay/shadow workflows.
-
-Read [the agent handoff](docs/AGENT_HANDOFF.md) for current work and
-[the architecture map](docs/architecture_map.md) for module ownership.
-For the VGC self-play roadmap and milestone evidence, start with
-[docs/selfplay/BUILD_PLAN.md](docs/selfplay/BUILD_PLAN.md#current-position).
-
-## Environment
-
-Use Python 3.11 in the `PokemonChampBot` conda environment.
+## Setup
 
 ```powershell
 conda env create -f environment.yml
 conda activate PokemonChampBot
 pip install -r requirements.txt
+python scripts/setup_showdown_engine.py
 python -m pytest tests -q
 ```
 
-Optional CUDA packages are listed in `requirements-cuda.txt`.
+Node.js ≥ 22.18 is required. `setup_showdown_engine.py` installs the pinned Showdown engine into
+`vendor/showdown-engine/` and checks its build hash. Optional CUDA PyTorch: see `requirements-cuda.txt`.
 
-The lean passive companion has its own launcher, `scripts/start_battle_helper_lean.cmd`;
-`scripts/start_battle_helper.cmd` keeps the standard diagnostic profile. Both use
-the same helper implementation. See [helper performance notes](docs/battle_helper_performance.md)
-for optional data switches, diagnostics, measurements, and a smaller runtime
-dependency list in `requirements-helper.txt`.
-The shared source helper supports all ten Champions languages: English,
-Simplified and Traditional Chinese, Japanese, French, German, Italian,
-European Spanish, Korean, and Latin American Spanish. One switch changes its UI and game-text detection;
-see [helper languages](docs/HELPER_LANGUAGES.md).
-The [standalone release plan](docs/BATTLE_HELPER_RELEASE_PLAN.md) audits the latest
-lean recording and describes packaging both profiles from one shared codebase.
-The lean Windows private-alpha build is implemented; see
-[clean-PC setup and validation](docs/HELPER_CLEAN_PC_SETUP.md),
-[portable usage](docs/HELPER_PORTABLE.md), and the
-[direct metadata / optional log-sharing contract](docs/HELPER_HOSTED_API.md).
+Local files that are not in git and must exist (or be backed up):
 
-## Active pipeline
+- `cluster_artifacts/md_tranche_v2_5m_85md_seed0/final.pt`: promoted policy (also `md_tranche_5m_seed0`, `w256_10m_seed0`).
+- `src/cv_bridge/assets/species_cls.pt`: species CNN for the Switch advisor (`scripts/train_species_classifier.py` rebuilds it).
+- `data/exhibition/exhibition.sqlite`: exhibition scoreboard (created on first run).
+- `vendor/direct_reader/`: Battle Helper reader tooling (`scripts/setup_direct_reader.ps1`) and device-pulled game metadata.
 
-```text
-Showdown logs/simulation -> state encoder + legality masks -> BC/PPO policy
-                                                              |
-Champions -> OCR/sprites -> LiveBattleTracker -----------------+-> shadow/taps
-          -> direct reader -> guarded observations ------------+-> shadow only
-```
+## Switch live advisor
 
-The shared policy input is a `(39, 25)` trajectory tensor with two 107-entry
-doubles masks. Canonical inference is implemented in
-`src/doubles/battle/canonical_inference.py`; the live adapter is
-`src/cv_bridge/bc_policy.py`.
-
-Important paths:
-
-- `src/core/`: shared state encoding, models, training contracts, and team helpers.
-- `src/doubles/`: doubles action space, replay parsing, legality, simulation, and RL.
-- `src/cv_bridge/`: Champions perception, tracking, policy integration, and taps.
-- `scripts/`: supported capture, replay, training, evaluation, and validation tools.
-- `teams/`: current team manifests, Showdown teams, opponents, and metadata.
-- `tests/fixtures/direct_reader/`: screenshot-reviewed direct-reader evidence.
-
-## Passive direct-reader work
-
-The reader performs bounded memory reads through Frida on rooted LDPlayer. It does
-not hook game functions, write memory, or send controller input. Current evidence
-and exact safety rules are in
-[docs/DIRECT_READER_HANDOFF.md](docs/DIRECT_READER_HANDOFF.md).
-
-Run a bounded passive capture from the repository root:
+In OBS, start both **Recording** and **Virtual Camera**, then run `scripts\start_switch_advisor.bat`.
+The HUD is at http://127.0.0.1:8788. Your team is read from `teams/reg_md_team.txt`.
 
 ```powershell
-& 'C:/LDPlayer/LDPlayer14/adb.exe' devices -l
-& ./scripts/capture_direct_text.ps1 -Mode memory-battle -Seconds 240 -RecordScreens
-```
-
-Replay a saved session without loading a large journal into memory:
-
-```powershell
-& 'C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe' `
-  -m scripts.replay_direct_observations logs/direct_reader/SESSION `
-  --output logs/direct_reader/SESSION/observations_new.jsonl
-```
-
-Focused verification:
-
-```powershell
-& 'C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe' -m pytest `
-  tests/test_direct_reader.py `
-  tests/test_direct_hud_adapter.py `
-  tests/test_direct_battle_recorder.py `
-  tests/test_direct_ui_graph.py `
-  tests/test_direct_observation.py `
-  tests/test_direct_shadow_review.py `
-  -q -p no:cacheprovider --basetemp tmp/direct_reader/pytest
-node --check src/cv_bridge/direct_reader_memory.js
-```
-
-## OCR live bridge
-
-Shadow mode observes without taps:
-
-```powershell
-python -m src.cv_bridge.shadow_loop --format doubles `
-  --team-manifest teams/live_team_manifest.json --team-id <current_team_id>
-```
-
-Live execution is intentionally explicit:
-
-```powershell
-python -m src.cv_bridge.shadow_loop --format doubles --live --deploy `
-  --team-manifest teams/live_team_manifest.json `
-  --team-id champions_live_clams `
-  --model-path models/bc_transformer_latest.pt `
-  --max-battles 5 --poll 0.15
-```
-
-The dated `champions_live_clams` profile is an execution-regression fixture, not
-an automatically current in-game team. Register and validate a new team before
-using a different roster. Deploy sessions are written under `logs/deploy/`.
-
-## Live Switch advisor & web exhibition
-
-Launch the read-only Switch 1.3.0 Ranked shadow advisor (OBS Virtual Camera from UGREEN 25854 + web HUD at `http://127.0.0.1:8788`):
-
-```powershell
-scripts\start_switch_advisor.bat
-# or replay a recorded OBS capture offline:
+python scripts/run_switch_live_advisor.py --list-cameras
+python scripts/run_switch_live_advisor.py --source obs --team teams/reg_md_team.txt
 python scripts/run_switch_live_advisor.py --video "logs/switch_captures/<recording>.mkv" --video-fps 1.0 --no-web
 ```
 
-Launch the local VGC Exhibition web server (add `--search` to enable qualified OTS simultaneous Bayesian matrix search by default):
+Session logs go to `logs/switch_live/<timestamp>/`.
+
+## Web exhibition
 
 ```powershell
-python scripts/run_exhibition_server.py --open-browser
-python scripts/run_exhibition_server.py --search --open-browser
+python scripts/run_exhibition_server.py --open-browser            # policy only (fast)
+python scripts/run_exhibition_server.py --search --open-browser   # qualified OTS search by default
+python scripts/verify_exhibition_local.py --device cpu            # end-to-end check (3 games, scoreboard)
 ```
 
-## Training and simulation
+Serves http://127.0.0.1:8787 and the static UI in `web/exhibition/`.
 
-The active VGC self-play policy is `NativeSlotPolicyV2` (`width=256`, `cluster_artifacts/md_tranche_v2_5m_85md_seed0/final.pt`, **20.97M** cumulative games), trained via `scripts/selfplay_slot_v2_train.py` on PyPI `pikapro==0.3.0` (`1,688` observation columns, `2,569` joint action space) and qualified on pinned Showdown `fa76963`. Optional OTS test-time search is implemented in `src/doubles/selfplay/slot_v2_search.py` using leak-free stat-point priors from `data/reg_md/md_train_roster_v2.json`. See the [current build plan](docs/selfplay/BUILD_PLAN.md) and the [October forum research](docs/SELF_PLAY_REPLICATION.md).
+## Battle Helper
 
-To train the legacy replay-based BC policy used by the emulator bridge, start a local
-Showdown server using [the setup guide](setup_showdown.md), then run:
+`scripts\start_battle_helper_lean.cmd` (lean) or `scripts\start_battle_helper.cmd` (diagnostic
+profile). Its dex bundle is per regulation; on M-D run `python scripts/refresh_battle_helper_data.py --dex`
+first (see the known gaps in [docs/AGENT_HANDOFF.md](docs/AGENT_HANDOFF.md)). The live reader attaches to rooted LDPlayer through Frida and only reads memory; run
+`scripts\setup_direct_reader.ps1` once. Portable build: [docs/HELPER_BUILD.md](docs/HELPER_BUILD.md).
+User setup: [docs/HELPER_CLEAN_PC_SETUP.md](docs/HELPER_CLEAN_PC_SETUP.md). Ten UI languages:
+[docs/HELPER_LANGUAGES.md](docs/HELPER_LANGUAGES.md). Reader safety rules and evidence:
+[docs/DIRECT_READER_HANDOFF.md](docs/DIRECT_READER_HANDOFF.md).
+
+## Singles
 
 ```powershell
-python scripts/scrape_replays.py
-python scripts/parse_replays.py
-python scripts/train_bc.py
-python scripts/evaluate_model.py
+python scripts/verify_singles_baselines.py --out tmp/singles-check   # validate teams + BC/RL/max-damage battles
+python scripts/parse_replays.py --format singles
+python scripts/train_bc.py --format singles
+python scripts/train_rl.py --format singles
+python scripts/evaluate_singles.py
 ```
 
-Maskable PPO fine-tuning uses `scripts/train_rl.py`. Model promotion must preserve
-the same feature, mask, and canonical-decoder contracts used by live inference.
+`verify_singles_baselines.py` starts its own server on the pinned engine. `train_rl.py` and
+`evaluate_singles.py` use poke-env's default local server on port 8000; start one first:
 
-## Documentation
+```powershell
+cd vendor/showdown-engine/node_modules/pokemon-showdown
+node pokemon-showdown start --no-security 8000
+```
 
-- [Agent handoff](docs/AGENT_HANDOFF.md): concise current status and next work.
-- [Direct-reader handoff](docs/DIRECT_READER_HANDOFF.md): evidence and runbook.
-- [Architecture map](docs/architecture_map.md): active module-to-pipeline map.
-- [Battle archive format](docs/battle_log_format.md): compact, versioned battle
-  archives with Showdown events, metadata, uncertainty, and extension rules.
-- [Action output space](docs/action_output_space.md): doubles action indices.
-- [Pipeline alignment](docs/pipeline_alignment_audit.md): inference parity contract.
-- [Raw-frame replay](docs/raw_frame_replay.md): OCR recording/replay contract.
-- [Team preview](docs/teampreview.md) and
-  [Mega evolution](docs/mega_evolution.md): policy input semantics.
+Teams are in `teams/singles_bss_team.txt` and `teams/singles_opponents/`.
 
-## Secrets and generated artifacts
+## Layout
 
-Copy `.env.example` to `.env` only when optional API-backed tools are needed.
-Never commit `.env`. Datasets, checkpoints, captures, training runs, and pytest
-basetemps are generated locally and ignored by git.
+| Path | Contents |
+|---|---|
+| `src/doubles/selfplay/` | `NativeSlotPolicyV2`, Showdown channel reader, OTS search, shared helpers |
+| `src/doubles/exhibition/` | Exhibition battle service |
+| `src/cv_bridge/` | Switch advisor, perception, species CNN, battle-log parser, direct memory reader |
+| `src/battle_helper/` | Battle Helper analysis, UI and portable runtime |
+| `src/singles/`, `src/core/`, `src/doubles/{data,battle,planning,teams,rl,evaluation}` | Singles players and the shared state encoding they use |
+| `scripts/` | Entry points listed above |
+| `data/reg_md/` | Pinned engine manifest, dex export, team pools and rosters |
+| `config/` | Regulation switch, paths, engine pin, sealed final panel |
+| `docs/` | [Architecture map](docs/architecture_map.md), [agent handoff](docs/AGENT_HANDOFF.md), [self-play](docs/SELFPLAY.md), Battle Helper docs |
 
-Pokémon © Nintendo / Game Freak / The Pokémon Company. This is an independent fan
-project and is not affiliated with or endorsed by those companies.
+`tmp/`, `logs/`, `runs/`, `models/` and `build/` hold local, git-ignored outputs. Nothing in the
+pipelines reads from `tmp/`.
+
+Pokémon © Nintendo / Game Freak / The Pokémon Company. This is an independent fan project and is
+not affiliated with or endorsed by those companies.

@@ -11,7 +11,7 @@ import pytest
 from src.battle_helper.dex import DexUnavailable, get_dex
 from src.cv_bridge.direct_policy_source import DirectPolicySource
 
-from test_direct_policy_source import _packet
+from direct_packets import _packet
 
 ROOT = Path(__file__).resolve().parents[1]
 INGRESS = ROOT / "src" / "battle_helper" / "direct_ingress.py"

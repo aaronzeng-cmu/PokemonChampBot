@@ -70,7 +70,7 @@ def test_ui_receives_optional_data_flags(monkeypatch, tmp_path):
 
 def test_helper_state_reads_preserve_state_without_encoding_policy(monkeypatch):
     from src.cv_bridge.direct_policy_source import DirectPolicySource
-    from test_direct_policy_source import _packet
+    from direct_packets import _packet
 
     source = DirectPolicySource(clock_mode="replay")
     packet = _packet(sequence=1, source_time_ns=100)
@@ -97,7 +97,7 @@ def test_helper_state_reads_preserve_state_without_encoding_policy(monkeypatch):
 def test_lean_reader_preserves_journal_and_disables_only_sidecars(tmp_path, monkeypatch):
     from src.cv_bridge import direct_reader as reader
 
-    metadata = tmp_path / "tmp" / "direct_reader" / "global-metadata.dat"
+    metadata = tmp_path / "vendor" / "direct_reader" / "global-metadata.dat"
     metadata.parent.mkdir(parents=True)
     metadata.write_bytes(b"offline test metadata")
     monkeypatch.setattr(reader, "ROOT", tmp_path)

@@ -60,9 +60,8 @@ remains useful before claiming the same improvement on the other machine.
 Updated 2026-09-22. This is a performance update to the existing passive helper;
 it does not promote direct observations to input authority.
 
-The [standalone release plan](BATTLE_HELPER_RELEASE_PLAN.md) contains the latest
-recording audit and a new benchmark using that session. Browser exploration below
-is historical; the current direction is a standalone desktop package.
+The standalone desktop package is documented in [HELPER_BUILD.md](HELPER_BUILD.md) and
+[HELPER_PORTABLE.md](HELPER_PORTABLE.md). Browser exploration below is historical.
 
 ## Regular use
 

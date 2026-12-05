@@ -31,8 +31,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from scripts.selfplay_m6_export_html_replays import SHOWDOWN_REPLAY_HTML  # noqa: E402
-from src.doubles.selfplay import archival_contract as archive  # noqa: E402
+from src.doubles.selfplay.common import require, showdown_engine_root, strict_json  # noqa: E402
 from src.doubles.selfplay.md_channel_session import (  # noqa: E402
     SLOT_SIZE,
     ShowdownChannelSession,
@@ -45,12 +44,10 @@ from src.doubles.selfplay.md_channel_session import (  # noqa: E402
 from src.doubles.selfplay.native_slot_policy import SlotObservation  # noqa: E402
 from src.doubles.selfplay.native_slot_policy_v2 import NativeSlotPolicyV2  # noqa: E402
 from src.doubles.selfplay.provenance import write_json  # noqa: E402
-from src.doubles.selfplay.restricted_capability import require  # noqa: E402
+from src.doubles.selfplay.replay_html import SHOWDOWN_REPLAY_HTML  # noqa: E402
 from src.doubles.selfplay.slot_v2_search import SearchBridge  # noqa: E402
 
 
-MD_ENGINE_ROOT = ROOT / "tmp/pikapro-md-fork/tools/showdown-oracle/node_modules/pokemon-showdown"
-MC_BUILD_MANIFEST = ROOT / "tmp/selfplay-p3ay-build-05/build-manifest.json"
 DEFAULT_CKPT = ROOT / "cluster_artifacts/w256_10m_seed0/final.pt"
 DEFAULT_POOL = ROOT / "data/reg_md/md_dev_pool_v1.json"
 MD_FORMAT = "gen9championsvgc2026regmd"
@@ -538,6 +535,9 @@ def main() -> int:
     parser.add_argument("--ckpt", type=Path, default=DEFAULT_CKPT)
     parser.add_argument("--pool", type=Path, default=DEFAULT_POOL)
     parser.add_argument("--device", default="auto")
+    parser.add_argument("--mc-control-manifest", type=Path, default=None,
+                        help="Optional frozen M-C (aa6d5f0) build manifest; replays one M-C control game "
+                             "with pikapro logit parity. Skipped when omitted.")
     args = parser.parse_args()
 
     started = time.perf_counter()
@@ -569,41 +569,43 @@ def main() -> int:
     replays_dir = out_dir / "replays"
     replays_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. M-C Control Replay on frozen aa6d5f0 verifying 0.00e+00 parity with pikapro 0.2.0
-    mc_manifest = archive.strict_json(MC_BUILD_MANIFEST)
-    mc_engine = Path(mc_manifest["engine_root"])
-    if not mc_engine.is_absolute():
-        mc_engine = (ROOT / mc_engine).resolve()
-    mc_bridge = SearchBridge(mc_engine)
-    try:
-        mc_ctrl = _play_one_game(
-            mc_bridge,
-            "mc_control_ots_01",
-            MC_FORMAT,
-            "ots",
-            carryover[0],
-            carryover[1],
-            learner_side=0,
-            rng_seed=[2026, 12, 2, 1],
-            policy_seed=90001,
-            model=model,
-            layout=layout,
-            device=device,
-            opponent=opponent,
-            verify_pikapro_mc=True,
+    # 1. Optional M-C control replay on frozen aa6d5f0 verifying 0.00e+00 parity with pikapro 0.2.0
+    mc_ctrl = None
+    if args.mc_control_manifest is not None:
+        mc_manifest = strict_json(args.mc_control_manifest)
+        mc_engine = Path(mc_manifest["engine_root"])
+        if not mc_engine.is_absolute():
+            mc_engine = (ROOT / mc_engine).resolve()
+        mc_bridge = SearchBridge(mc_engine)
+        try:
+            mc_ctrl = _play_one_game(
+                mc_bridge,
+                "mc_control_ots_01",
+                MC_FORMAT,
+                "ots",
+                carryover[0],
+                carryover[1],
+                learner_side=0,
+                rng_seed=[2026, 12, 2, 1],
+                policy_seed=90001,
+                model=model,
+                layout=layout,
+                device=device,
+                opponent=opponent,
+                verify_pikapro_mc=True,
+            )
+        finally:
+            mc_bridge.close()
+        _write_replay_html(
+            replays_dir / "mc_control_ots.html",
+            "M-C Control (aa6d5f0) — w256_10m_seed0 vs MDJointHeuristic (OTS)",
+            mc_ctrl["log"],
         )
-    finally:
-        mc_bridge.close()
-    _write_replay_html(
-        replays_dir / "mc_control_ots.html",
-        "M-C Control (aa6d5f0) — w256_10m_seed0 vs MDJointHeuristic (OTS)",
-        mc_ctrl["log"],
-    )
-    print(
-        f"[M-C control] winner={mc_ctrl['winner']} turns={mc_ctrl['turns']} "
-        f"parity_decisions={mc_ctrl['pk_parity_checked']} max_logit_diff={mc_ctrl['pk_max_logit_diff']:.2e}",
-        flush=True,
-    )
+        print(
+            f"[M-C control] winner={mc_ctrl['winner']} turns={mc_ctrl['turns']} "
+            f"parity_decisions={mc_ctrl['pk_parity_checked']} max_logit_diff={mc_ctrl['pk_max_logit_diff']:.2e}",
+            flush=True,
+        )
 
     # 2. Mirrored 96-game M-D Zero-Shot Evaluation on Showdown fa76963
     schedule: list[dict[str, Any]] = []
@@ -640,15 +642,15 @@ def main() -> int:
 
     results: list[dict[str, Any]] = []
     all_ms: list[float] = []
-    saved_replays: list[dict[str, str]] = [
-        {
+    saved_replays: list[dict[str, str]] = []
+    if mc_ctrl is not None:
+        saved_replays.append({
             "file": "replays/mc_control_ots.html",
             "label": "M-C Control (aa6d5f0, OTS)",
             "summary": f"{mc_ctrl['winner']} in {mc_ctrl['turns']}t (parity {mc_ctrl['pk_parity_checked']} dec, diff={mc_ctrl['pk_max_logit_diff']:.2e})",
-        }
-    ]
+        })
 
-    md_bridge = SearchBridge(MD_ENGINE_ROOT)
+    md_bridge = SearchBridge(showdown_engine_root())
     try:
         for idx, row in enumerate(schedule):
             t_p1 = row["learner_team"] if row["learner_side"] == 0 else row["opponent_team"]
@@ -720,7 +722,7 @@ def main() -> int:
         "opponent": opponent.version,
         "sampling_law": "release_multinomial_temp_1.0",
         "device": device,
-        "mc_control": {
+        "mc_control": None if mc_ctrl is None else {
             "format_id": MC_FORMAT,
             "winner": mc_ctrl["winner"],
             "turns": mc_ctrl["turns"],

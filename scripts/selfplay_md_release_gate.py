@@ -33,15 +33,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from config.regulation import Regulation  # noqa: E402
-from src.doubles.selfplay.campaign_preparation import fresh_output  # noqa: E402
+from src.doubles.selfplay.common import fresh_output, showdown_engine_root  # noqa: E402
 from src.doubles.selfplay.pikapro_env import FORMAT as PIKAPRO_FORMAT, load_pikapro  # noqa: E402
 from src.doubles.selfplay.provenance import write_json  # noqa: E402
 
-DEFAULT_ENGINE = ROOT / 'tmp/pikapro-md-fork/tools/showdown-oracle/node_modules/pokemon-showdown'
-FROZEN_MC_ENGINE = ROOT / 'tmp/selfplay-p0-verification-06/engine'
-DEFAULT_ROSTER_921 = ROOT / 'tmp/m4-goal-slot-v2-engaging-bundle-04/stage/data/roster_921.json'
-OFFICIAL_POKE_HTML = ROOT / 'tmp/md_pokemon_official.html'
-OFFICIAL_ITEM_HTML = ROOT / 'tmp/md_items_official.html'
+DEFAULT_ROSTER_921 = ROOT / 'data/reg_mc/mc_train_roster_921.json'  # historical M-C roster, must stay legal
+OFFICIAL_POKE_HTML = ROOT / 'data/reg_md/official/md_pokemon_official.html'  # Nintendo M-D Pokemon allowlist page
+OFFICIAL_ITEM_HTML = ROOT / 'data/reg_md/official/md_items_official.html'  # Nintendo M-D held-item allowlist page
 
 LEGAL_MC_SUPPORT_MONS = [
     {
@@ -269,10 +267,10 @@ OFFICIAL_NAME_MAP = {
 }
 
 
-def _load_official_allowlists() -> dict:
+def _load_official_allowlists(poke_html: Path = OFFICIAL_POKE_HTML, item_html: Path = OFFICIAL_ITEM_HTML) -> dict:
     pokes, items = [], []
-    if OFFICIAL_POKE_HTML.is_file():
-        m = re.search(r'const pokemons = (\[.*?\]);', OFFICIAL_POKE_HTML.read_text(encoding='utf-8'), re.S)
+    if poke_html.is_file():
+        m = re.search(r'const pokemons = (\[.*?\]);', poke_html.read_text(encoding='utf-8'), re.S)
         if m:
             for code, _flag, name in json.loads(m.group(1)):
                 sd = OFFICIAL_NAME_MAP.get(name, name.replace('\u2019', "'"))
@@ -281,8 +279,8 @@ def _load_official_allowlists() -> dict:
                 elif code == '0925-001':
                     sd = 'Maushold-Four'
                 pokes.append({'code': code, 'official_name': name, 'showdown_name': sd})
-    if OFFICIAL_ITEM_HTML.is_file():
-        txt = OFFICIAL_ITEM_HTML.read_text(encoding='utf-8')
+    if item_html.is_file():
+        txt = item_html.read_text(encoding='utf-8')
         for m in re.finditer(r'<p>\u30fb([^<]+)</p>', txt):
             raw = m.group(1).strip()
             items.append({'official_name': raw, 'showdown_name': raw.replace('\u2019', "'")})
@@ -708,21 +706,30 @@ def _probe_pikapro_md() -> dict:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--candidate-engine', type=Path, default=DEFAULT_ENGINE)
+    p.add_argument('--candidate-engine', type=Path, default=None,
+                   help='Showdown checkout to gate (default: pinned engine from data/<reg>/showdown_*_manifest.json)')
     p.add_argument('--target-reg', default='MD')
-    p.add_argument('--out', type=Path, default=ROOT / 'tmp/md-release-gate-full-01')
+    p.add_argument('--mc-engine', type=Path, default=None,
+                   help='Optional frozen M-C (aa6d5f0) Showdown checkout for the cross-regulation control')
+    p.add_argument('--roster', type=Path, default=DEFAULT_ROSTER_921,
+                   help='Packed historical teams that must stay legal under the candidate')
+    p.add_argument('--official-pokemon-html', type=Path, default=OFFICIAL_POKE_HTML)
+    p.add_argument('--official-items-html', type=Path, default=OFFICIAL_ITEM_HTML)
+    p.add_argument('--out', type=Path, required=True, help='New output directory (must not exist)')
     args = p.parse_args()
+    if args.candidate_engine is None:
+        args.candidate_engine = showdown_engine_root()
 
     out = fresh_output(args.out)
     out.mkdir(parents=True)
 
     reg = Regulation(code=args.target_reg)
-    roster_packed = json.loads(DEFAULT_ROSTER_921.read_text(encoding='utf-8'))['packed_teams']
-    allowlists = _load_official_allowlists()
+    roster_packed = json.loads(args.roster.read_text(encoding='utf-8'))['packed_teams']
+    allowlists = _load_official_allowlists(args.official_pokemon_html, args.official_items_html)
 
     payload = {
         'engine_root': str(args.candidate_engine.resolve()),
-        'frozen_mc_engine': str(FROZEN_MC_ENGINE.resolve()) if FROZEN_MC_ENGINE.exists() else None,
+        'frozen_mc_engine': str(args.mc_engine.resolve()) if args.mc_engine and args.mc_engine.exists() else None,
         'ref_env_js': str((ROOT / 'scripts/selfplay_reference_env.js').resolve()),
         'doubles_format': reg.doubles_format,
         'singles_format': reg.singles_format,

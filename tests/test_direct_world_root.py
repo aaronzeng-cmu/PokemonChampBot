@@ -416,7 +416,7 @@ def test_reader_js_uses_owned_pointer_before_heap():
 
 
 def test_installed_metadata_has_owned_world_root_types():
-    path = Path("tmp/direct_reader/global-metadata.dat")
+    path = Path("vendor/direct_reader/global-metadata.dat")
     if not path.exists():
         return
     metadata = inspect_metadata(path)

@@ -48,7 +48,7 @@ function Invoke-ProjectPython {
     if ($stderr) { [Console]::Error.WriteLine($stderr.TrimEnd()) }
     $global:LASTEXITCODE = $proc.ExitCode
 }
-$toolDir = Join-Path $projectRoot 'tmp/direct_reader'
+$toolDir = Join-Path $projectRoot 'vendor/direct_reader'
 $serverName = 'pokemonchampbot-frida-server-17.17.0'
 $remoteServer = "/data/local/tmp/$serverName"
 $localServer = Join-Path $toolDir 'frida-server-17.17.0-android-x86_64'

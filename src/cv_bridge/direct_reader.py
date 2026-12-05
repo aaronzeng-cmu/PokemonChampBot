@@ -284,7 +284,7 @@ def run(args: argparse.Namespace) -> int:
         compact_text_snapshots=compact_journal,
         preview_identities=bool(getattr(args, "preview_identities", False)),
     )
-    sys.path.insert(0, str(ROOT / "tmp" / "direct_reader" / "python"))
+    sys.path.insert(0, str(ROOT / "vendor" / "direct_reader" / "python"))
     frida = importlib.import_module("frida")
     if frida.__version__ != FRIDA_VERSION:
         raise ValueError(f"Expected Frida {FRIDA_VERSION}; found {frida.__version__}")
@@ -516,7 +516,7 @@ def main() -> int:
     )
     parser.add_argument("--preview-identities", action="store_true",
                         help="Record guarded preview species/form candidates for review; no unreviewed form promotion")
-    parser.add_argument("--bridge", type=Path, default=ROOT / "tmp/direct_reader/package/dist/index.js")
+    parser.add_argument("--bridge", type=Path, default=ROOT / "vendor/direct_reader/package/dist/index.js")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:

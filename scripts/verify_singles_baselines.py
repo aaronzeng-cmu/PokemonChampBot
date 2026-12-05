@@ -27,9 +27,8 @@ sys.path.insert(0, str(ROOT))
 
 from config.regulation import REGULATION, Regulation  # noqa: E402
 from config.settings import SINGLES_BC_MODEL_PATH, SINGLES_OPPONENT_POOL_DIR, SINGLES_PREVIEW_MODEL_PATH, SINGLES_TEAM_PATH  # noqa: E402
-from src.doubles.selfplay.campaign_preparation import fresh_output  # noqa: E402
+from src.doubles.selfplay.common import fresh_output, require, showdown_engine_root  # noqa: E402
 from src.doubles.selfplay.provenance import file_hash, write_json  # noqa: E402
-from src.doubles.selfplay.restricted_capability import require  # noqa: E402
 from src.singles.max_damage_player import SinglesMaxDamagePlayer  # noqa: E402
 from src.singles.preview_orchestrator import SinglesPreviewOrchestrator  # noqa: E402
 from src.singles.rl.checkpoints import load_singles_rl_checkpoint  # noqa: E402
@@ -37,7 +36,7 @@ from src.singles.rl.rl_replay_player import SinglesRLReplayPlayer  # noqa: E402
 from src.singles.teampreview import battle_team_summary, opponent_team_summary  # noqa: E402
 from src.singles.transformer_player import SinglesTransformerPlayer  # noqa: E402
 
-SERVER_DIR = ROOT / 'tmp/showdown-server-aa6d5f0'
+SERVER_DIR = None  # default: pinned engine from data/<reg>/showdown_*_manifest.json
 RL_CKPT = ROOT / 'models/rl_checkpoints_singles/best_model.zip'
 PORT = 8124
 
@@ -204,7 +203,8 @@ def main() -> None:
     p.add_argument('--out', type=Path, default=ROOT / 'tmp/singles-baseline-repro-01')
     p.add_argument('--battles', type=int, default=4)
     p.add_argument('--device', default='cpu')
-    p.add_argument('--server-dir', type=Path, default=SERVER_DIR)
+    p.add_argument('--server-dir', type=Path, default=SERVER_DIR,
+                   help='Local Showdown checkout (default: pinned engine from the regulation manifest)')
     p.add_argument('--target-reg', default=REGULATION.code)
     args = p.parse_args()
 
@@ -212,7 +212,7 @@ def main() -> None:
     out.mkdir(parents=True)
     reg = Regulation(code=args.target_reg)
     fmt = reg.singles_format
-    srv_dir = args.server_dir.resolve()
+    srv_dir = (args.server_dir or showdown_engine_root()).resolve()
     srv_cfg = ServerConfiguration(f'ws://127.0.0.1:{PORT}/showdown/websocket', 'https://play.pokemonshowdown.com/action.php?')
 
     server = subprocess.Popen(

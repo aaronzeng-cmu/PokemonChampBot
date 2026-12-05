@@ -200,7 +200,7 @@ def test_reader_source_feature_is_explicit_and_existing_graph_policy_stays_opaqu
     from src.cv_bridge.direct_ui_policy import CAPTURE_FIELDS
     root = Path(__file__).resolve().parents[1]
     # Metadata is an optional local capture asset in CI.
-    if not (root / "tmp/direct_reader/global-metadata.dat").exists():
+    if not (root / "vendor/direct_reader/global-metadata.dat").exists():
         pytest.skip("Installed metadata not available")
     ordinary = build_source("memory-battle", Path("unused"), 100)
     preview = build_source("memory-battle", Path("unused"), 100, preview_identities=True)

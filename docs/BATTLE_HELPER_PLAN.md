@@ -4,10 +4,9 @@ Prepared 2026-09-12. Implementation started 2026-09-13; see
 [status](#0-implementation-status-2026-09-13) for what exists, what is verified,
 and what is still missing. Sections 1-12 remain the plan of record.
 
-For the native UI implementation, follow [BATTLE_HELPER_UI_PLAN.md](BATTLE_HELPER_UI_PLAN.md)
-and its [visual reference](design/battle_helper_ui_reference.html). The UI brief
-supersedes the provisional layout guidance below and targets the implemented
-offline core; live-reader integration remains separately gated.
+The native UI is implemented in `src/battle_helper/ui/` (the earlier UI brief and visual
+reference are in git history before the December 2026 cleanup); live-reader integration
+remains separately gated.
 
 ## 0. Implementation status (2026-09-17)
 
@@ -224,8 +223,8 @@ python -m pytest tests/test_battle_helper_*.py -q
    narrowing, scenarios, switch preview, or action-pair comparison. The heuristic
    `damage_eval`/`observation_tracker`/`belief_state` helpers were deliberately
    *not* reused for calculation, as section 4 requires.
-   The capture reliability split and next work are in
-   [BATTLE_HELPER_EVIDENCE_AUDIT.md](BATTLE_HELPER_EVIDENCE_AUDIT.md).
+   The capture reliability split was audited in BATTLE_HELPER_EVIDENCE_AUDIT.md
+   (removed in the December 2026 cleanup; see git history).
 8. **Matching is interpretable, not calibrated.** Hypotheses carry categories and
    reasons; no posterior probabilities, and a probability is only quoted for a
    single candidate or for bundles whose weight has a frequency basis.

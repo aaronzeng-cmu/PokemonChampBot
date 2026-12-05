@@ -17,7 +17,7 @@ from .native_slot_policy import (
     _gather_rows,
     _masked_logs,
 )
-from .restricted_capability import require
+from .common import require
 
 
 class NativeSlotPolicyV2(nn.Module):

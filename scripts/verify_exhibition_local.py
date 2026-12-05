@@ -27,9 +27,8 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.run_exhibition_server import create_server  # noqa: E402
 from src.doubles.exhibition.service import ExhibitionConfig  # noqa: E402
-from src.doubles.selfplay.campaign_preparation import fresh_output  # noqa: E402
+from src.doubles.selfplay.common import fresh_output, require  # noqa: E402
 from src.doubles.selfplay.provenance import write_json  # noqa: E402
-from src.doubles.selfplay.restricted_capability import require  # noqa: E402
 
 
 def _req(base: str, path: str, *, method: str = 'GET', body: dict | None = None, token: str | None = None):
@@ -94,7 +93,8 @@ def _play_battle(base: str, team_a: str, team_b: str, sheet: str, seed: list[int
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--out', type=Path, default=ROOT / 'tmp/exhibition-local-proof-01')
+    p.add_argument('--out', type=Path, default=ROOT / 'tmp' / f'exhibition-verify-{time.strftime("%Y%m%d-%H%M%S")}',
+                   help='New output directory (must not exist)')
     p.add_argument('--device', default='cpu', help='Benchmark on cpu (matches standard cloud container)')
     args = p.parse_args()
 

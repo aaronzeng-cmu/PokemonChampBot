@@ -186,7 +186,7 @@ def test_popup_icon_field_is_a_reviewed_render_reference_not_native_identity():
 
 def test_installed_metadata_contains_native_battle_types_when_fixture_is_available():
     from pathlib import Path
-    path = Path('tmp/direct_reader/global-metadata.dat')
+    path = Path('vendor/direct_reader/global-metadata.dat')
     if not path.exists():
         pytest.skip('installed-game metadata fixture is available only after a passive device pull')
     metadata = inspect_metadata(path)

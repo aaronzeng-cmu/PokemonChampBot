@@ -30,10 +30,15 @@ from config.regulation import REGULATION  # noqa: E402
 from src.doubles.selfplay.native_slot_policy import SlotObservation  # noqa: E402
 from src.doubles.selfplay.native_slot_policy_v2 import NativeSlotPolicyV2  # noqa: E402
 from src.doubles.selfplay.pikapro_env import FORMAT, load_pikapro  # noqa: E402
+from src.doubles.selfplay.common import (  # noqa: E402
+    gae,
+    parameter_hash,
+    require,
+    restore_rng,
+    rng_state,
+    seed_runtime,
+)
 from src.doubles.selfplay.provenance import digest, file_hash, write_json  # noqa: E402
-from src.doubles.selfplay.restricted_capability import require  # noqa: E402
-from src.doubles.selfplay.smoke_model import parameter_hash, seed_runtime  # noqa: E402
-from src.doubles.selfplay.smoke_ppo import gae, restore_rng, rng_state  # noqa: E402
 
 
 DEFAULT_CONFIG = {

@@ -39,16 +39,16 @@ def test_columns_and_action_table_match_pikapro():
 
 
 def test_mc_exact_differential_parity_against_pikapro_cts_and_ots():
-    corpus_path = ROOT / "tmp/selfplay-p1b-build-05/corpus-train.json"
+    corpus_path = ROOT / "data/reg_mc/mc_train_roster_921.json"
     if not corpus_path.exists():
-        pytest.skip("M-C training corpus unavailable")
+        pytest.skip("M-C training roster unavailable")
     from src.doubles.selfplay.pikapro_env import FORMAT, load_pikapro
 
     pk = load_pikapro()
     from pikapro.rl import ChannelSession
 
     layout = SlotObservation.from_columns(champions_vgc_columns())
-    corpus = json.loads(corpus_path.read_text(encoding="utf-8"))["teams"]
+    corpus = [{"packed_team": t} for t in json.loads(corpus_path.read_text(encoding="utf-8"))["packed_teams"]]
     total_decisions = 0
 
     for g in range(6):

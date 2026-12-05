@@ -176,7 +176,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--host', default='127.0.0.1')
     p.add_argument('--port', type=int, default=8787)
-    p.add_argument('--db', type=Path, default=ROOT / 'tmp/exhibition/exhibition.sqlite')
+    p.add_argument('--db', type=Path, default=ROOT / 'data/exhibition/exhibition.sqlite')
     p.add_argument('--device', default='auto')
     p.add_argument('--search', action='store_true', help='Enable qualified OTS simultaneous Bayesian matrix search by default')
     p.add_argument('--open-browser', action='store_true', help='Open the exhibition UI in default browser once ready')

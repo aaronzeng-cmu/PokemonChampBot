@@ -12,7 +12,6 @@ _EXPORT_MODULES = {
     "Tap": "action_executor",
     "TapSequence": "action_executor",
     "load_ui_coordinates": "action_executor",
-    "EmulatorBridge": "emulator_bridge",
     "GameState": "perception",
     "PerceptionModule": "perception",
     "PerceptionResult": "perception",
@@ -31,7 +30,6 @@ def __getattr__(name: str):
 __all__ = [
     "ActionExecutor",
     "BattleFormat",
-    "EmulatorBridge",
     "GameState",
     "LiveBattleTracker",
     "PerceptionModule",

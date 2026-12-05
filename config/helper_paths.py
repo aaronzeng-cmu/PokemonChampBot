@@ -27,14 +27,22 @@ def working_root() -> Path:
     return user_root() if standalone() else resource_root()
 
 
+def reader_tool_dir() -> Path:
+    """Pinned reader tooling (scripts/setup_direct_reader.ps1) and the device-pulled IL2CPP metadata."""
+    if standalone():
+        # Portable installs keep metadata where earlier releases wrote it.
+        return user_root() / "tmp" / "direct_reader"
+    return resource_root() / "vendor" / "direct_reader"
+
+
 def reader_metadata() -> Path:
-    return working_root() / "tmp" / "direct_reader" / "global-metadata.dat"
+    return reader_tool_dir() / "global-metadata.dat"
 
 
 def observer_binary() -> Path:
     if standalone():
         return resource_root() / "vendor" / "frida-server-17.17.0-android-x86_64"
-    return resource_root() / "tmp" / "direct_reader" / "frida-server-17.17.0-android-x86_64"
+    return reader_tool_dir() / "frida-server-17.17.0-android-x86_64"
 
 
 def own_team_file(format_id: str | None = None) -> Path:

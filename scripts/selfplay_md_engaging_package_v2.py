@@ -33,9 +33,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.doubles.selfplay.campaign_preparation import binding, fresh_output  # noqa: E402
+from src.doubles.selfplay.common import binding, fresh_output, require  # noqa: E402
 from src.doubles.selfplay.provenance import file_hash, write_json  # noqa: E402
-from src.doubles.selfplay.restricted_capability import require  # noqa: E402
 from src.doubles.selfplay.validation_sources import import_closure  # noqa: E402
 
 TRAIN_ROOTS = (
@@ -114,9 +113,9 @@ if str(ROOT) not in sys.path:
 from config.regulation import REGULATION  # noqa: E402
 from src.doubles.selfplay.native_slot_policy import SlotObservation  # noqa: E402
 from src.doubles.selfplay.native_slot_policy_v2 import NativeSlotPolicyV2  # noqa: E402
+from src.doubles.selfplay.common import require  # noqa: E402
 from src.doubles.selfplay.pikapro_env import FORMAT, load_pikapro  # noqa: E402
 from src.doubles.selfplay.provenance import file_hash  # noqa: E402
-from src.doubles.selfplay.restricted_capability import require  # noqa: E402
 
 
 def verify_checksums() -> int:
@@ -712,6 +711,7 @@ def run(out: Path) -> Path:
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--out', type=Path, default=ROOT / 'tmp/md-engaging-bundle-02')
+    ap.add_argument('--out', type=Path, default=ROOT / 'tmp/md-engaging-bundle-02',
+                    help='New output directory (must not exist)')
     args = ap.parse_args()
     run(args.out)

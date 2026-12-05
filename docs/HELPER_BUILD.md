@@ -1,12 +1,14 @@
 # Building the portable helper
 
-Use the `PokemonChampBot` Python 3.11 environment on Windows. Keep the simulator
-checkout and pinned observer binary from the existing development setup. These
-are build inputs; end users do not need either checkout or Python.
+Use the `PokemonChampBot` Python 3.11 environment on Windows. Build inputs are the
+sibling simulator checkout (`../pokemon-showdown`, or pass `--showdown`) and the pinned
+observer binary in `vendor/direct_reader/` (`scripts/setup_direct_reader.ps1`). The build
+workspace is `build/helper-release/`; the ZIP lands in `dist/`. End users need neither
+checkout nor Python.
 
 ```powershell
 conda activate PokemonChampBot
-python -m pip install --target tmp/helper-build-tools -r packaging/requirements-build.txt -r requirements-reader-runtime.txt
+python -m pip install --target build/helper-build-tools -r packaging/requirements-build.txt -r requirements-reader-runtime.txt
 python scripts/build_helper_release.py
 ```
 
@@ -49,7 +51,7 @@ the actual build inputs even when their source trees contain local changes.
 To build the shared Python library wheel (not the self-contained end-user app):
 
 ```powershell
-$env:PYTHONPATH = "$PWD/tmp/helper-build-tools"
+$env:PYTHONPATH = "$PWD/build/helper-build-tools"
 python -m build --wheel --no-isolation
 ```
 
@@ -78,7 +80,7 @@ requests during live use.
 
 On 2026-09-26, the ZIP rebuilt with the compact paired-log exporter matched its
 SHA-256 checksum file. The previous private-alpha ZIP was retained under
-`tmp/helper-release/pre-compact-build` for rollback.
+`tmp/helper-release/pre-compact-build` (historical location) for rollback.
 After extraction into a path with spaces and launch from a separate working
 directory with Python/Node absent from PATH, `--self-check` exited 0 with 16
 damage results, four speed profiles, 392 indexed icons, and no optional runtime
@@ -88,7 +90,7 @@ test is still required.
 
 On 2026-09-27, the ZIP was rebuilt after the paste importer, first-run setup,
 saved-team auto-connect, and terrain-detail changes. The prior ZIP and checksum
-were retained under `tmp/helper-release/pre-20260927-setup-build`. The new ZIP's
+were retained under `tmp/helper-release/pre-20260927-setup-build` (historical location). The new ZIP's
 SHA-256 matched its checksum file and contained no usage snapshot. After fresh
 extraction into a path with spaces, with Python/Node absent from `PATH`, the
 frozen `--self-check`, three-packet journal `--self-check`, and offscreen
@@ -100,7 +102,7 @@ live test is still required.
 The 2026-09-27 first-run follow-up ZIP was rebuilt after making setup appear
 even when an older helper has already saved a team, adding an optional setup
 sharing checkbox, and keeping LDPlayer connection state visible. The previous
-ZIP and checksum are under `tmp/helper-release/pre-20260927-first-run-build`.
+ZIP and checksum are under `tmp/helper-release/pre-20260927-first-run-build` (historical location).
 The new ZIP matched its SHA-256 checksum, its manifest matched the edited UI
 sources, and it contained no usage snapshot. From a fresh extraction in a path
 with spaces and with Python/Node absent from `PATH`, frozen `--self-check` and

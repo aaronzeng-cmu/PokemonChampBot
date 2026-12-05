@@ -41,10 +41,10 @@ from src.doubles.teams.champions_format import convert_export_to_champions  # no
 
 USER_AGENT = "PokemonChampBot-MD-Fetcher/1.0 (+research)"
 FORMAT_ID = "gen9championsvgc2026regmd"
-SHOWDOWN_ROOT = ROOT / "tmp/pikapro-md-fork/tools/showdown-oracle/node_modules/pokemon-showdown"
+SHOWDOWN_ROOT = None  # default: pinned engine from data/<reg>/showdown_*_manifest.json
 DEX_JSON = ROOT / "data/reg_md/showdown_dex_fa76963.json"
 DEV_POOL_JSON = ROOT / "data/reg_md/md_dev_pool_v1.json"
-CARRYOVER_ROSTER_JSON = ROOT / "tmp/m4-goal-slot-v2-engaging-bundle-04/stage/data/roster_921.json"
+CARRYOVER_ROSTER_JSON = ROOT / "data/reg_mc/mc_train_roster_921.json"
 VGC_PASTES_SHEET_ID = "1axlwmzPA49rYkqXh7zHvAtSP-TKbM0ijGYBPRflLSWw"
 
 # Verified Day-1 community Regulation M-D Pokepastes
@@ -749,11 +749,15 @@ def main() -> int:
     ap.add_argument("--manifest", type=Path, default=ROOT / "data/reg_md/md_competitive_teams.json")
     ap.add_argument("--roster-out", type=Path, default=ROOT / "data/reg_md/md_train_roster_v1.json")
     ap.add_argument("--cache-dir", type=Path, default=ROOT / "tmp/md_pokepaste_cache")
-    ap.add_argument("--showdown-root", type=Path, default=SHOWDOWN_ROOT)
+    ap.add_argument("--showdown-root", type=Path, default=SHOWDOWN_ROOT,
+                    help="Pinned Showdown checkout (default: from data/<reg>/showdown_*_manifest.json)")
     ap.add_argument("--extra-pastes", nargs="*", default=[])
     ap.add_argument("--limitless-limit", type=int, default=100)
     ap.add_argument("--delay", type=float, default=0.10)
     args = ap.parse_args()
+    if args.showdown_root is None:
+        from src.doubles.selfplay.common import showdown_engine_root
+        args.showdown_root = showdown_engine_root()
 
     dex = load_dex_lookup()
     all_candidates: list[dict[str, Any]] = []

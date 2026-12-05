@@ -512,8 +512,8 @@ Current touchpoints, inspected when writing this design:
 - [`battle_event_pipeline.py`](../src/cv_bridge/battle_event_pipeline.py) owns
   OCR interpretation and validation. Preserve its distinction between candidates,
   validation, and actual tracker application.
-- [`deploy_session.py`](../src/cv_bridge/deploy_session.py) already groups
-  per-battle artifacts and metadata. Adapt it to create one archive per battle.
+- `deploy_session.py` (removed with the emulator tap bridge in December 2026) grouped
+  per-battle artifacts and metadata; see git history if archive-per-battle grouping is revived.
 - [`replay_parser.py`](../src/doubles/data/replay_parser.py) consumes protocol
   text with dataset/tracker assumptions. Keep it behind a compatibility adapter
   and eligibility gate; do not feed mixed JSONL or partial exports into it.

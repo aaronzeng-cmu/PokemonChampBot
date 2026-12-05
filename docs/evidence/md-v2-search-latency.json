@@ -1,0 +1,53 @@
+{
+  "mode": "latency_bench",
+  "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\cluster_artifacts\\md_tranche_v2_5m_85md_seed0\\final.pt",
+  "format_id": "gen9championsvgc2026regmd",
+  "prior_sets": 8484,
+  "results": [
+    {
+      "label": "single_worker_latency",
+      "a_mode": "search",
+      "b_mode": "greedy",
+      "search_cfg": {
+        "top_k_row": 6,
+        "top_k_col": 6,
+        "n_worlds": 2,
+        "chance_draws": 2,
+        "worst_case_weight": 0.4,
+        "select_mode": "argmax",
+        "min_uncertainty": 0.0,
+        "min_row_prob": 0.02,
+        "min_value_gain": 0.01,
+        "deadline_ms": 4000.0,
+        "fallback_mode": "greedy",
+        "max_rm_iterations": 2048,
+        "rm_tolerance": 0.001,
+        "test_cell_delay_ms": 0.0
+      },
+      "games": 10,
+      "wins": 7,
+      "losses": 3,
+      "draws": 0,
+      "win_rate": 0.7,
+      "ci95": [
+        0.5,
+        1.0
+      ],
+      "elo_delta": 147.19071411783773,
+      "n_families": 10,
+      "avg_turns": 11.0,
+      "move_turns": 71,
+      "searched_turns": 52,
+      "override_rate": 0.23076923076923078,
+      "timeout_rate": 0.0,
+      "fallbacks": 0,
+      "fallback_reasons": {},
+      "rejections": 0,
+      "search_p50_ms": 255.21135004237294,
+      "search_p95_ms": 593.4451150591485,
+      "all_p50_ms": 83.17249990068376,
+      "all_p95_ms": 563.8021200895308,
+      "wall_s": 17.4
+    }
+  ]
+}

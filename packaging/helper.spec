@@ -2,7 +2,7 @@ from pathlib import Path
 from PyInstaller.utils.hooks import collect_data_files, copy_metadata
 
 root = Path(SPECPATH).parent
-stage = root / "tmp/helper-release/stage"
+stage = root / "build/helper-release/stage"
 datas = [(str(stage), ".")]
 datas += collect_data_files("poke_env")
 datas += collect_data_files("certifi")
@@ -10,7 +10,7 @@ for package in ("poke-env", "numpy", "python-dotenv", "PySide6", "frida", "certi
     datas += copy_metadata(package)
 a = Analysis(
     [str(root / "scripts/run_portable_helper.py")],
-    pathex=[str(root), str(root / "tmp/helper-build-tools")],
+    pathex=[str(root), str(root / "build/helper-build-tools")],
     datas=datas,
     hiddenimports=["frida", "src.cv_bridge.direct_reader", "src.battle_helper.ui.desktop_services",
                    "src.battle_helper.upstream_data",

@@ -1,7 +1,7 @@
 """Build a private-alpha portable ZIP using an allowlisted resource inventory.
 
 Run with the PokemonChampBot Python. Build tools can be installed under
-tmp/helper-build-tools so the working helper environment is not changed.
+build/helper-build-tools so the working helper environment is not changed.
 """
 from __future__ import annotations
 
@@ -39,11 +39,11 @@ def main():
     args = parser.parse_args()
     if args.label and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.label):
         parser.error("--label must be lowercase words separated by hyphens")
-    tools = ROOT / "tmp/helper-build-tools"
+    tools = ROOT / "build/helper-build-tools"
     sys.path.insert(0, str(tools))
-    stage = ROOT / "tmp/helper-release/stage"
+    stage = ROOT / "build/helper-release/stage"
     # Only generated staging content can ever be replaced by this builder.
-    assert stage.resolve().is_relative_to((ROOT / "tmp/helper-release").resolve())
+    assert stage.resolve().is_relative_to((ROOT / "build/helper-release").resolve())
     if stage.exists():
         shutil.rmtree(stage)
     stage.mkdir(parents=True)
@@ -68,7 +68,7 @@ def main():
     copy(args.showdown / "LICENSE", "vendor/showdown/LICENSE")
     copy(args.showdown / "package.json", "vendor/showdown/package.json")
     copy(args.node, "vendor/node.exe")
-    observer = ROOT / "tmp/direct_reader/frida-server-17.17.0-android-x86_64"
+    observer = ROOT / "vendor/direct_reader/frida-server-17.17.0-android-x86_64"
     from src.cv_bridge.direct_observer_host import EXPECTED_HASH
     if digest(observer) != EXPECTED_HASH:
         raise ValueError("Observer binary does not match the pinned hash")
@@ -140,7 +140,7 @@ def main():
         return
     env = dict(os.environ, PYTHONPATH=str(tools))
     subprocess.run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--distpath", str(ROOT / "dist"),
-                    "--workpath", str(ROOT / "tmp/helper-release/build"), str(ROOT / "packaging/helper.spec")], cwd=ROOT, env=env, check=True)
+                    "--workpath", str(ROOT / "build/helper-release/build"), str(ROOT / "packaging/helper.spec")], cwd=ROOT, env=env, check=True)
     bundle = ROOT / "dist/PokemonChampHelper"
     for name in ("README.txt", "HELPER_CLEAN_PC_SETUP.md", "HELPER_CLEAN_PC_TROUBLESHOOTING.md"):
         shutil.copy2(stage / name, bundle / name)

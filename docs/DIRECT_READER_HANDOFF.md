@@ -1072,7 +1072,7 @@ user may be able to point to an existing capture instead.
 
 Use a fresh replay output filename: output creation is exclusive. Invoke replay
 with `-m scripts...` so imports resolve. Keep pytest's temporary root outside
-`tmp/direct_reader`, which holds the device-pulled metadata fixture. The prior
+`vendor/direct_reader`, which holds the device-pulled metadata fixture. The prior
 122-test direct-reader baseline plus five Milestone A.1, three A.1.1, three
 A.1.2, three A.1.3, three A.1.4, four A.1.5, four A.1.6, four A.1.7,
 four A.1.8, four A.2, and four A.3 offline regressions, plus six A.3

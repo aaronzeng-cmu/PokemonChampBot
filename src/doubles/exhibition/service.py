@@ -1,6 +1,6 @@
 """Local / deployable VGC Doubles exhibition battle service backed by pinned Showdown & SQLite.
 
-Design guarantees (per docs/selfplay/BUILD_PLAN.md §3 & M-D Release Gate Step 4):
+Design guarantees (see docs/SELFPLAY.md):
 - Uses config.regulation.REGULATION (single regulation switch; never hardcodes format IDs).
 - Validates every team selection strictly against a curated validated team pool.
 - Keeps each side's private Showdown request strictly on its own channel and reveals
@@ -31,9 +31,7 @@ import numpy as np
 import torch
 
 from config.regulation import REGULATION
-from scripts.selfplay_m6_export_html_replays import SHOWDOWN_REPLAY_HTML
-from src.doubles.selfplay import archival_contract as archive
-from src.doubles.selfplay.actor_search import Species
+from src.doubles.selfplay.common import ROOT, require, strict_json
 from src.doubles.selfplay.md_channel_session import (
     SLOT_SIZE,
     champions_vgc_action_table,
@@ -42,20 +40,18 @@ from src.doubles.selfplay.md_channel_session import (
 )
 from src.doubles.selfplay.native_slot_policy import SlotObservation
 from src.doubles.selfplay.native_slot_policy_v2 import NativeSlotPolicyV2
-from src.doubles.selfplay.restricted_capability import require
+from src.doubles.selfplay.replay_html import SHOWDOWN_REPLAY_HTML
 from src.doubles.selfplay.slot_v2_search import (
     SearchBridge,
     SearchConfig,
     SlotV2MatrixSearcher,
+    Species,
     default_training_point_prior,
 )
 
-ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_W256_MC_CKPT = ROOT / 'cluster_artifacts/w256_10m_seed0/final.pt'
 DEFAULT_W256_MD_V1_CKPT = ROOT / 'cluster_artifacts/md_tranche_5m_seed0/final.pt'
 DEFAULT_W256_MD_CKPT = ROOT / 'cluster_artifacts/md_tranche_v2_5m_85md_seed0/final.pt'
-DEFAULT_ROSTER_MC = ROOT / 'tmp/m4-goal-slot-v2-engaging-bundle-04/stage/data/roster_921.json'
-DEFAULT_BUILD_MANIFEST_MC = ROOT / 'tmp/selfplay-p3ay-build-05/build-manifest.json'
 
 
 def _default_checkpoint() -> tuple[Path, str, str]:
@@ -87,7 +83,8 @@ def _default_build_manifest() -> Path:
         manifests = sorted(reg_dir.glob('showdown_*_manifest.json'))
         if manifests:
             return manifests[-1]
-    return DEFAULT_BUILD_MANIFEST_MC
+    # Missing manifest: fail when the service starts, not at import time.
+    return reg_dir / 'showdown_manifest_missing.json'
 
 
 def _default_roster_path() -> Path:
@@ -100,7 +97,7 @@ def _default_roster_path() -> Path:
         cand = reg_dir / rel
         if cand.is_file():
             return cand
-    return DEFAULT_ROSTER_MC
+    return reg_dir / f'{REGULATION.compact}_train_roster_v2.json'
 
 
 DEFAULT_ROSTER_921 = _default_roster_path()
@@ -130,7 +127,7 @@ def _search_model_version(base_version: str) -> str:
 
 @dataclass(frozen=True)
 class ExhibitionConfig:
-    db_path: Path = ROOT / 'tmp/exhibition/exhibition.sqlite'
+    db_path: Path = ROOT / 'data/exhibition/exhibition.sqlite'
     checkpoint_path: Path = DEFAULT_W256_CKPT
     model_version: str = DEFAULT_MODEL_VERSION
     model_label: str = DEFAULT_MODEL_LABEL
@@ -280,7 +277,9 @@ class ExhibitionService:
         self.format_id = REGULATION.doubles_format
         self.battle_type = self.cfg.battle_type
 
-        build = archive.strict_json(self.cfg.build_manifest_path)
+        require(Path(self.cfg.build_manifest_path).is_file(),
+                f'Showdown engine manifest not found: {self.cfg.build_manifest_path}')
+        build = strict_json(self.cfg.build_manifest_path)
         er = Path(build['engine_root'])
         self.engine_root = er if er.is_absolute() else (ROOT / er).resolve()
 

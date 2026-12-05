@@ -17,8 +17,8 @@ def test_native_slot_policy_v2_swap_equivariance():
     import json
     from pathlib import Path
 
-    corpus = json.loads((Path(__file__).resolve().parents[2] / 'tmp/selfplay-p1b-build-05/corpus-train.json').read_text(encoding='utf-8'))
-    teams = ((corpus['teams'][0]['packed_team'], corpus['teams'][1]['packed_team']),)
+    roster = json.loads((Path(__file__).resolve().parents[2] / 'data/reg_mc/mc_train_roster_921.json').read_text(encoding='utf-8'))
+    teams = ((roster['packed_teams'][0], roster['packed_teams'][1]),)
     env = VecEnv(FORMAT, n=1, teams=teams, threads=1, masks='joint', opponent='external')
     layout = SlotObservation.from_columns(env.observation['columns'])
     slot_size = pk.ActionSpace(FORMAT).slot_size

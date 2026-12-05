@@ -6,7 +6,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from .restricted_capability import require
+from .common import require
 
 
 ROSTER = 6

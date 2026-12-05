@@ -9,7 +9,7 @@ from typing import Any
 import numpy as np
 import torch
 
-from .restricted_capability import require
+from .common import require
 
 
 class SlotV2ShowdownHandler:
