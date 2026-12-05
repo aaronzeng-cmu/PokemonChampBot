@@ -1,0 +1,30 @@
+{
+  "identical": {
+    "calls": {
+      "_fit_tabs": 1
+    },
+    "apply_and_events_ms": 18.63
+  },
+  "sequence_only": {
+    "calls": {
+      "_fit_tabs": 1
+    },
+    "apply_and_events_ms": 13.23
+  },
+  "hp_only": {
+    "calls": {
+      "_set_conditions": 1,
+      "_discard": 48,
+      "_render_damage": 1,
+      "_fit_tabs": 4,
+      "_render_threats": 1,
+      "_render_sets": 1
+    },
+    "apply_and_events_ms": 55.08
+  },
+  "frozen_chrome": {
+    "companion": "Frozen",
+    "overlay": "Recorded \u00b7 73"
+  },
+  "fixture": "recorded snow"
+}

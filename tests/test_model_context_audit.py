@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -13,10 +14,12 @@ from src.cv_bridge.model_context_audit import (
 )
 from src.cv_bridge.state_tracker import LiveBattleTracker
 
+TEAM_FILE = Path(__file__).parent / "fixtures" / "context_audit_team.json"
+
 
 def _seed_choice_team() -> LiveBattleTracker:
     t = LiveBattleTracker(battle_format="doubles", player_side="p1")
-    t.load_player_team_file("teams/champions_live_team.json")
+    t.load_player_team_file(TEAM_FILE)
     t.record_brought_ally(["ninetalesalola", "ceruledge", "milotic", "sinistcha"])
     t.update_from_perception(
         {
@@ -82,7 +85,7 @@ def test_context_audit_turn1_vs_turn2_diff():
 def test_end_turn_must_follow_switch_in_perception():
     """Switch-ins after end_turn→update were stuck at turns_active=0 (decision #6+)."""
     t = LiveBattleTracker(battle_format="doubles", player_side="p1")
-    t.load_player_team_file("teams/champions_live_team.json")
+    t.load_player_team_file(TEAM_FILE)
     t.record_brought_ally(["sinistcha", "ceruledge", "ninetalesalola", "incineroar"])
     t.update_from_perception(
         {
@@ -109,7 +112,7 @@ def test_end_turn_must_follow_switch_in_perception():
     assert t.state.mons["p1a"].turns_active == 0
 
     t2 = LiveBattleTracker(battle_format="doubles", player_side="p1")
-    t2.load_player_team_file("teams/champions_live_team.json")
+    t2.load_player_team_file(TEAM_FILE)
     t2.record_brought_ally(["sinistcha", "ceruledge", "ninetalesalola", "incineroar"])
     t2.update_from_perception(
         {

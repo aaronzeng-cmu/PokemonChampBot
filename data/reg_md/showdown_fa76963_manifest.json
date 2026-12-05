@@ -1,0 +1,15 @@
+{
+  "schema": "showdown-engine-manifest-v1",
+  "regulation": "MD",
+  "format_id": "gen9championsvgc2026regmd",
+  "singles_format_id": "gen9championsbssregmd",
+  "engine_root": "tmp/pikapro-md-fork/tools/showdown-oracle/node_modules/pokemon-showdown",
+  "repository": "https://github.com/smogon/pokemon-showdown",
+  "commit": "fa76963dc18f29769c412915476caec2864aff5a",
+  "package_version": "0.11.11",
+  "dist_sha256": "9f45e9b8f8574c00ceef424ccd84298ce09aab9f17854839767612d38307f4e6",
+  "dex_export": "data/reg_md/showdown_dex_fa76963.json",
+  "release_gate_report": "tmp/md-release-gate-full-02/report.json",
+  "mc_control_manifest": "tmp/selfplay-p3ay-build-05/build-manifest.json",
+  "mc_control_commit": "aa6d5f0856d24679be8f5df167d1b528c2dcbd71"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "experiment": "selfplay-p1b-diversity-v2",
+  "settings_origin": "Project defaults and explicit spread assumptions, not recovered author settings",
+  "seed": 1701,
+  "engine_manifest": "tmp/selfplay-p0-verification-06/engine.json",
+  "prior_run": {"path": "tmp/selfplay-p1-build-04/run-manifest.json", "manifest_sha256": "348daf1b28c6f65d33801c625a6273cf60c44bd8e3489585962b59d877740b90"},
+  "diagnostic_seal_histories": [
+    {"path": "tmp/selfplay-p1b-build-01/run-manifest.json", "manifest_sha256": "98bf1af3ac2d3a0c0f2bab84913bafcdc486b96a99fca9c43c0ef5d0dda7fac4"},
+    {"path": "tmp/selfplay-p1b-build-02/run-manifest.json", "manifest_sha256": "f375750482c0b06f5bb3254346c3622cb3371b6a8e4d5a6749ee5c4596daf84f"},
+    {"path": "tmp/selfplay-p1b-build-03/run-manifest.json", "manifest_sha256": "29e51726ff312e7147929cc5d6c438b330e1a5df13a8ef65af1ec7294be3ac7c"},
+    {"path": "tmp/selfplay-p1b-build-04/run-manifest.json", "manifest_sha256": "22767c2b79d3890d63baaf8b3d14b9b4ef7b7b36bd78003b0043f72d610e1675"}
+  ],
+  "discovery_index": "docs/research/team_diversity_candidates_2026-10-10.json",
+  "target_family_fractions": {"train": 0.8, "development": 0.1, "final": 0.1},
+  "limits": {"workers": 4, "uncached_team_requests": 2000, "discovery_requests": 36, "attempts": 2, "timeout_seconds": 15, "max_bytes": 131072, "max_discovery_bytes": 8388608, "validator_timeout_seconds": 180, "game_decision_cap": 300, "training_steps": 0, "paid_compute_budget": null},
+  "discovery": {"metavgc_additional_pages": 4, "limitless_events": 6, "sheets_per_event": 16},
+  "imputation": {"version": "role-points-v1", "seed": 1701, "max_points_per_stat": 32, "orientation_move_overlap_min": 2, "variants_per_base": 1, "donor_split": "train", "donor_generation": "P1-build-04", "partial_allocation_semantics": "explicit partial_coordinates only; ordinary EVs line omissions mean zero"},
+  "sampling": {"family_first": true, "variant_second": true, "max_event_fraction": 0.25, "event_attribution": "all published event identifiers; collection fallback only without an event"},
+  "pilot_target": {"training_base_teams": 500, "training_families": 200, "events_or_source_groups": 5},
+  "selection_protocol": {"candidate_teams": "training families only", "model_and_team_selection": "development self-play only", "final_fixed_teams": "freeze selected training-family teams before final outcomes", "final_unseen_teams": "separate sealed unseen-family arm", "live_authorization": "not granted"}
+}

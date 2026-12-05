@@ -21,9 +21,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Train YOLOv8-cls species classifier.")
     ap.add_argument("--data", type=Path, default=Path("data/species_cls"))
     ap.add_argument("--model", default="yolov8n-cls.pt", help="Base cls checkpoint.")
-    ap.add_argument("--epochs", type=int, default=30)
-    ap.add_argument("--imgsz", type=int, default=96)
+    ap.add_argument("--epochs", type=int, default=45)
+    ap.add_argument("--imgsz", type=int, default=128)
     ap.add_argument("--batch", type=int, default=128)
+    ap.add_argument("--optimizer", default="AdamW")
+    ap.add_argument("--lr0", type=float, default=0.0015)
+    ap.add_argument("--erasing", type=float, default=0.1)
+    ap.add_argument("--auto-augment", default="", help="Ultralytics auto_augment (empty disables randaugment).")
     ap.add_argument("--device", default="0", help="CUDA index or 'cpu'.")
     ap.add_argument("--out", type=Path, default=_ASSET_WEIGHTS)
     args = ap.parse_args()
@@ -36,19 +40,23 @@ def main() -> None:
         epochs=args.epochs,
         imgsz=args.imgsz,
         batch=args.batch,
+        optimizer=args.optimizer,
+        lr0=args.lr0,
+        lrf=0.01,
+        auto_augment=(args.auto_augment or None),
         device=args.device,
         project="runs/species_cls",
         name="train",
         exist_ok=True,
         # mild on-the-fly aug on top of our synthetic variety
-        hsv_h=0.02,
-        hsv_s=0.4,
-        hsv_v=0.4,
-        degrees=10.0,
-        translate=0.1,
-        scale=0.3,
+        hsv_h=0.015,
+        hsv_s=0.35,
+        hsv_v=0.35,
+        degrees=8.0,
+        translate=0.08,
+        scale=0.25,
         fliplr=0.0,
-        erasing=0.2,
+        erasing=args.erasing,
     )
 
     best = Path(results.save_dir) / "weights" / "best.pt"

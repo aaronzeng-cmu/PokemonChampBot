@@ -1,0 +1,59 @@
+Charizard @ Charizardite Y
+Ability: Blaze
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Scorching Sands
+- Solar Beam
+- Protect
+
+Venusaur @ Sitrus Berry
+Ability: Chlorophyll
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Energy Ball
+- Sleep Powder
+- Sludge Bomb
+- Weather Ball
+
+Dragapult @ Leftovers
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Timid Nature
+- Confuse Ray
+- Phantom Force
+- Light Screen
+- Will-O-Wisp
+
+Zoroark @ Choice Scarf
+Ability: Illusion
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Psychic
+- Trick
+- Shadow Ball
+- Snarl
+
+Latias @ Latiasite
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Draining Kiss
+- Mist Ball
+- Icy Wind
+- Dragon Pulse
+
+Regieleki @ Wide Lens
+Ability: Transistor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Thunder Cage
+- Electroweb
+- Volt Switch
+- Electro Ball

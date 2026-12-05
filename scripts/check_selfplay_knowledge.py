@@ -1,0 +1,157 @@
+"""Compare native persistent knowledge and full actors through terminal."""
+from __future__ import annotations
+import base64
+import ctypes as C
+import argparse
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from scripts.audit_selfplay_admission import verify_manifest
+from scripts.check_selfplay_battle import compare_state,difference,projection
+from scripts.check_selfplay_preview import prospective,reset
+from src.doubles.selfplay.knowledge import NativeKnowledgePool
+from src.doubles.selfplay.general_observation import project_actor
+from src.doubles.selfplay.provenance import digest,file_hash,write_json
+
+SOURCES=('scripts/check_selfplay_knowledge.py','scripts/selfplay_knowledge_oracle.js',
+    'scripts/selfplay_general_observation.js','src/doubles/selfplay/general_observation.py',
+    'scripts/check_selfplay_battle.py','scripts/check_selfplay_preview.py','src/doubles/selfplay/knowledge.py')
+
+
+def reference_actor(a):
+    # Lossless storage encoding only; no native/P2 observation transformation.
+    return {**a,'observation':{**a['observation'],'context':list(base64.b64decode(a['observation']['context'],validate=True))}}
+
+
+def references(path):
+    """Bound reference memory to one complete game; JSONL changes storage only."""
+    with path.open(encoding='utf-8') as f:
+        for line in f:yield json.loads(line)
+
+
+def run_oracle(out,build,schedule,result):
+    args=['node',str(ROOT/'scripts/selfplay_knowledge_oracle.js'),build['engine_root'],build['artifacts']['cohort.json']['path'],build['artifacts']['dex.json']['path'],str(schedule),str(result)]
+    start=time.perf_counter();r=subprocess.run(args,capture_output=True,text=True,timeout=600)
+    write_json(out/'reference-command.json',{'args':args,'exit_code':r.returncode,'stdout':r.stdout,'stderr':r.stderr,'seconds':time.perf_counter()-start})
+    if r.returncode:raise RuntimeError(r.stderr)
+    return references(result)
+
+
+def check(out,build_path,games=64,entry_cases=256,schedule_path=None):
+    out=out.resolve()
+    if out.exists() or not out.is_relative_to(ROOT/'tmp'):raise ValueError('Fresh workspace tmp output required')
+    build=verify_manifest(build_path);out.mkdir(parents=True)
+    source_hashes={name:file_hash(ROOT/name) for name in SOURCES}
+    schedule=prospective(max(games,entry_cases))
+    schedule={'schema':'native-knowledge-schedule-v1','origin':'Prospective project offline defaults, not author settings',
+        'games':[{**r,'cap':r['cap'] if i<games else 0} for i,r in enumerate(schedule['games'])],
+        'complete_game_cases':games,'entry_cases':max(games,entry_cases),'admission':False}
+    if schedule_path:
+        schedule=json.loads(schedule_path.read_text());schedule['admission']=False
+        for row in schedule['games']:row.setdefault('construction_seed',[row['seed'],12,13,14])
+        games=sum(bool(r['cap']) for r in schedule['games'])
+    write_json(out/'schedule.json',schedule)
+    refs=run_oracle(out,build,out/'schedule.json',out/'reference.jsonl')
+    counts={'complete_diagnostic_games':0,'entry_actor_sides':0,'preview_actor_sides':0,'boundary_component_sides':0,
+        'full_actor_sides':0,'full_dto_sides':0,'snapshot_actor_sides':0,'callback_boundaries':0,'projected_boundaries':0,'snapshots':0,'late_actor_rejections':0,'journal_sides':0,'journal_events':0,'patched_journal_rejections':0}
+    errors=[];hashes=[];start=time.perf_counter()
+    with NativeKnowledgePool(build_path,2) as pool:
+        counter=pool.lib.pjr_inert_draws;counter.argtypes=[C.c_void_p,C.c_size_t];counter.restype=C.c_uint32
+        def compare(a,b,where):
+            if d:=difference(a,b):raise ValueError(json.dumps({'where':where,'difference':d}))
+        def components(ref,index=0):
+            for side in range(2):compare(pool.side_components(index,side),ref[side],'side-components')
+        def journals(ref,row,index=0):
+            for side in range(2):
+                if row.get('patches'):
+                    try:pool.public_journal(index,side)
+                    except ValueError:counts['patched_journal_rejections']+=1
+                    else:raise ValueError('Patched journal unexpectedly available')
+                else:
+                    native=pool.public_journal(index,side)
+                    try:compare(native,ref[side],'public-journal')
+                    except ValueError:
+                        write_json(out/f"journal-mismatch-{row['id']}-{index}-{side}.json",{'native':native,'reference':ref[side]});raise
+                    if index==0:counts['journal_sides']+=1
+        for row,ref in zip(schedule['games'],refs,strict=True):
+            try:
+                reset(pool,row)
+                for side in range(2):
+                    compare(pool.preview_view(0,side),ref['preview']['views'][side],'preview-dto')
+                    compare(pool.preview_actor(0,side).as_json(),reference_actor(ref['preview']['actors'][side]),'preview-actor')
+                    compare(pool.preview_actor(0,side).as_json(),project_actor(ref['preview']['views'][side],pool.dex).as_json(),'independent-python-preview-actor')
+                    counts['preview_actor_sides']+=1
+                state=pool.submit_preview_diagnostic(0,[row['bring'][:4],row['bring'][4:]],0)
+                for patch in row.get('patches',[]):pool.patch_trusted(0,patch)
+                state=pool.state_trusted(0)
+                for side in range(2) if not row.get('patches') else ():
+                    native=pool.preview_actor(0,side).as_json()
+                    compare(pool.preview_view(0,side),ref['initial']['views'][side],'entry-dto')
+                    compare(native,reference_actor(ref['initial']['actors'][side]),'independent-js-entry-actor')
+                    compare(native,project_actor(ref['initial']['views'][side],pool.dex).as_json(),'independent-python-entry-actor')
+                    counts['entry_actor_sides']+=1
+                components(ref['initial']['components']);counts['boundary_component_sides']+=2
+                journals(ref['initial']['journals'],row)
+                for n,step in enumerate(ref['boundaries']):
+                    snap=pool.snapshot_trusted(0);pool.restore_trusted(1,snap);pool.free_snapshot(snap)
+                    revision=state['core']['roster']['revision'];state=pool.step_diagnostic(0,step['choices'],revision)
+                    clone=pool.step_diagnostic(1,step['choices'],revision)
+                    expected=max((t['occurrence']+1 for t in step['trace'] if t.get('channel')==10),default=0)
+                    compare(counter(pool.handle,0),expected,'callback-draw-count');compare(counter(pool.handle,1),expected,'snapshot-callback-draw-count');counts['callback_boundaries']+=1
+                    compare(state,clone,'snapshot-state');compare(pool.history_trusted(0),pool.history_trusted(1),'snapshot-history')
+                    compare(compare_state(projection(state,pool.ids['moves']['struggle']),step['state']),None,'trusted-projection')
+                    components(step['components']);components(step['components'],1)
+                    journals(step['journals'],row);journals(step['journals'],row,1)
+                    compare(pool.rewards_diagnostic(0),step['rewards'],'rewards');compare(pool.rewards_diagnostic(1),step['rewards'],'snapshot-rewards')
+                    compare(pool.rewards_diagnostic(0),[0,0],'duplicate-reward')
+                    for side in range(2):
+                        if row.get('patches'):
+                            for index in (0,1):
+                                for export in (pool.preview_actor,pool.preview_view):
+                                    try:export(index,side)
+                                    except ValueError:counts['late_actor_rejections']+=1
+                                    else:raise ValueError('Patched full actor unexpectedly available')
+                        else:
+                            view=pool.preview_view(0,side);native=pool.preview_actor(0,side).as_json()
+                            try:
+                                compare(view,step['views'][side],'full-dto')
+                                compare(native,reference_actor(step['actors'][side]),'independent-js-actor')
+                                compare(native,project_actor(step['views'][side],pool.dex).as_json(),'independent-python-actor')
+                                compare(pool.preview_view(1,side),view,'snapshot-dto')
+                                compare(pool.preview_actor(1,side).as_json(),native,'snapshot-actor')
+                            except ValueError:
+                                write_json(out/f"actor-mismatch-{row['id']}-{n}-{side}.json",{'native_view':view,'reference_view':step['views'][side],'native_actor':native,'reference_actor':step['actors'][side]});raise
+                            counts['full_dto_sides']+=1;counts['full_actor_sides']+=1;counts['snapshot_actor_sides']+=1
+                    counts['projected_boundaries']+=1;counts['boundary_component_sides']+=2;counts['snapshots']+=1
+                if row['cap']:
+                    if not ref['complete'] or state['core']['roster']['phase']!=4:raise ValueError('Incomplete diagnostic game')
+                    counts['complete_diagnostic_games']+=1
+                if not row.get('patches'):counts['journal_events']+=sum(len(pool.public_journal(0,s)['events']) for s in range(2))
+                hashes.append(digest({'entry':ref['initial']['views'],'components':pool.side_components(0,0),'state':state,'history':pool.history_trusted(0)}))
+            except ValueError as exc:errors.append({'case':row['id'],'error':str(exc)})
+    seconds=time.perf_counter()-start;write_json(out/'errors.json',errors)
+    for name in SOURCES:
+        if file_hash(ROOT/name)!=source_hashes[name]:raise ValueError('Source changed during campaign: '+name)
+        target=out/'source'/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,target)
+    payload={'schema':'native-knowledge-run-v1','build':{'path':str(build_path.resolve()),'sha256':file_hash(build_path)},
+        **counts,'errors':len(errors),'native_check_seconds':seconds,'native_sequence_sha256':digest(hashes),
+        'native_training_teams_admitted':0,'admission_games':0,'admission_boundaries':0,'strength':'unmeasured',
+        'comparison_scope':'Complete P2 DTOs and independent native/JS/Python actors through terminal, full journals/components/trusted projection and snapshot actors; patched full exports reject',
+        'artifacts':{p.relative_to(out).as_posix():{'path':str(p),'sha256':file_hash(p)} for p in out.rglob('*') if p.is_file()}}
+    write_json(out/'run-manifest.json',{**payload,'manifest_sha256':digest(payload)});verify_manifest(out/'run-manifest.json')
+    print(json.dumps({k:v for k,v in payload.items() if k!='artifacts'}))
+    if errors:print(json.dumps(errors[:3]))
+    if errors or counts['complete_diagnostic_games']!=games:raise SystemExit(1)
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--build',type=Path,required=True)
+    p.add_argument('--games',type=int,default=64);p.add_argument('--entry-cases',type=int,default=256)
+    p.add_argument('--schedule',type=Path)
+    a=p.parse_args();check(a.out,a.build,a.games,a.entry_cases,a.schedule)

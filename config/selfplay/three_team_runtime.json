@@ -1,0 +1,13 @@
+{
+  "schema": "restricted-three-team-runtime-policy-v1",
+  "origin": "Project exact-pool adapter defaults; not disclosed author settings",
+  "verdict_acceptance": {"path": "tmp/p3bf-independent-review-01/acceptance/run-manifest.json", "sha256": "37b5915cadf6ada41695aac94166d35ac8a34514e9efc57c8e2b31af6e57baff"},
+  "archival_release": {"path": "tmp/selfplay-p3bf-archival-final-release-01/run-manifest.json", "sha256": "81cad255d044d4e02e458983119da52c621f9f33492eff7627e1673b26e4b474"},
+  "corpus_recipe": "config/selfplay/p3b.json",
+  "information_modes": ["cts", "ots"],
+  "chance_mode": "continuous-gen5-v1",
+  "operations": ["preview", "reset", "legal-joint-actions", "step", "terminal-reward", "administrative-cutoff", "owned-snapshot-restore"],
+  "training_admitted": false,
+  "learner_scaling_allowed": false,
+  "strength": "unmeasured"
+}

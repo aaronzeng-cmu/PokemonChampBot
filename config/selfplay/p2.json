@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "experiment": "selfplay-p2-reference-contract-v1",
+  "settings_origin": "project diagnostic defaults; not disclosed author hyperparameters",
+  "engine_manifest": "tmp/selfplay-p0-verification-06/engine.json",
+  "engine_manifest_sha256": "c0813dd36b03fd14993664c5fa0212ea95df897c2b6bc6f94901e3e6f8009cc1",
+  "engine_root": "tmp/selfplay-p0-verification-06/engine",
+  "engine_tree_sha256": "055e819524091385b92da0cf82c8a64906fc51b3febabe042cb9df9804947361",
+  "corpora": [
+    {"path": "tmp/selfplay-p1b-build-05/corpus-smoke.json", "split": "smoke", "sha256": "bc125900c12e3ca73774b2eeecf55de183c2a5aa50542ce0b5102ac14526feba"},
+    {"path": "tmp/selfplay-p1b-build-05/corpus-train.json", "split": "train", "sha256": "cd138dbbe33aa82ef126ee980040a38cb587cd40b84a09007f0d354957676dc8"}
+  ],
+  "contracts": {"full_state": "full-battle-state-v1", "knowledge": "player-knowledge-v1", "observation": "observation-v1", "request": "decision-request-v2", "codec": "request-slot-v2", "codec_size": 147},
+  "optimizer": {"status": "not_applicable_no_training", "settings": null},
+  "diagnostic_actor": "uniform-legal-joint-v1",
+  "information_modes": ["cts", "ots"],
+  "seeds": [2701, 2702, 2703, 2704, 2705, 2706, 2707, 2708],
+  "sampling_seed": 2202,
+  "actor_seed": 4401,
+  "limits": {"game_decision_cap": 300, "batch_width": 4, "expanded_teams": 8, "max_event_fraction": 0.25, "microbenchmark_samples": 8, "subprocess_timeout_seconds": 60, "training_steps": 0, "paid_compute_budget": null},
+  "strength": {"status": "not_measured", "reason": "Uniform diagnostic actors validate plumbing, not playing strength; no baseline policies evaluated."}
+}

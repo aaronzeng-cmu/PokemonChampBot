@@ -18,6 +18,7 @@ Two rules follow from that shape and are enforced here:
 from __future__ import annotations
 
 import json
+import hashlib
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping
@@ -156,6 +157,7 @@ class MetaProvider:
 
     def __init__(self, payload: Mapping[str, Any], *, path: Path | None = None):
         self.path = path
+        self.content_sha256 = hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
         self._format = payload.get("format") or {}
         self.format_code = str(self._format.get("format_code") or "")
         self.data_date = str(self._format.get("data_date") or "")

@@ -1,0 +1,50 @@
+{
+  "origin": "First complete case with a living pivot in the sealed P3l original schedule, selected before P3m witness outcomes; no patches or team changes",
+  "games": [
+    {
+      "id": 0,
+      "seed": 52491,
+      "construction_seed": [
+        52491,
+        12,
+        13,
+        14
+      ],
+      "teams": [
+        0,
+        1
+      ],
+      "permutations": [
+        [
+          5,
+          1,
+          2,
+          0,
+          4,
+          3
+        ],
+        [
+          2,
+          4,
+          5,
+          0,
+          3,
+          1
+        ]
+      ],
+      "bring": [
+        5,
+        4,
+        1,
+        0,
+        5,
+        3,
+        0,
+        2
+      ],
+      "mode": "cts",
+      "cap": 200
+    }
+  ],
+  "admission": false
+}

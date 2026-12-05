@@ -43,6 +43,7 @@ from .providers.vgcpastes import (
     load_local_public_teams,
     rosters_from_species_lists,
 )
+from src.core.data.species_forms import resolve_public_form
 
 MAX_HYPOTHESES = 3
 
@@ -420,6 +421,7 @@ def battle_data_bundles(
     dex: ChampionsDex,
     max_bundles: int = 4,
     spreads_per_species: int = 3,
+    mega_stone_threshold: float | None = None,
 ) -> tuple[CandidateBundle, ...]:
     """Weighted bundles from in-game spread frequencies.
 
@@ -436,13 +438,43 @@ def battle_data_bundles(
         return ()
 
     per_slot: list[tuple[str, tuple[SetCandidate, ...]]] = []
+    form_prior_unknown = False
     for mon in opposing:
         species = mon.base_species.value or mon.species.value or ""
         item = (mon.item.value or None) if mon.item.known else None
         ability = (mon.ability.value or None) if mon.ability.known else None
-        candidates = provider.spread_candidates(
-            species, dex=dex, limit=spreads_per_species, item=item, ability=ability
+        form_options = tuple(mon.species_candidates) or (str(species),)
+        resolved_form = resolve_public_form(
+            species,
+            ability=ability or "",
+            moves=mon.revealed_move_ids,
         )
+        if len(form_options) > 1 and resolved_form in form_options:
+            form_options = (str(resolved_form),)
+        if len(form_options) > 1:
+            form_prior_unknown = True
+        gathered: list[SetCandidate] = []
+        for form_species in form_options:
+            if mega_stone_threshold is None:
+                form_candidates = provider.spread_candidates(
+                    form_species, dex=dex, limit=spreads_per_species, item=item, ability=ability
+                )
+            else:
+                form_candidates = provider.spread_candidates(
+                    form_species,
+                    dex=dex,
+                    limit=spreads_per_species,
+                    item=item,
+                    ability=ability,
+                    mega_stone_threshold=mega_stone_threshold,
+                )
+            if not form_candidates:
+                # Omitting one compatible form would be stronger than the
+                # public evidence. Fall through to a less specific provider
+                # instead of silently calculating only the form with data.
+                return ()
+            gathered.extend(form_candidates)
+        candidates = tuple({candidate.candidate_id: candidate for candidate in gathered}.values())
         if not candidates:
             return ()
         per_slot.append((mon.entity_id, candidates))
@@ -459,9 +491,54 @@ def battle_data_bundles(
         joint.append((weight, assignment))
     joint.sort(key=lambda item: item[0], reverse=True)
 
-    covered = sum(weight for weight, _ in joint[:max_bundles])
+    selected_joint = list(joint[:max_bundles])
+    preserves_each_spread = False
+    # With two top-ten marginals, the highest-probability Cartesian products
+    # can otherwise consume the whole inference budget before a low-frequency
+    # fast spread appears.  When the budget can represent every marginal at
+    # least once, reserve each spread's most likely joint pairing, then fill the
+    # remaining slots by joint probability.  This keeps the speed posterior
+    # compatible with the full published per-species range without opening all
+    # 100 pair contexts on every refresh.
+    marginal_count = sum(len(candidates) for _, candidates in per_slot)
+    if max_bundles >= marginal_count:
+        required: list[tuple[float, dict[str, SetCandidate]]] = []
+        seen_required: set[tuple[tuple[str, str], ...]] = set()
+
+        def assignment_key(assignment: Mapping[str, SetCandidate]) -> tuple[tuple[str, str], ...]:
+            return tuple(
+                sorted((entity_id, candidate.candidate_id) for entity_id, candidate in assignment.items())
+            )
+
+        for entity_id, candidates in per_slot:
+            for candidate in candidates:
+                representative = next(
+                    (
+                        row
+                        for row in joint
+                        if row[1][entity_id].candidate_id == candidate.candidate_id
+                    ),
+                    None,
+                )
+                if representative is None:
+                    continue
+                key = assignment_key(representative[1])
+                if key not in seen_required:
+                    required.append(representative)
+                    seen_required.add(key)
+        for row in joint:
+            if len(required) >= max_bundles:
+                break
+            key = assignment_key(row[1])
+            if key not in seen_required:
+                required.append(row)
+                seen_required.add(key)
+        selected_joint = sorted(required, key=lambda item: item[0], reverse=True)
+        preserves_each_spread = True
+
+    covered = sum(weight for weight, _ in selected_joint)
     out: list[CandidateBundle] = []
-    for index, (weight, assignment) in enumerate(joint[:max_bundles]):
+    for index, (weight, assignment) in enumerate(selected_joint):
         labels = " + ".join(
             (candidate.spread.describe() if candidate.spread else candidate.species)
             for candidate in assignment.values()
@@ -469,15 +546,31 @@ def battle_data_bundles(
         out.append(
             CandidateBundle(
                 bundle_id=f"ingame_{index}",
-                label=f"in-game spreads #{index + 1} ({100.0 * weight:.1f}% of pairs): {labels}",
+                label=(
+                    f"in-game form/spreads #{index + 1}: {labels}"
+                    if form_prior_unknown
+                    else f"in-game spreads #{index + 1} ({100.0 * weight:.1f}% of pairs): {labels}"
+                ),
                 provenance=Provenance.META_ASSUMPTION,
                 assignment=assignment,
-                weight=weight,
-                weight_basis="usage_frequency",
+                weight=None if form_prior_unknown else weight,
+                weight_basis="none" if form_prior_unknown else "usage_frequency",
                 source=next(iter(assignment.values())).source,
                 notes=(
                     "assumes_independent_spreads_across_slots",
-                    f"bundles_cover={100.0 * covered:.1f}%_of_observed_spread_pairs",
+                    *(
+                        (
+                            "public_form_ambiguous",
+                            "form_prior_unavailable_probability_withheld",
+                        )
+                        if form_prior_unknown
+                        else (f"bundles_cover={100.0 * covered:.1f}%_of_observed_spread_pairs",)
+                    ),
+                    *(
+                        ("candidate_pool_preserves_each_published_spread",)
+                        if preserves_each_spread
+                        else ()
+                    ),
                 ),
             )
         )

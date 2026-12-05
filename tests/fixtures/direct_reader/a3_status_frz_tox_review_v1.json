@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "session": "20260913_230154_ac4b01d4",
+  "observations": "logs/direct_reader/20260913_230154_ac4b01d4/observations_a3_v2.jsonl",
+  "direct_cases": [
+    {
+      "id": "incineroar_freeze_team_screen",
+      "frame": "frames\\000244.png",
+      "checks": [
+        {"path": ["ui", "team_screen", "selected_pokemon", "name"], "expected": "Incineroar"},
+        {"path": ["ui", "native_pokemon", 3, "identity", "name"], "expected": "Incineroar"},
+        {"path": ["ui", "native_pokemon", 3, "current", "status_code_candidate"], "expected": 2},
+        {"path": ["ui", "native_pokemon", 3, "current", "status"], "expected": "frz"},
+        {"path": ["ui", "native_pokemon", 3, "current", "fainting"], "expected": false}
+      ]
+    },
+    {
+      "id": "incineroar_faint_keeps_freeze_code",
+      "frame": "frames\\000317.png",
+      "checks": [
+        {"path": ["ui", "native_pokemon", 3, "identity", "name"], "expected": "Incineroar"},
+        {"path": ["ui", "native_pokemon", 3, "current", "hp"], "expected": 0},
+        {"path": ["ui", "native_pokemon", 3, "current", "fainting"], "expected": true},
+        {"path": ["ui", "native_pokemon", 3, "current", "status_code_candidate"], "expected": 2},
+        {"path": ["ui", "native_pokemon", 3, "current", "status"], "expected": "frz"}
+      ]
+    },
+    {
+      "id": "milotic_toxic_team_screen",
+      "frame": "frames\\000454.png",
+      "checks": [
+        {"path": ["ui", "team_screen", "selected_pokemon", "name"], "expected": "Milotic"},
+        {"path": ["ui", "native_pokemon", 5, "identity", "name"], "expected": "Milotic"},
+        {"path": ["ui", "native_pokemon", 5, "current", "status_code_candidate"], "expected": 5},
+        {"path": ["ui", "native_pokemon", 5, "current", "status"], "expected": "tox"}
+      ]
+    },
+    {
+      "id": "milotic_toxic_battle_screen",
+      "frame": "frames\\000462.png",
+      "checks": [
+        {"path": ["info", 0, "name"], "expected": "Milotic"},
+        {"path": ["info", 0, "condition_text"], "expected": "Badly Poisoned"},
+        {"path": ["ui", "native_pokemon", 5, "current", "status"], "expected": "tox"},
+        {"path": ["ui", "native_pokemon", 5, "current", "status_code_candidate"], "expected": 5}
+      ]
+    },
+    {
+      "id": "golisopod_pre_mega_ability",
+      "frame": "frames\\000480.png",
+      "checks": [
+        {"path": ["info", 0, "name"], "expected": "Golisopod"},
+        {"path": ["info", 0, "ability_text"], "expected": "Emergency Exit"},
+        {"path": ["ui", "native_pokemon", 0, "current", "mega_mode"], "expected": false},
+        {"path": ["ui", "native_pokemon", 0, "current", "ability_md_id_candidate"], "expected": 194},
+        {"path": ["ui", "native_pokemon", 0, "current", "last_ability_md_id_candidate"], "expected": -1},
+        {"path": ["ui", "native_pokemon", 0, "current", "item_md_id_candidate"], "expected": 2645}
+      ]
+    },
+    {
+      "id": "golisopod_post_mega_ability",
+      "frame": "frames\\000555.png",
+      "checks": [
+        {"path": ["ui", "team_screen", "selected_pokemon", "name"], "expected": "Golisopod"},
+        {"path": ["ui", "native_pokemon", 0, "current", "mega_mode"], "expected": true},
+        {"path": ["ui", "native_pokemon", 0, "current", "ability_md_id_candidate"], "expected": 181},
+        {"path": ["ui", "native_pokemon", 0, "current", "last_ability_md_id_candidate"], "expected": 194},
+        {"path": ["ui", "native_pokemon", 0, "current", "item_md_id_candidate"], "expected": 2645},
+        {"path": ["ui", "native_pokemon", 0, "current", "types"], "expected": ["bug", "steel"]}
+      ]
+    },
+    {
+      "id": "snow_battle_screen_still_lacks_item_rows",
+      "frame": "frames\\000096.png",
+      "checks": [
+        {"path": ["ui", "battle_info_state", "selected_effect_title"], "expected": null},
+        {"path": ["ui", "battle_info_state", "selected_effect_turns"], "expected": null},
+        {"path": ["ui", "field_effect_banner_candidate"], "expected": null},
+        {"path": ["ui", "battle_info_effect_item_candidates"], "expected": null}
+      ]
+    }
+  ]
+}

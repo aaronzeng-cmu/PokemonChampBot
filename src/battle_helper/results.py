@@ -13,16 +13,23 @@ from typing import Literal, Mapping, Sequence
 
 from .contracts import Provenance, Scenario, SlotId, Side
 from .stats import HpInterval
+from .calculation_receipts import CalculationInputs, QueryCalculation
 
 ROLL_COUNT = 16
 
 SpeedVerdict = Literal["faster", "slower", "tie", "uncertain", "unavailable"]
 ThreatKind = Literal["revealed", "candidate_possible", "meta_possible", "scenario"]
+TargetScope = Literal["single", "spread", "self", "ally", "unknown"]
+CoverageUnit = Literal["none", "candidates", "species_spreads", "joint_pairs"]
 
 
 @dataclass(frozen=True)
 class RollDistribution:
-    """The 16 equally likely damage rolls of one connecting, non-critical hit."""
+    """Engine-returned equally likely rolls of one connecting hit.
+
+    Normal and critical distributions are separate. Keep the returned count;
+    fixed damage and unavailable mechanics need not supply a 16-roll ladder.
+    """
 
     rolls: tuple[int, ...]
     max_hp: int
@@ -139,6 +146,7 @@ class KoAssessment:
     probability_basis: Literal["none", "uniform_candidates", "weighted_candidates", "single_candidate"] = "none"
     candidate_count: int = 0
     candidate_coverage: float = 0.0
+    coverage_unit: CoverageUnit = "none"
     unknown_alternative_retained: bool = True
     conditions: tuple[str, ...] = ()
 
@@ -176,6 +184,7 @@ class CandidateDamage:
     weight: float | None = None
     immune: bool = False
     notes: tuple[str, ...] = ()
+    calculation: QueryCalculation | None = None
 
     @property
     def percent_range(self) -> tuple[float, float] | None:
@@ -197,6 +206,7 @@ class MoveDamageResult:
     base_power: int | None = None
     type_effectiveness: float | None = None
     is_spread: bool = False
+    target_scope: TargetScope = "unknown"
     selected: CandidateDamage | None = None
     candidates: tuple[CandidateDamage, ...] = ()
     envelope_percent: tuple[float, float] | None = None
@@ -277,6 +287,7 @@ class SpeedProfile:
     boost_stage: int = 0
     modifiers: tuple[str, ...] = ()
     candidate_count: int = 0
+    prior_candidate_count: int = 0
     notes: tuple[str, ...] = ()
 
     @property
@@ -362,6 +373,13 @@ class SpeedView:
     relationships: tuple[SpeedRelationship, ...] = ()
     trick_room: bool = False
     trick_room_turns: str = ""
+    prior_bundle_count: int = 0
+    posterior_bundle_count: int = 0
+    posterior_bundle_ids: tuple[str, ...] = ()
+    analyzed_bundle_ids: tuple[str, ...] = ()
+    rejected_bundle_ids: tuple[str, ...] = ()
+    evidence_count: int = 0
+    posterior_contradiction: bool = False
     notes: tuple[str, ...] = ()
 
     def profile(self, entity_id: str) -> SpeedProfile | None:
@@ -428,6 +446,7 @@ class AnalysisSnapshot:
     blockers: tuple[str, ...] = ()
     timings_ms: Mapping[str, float] = field(default_factory=dict)
     notes: tuple[str, ...] = ()
+    calculation_inputs: CalculationInputs | None = None
 
     def outgoing_for(self, attacker_id: str) -> tuple[MoveDamageResult, ...]:
         return tuple(cell for cell in self.outgoing if cell.attacker_id == attacker_id)

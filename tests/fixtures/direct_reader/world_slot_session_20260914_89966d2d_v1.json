@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "promotion": false,
+  "session": "20260914_110618_89966d2d",
+  "note": "Native on-field slot mapping from local SideData._arrayPosition. Array indices 1/2 join target-select a/b. Local side is the unique registered-Pokémon intersection with the player roster, not SideIndex == LocalPlayerTeamIndex. LastRegistedPokemon is diagnostic only. PosInf prefixHex is side-wide (01000000 local / 00000000 opponent) and is not left/right. Taps and state_authority stay false.",
+  "world_graph_sequence": 3524,
+  "target_ui_sequences": [3523, 3537],
+  "local_player_team_index": 1,
+  "local_side_index": 1,
+  "positional_rule": {
+    "array_index_1": "a",
+    "array_index_2": "b",
+    "index_0": "empty_not_local_occupied",
+    "posinf_decoded_as_left_right": false
+  },
+  "world_3524_local_positions": {
+    "1": {
+      "position_object": "0x7fd8be26c180",
+      "registered_pokemon_object": "0x7fd8be163d80",
+      "name": "Rillaboom",
+      "validation": "current"
+    },
+    "2": {
+      "position_object": "0x7fd8be26c140",
+      "registered_pokemon_object": "0x7fd8be151000",
+      "name": "Golisopod",
+      "validation": "current"
+    }
+  },
+  "target_3537_active_player_slots": {
+    "a": {"name": "Rillaboom", "pokemon_object": "0x7fd8be163d80"},
+    "b": {"name": "Golisopod", "pokemon_object": "0x7fd8be151000"}
+  },
+  "pair_changes": [
+    {"sequence": 2178, "turns": 0},
+    {"sequence": 3594, "turns": 2},
+    {"sequence": 5070, "turns": 3},
+    {"sequence": 6083, "turns": 4},
+    {"sequence": 8510, "turns": 6}
+  ],
+  "replay_measurement": {
+    "packets": 4404,
+    "before_unavailable": 3988,
+    "after_unavailable": 3337,
+    "before_mapped": 416,
+    "after_mapped": 1067,
+    "target_overlaps": 171,
+    "target_agree": 171,
+    "target_disagree": 0,
+    "world_promoted": 1,
+    "state_authority": false,
+    "command_ready": false
+  }
+}

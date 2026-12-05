@@ -1,0 +1,37 @@
+{
+  "schema": "reviewed-archive-statistical-consumer-v1",
+  "origin": "P3ACAF review repair; complete current dependencies verified equal to the preserved pre-P3AF source inventory. Supplements missing historical transitive bindings; does not rewrite original archives.",
+  "historical_inventory": {
+    "path": "tmp/selfplay-p3af-start-01/source.json",
+    "sha256": "085537a5930b2a17e09ffa7598fe054524934e0b2eb1fe552d2d12f0b7f1bfa1"
+  },
+  "review": {
+    "path": "docs/selfplay/P3ACAF_REVIEW.md",
+    "sha256": "e99cef8eb6b5078272ffa746b7842010aa9cd0bb1568a7eb4cbddd8caceac57b"
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "scipy": "1.17.1",
+    "numpy": "2.4.6"
+  },
+  "dependencies": {
+    "src/doubles/selfplay/campaign_statistics.py": "eb6ba2b81d24343c829c413004bc8ffedc1b7c47cc7f14d2b67d0ffe5cede704",
+    "src/doubles/selfplay/effects_statistics.py": "20ed6288b4352616f38e1d3ee1cf83621a4fa6d38782e651f1b18985aecc9503",
+    "src/doubles/selfplay/mechanics_statistics.py": "5956c63d8b3ea6a02a3208f3a65780c7e1f8888634b252bcb9560e3985018d42",
+    "src/doubles/selfplay/rare_protect_gate.py": "4bb5db7236e0da8113c32195bbeab78271848a563ea109e7174fd9c3a86eb0f8",
+    "src/doubles/selfplay/integer_law.py": "626a900776429ae70e890d92a70584515a4457fd646986e41dc7dc47f95dbc70",
+    "src/doubles/selfplay/closed_driver.py": "528c7b58392c6088e297ab46e5d886b98c98d367130ad341542fc23518b441ee",
+    "src/doubles/selfplay/provenance.py": "f6293dcf66e2f38db974f38867a0a32217c39d06e0033e7cd31756729d18ab62",
+    "src/doubles/selfplay/campaign_preparation.py": "60cab163f9b6a584f8d8377ea8dbefce3fe9c2f832d6244dfa9e557521dd813e",
+    "scripts/audit_selfplay_admission.py": "91250f3d88d048579b3b6cfeaa2e1371969c66903b684d6a21f97d0c35dc39fc",
+    "config/regulation.py": "232176ffc2d2f7843af3a4805195ad780b31b1546f996652c2cf366cce28d6b6",
+    "config/selfplay/campaign_statistics.json": "ceed4ffe546e25670c56f111e223b0e2d06ae02fd0c88414dbeda4aca674fff9",
+    "config/selfplay/rare_protect_replacement.json": "39ddcf5fdd0487ea76af19b62a00a64fb6b2c59f63aa9cdb531f8d6f7f891fae",
+    "config/selfplay/coverage_statistics.json": "d3ffe6ee55b2a0865768159e3e4023421046aaf05980b102e8ef514aba58ed79",
+    "config/selfplay/mechanics_statistics.json": "696bada3d59e907690a2fbc63d0b4f389c8a39644c5ee9ce27043cfd996bb1a4",
+    "config/selfplay/effects_statistics.json": "476abcf27e67c383d77219e93118841326dd86b4bee7fcbd37aaf9aeb07d1927",
+    "config/selfplay/moonblast_statistics.json": "dccc93b557a89230c79322ec94298bbb5590dbeb0011934fb2e5bac6a36f2e52",
+    "config/selfplay/conditional_chance.json": "a63d7a0e77b397ba55907734f4e05466e9dd312b5d1f1a8bcc518563d6526428"
+  },
+  "admission_campaign_allowed": false
+}

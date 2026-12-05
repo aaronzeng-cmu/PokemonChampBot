@@ -1,4 +1,4 @@
-"""Download Regulation M-C Showdown teams from VGCPastes."""
+"""Download active-regulation Champions Showdown teams from VGCPastes."""
 
 from __future__ import annotations
 
@@ -14,18 +14,51 @@ from pathlib import Path
 
 from poke_env.teambuilder import Teambuilder
 
+from config.regulation import REGULATION
 from src.doubles.teams.champions_format import convert_export_to_champions
 
 POKEPAST_ID_RE = re.compile(r"pokepast\.es/([A-Za-z0-9]+)")
-TEAM_ID_RE = re.compile(r"^PC(\d+)$", re.IGNORECASE)
+TEAM_ID_RE = re.compile(r"^[A-Z]{2,3}(\d+)$", re.IGNORECASE)
 USER_AGENT = "PokemonChampBot-TeamFetcher/1.0 (+local research)"
 
 VGC_PASTES_SHEET_ID = "1axlwmzPA49rYkqXh7zHvAtSP-TKbM0ijGYBPRflLSWw"
-VGC_PASTES_CHAMPIONS_GID = "791705272"
+VGC_PASTES_KNOWN_GIDS: dict[str, str] = {
+    "MA": "791705272",
+    "MB": "1458357160",
+    "MC": "2001945654",
+}
+VGC_PASTES_CHAMPIONS_GID = VGC_PASTES_KNOWN_GIDS.get(REGULATION.code, "2001945654")
 VGC_PASTES_CSV_URL = (
     f"https://docs.google.com/spreadsheets/d/{VGC_PASTES_SHEET_ID}/export"
     f"?format=csv&gid={VGC_PASTES_CHAMPIONS_GID}"
 )
+
+
+def discover_vgcpastes_tab_gid(regulation_code: str | None = None) -> tuple[str | None, list[dict[str, str]]]:
+    """Dynamically inspect VGCPastes sheet tabs for Champions <regulation_code> (e.g. 'Champions M-D')."""
+    code = (regulation_code or REGULATION.code).upper()
+    dashed = f"{code[0]}-{code[1:]}" if len(code) >= 2 else code
+    html = _http_get(f"https://docs.google.com/spreadsheets/d/{VGC_PASTES_SHEET_ID}/htmlview")
+    tabs = [
+        {"name": m.group(1), "gid": m.group(2)}
+        for m in re.finditer(r'name:\s*"([^"]+)",\s*pageUrl:[^}]+?gid:\s*"(\d+)"', html)
+    ]
+    exact = next(
+        (t["gid"] for t in tabs if t["name"].strip().lower() == f"champions {dashed}".lower()),
+        None,
+    )
+    if exact:
+        return exact, tabs
+    fuzzy = next(
+        (
+            t["gid"]
+            for t in tabs
+            if re.search(rf"\b{re.escape(dashed)}\b", t["name"], re.IGNORECASE)
+            and "featured" not in t["name"].lower()
+        ),
+        None,
+    )
+    return fuzzy, tabs
 
 REPLICA_STATUS_YES = frozenset({"yes", "y", "\u2714"})
 
@@ -120,7 +153,7 @@ def parse_vgcpastes_csv(csv_text: str) -> list[VGCPastesRow]:
 
     entries: list[VGCPastesRow] = []
     for row in rows[header_idx + 1 :]:
-        if not row or not row[0].strip().upper().startswith("PC"):
+        if not row or not TEAM_ID_RE.match(row[0].strip()):
             continue
         team_id = row[0].strip()
         if paste_col >= len(row):

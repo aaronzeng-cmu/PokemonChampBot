@@ -1,0 +1,21 @@
+{
+  "schema": "continuous-gen5-contract-v1",
+  "origin": "Project representation and diagnostic mode; separate from disclosed author details",
+  "foundation_sha256": "04a280f7f3616382fd129f8d942106945391d32ea4b28a2ef298dcceece054d5",
+  "modes": ["legacy", "gen5"],
+  "entry": "Explicit preview-only opt-in. Original twelve source sets and four uint16 seed words initialize native constructor/entry replay including omitted preview samples. The independently derived native entry cursor seeds the owned runtime stream; source words or states never initialize native truth.",
+  "execution": "All post-entry gameplay/queue/residual/dispatcher draws share one original Gen5 LCG cursor. Ordinary requests reset diagnostic channel occurrences and trace prefixes only, never the Gen5 cursor. Peek helpers copy the cursor; consuming helpers advance it exactly once. Mode and stream live in owned cloneable state, preserving atomic native step rollback.",
+  "source_argument": "Original pinned PRNG.random and Gen5RNG.next/nextFrame/multiplyAdd execute unchanged. Private wrappers require a single original next call per random call and capture original ranges/results. Seed arrays may be replaced only by the owned original next implementation during that call; every accepted boundary checks the resulting owner, descriptors, four values, prototypes, methods and starting seed. Source startup/current cursor, position and all words compare independently with native replay. Closure arguments for tracing/channel metadata are fixed in the source-bound oracle and do not drive continuous RNG values. Factory capture does not expose its mutable private state.",
+  "paths": [
+    "dist/sim/prng.js:PRNG constructor/get/random/randomChance/sample/shuffle; Gen5RNG next/nextFrame/multiplyAdd",
+    "dist/sim/battle.js:constructor/random/randomChance/sample/speedSort; prngSeed constructor metadata/debug output",
+    "scripts/selfplay_gen5_state.js:attachGen5/guard/roots/checkOwn/checkSeed/state/stream/close",
+    "scripts/selfplay_gen5_oracle.js:run/recordWord/private channel counters and accepted e.step calls",
+    "tools/selfplay_general/gen5.rs:start_stream/stream_word/stream_state; copied word peeks and all channel consumption sites"
+  ],
+  "excluded": "No BattleStream reseed/eval/restart, external reentrancy or arbitrary PRNG mutator calls; no State deserialization, random team/player tool, Sodium RNG, omitted explicit seed, unsupported random() floating draws or unclassified draw sites. These exclusions follow the accepted fixed direct facade interface and require complete reachability certification before admission.",
+  "remaining_unresolved_reference_keys": 2,
+  "complete_supported_domain_contract": false,
+  "admission": false,
+  "remaining": ["Complete reviewed PRNG/driver reachability and future-state decisions, including constructor instrumentation and every admitted entry consumer", "Predeclared actual mechanic distributions/combined interactions, then complete contract and unchanged admission certification"]
+}

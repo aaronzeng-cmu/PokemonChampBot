@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "experiment": "selfplay-p0-reference-audit-v1",
+  "settings_origin": "project diagnostic defaults; not recovered author settings",
+  "seeds": [1701, 1702, 1703, 1704],
+  "limits": {
+    "probe_timeout_seconds": 90,
+    "game_decision_cap": 300,
+    "microbenchmark_samples": 32,
+    "throughput_repetitions": 16,
+    "training_steps": 0,
+    "paid_compute_budget": null
+  },
+  "baseline_paths": [
+    "models/bc_transformer_latest.pt",
+    "models/maskable_ppo_vgc_latest.zip"
+  ],
+  "baseline_registries": [
+    "config/counterfactual/policy_registry_v1.json",
+    "config/counterfactual/policy_registry_v2.json"
+  ],
+  "optimizer": {"status": "not_applicable_no_training", "settings": null},
+  "contracts": {
+    "feature": "pending_P2_own_perspective_contract",
+    "action": "pending_P2_semantic_contract",
+    "reward": "pending_P5_terminal_only_contract",
+    "corpus": "pending_P1_validated_corpus",
+    "splits": "pending_P1_sealed_families"
+  }
+}

@@ -59,6 +59,11 @@ def main() -> int:
         help="Acknowledge that this profile matches the current in-game team",
     )
     parser.add_argument("--replace", action="store_true", help="Replace an existing entry with this exact team ID")
+    parser.add_argument(
+        "--profile-source",
+        default="",
+        help="Provenance note stored on the manifest entry",
+    )
     args = parser.parse_args()
     if not args.ack_current:
         raise SystemExit("refusing to register a live team without --ack-current")
@@ -100,7 +105,6 @@ def main() -> int:
     existing = [row for row in entries if isinstance(row, Mapping) and row.get("team_id") == args.team_id]
     if existing and not args.replace:
         raise SystemExit(f"team ID already registered; pass --replace to update: {args.team_id}")
-    entries = [row for row in entries if not (isinstance(row, Mapping) and row.get("team_id") == args.team_id)]
     entry: dict[str, Any] = {
         "team_id": str(args.team_id),
         "profile": profile_path.relative_to(root).as_posix(),
@@ -114,7 +118,19 @@ def main() -> int:
     }
     if args.family_id:
         entry["family_id"] = str(args.family_id)
-    entries.append(entry)
+    if args.profile_source:
+        entry["profile_source"] = str(args.profile_source)
+    replaced = False
+    kept: list[Any] = []
+    for row in entries:
+        if isinstance(row, Mapping) and row.get("team_id") == args.team_id:
+            kept.append(entry)
+            replaced = True
+        else:
+            kept.append(row)
+    if not replaced:
+        kept.append(entry)
+    entries = kept
     output = dict(payload)
     output["entries"] = entries
     output["registration_note"] = (

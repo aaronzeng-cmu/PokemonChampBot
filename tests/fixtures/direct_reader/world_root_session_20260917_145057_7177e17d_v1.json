@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "promotion": false,
+  "session": "20260917_145057_7177e17d",
+  "build": {
+    "version_name": "1.2.1",
+    "version_code": "3796"
+  },
+  "previous_session": "20260917_143313_db9c015c",
+  "note": "Consecutive live session on the same Champions PID after 20260917_143313_db9c015c. World/local-user classes were already initialized at attach, so rediscovery did not run. First owned lock reused the previous battle user/world pointers and emitted 18 leftover graphs (turn 7, Grassy Terrain MdId 28) until BattleUIHub disappeared. Heap then reported battle_user_candidates_ambiguous for ~9 s. Second owned lock used a new BattleUserData/WorldData pair and captured the new match (1082 graphs, turns -1..13, Grassy Terrain again, weather 0). Clean stop.request, exit_code=0, taps off. Documents leftover-root keep-alive across a menu, then recovery when the hub vanishes; the new match was not mixed with the old world after the second lock.",
+  "ready": true,
+  "failed": false,
+  "exit_code": 0,
+  "control_enabled": false,
+  "state_authority": false,
+  "taps_enabled": false,
+  "world_graph_candidates": 1100,
+  "world_graph_partial": 0,
+  "world_graph_unavailable": 20,
+  "optional_class_unavailable": [],
+  "validated_at_attach": [
+    "PKB.Battle.BattleScene",
+    "PKB.Battle.BattleLocalUserData",
+    ".EffectManagement",
+    ".SideData",
+    ".WorldData",
+    "PKB.Battle.BattleUserData",
+    "PKB.Battle.CmdProductManager",
+    ".TeamData"
+  ],
+  "rediscovered": [],
+  "owned_pointee_events": 1,
+  "owned_pointee_type": "PKB.Battle.BattleUserData",
+  "root_locked": 2,
+  "locks": [
+    {
+      "source": "owned_local_user",
+      "partial": false,
+      "pointeeType": "PKB.Battle.BattleUserData",
+      "user": "0x720bac30d930",
+      "world": "0x720babe86780",
+      "ms_after_ui_graph_ready": -201
+    },
+    {
+      "source": "owned_local_user",
+      "partial": false,
+      "pointeeType": "PKB.Battle.BattleUserData",
+      "user": "0x720bac30de70",
+      "world": "0x720b6ed9b800",
+      "ms_after_ui_graph_ready": 25999
+    }
+  ],
+  "stale_previous_root": {
+    "user": "0x720bac30d930",
+    "world": "0x720babe86780",
+    "graphs": 18,
+    "matches_previous_session_root": true
+  },
+  "live_root": {
+    "user": "0x720bac30de70",
+    "world": "0x720b6ed9b800",
+    "graphs": 1082
+  },
+  "unavailable_reasons": {
+    "battle_user_candidates_ambiguous": 20
+  },
+  "unavailable_after_second_lock": 0,
+  "heap_while_retained": {
+    "instance_count_min": 246,
+    "instance_count_max": 258,
+    "live_world_instance_count_min": 4,
+    "live_world_instance_count_max": 16,
+    "retained_events": 45,
+    "reason": "last_unique_still_alive",
+    "source": "owned_local_user"
+  },
+  "native_id_review": {
+    "world_graphs": 1100,
+    "truncated_world_graphs": 0,
+    "weather_ids": [
+      {
+        "id": 0,
+        "count": 1100,
+        "name": "",
+        "unknown": false,
+        "pokemon": [],
+        "first_sequence": 825,
+        "ex_kind_ids": {}
+      }
+    ],
+    "world_effects": [
+      {
+        "md_id": 28,
+        "count": 749,
+        "name": "grassyterrain",
+        "unknown": false,
+        "pokemon": [],
+        "first_sequence": 825,
+        "ex_kind_ids": {
+          "229": 749
+        }
+      }
+    ],
+    "side_effects": []
+  }
+}

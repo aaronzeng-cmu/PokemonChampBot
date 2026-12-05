@@ -19,7 +19,7 @@ import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable, Protocol
+from typing import Any, Callable, Mapping, Protocol
 
 import cv2
 import numpy as np
@@ -65,6 +65,26 @@ from src.cv_bridge.live_shadow_lookahead import (
 )
 from src.cv_bridge.manual_decision_label import classify_manual_action_events
 from src.cv_bridge.marginal_shadow import MarginalShadowAdapter
+from src.cv_bridge.direct_backend import (
+    DIRECT_PRIMARY_NO_INPUT,
+    DIRECT_SHADOW,
+    OCR,
+    DirectJournalTailer,
+    failover_reason_from_row,
+    is_placeholder_follow_path,
+    more_severe_failover,
+    persist_direct_state_on_ocr_rollback,
+    production_tracker_source,
+    resolve_follow_journal_path,
+    resolve_perception_backend,
+    taps_authorized_for_backend,
+)
+from src.cv_bridge.direct_policy_source import (
+    DirectPolicySource,
+    OCR_DIRECT_CONFLICT,
+    direct_decision_blockers,
+    ocr_direct_conflicts,
+)
 from src.cv_bridge.perception import PerceptionModule
 from src.cv_bridge.state_tracker import LiveBattleTracker
 from src.cv_bridge.team_contract import LiveTeamContract, load_live_team_manifest, load_live_team_pool, match_live_team
@@ -145,6 +165,7 @@ class ShadowLoop:
         manual_preview: bool | None = None,
         shadow_observation: bool | None = None,
         temporal_control: bool = False,
+        perception_backend: str = "ocr",
     ):
         self.bridge = bridge if bridge is not None else EmulatorBridge(capture_backend=capture_backend)
         self.frame_archive_dir = Path(frame_archive_dir) if frame_archive_dir else None
@@ -189,6 +210,22 @@ class ShadowLoop:
                     "live lookahead requires max_battles="
                     f"{live_lookahead_canary.session_battles}"
                 )
+        self.perception_backend = resolve_perception_backend(perception_backend)
+        self.production_tracker_source = production_tracker_source(
+            self.perception_backend
+        )
+        if execute_taps and not taps_authorized_for_backend(self.perception_backend):
+            raise ValueError("direct perception backends cannot enable tap execution")
+        self._direct_source = None
+        self._direct_source_abandoned = None
+        self._direct_tailer: DirectJournalTailer | None = None
+        self._direct_follow = False
+        self._direct_stale_s = 20.0
+        self._direct_startup_s = 20.0
+        self._direct_failover: dict[str, Any] | None = None
+        self._direct_follow_log: Path | None = None
+        if self.perception_backend in (DIRECT_SHADOW, DIRECT_PRIMARY_NO_INPUT):
+            self._direct_source = DirectPolicySource(clock_mode="replay")
         self.policy = policy
         self.preview_policy = preview_policy
         self.shadow_lookahead = shadow_lookahead
@@ -405,6 +442,259 @@ class ShadowLoop:
         self._opp_move_target_attempts = 0
         self._max_opp_move_target_attempts = 12
         self._closed = False
+
+    @property
+    def policy_tracker(self) -> LiveBattleTracker:
+        """Tracker used for policy tensors. Direct-primary uses the private clone."""
+
+        if (
+            self.production_tracker_source == "direct"
+            and self._direct_source is not None
+        ):
+            return self._direct_source.shadow_tracker
+        return self.tracker
+
+    def ingest_direct_row(self, row: Mapping[str, Any]) -> dict[str, Any] | None:
+        """Feed one Frida journal row into the private clone. Does not tap."""
+
+        if self._direct_source is None:
+            raise RuntimeError("direct journal ingest requires a direct perception backend")
+        return self._direct_source.consume_row(row)
+
+    def ingest_direct_journal(self, events_path: Path) -> dict[str, Any]:
+        """Replay a saved Frida journal into the private clone. Does not tap."""
+
+        if self._direct_source is None:
+            raise RuntimeError("direct journal ingest requires a direct perception backend")
+        return self._direct_source.ingest_journal(Path(events_path))
+
+    def replay_direct_journal(
+        self,
+        events_path: Path,
+        *,
+        log_path: Path | None = None,
+    ) -> dict[str, Any]:
+        """Replay a Frida journal through the clone and log policy samples. Does not tap."""
+
+        if self.execute_taps:
+            raise RuntimeError("direct journal replay cannot enable taps")
+        if self._direct_source is None:
+            raise RuntimeError("direct journal ingest requires a direct perception backend")
+        events_path = Path(events_path)
+        if not events_path.is_file():
+            raise FileNotFoundError(f"direct journal not found: {events_path}")
+        log_path = Path(log_path) if log_path is not None else events_path.parent / "shadowloop_direct_policy.jsonl"
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        samples = 0
+        skipped = 0
+        policy_rows = 0
+        with events_path.open(encoding="utf-8") as source, log_path.open("w", encoding="utf-8") as log:
+            for line in source:
+                if not line.strip():
+                    continue
+                result = self.ingest_direct_row(json.loads(line))
+                record = self._direct_source.policy_sample(result)
+                if record is None:
+                    continue
+                record["perception_backend"] = self.perception_backend
+                record["production_tracker_source"] = self.production_tracker_source
+                record["ocr_conflicts"] = self.ocr_diagnostic_conflicts()
+                if record["ocr_conflicts"]:
+                    record["skipped"] = "direct_fail_closed"
+                    record["fail_closed"] = list(dict.fromkeys(
+                        [*(record.get("fail_closed") or []), OCR_DIRECT_CONFLICT]
+                    ))
+                    record["policy"] = None
+                log.write(json.dumps(record, ensure_ascii=False) + "\n")
+                samples += 1
+                if record.get("skipped") == "direct_fail_closed":
+                    skipped += 1
+                elif record.get("policy"):
+                    policy_rows += 1
+        summary = {
+            "events_path": str(events_path),
+            "output": str(log_path),
+            "packets": self._direct_source.packets,
+            "applied": self._direct_source.applied,
+            "policy_samples": samples,
+            "policy_rows": policy_rows,
+            "fail_closed_rows": skipped,
+            "last_blockers": list(self.direct_fail_closed_blockers())[:16],
+            "command_ready": False,
+            "state_authority": False,
+            "tracker_apply_authorized": False,
+            "taps_enabled": False,
+            "perception_backend": self.perception_backend,
+            "production_tracker_source": self.production_tracker_source,
+        }
+        summary_path = log_path.with_name(log_path.stem + ".summary.json")
+        summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        summary["summary_path"] = str(summary_path)
+        return summary
+
+    def direct_fail_closed_blockers(self) -> tuple[str, ...]:
+        if self._direct_source is None:
+            return ()
+        blockers = list(self._direct_source.last_blockers)
+        if self.ocr_diagnostic_conflicts():
+            blockers.append(OCR_DIRECT_CONFLICT)
+        return tuple(dict.fromkeys(blockers))
+
+    def ocr_diagnostic_conflicts(self) -> list[dict[str, str]]:
+        if self._direct_source is None:
+            return []
+        return ocr_direct_conflicts(self.tracker, self._direct_source.shadow_tracker)
+
+    def attach_direct_journal(
+        self,
+        path: Path,
+        *,
+        follow: bool = False,
+        stale_s: float = 20.0,
+        startup_s: float = 20.0,
+        follow_log: Path | None = None,
+        clock_mode: str | None = None,
+    ) -> None:
+        """Follow a Frida journal the recorder owns. Does not attach Frida or tap."""
+
+        if self.execute_taps:
+            raise RuntimeError("direct journal follow cannot enable taps")
+        if self._direct_source is None:
+            raise RuntimeError("direct journal attach requires a direct perception backend")
+        if is_placeholder_follow_path(path):
+            raise ValueError(
+                "direct journal path looks like a placeholder (SESSION / NEW_SESSION); "
+                "pass the recorder session directory"
+            )
+        events = resolve_follow_journal_path(Path(path))
+        mode = clock_mode or ("live" if follow else "replay")
+        if mode not in ("live", "replay"):
+            raise ValueError("clock_mode must be 'live' or 'replay'")
+        self._direct_source = DirectPolicySource(clock_mode=mode)
+        self._direct_tailer = DirectJournalTailer(events)
+        self._direct_follow = bool(follow)
+        self._direct_stale_s = float(stale_s)
+        self._direct_startup_s = float(startup_s)
+        self._direct_failover = None
+        self._direct_source_abandoned = None
+        if follow_log is not None:
+            self._direct_follow_log = Path(follow_log)
+        elif follow:
+            self._direct_follow_log = events.parent / "shadowloop_direct_follow.jsonl"
+        else:
+            self._direct_follow_log = None
+
+    def rollback_direct_to_ocr(
+        self,
+        reason: str,
+        *,
+        row: Mapping[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Drop the private clone and use OCR. Never copies clone state. Never taps."""
+
+        if persist_direct_state_on_ocr_rollback(self.perception_backend):
+            raise RuntimeError("OCR rollback must not persist direct state")
+        clone_species: dict[str, str] = {}
+        if self._direct_source is not None:
+            mons = self._direct_source.shadow_tracker.state.mons
+            for slot in ("p1a", "p1b"):
+                mon = mons.get(slot)
+                species = getattr(mon, "species", None)
+                if species:
+                    clone_species[slot] = species
+        record = {
+            "reason": str(reason),
+            "sequence": None if row is None else row.get("sequence"),
+            "journal_kind": None if row is None else row.get("kind"),
+            "perception_backend_before": self.perception_backend,
+            "production_tracker_source_before": self.production_tracker_source,
+            "clone_species": clone_species,
+            "copied_to_ocr": False,
+            "taps_enabled": False,
+            "command_ready": False,
+            "state_authority": False,
+        }
+        self._direct_source_abandoned = self._direct_source
+        self._direct_source = None
+        self.perception_backend = OCR
+        self.production_tracker_source = production_tracker_source(OCR)
+        self._direct_failover = record
+        print(f"[DIRECT] failover to OCR ({reason}); clone discarded, taps stay off")
+        if self._direct_tailer is not None:
+            sidecar = self._direct_tailer.path.parent / "direct_failover.json"
+            try:
+                sidecar.parent.mkdir(parents=True, exist_ok=True)
+                sidecar.write_text(json.dumps(record, indent=2), encoding="utf-8")
+            except OSError:
+                pass
+        return record
+
+    def drain_direct_journal(self) -> dict[str, Any]:
+        """Ingest newly appended journal rows. Reader-death failovers to OCR."""
+
+        out: dict[str, Any] = {"rows": 0, "applied": 0, "failover": None}
+        if self._direct_failover is not None or self._direct_tailer is None:
+            out["failover"] = self._direct_failover
+            return out
+        if self._direct_source is None:
+            return out
+        rows, io_reason = self._direct_tailer.poll()
+        worst_reason: str | None = None
+        worst_row: Mapping[str, Any] | None = None
+        field_updates_closed = False
+        for row in rows:
+            reason = failover_reason_from_row(row)
+            if reason and more_severe_failover(worst_reason, reason) == reason:
+                worst_reason = reason
+                worst_row = row
+            if field_updates_closed and not reason:
+                continue
+            try:
+                result = self._direct_source.consume_row(row)
+            except Exception:
+                if not reason:
+                    worst_reason = more_severe_failover(worst_reason, "ingest_error")
+                    worst_row = row
+                    field_updates_closed = True
+                else:
+                    field_updates_closed = True
+                continue
+            if reason:
+                field_updates_closed = True
+                continue
+            out["rows"] += 1
+            if result and result.get("shadow_tracker_applied"):
+                out["applied"] += 1
+            if self._direct_follow_log is not None:
+                sample = self._direct_source.policy_sample(result)
+                if sample is not None:
+                    sample["perception_backend"] = self.perception_backend
+                    sample["production_tracker_source"] = self.production_tracker_source
+                    conflicts = self.ocr_diagnostic_conflicts()
+                    sample["ocr_conflicts"] = conflicts
+                    if conflicts:
+                        sample["skipped"] = "direct_fail_closed"
+                        sample["fail_closed"] = list(dict.fromkeys(
+                            [*(sample.get("fail_closed") or []), OCR_DIRECT_CONFLICT]
+                        ))
+                        sample["policy"] = None
+                    self._direct_follow_log.parent.mkdir(parents=True, exist_ok=True)
+                    with self._direct_follow_log.open("a", encoding="utf-8") as log:
+                        log.write(json.dumps(sample, ensure_ascii=False) + "\n")
+        if io_reason:
+            worst_reason = more_severe_failover(worst_reason, io_reason)
+            worst_row = worst_row
+        if worst_reason:
+            out["failover"] = self.rollback_direct_to_ocr(worst_reason, row=worst_row)
+            return out
+        if self._direct_follow and self._direct_tailer.startup_timed_out(
+            startup_s=self._direct_startup_s
+        ):
+            out["failover"] = self.rollback_direct_to_ocr("follow_startup_timeout")
+            return out
+        if self._direct_follow and self._direct_tailer.stale(stale_s=self._direct_stale_s):
+            out["failover"] = self.rollback_direct_to_ocr("follow_stale")
+        return out
 
     def _validate_team_roster(
         self,
@@ -1917,15 +2207,35 @@ class ShadowLoop:
             # Only advance the trajectory once per game turn; a same-turn re-decision
             # (after recovery cleared turn_processed) must not push a duplicate frame.
             advance = not self._turn_history_advanced
-            obs, masks = self.tracker.get_model_inputs(advance=advance)
+            policy_tracker = self.policy_tracker
+            direct_blockers = list(direct_decision_blockers(self.direct_fail_closed_blockers()))
+            if self._direct_source is not None and direct_blockers:
+                observation["decision"] = {
+                    "skipped": "direct_fail_closed",
+                    "blockers": direct_blockers[:16],
+                    "taps_enabled": False,
+                    "command_ready": False,
+                    "perception_backend": self.perception_backend,
+                    "ocr_conflicts": self.ocr_diagnostic_conflicts(),
+                }
+                self._append_battle_log_record(
+                    {
+                        "kind": "decision",
+                        "state": state,
+                        "advance_history": False,
+                        **observation["decision"],
+                    }
+                )
+                return observation
+            obs, masks = policy_tracker.get_model_inputs(advance=advance)
             self._turn_history_advanced = True
             if self.policy is not None:
                 self._decision_index += 1
-                force_switch = self.tracker.needs_force_switch()
+                force_switch = policy_tracker.needs_force_switch()
                 expected_species = [
                     mon.species
-                    for slot, mon in self.tracker.state.mons.items()
-                    if slot.startswith(self.tracker.player_side)
+                    for slot, mon in policy_tracker.state.mons.items()
+                    if slot.startswith(policy_tracker.player_side)
                     and slot.endswith(("a", "b"))
                     and mon.active
                     and not mon.fainted
@@ -1943,7 +2253,7 @@ class ShadowLoop:
                     "force_switch": force_switch,
                 }
                 ctx_report = build_context_report(
-                    self.tracker,
+                    policy_tracker,
                     obs,
                     masks,
                     decision_index=self._decision_index,
@@ -5003,6 +5313,7 @@ class ShadowLoop:
         iterations = 0
         last_frame_id = 0
         while True:
+            self.drain_direct_journal()
             packet = None
             if self._frame_source is not None:
                 packet = self._frame_source.latest(after_id=last_frame_id, max_age_s=self.max_frame_age)
@@ -5018,6 +5329,10 @@ class ShadowLoop:
                 if self._frame_source is not None:
                     self._frame_source.archive.record("observation_wait", reason="no_fresh_frame",
                                                       observed_at_s=time.monotonic())
+                if self._direct_tailer is not None:
+                    iterations += 1
+                    if max_iterations is not None and iterations >= max_iterations:
+                        break
                 time.sleep(self.poll_interval)
                 continue
             if packet is not None:
@@ -5041,6 +5356,92 @@ class ShadowLoop:
             if max_iterations is not None and iterations >= max_iterations:
                 break
             time.sleep(self.poll_interval)
+
+
+class _NullScreenBridge:
+    def get_screen(self):
+        return None
+
+
+def should_bind_live_team_manifest(args: Any) -> bool:
+    """``--no-policy`` must not load a roster contract or OCR preview check."""
+
+    return (
+        not bool(getattr(args, "no_policy", False))
+        and getattr(args, "team_manifest", None) is not None
+        and not bool(getattr(args, "auto_team", False))
+    )
+
+
+def resolve_direct_journal_events_path(path: Path) -> Path:
+    """Accept a session directory or an events.jsonl path."""
+
+    path = Path(path)
+    events = path / "events.jsonl" if path.is_dir() else path
+    if not events.is_file():
+        raise FileNotFoundError(f"direct journal not found: {events}")
+    return events
+
+
+def direct_journal_cli_error(*, live: bool, perception_backend: str) -> str | None:
+    if live:
+        return "--direct-journal cannot be combined with --live"
+    if resolve_perception_backend(perception_backend) != DIRECT_PRIMARY_NO_INPUT:
+        return "--direct-journal requires --perception-backend direct-primary-no-input"
+    return None
+
+
+def follow_direct_journal_cli_error(
+    *,
+    live: bool,
+    perception_backend: str,
+    journal: Path | None = None,
+) -> str | None:
+    if live:
+        return "--follow-direct-journal cannot be combined with --live"
+    resolved = resolve_perception_backend(perception_backend)
+    if resolved not in (DIRECT_PRIMARY_NO_INPUT, DIRECT_SHADOW):
+        return (
+            "--follow-direct-journal requires --perception-backend "
+            "direct-primary-no-input or direct-shadow"
+        )
+    if journal is not None and is_placeholder_follow_path(journal):
+        return (
+            "--follow-direct-journal path looks like a placeholder "
+            "(SESSION / NEW_SESSION); pass the recorder session directory"
+        )
+    return None
+
+
+def run_shadowloop_direct_journal(
+    journal: Path,
+    *,
+    output: Path | None = None,
+) -> dict[str, Any]:
+    """No-tap ShadowLoop replay of a Frida journal with policy logging."""
+
+    events = resolve_direct_journal_events_path(Path(journal))
+    log_path = Path(output) if output is not None else events.parent / "shadowloop_direct_policy.jsonl"
+    loop = ShadowLoop(
+        bridge=_NullScreenBridge(),
+        perception=object(),
+        execute_taps=False,
+        perception_backend=DIRECT_PRIMARY_NO_INPUT,
+        save_screenshots=False,
+        save_battle_log=False,
+    )
+    try:
+        summary = loop.replay_direct_journal(events, log_path=log_path)
+    finally:
+        loop.close()
+    digest = __import__("hashlib").sha256()
+    with log_path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    summary["sha256"] = digest.hexdigest()
+    summary_path = Path(summary["summary_path"])
+    summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    return summary
 
 
 def _normalize_shadow_stability(args: argparse.Namespace) -> None:
@@ -5147,12 +5548,72 @@ def main() -> None:
     parser.add_argument(
         "--no-policy",
         action="store_true",
-        help="Skip loading models (pure perception/state shadow run).",
+        help=(
+            "Skip loading models, the live-team manifest, and OCR team-contract "
+            "checks. Use this for perception-only follow on any roster."
+        ),
     )
     parser.add_argument(
         "--live",
         action="store_true",
-        help="Execute taps on the device (Phase 4). Without this, decisions are dry-run only.",
+        help="Execute taps on the device (Phase 4 / Milestone B). Without this, decisions are dry-run only.",
+    )
+    parser.add_argument(
+        "--perception-backend",
+        choices=["ocr", "direct-shadow", "direct-primary-no-input"],
+        default="ocr",
+        help=(
+            "A.5/A.6 canary uses direct-primary-no-input for the private clone. "
+            "direct-shadow keeps OCR as production while the clone follows. "
+            "Cannot be combined with --live."
+        ),
+    )
+    parser.add_argument(
+        "--direct-journal",
+        type=Path,
+        default=None,
+        help=(
+            "Replay a Frida events.jsonl or session directory through the private "
+            "clone and write shadowloop_direct_policy.jsonl. Requires "
+            "direct-primary-no-input. Cannot be combined with --live or "
+            "--follow-direct-journal."
+        ),
+    )
+    parser.add_argument(
+        "--follow-direct-journal",
+        type=Path,
+        default=None,
+        help=(
+            "Follow a growing Frida events.jsonl or session directory the "
+            "recorder owns. Does not attach Frida. Requires "
+            "direct-primary-no-input or direct-shadow. Cannot be combined "
+            "with --live or --direct-journal. The file may not exist yet."
+        ),
+    )
+    parser.add_argument(
+        "--direct-journal-stale-s",
+        type=float,
+        default=20.0,
+        help=(
+            "After the first followed journal row, fail over to OCR if no new "
+            "line arrives for this many seconds (default: 20)."
+        ),
+    )
+    parser.add_argument(
+        "--direct-journal-startup-s",
+        type=float,
+        default=20.0,
+        help=(
+            "Fail over to OCR if the followed journal has no first row within "
+            "this many seconds (default: 20). Prevents a missing path from "
+            "staying on direct-primary forever."
+        ),
+    )
+    parser.add_argument(
+        "--direct-policy-log",
+        type=Path,
+        default=None,
+        help="Output jsonl for --direct-journal (default: SESSION/shadowloop_direct_policy.jsonl).",
     )
     parser.add_argument(
         "--shadow-lookahead",
@@ -5270,7 +5731,7 @@ def main() -> None:
         default=_DEFAULT_TEAM_MANIFEST,
         help=(
             "Manifest binding the selected live profile to its MB Showdown export "
-            "(default: teams/live_team_manifest.json)."
+            "(default: teams/live_team_manifest.json). Ignored with --no-policy."
         ),
     )
     parser.add_argument(
@@ -5320,6 +5781,32 @@ def main() -> None:
         ),
     )
     args = parser.parse_args()
+    if args.direct_journal is not None and args.follow_direct_journal is not None:
+        parser.error("--follow-direct-journal cannot be combined with --direct-journal")
+    if args.direct_journal is not None:
+        journal_error = direct_journal_cli_error(
+            live=bool(args.live),
+            perception_backend=args.perception_backend,
+        )
+        if journal_error is not None:
+            parser.error(journal_error)
+        try:
+            summary = run_shadowloop_direct_journal(
+                args.direct_journal,
+                output=args.direct_policy_log,
+            )
+        except FileNotFoundError as exc:
+            parser.error(str(exc))
+        print(json.dumps(summary, indent=2))
+        return
+    if args.follow_direct_journal is not None:
+        follow_error = follow_direct_journal_cli_error(
+            live=bool(args.live),
+            perception_backend=args.perception_backend,
+            journal=args.follow_direct_journal,
+        )
+        if follow_error is not None:
+            parser.error(follow_error)
     if args.temporal_control and args.record_frames is None:
         parser.error("--temporal-control requires --record-frames")
     if args.temporal_control and args.live and args.format != "doubles":
@@ -5370,13 +5857,15 @@ def main() -> None:
     team_contract: LiveTeamContract | None = None
     team_pool = ()
     if args.auto_team:
+        if args.no_policy:
+            parser.error("--auto-team cannot be combined with --no-policy")
         if args.team_id or args.team or args.team_manifest is None:
             parser.error("--auto-team requires --team-manifest and cannot combine with --team-id or --team")
         try:
             team_pool = load_live_team_pool(args.team_manifest)
         except (OSError, ValueError, KeyError) as exc:
             parser.error(f"invalid saved team pool: {exc}")
-    if args.team_manifest is not None and not args.auto_team:
+    if should_bind_live_team_manifest(args):
         manifest_path = args.team_manifest.resolve()
         if not manifest_path.is_file():
             if args.live:
@@ -5650,6 +6139,7 @@ def main() -> None:
         shadow_lookahead=shadow_lookahead,
         live_lookahead_canary=live_lookahead_canary,
         execute_taps=args.live,
+        perception_backend=getattr(args, "perception_backend", "ocr"),
         post_action_delay=args.post_action_delay,
         poll_interval=args.poll,
         tap_delay=args.tap_delay,
@@ -5672,6 +6162,18 @@ def main() -> None:
         frame_buffer_size=args.frame_buffer_size,
         max_frame_age=args.max_frame_age,
     )
+    if args.follow_direct_journal is not None:
+        loop.attach_direct_journal(
+            args.follow_direct_journal,
+            follow=True,
+            stale_s=args.direct_journal_stale_s,
+            startup_s=args.direct_journal_startup_s,
+        )
+        events = resolve_follow_journal_path(args.follow_direct_journal)
+        print(
+            f"[DIRECT] following {events} (recorder owns Frida attach; "
+            "taps stay off; reader death rolls back to OCR)"
+        )
     if args.team:
         if Path(args.team).is_file():
             loop.tracker.load_player_team_file(args.team)

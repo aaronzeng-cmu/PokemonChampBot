@@ -1,0 +1,59 @@
+Indeedee-F @ Psychic Seed
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Careful Nature
+- Follow Me
+- Trick Room
+- Psyshock
+- Helping Hand
+
+Heatran @ Cameruptite
+Ability: Flash Fire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Heat Wave
+- Flash Cannon
+- Substitute
+- Protect
+
+Torkoal @ Charcoal
+Ability: Drought
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Careful Nature
+- Eruption
+- Weather Ball
+- Earth Power
+- Substitute
+
+Armarouge @ Life Orb
+Ability: Flash Fire
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Expanding Force
+- Heat Wave
+- Wide Guard
+- Trick Room
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dazzling Gleam
+- Calm Mind
+- Draining Kiss
+- Protect
+
+Vivillon @ Choice Scarf
+Ability: Compound Eyes
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Hurricane
+- Tailwind
+- Sleep Powder
+- Struggle Bug

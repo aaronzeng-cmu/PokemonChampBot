@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Any, Iterable, Mapping, Sequence
+from config.regulation import REGULATION
+
+from src.core.data.species_key import roster_species_key
 
 from ..contracts import (
     BattleSnapshot,
@@ -58,6 +61,7 @@ class ContextEntity:
     item: str | None = None
     ability: str | None = None
     moves: tuple[str, ...] = ()
+    types: tuple[str, ...] = ()
     tera_type: str | None = None
     hp: int | None = None
     hp_percent: int | None = None
@@ -72,6 +76,7 @@ class ContextEntity:
     stat_provenance: Provenance = Provenance.DEFAULT
     candidate_id: str = ""
     notes: tuple[str, ...] = ()
+    gender: str | None = None
 
     def to_payload(self) -> dict[str, Any]:
         set_payload: dict[str, Any] = {
@@ -82,10 +87,12 @@ class ContextEntity:
         }
         if self.stat_points is not None:
             set_payload["stat_points"] = {stat: int(self.stat_points.get(stat, 0)) for stat in STAT_IDS}
-        if self.item is not None:
+        if self.item:
             set_payload["item"] = self.item
-        if self.ability is not None:
+        if self.ability:
             set_payload["ability"] = self.ability
+        if self.gender:
+            set_payload["gender"] = self.gender
         if self.tera_type:
             set_payload["tera_type"] = self.tera_type
 
@@ -105,6 +112,8 @@ class ContextEntity:
             state_payload["status"] = self.status
         if self.boosts is not None:
             state_payload["boosts"] = {key: int(value) for key, value in self.boosts.items()}
+        if self.types:
+            state_payload["types"] = list(self.types)
         if self.volatiles:
             state_payload["volatiles"] = list(self.volatiles)
         if self.fainted:
@@ -129,6 +138,8 @@ class EngineContextHandle:
     warnings: tuple[Mapping[str, Any], ...] = ()
     unsupported: tuple[Mapping[str, Any], ...] = ()
     assumptions: tuple[Assumption, ...] = ()
+    payload_json: str = ""
+    facts_json: str = ""
 
     def entity_stats(self, entity_id: str) -> Mapping[str, int]:
         return (self.entities.get(entity_id) or {}).get("stored_stats") or {}
@@ -211,6 +222,7 @@ def build_context_payload(
     conditions: FieldConditions,
     format_id: str,
     picked_team_size: int = 4,
+    faint_counts: Mapping[str, int] | None = None,
 ) -> tuple[dict[str, Any], tuple[str, ...]]:
     """Assemble the ``context.create`` request body.
 
@@ -245,11 +257,47 @@ def build_context_payload(
                 "player": _SIDE_TO_PLAYER[side],  # type: ignore[index]
                 "actives": active_ids,
                 "side_conditions": side_conditions,
+                "total_fainted": int((faint_counts or {}).get(side) or 0),
                 "team": [entity.to_payload() for entity in included],
             }
         )
     payload = {"format_id": format_id, "sides": sides, "field": field_payload}
     return payload, tuple(unsupported)
+
+
+def own_profile_for(
+    mon: PokemonState,
+    own_sets: Mapping[str, Mapping[str, Any]] | None,
+) -> Mapping[str, Any]:
+    """Own-team paste for this Pokémon, by entity id or roster species."""
+
+    own_sets = own_sets or {}
+    profile = own_sets.get(mon.entity_id)
+    if profile:
+        return profile
+    species = to_id(mon.base_species.value or mon.species.value or "")
+    if not species:
+        return {}
+    keyed = own_sets.get(species)
+    if keyed:
+        return keyed
+    key = roster_species_key(species)
+    if key and key in own_sets:
+        return own_sets[key]
+    return {}
+
+
+def own_moves_for(
+    mon: PokemonState,
+    own_sets: Mapping[str, Mapping[str, Any]] | None = None,
+) -> tuple[str, ...]:
+    """Paste moves first so the damage grid is not empty before a reveal."""
+
+    profile = own_profile_for(mon, own_sets)
+    paste = tuple(to_id(move) for move in (profile.get("moves") or ()) if move)[:4]
+    if paste:
+        return paste
+    return tuple(move_id for move_id in mon.revealed_move_ids if move_id)[:4]
 
 
 class ContextBuilder:
@@ -278,7 +326,17 @@ class ContextBuilder:
         exact_stats: Mapping[str, int] | None = None
         provenance = Provenance.DEFAULT
         notes: list[str] = []
-        current_species = mon.species.value or species
+        resolved_item = self._resolve_own_set_field(
+            mon.item, item, absent="item_absent" in mon.notes
+        )
+        mega, mega_species = self._mega_for_own(mon, resolved_item)
+        current_species = mega_species if mega and mega_species else (mon.species.value or species)
+        resolved_ability = self._ability_after_mega(
+            observed_or_paste=self._resolve_own_set_field(mon.ability, ability),
+            base_species=mon.base_species.value or species,
+            mega_species=mega_species,
+            mega=mega,
+        )
 
         # Only genuinely exact numbers override the engine's own derivation. A
         # profile-derived stat set is the same arithmetic the engine will redo
@@ -339,6 +397,8 @@ class ContextBuilder:
             )
 
         hp_exact, hp_percent, hp_rounding = self._hp_for(mon, prefer="high")
+        profile_moves = tuple(to_id(move) for move in (moves or ()) if move)
+        observed_moves = tuple(move_id for move_id in mon.revealed_move_ids if move_id)
         entity = ContextEntity(
             entity_id=mon.entity_id,
             side="us",
@@ -347,19 +407,28 @@ class ContextBuilder:
             nature=(resolved_spread.nature if resolved_spread else ""),
             stat_points=stat_points,
             final_stats=exact_stats,
-            item=self._resolve_field(mon.item, item),
-            ability=self._resolve_field(mon.ability, ability),
-            moves=tuple(moves or mon.revealed_move_ids),
+            item=resolved_item,
+            ability=resolved_ability,
+            gender=mon.gender.value if mon.gender.known else None,
+            moves=profile_moves or observed_moves,
+            # The board's base-form types must not override a hypothetical
+            # Mega forme's type chart. A live type change is retained when
+            # the calculated species is the observed one.
+            types=(
+                tuple(mon.types.value or ())
+                if mon.types.is_factual and to_id(current_species) == to_id(mon.species.value or species)
+                else ()
+            ),
             tera_type=mon.tera_type.value if mon.tera_type.known else None,
             hp=hp_exact,
             hp_percent=hp_percent,
             hp_rounding=hp_rounding,
             status=mon.status.value if mon.status.known else None,
             boosts=dict(mon.boosts.value or {}) if mon.boosts.known else None,
-            volatiles=tuple(mon.volatiles.value or ()) if mon.volatiles.known else (),
+            volatiles=self._volatiles_for(mon, ability=resolved_ability, item=resolved_item),
             fainted=bool(mon.fainted.value) if mon.fainted.known else False,
-            mega=bool(mon.mega_evolved.value) if mon.mega_evolved.known else False,
-            current_species=mon.species.value if mon.species.known else None,
+            mega=mega,
+            current_species=current_species if mega or mon.species.known else None,
             stat_provenance=provenance,
             notes=tuple(notes),
         )
@@ -383,7 +452,21 @@ class ContextBuilder:
         nature = ""
         provenance = Provenance.DEFAULT
 
-        if candidate is not None and candidate.species and to_id(candidate.species) != to_id(species):
+        allowed_forms = {to_id(item) for item in mon.species_candidates if item}
+        candidate_form = to_id(candidate.species) if candidate is not None else ""
+        candidate_selects_public_form = bool(candidate_form and candidate_form in allowed_forms)
+        if candidate_selects_public_form and candidate is not None:
+            species = candidate.species
+            notes.append(f"public_form_hypothesis:{candidate_form}")
+            assumptions.append(
+                Assumption(
+                    scope="opposing form",
+                    text=f"{mon.label()}: public name does not distinguish the form; calculating this candidate as {candidate.species}.",
+                    provenance=Provenance.META_ASSUMPTION,
+                    entity_id=mon.entity_id,
+                )
+            )
+        elif candidate is not None and candidate.species and to_id(candidate.species) != to_id(species):
             notes.append(f"candidate_species_mismatch:{candidate.species}")
 
         if candidate is not None and candidate.spread is not None:
@@ -431,9 +514,12 @@ class ContextBuilder:
                 )
             )
 
-        item = self._resolve_field(mon.item, candidate.item if candidate else None)
-        ability = self._resolve_field(mon.ability, candidate.ability if candidate else None)
-        if not mon.item.known and candidate is not None and candidate.item:
+        item_absent = "item_absent" in mon.notes
+        if item_absent:
+            item = ""
+        else:
+            item = self._resolve_field(mon.item, candidate.item if candidate else None)
+        if not item_absent and not mon.item.known and candidate is not None and candidate.item:
             assumptions.append(
                 Assumption(
                     scope="opposing item",
@@ -442,20 +528,64 @@ class ContextBuilder:
                     entity_id=mon.entity_id,
                 )
             )
-        if not mon.ability.known and candidate is not None and candidate.ability:
-            assumptions.append(
-                Assumption(
-                    scope="opposing ability",
-                    text=f"{mon.label()}: assuming {candidate.ability} (unrevealed)",
-                    provenance=provenance if provenance is not Provenance.DEFAULT else Provenance.META_ASSUMPTION,
-                    entity_id=mon.entity_id,
-                )
+
+        eligible_species = species if candidate_selects_public_form else (mon.species.value or species)
+        mega, mega_species = self._mega_for_candidate(mon, candidate, eligible_species)
+        if mega and mega_species:
+            stone_note = next(
+                (note for note in (candidate.notes if candidate else ()) if note.startswith("mega_stone_usage=")),
+                "",
             )
+            usage = stone_note.split("=", 1)[1] if stone_note else "unrevealed"
+            if not (mon.mega_evolved.known and mon.mega_evolved.value):
+                assumptions.append(
+                    Assumption(
+                        scope="opposing mega",
+                        text=(
+                            f"{mon.label()}: calculated as {mega_species} because "
+                            f"{item or 'its Mega stone'} is used {usage}."
+                        ),
+                        provenance=provenance if provenance is not Provenance.DEFAULT else Provenance.META_ASSUMPTION,
+                        entity_id=mon.entity_id,
+                    )
+                )
+
+        # Mega overwrites the base ability. Passing Blaze after Mega Charizard Y
+        # would clobber Drought, so an unrevealed base ability is dropped here.
+        if mon.ability.known:
+            ability = mon.ability.value or ""
+        elif mega:
+            ability = None
+        else:
+            ability = candidate.ability if candidate else None
+            if ability:
+                assumptions.append(
+                    Assumption(
+                        scope="opposing ability",
+                        text=f"{mon.label()}: assuming {ability} (unrevealed)",
+                        provenance=provenance if provenance is not Provenance.DEFAULT else Provenance.META_ASSUMPTION,
+                        entity_id=mon.entity_id,
+                    )
+                )
+        ability = self._ability_after_mega(
+            observed_or_paste=ability,
+            base_species=species,
+            mega_species=mega_species,
+            mega=mega,
+        )
 
         # Revealed moves come first so a UI that truncates keeps the proven ones.
         revealed = list(mon.revealed_move_ids)
         candidate_moves = [move for move in (candidate.moves if candidate else ()) if to_id(move) not in {to_id(m) for m in revealed}]
         moves = tuple(revealed + candidate_moves)[:4]
+
+        current_species = mon.species.value if mon.species.known else None
+        if candidate_selects_public_form:
+            current_species = species
+        if mega and mega_species:
+            observed = self.dex.species(current_species) if current_species else None
+            if not (observed and observed.get("is_mega")):
+                current_species = mega_species
 
         hp_exact, hp_percent, hp_rounding = self._hp_for(mon, prefer=hp_preference)
         entity = ContextEntity(
@@ -468,7 +598,14 @@ class ContextBuilder:
             final_stats=dict(mon.final_stats.value) if mon.final_stats.is_factual and mon.final_stats.value else None,
             item=item,
             ability=ability,
+            gender=mon.gender.value if mon.gender.known else None,
             moves=moves,
+            types=(
+                tuple(mon.types.value or ())
+                if mon.types.is_factual and not candidate_selects_public_form
+                and to_id(current_species or species) == to_id(mon.species.value or species)
+                else ()
+            ),
             tera_type=(candidate.tera_type if candidate else None),
             hp=hp_exact,
             hp_percent=hp_percent,
@@ -476,10 +613,10 @@ class ContextBuilder:
             hp_preference=hp_preference,
             status=mon.status.value if mon.status.known else None,
             boosts=dict(mon.boosts.value or {}) if mon.boosts.known else None,
-            volatiles=tuple(mon.volatiles.value or ()) if mon.volatiles.known else (),
+            volatiles=self._volatiles_for(mon, ability=ability, item=item),
             fainted=bool(mon.fainted.value) if mon.fainted.known else False,
-            mega=bool(mon.mega_evolved.value) if mon.mega_evolved.known else False,
-            current_species=mon.species.value if mon.species.known else None,
+            mega=mega,
+            current_species=current_species,
             stat_provenance=provenance,
             candidate_id=candidate.candidate_id if candidate else "",
             notes=tuple(notes),
@@ -502,7 +639,7 @@ class ContextBuilder:
 
         for mon in snapshot.mons.values():
             if mon.side == "us":
-                profile = own_sets.get(mon.entity_id, {})
+                profile = own_profile_for(mon, own_sets)
                 entity, notes = self.entity_for_own_mon(
                     mon,
                     spread=profile.get("spread"),
@@ -529,10 +666,145 @@ class ContextBuilder:
             actives=actives,
             conditions=snapshot.field_conditions,
             format_id=snapshot.format_id or self.dex.format_id,
+            picked_team_size=3 if self.dex.format_id == REGULATION.singles_format else 4,
+            faint_counts=self._faint_counts(snapshot, entities),
         )
         return payload, tuple(assumptions), unsupported
 
+    @staticmethod
+    def _faint_counts(
+        snapshot: BattleSnapshot,
+        entities: Sequence[ContextEntity],
+    ) -> dict[str, int]:
+        """Fainted allies for Last Respects, including Pokémon that already switched out."""
+
+        totals: dict[str, int] = {}
+        for side in ("us", "them"):
+            keys = {
+                roster_species_key(item) or to_id(item)
+                for item in (snapshot.fainted_species.get(side) or ())
+                if item
+            }
+            for entity in entities:
+                if entity.side != side or not entity.fainted:
+                    continue
+                token = roster_species_key(entity.species) or to_id(entity.species)
+                if token:
+                    keys.add(token)
+            totals[side] = len(keys)
+        return totals
+
     # --- helpers ------------------------------------------------------------
+
+    def _forme_is_mega(self, species: str | None) -> bool:
+        if not species:
+            return False
+        entry = self.dex.species(species)
+        return bool(entry and entry.get("is_mega"))
+
+    def _primary_ability(self, species: str | None) -> str | None:
+        names = self.dex.species_ability_names(species or "")
+        return names[0] if names else None
+
+    def _ability_after_mega(
+        self,
+        *,
+        observed_or_paste: str | None,
+        base_species: str | None,
+        mega_species: str | None,
+        mega: bool,
+    ) -> str | None:
+        """Keep copied abilities; replace a leftover base ability after Mega."""
+        if not mega:
+            return observed_or_paste
+        mega_ability = self._primary_ability(mega_species)
+        if not mega_ability:
+            return observed_or_paste
+        current = (observed_or_paste or "").strip()
+        if not current:
+            return mega_ability
+        mega_ids = {to_id(name) for name in self.dex.species_ability_names(mega_species or "")}
+        if to_id(current) in mega_ids:
+            return current
+        base_ids = {to_id(name) for name in self.dex.species_ability_names(base_species or "")}
+        if to_id(current) in base_ids:
+            return mega_ability
+        return current
+
+    def _mega_for_own(
+        self, mon: PokemonState, item: str | None
+    ) -> tuple[bool, str | None]:
+        current = mon.species.value if mon.species.known else None
+        if self._forme_is_mega(current):
+            return True, current
+        if not (mon.mega_evolved.known and mon.mega_evolved.value):
+            return False, None
+        eligible_species = current or mon.base_species.value
+        forme = self.dex.mega_species_for(eligible_species, item) if item else None
+        return True, forme or current
+
+    def _mega_for_candidate(
+        self,
+        mon: PokemonState, candidate: SetCandidate | None, eligible_species: str
+    ) -> tuple[bool, str | None]:
+        """Whether this candidate is calculated as Mega, and which forme.
+
+        An observed Mega always wins. An unrevealed Mega stone on the candidate
+        is treated as Mega because that is the set the stone is for.
+        """
+        if mon.mega_evolved.known:
+            mega = bool(mon.mega_evolved.value)
+            forme = candidate.mega_species if candidate and mega else None
+            if mega and mon.species.known and self._forme_is_mega(mon.species.value):
+                return True, mon.species.value
+            if mega:
+                observed_item = mon.item.value if mon.item.known else None
+                if observed_item:
+                    mapped = self.dex.mega_species_for(eligible_species, observed_item)
+                    if mapped:
+                        return True, mapped
+            return mega, forme if mega else None
+        if candidate and candidate.mega_species:
+            possible = {
+                to_id(self.dex.mega_species_for(eligible_species, stone))
+                for stone in self.dex.mega_stones_for(eligible_species)
+            }
+            if to_id(candidate.mega_species) in possible:
+                return True, candidate.mega_species
+        return False, None
+
+    def _volatiles_for(
+        self,
+        mon: PokemonState,
+        *,
+        ability: str | None,
+        item: str | None,
+    ) -> tuple[str, ...]:
+        """Observed volatiles, plus Unburden after a consumed item."""
+
+        raw = tuple(str(item) for item in (mon.volatiles.value or ()) if item) if mon.volatiles.known else ()
+        if self._should_apply_unburden(mon, ability=ability, item=item):
+            if "unburden" not in {to_id(item) for item in raw}:
+                raw = raw + ("unburden",)
+        return raw
+
+    @staticmethod
+    def _should_apply_unburden(
+        mon: PokemonState,
+        *,
+        ability: str | None,
+        item: str | None,
+    ) -> bool:
+        if to_id(ability or "") != "unburden":
+            return False
+        if (item or "").strip():
+            return False
+        if "item_absent" in mon.notes:
+            return True
+        if mon.item.known and not (mon.item.value or "").strip():
+            return True
+        volatiles = mon.volatiles.value or () if mon.volatiles.known else ()
+        return "unburden" in {to_id(str(item)) for item in volatiles}
 
     @staticmethod
     def _resolve_field(observed_fact, candidate_value: str | None) -> str | None:
@@ -540,6 +812,18 @@ class ContextBuilder:
         if observed_fact.known:
             return observed_fact.value or ""
         return candidate_value
+
+    @staticmethod
+    def _resolve_own_set_field(
+        observed_fact, candidate_value: str | None, *, absent: bool = False
+    ) -> str | None:
+        """Paste fills our unrevealed item/ability. Consumed items stay empty."""
+        if absent:
+            return ""
+        observed = (observed_fact.value or "").strip() if observed_fact.known else ""
+        if observed:
+            return observed_fact.value
+        return candidate_value or None
 
     @staticmethod
     def _hp_for(mon: PokemonState, *, prefer: str) -> tuple[int | None, int | None, str]:

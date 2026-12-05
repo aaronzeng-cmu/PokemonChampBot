@@ -1,59 +1,59 @@
-Lucario-Mega @ Lucarionite
-Ability: Adaptability
+Hippowdon (F) @ Leftovers
+Ability: Sand Stream
 Level: 50
-EVs: 2 HP / 27 Atk / 9 Def / 28 Spe
+EVs: 32 HP / 12 Def / 22 SpD
+Impish Nature
+- Earthquake
+- Ice Fang
+- Yawn
+- Stealth Rock
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 6 HP / 32 Def / 28 Spe
 Jolly Nature
-- Stone Edge
-- Close Combat
-- Meteor Mash
-- Extreme Speed
+- Rock Slide
+- Grass Knot
+- Iron Defense
+- Body Press
 
-Rotom-Wash @ Leftovers
-Ability: Levitate
+Cinderace (M) @ Life Orb
+Ability: Libero
 Level: 50
-EVs: 32 HP / 10 Def / 24 SpD
-Sassy Nature
-- Volt Switch
-- Hydro Pump
-- Will-O-Wisp
-- Pain Split
+EVs: 32 Atk / 2 SpA / 32 Spe
+Naughty Nature
+- Pyro Ball
+- Low Kick
+- Shadow Ball
+- Zen Headbutt
 
-Floette-Mega (F) @ Floettite
-Ability: Fairy Aura
+Rillaboom (M) @ Terrain Extender
+Ability: Grassy Surge
 Level: 50
-EVs: 10 Def / 24 SpA / 32 Spe
-Timid Nature
-- Light of Ruin
-- Moonblast
-- Draining Kiss
-- Calm Mind
-
-Volcarona @ Lum Berry
-Ability: Flame Body
-Level: 50
-EVs: 31 HP / 31 Def / 4 Spe
-Bold Nature
-- Fiery Dance
-- Quiver Dance
-- Will-O-Wisp
-- Morning Sun
-
-Meowscarada @ Choice Scarf
-Ability: Protean
-Level: 50
-EVs: 4 HP / 30 Atk / 20 Def / 12 Spe
+EVs: 18 HP / 19 Atk / 29 SpD
 Adamant Nature
-- Flower Trick
-- Thunder Punch
-- Triple Axel
+- Grassy Glide
+- Drum Beating
+- Knock Off
 - U-turn
 
-Garchomp @ Sitrus Berry
-Ability: Rough Skin
+Indeedee (M) @ Focus Sash
+Ability: Psychic Surge
 Level: 50
-EVs: 32 HP / 32 Def / 2 Spe
-Adamant Nature
-- Dragon Tail
-- Earthquake
-- Spikes
-- Stealth Rock
+EVs: 32 SpA / 2 SpD / 32 Spe
+Modest Nature
+- Expanding Force
+- Psychic Noise
+- Mystical Fire
+- Encore
+
+Lucario (M) @ Lucarionite Z
+Ability: Inner Focus
+Level: 50
+EVs: 7 Def / 32 SpA / 27 Spe
+Timid Nature
+- Dark Pulse
+- Flash Cannon
+- Vacuum Wave
+- Nasty Plot

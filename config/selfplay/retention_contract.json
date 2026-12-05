@@ -1,0 +1,884 @@
+{
+  "schema": "native-retention-contract-v1",
+  "status": "partial_future_contract_not_admission",
+  "root": "PreviewEnv",
+  "types": {
+    "BattleChoice": {
+      "kind": "struct",
+      "source": "battle_loop.rs",
+      "declaration": "kind:u32, slot:u32, target:i32, mega:u32",
+      "fields": {
+        "kind": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "slot": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "target": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "mega": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        }
+      }
+    },
+    "CallbackMon": {
+      "kind": "struct",
+      "source": "callbacks.rs",
+      "declaration": "started:bool,ability:J,item:J,status:J,volatiles:BTreeMap<String,J>",
+      "fields": {
+        "started": {
+          "comparison": "native_callback_metadata",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "ability": {
+          "comparison": "native_callback_metadata",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "item": {
+          "comparison": "native_callback_metadata",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "status": {
+          "comparison": "native_callback_metadata",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "volatiles": {
+          "comparison": "native_callback_metadata",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        }
+      }
+    },
+    "CallbackState": {
+      "kind": "struct",
+      "source": "callbacks.rs",
+      "declaration": "next_order:u32,mons:[CallbackMon;12],terrain:J,original_targets:[i32;12],move_source:Option<usize>",
+      "fields": {
+        "next_order": {
+          "comparison": "native_callback_metadata",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "mons": {
+          "comparison": "native_callback_metadata",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "terrain": {
+          "comparison": "native_callback_metadata",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "original_targets": {
+          "comparison": "native_callback_metadata",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "move_source": {
+          "comparison": "callback_outputs_compared_transitive_proof_open",
+          "evidence": "BeforeMove callback source overwritten for each move; used by status cure. Independent emitted callback sources checked; transitive proof of every residual path remains open."
+        }
+      }
+    },
+    "Dispatch": {
+      "kind": "struct",
+      "source": "battle_core.rs",
+      "declaration": "state:DispatchState, history:Vec<DispatchEvent>,journal:Vec<JournalEvent>,faint_queue:Vec<usize>,public_fainted:[bool;12],inert_draws:u32,cached_speed:[i32;12],chance_trace:Vec<FutureDraw>,callbacks:CallbackState",
+      "fields": {
+        "state": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "history": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Future-relevant: terminal tie winner reads last faint (kind 13). Ordered history snapshot checked; independent terminal rewards/winner checked. Full transitive omitted-state proof remains open."
+        },
+        "journal": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Event-time arguments retained for perspective aliases/public knowledge; full public journals and snapshots compared."
+        },
+        "faint_queue": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "public_fainted": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "inert_draws": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "cached_speed": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "chance_trace": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "callbacks": {
+          "comparison": "native_callback_metadata",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        }
+      }
+    },
+    "DispatchEvent": {
+      "kind": "struct",
+      "source": "battle_core.rs",
+      "declaration": "kind:u32, source:i32, target:i32, value:i32, detail:u32",
+      "fields": {
+        "kind": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "source": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "target": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "value": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "detail": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        }
+      }
+    },
+    "DispatchState": {
+      "kind": "struct",
+      "source": "battle_core.rs",
+      "declaration": "roster:RosterState, active_move_actions:[u32;12], flinch:[u32;12],\n    seed:u32, draw_counter:u32, terrain_source:i32, finished_turns:u32,\n    action_order:[i32;4], action_count:u32,",
+      "fields": {
+        "roster": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "active_move_actions": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "flinch": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "seed": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "draw_counter": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "terrain_source": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "finished_turns": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Native progress counter equals turn minus one; invariant checked at every accepted boundary."
+        },
+        "action_order": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Diagnostic action prefix, count bounds indexing; prefix/suffix invariant. Not simulator action history."
+        },
+        "action_count": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Bounds action_order writes; prefix/suffix invariant. Maximum four native move actions per committed turn."
+        }
+      }
+    },
+    "FutureDraw": {
+      "kind": "struct",
+      "source": "future.rs",
+      "declaration": "turn:u32,channel:u32,occurrence:u32,word:u32",
+      "fields": {
+        "turn": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "channel": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "occurrence": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "word": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        }
+      }
+    },
+    "J": {
+      "kind": "enum",
+      "source": "boundary.rs",
+      "declaration": "Null,Bool(bool),Int(i64),Number(String),Str(String),Array(Vec<J>),Object(BTreeMap<String,J>)",
+      "fields": {}
+    },
+    "JournalArg": {
+      "kind": "enum",
+      "source": "journal.rs",
+      "declaration": "Text(String), Pokemon(usize,Option<usize>), Of(usize,Option<usize>),\n    Health(usize,u32,u32,u32), Details(usize,u32,u32), Side(usize),",
+      "fields": {}
+    },
+    "JournalEvent": {
+      "kind": "struct",
+      "source": "journal.rs",
+      "declaration": "kind:&'static str,fields:Vec<JournalArg>,turn:u32",
+      "fields": {
+        "kind": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "fields": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "turn": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        }
+      }
+    },
+    "MonState": {
+      "kind": "struct",
+      "source": "combined.rs",
+      "declaration": "species:u32, base_species:u32, item:u32, original_item:u32, ability:u32, base_ability:u32,\n    nature:u32, gender:u32, level:u32, points:[u32;6], ivs:[u32;6],\n    moves:[u32;4], pp:[u32;4], max_pp:[u32;4], stats:[u32;6], types:[u32;2],\n    stages:[i32;7], hp:u32, max_hp:u32, status:u32, status_turns:u32,\n    sleep_turns:u32, toxic_turns:u32, protect:u32, stall_counter:u32, stall_turn:u32,\n    active_turns:u32, attacked_this_turn:u32, ability_started:u32, item_started:u32,\n    mega_evolved:u32, last_move:u32, damage_this_turn:u32,",
+      "fields": {
+        "species": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "base_species": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "item": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "original_item": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "ability": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "base_ability": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "nature": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "gender": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "level": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "points": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "ivs": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "moves": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "pp": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "max_pp": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "stats": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "types": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "stages": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "hp": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "max_hp": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "status": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "status_turns": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "sleep_turns": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Constant zero in this implementation; no supported sleep moves. Native invariant. Engine sleep dependency remains outside this domain."
+        },
+        "toxic_turns": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Constant zero; no supported toxic status source. Native invariant."
+        },
+        "protect": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "stall_counter": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "stall_turn": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "active_turns": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "attacked_this_turn": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Constant zero legacy field; no transition reads/writes after initialization. Native invariant."
+        },
+        "ability_started": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Write-only legacy startup marker; actual callback startup independently compared as CallbackMon.started. Boolean invariant."
+        },
+        "item_started": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Write-only legacy startup marker; actual handler metadata compared by callback export. Boolean invariant."
+        },
+        "mega_evolved": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "last_move": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "damage_this_turn": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Accumulated/reset diagnostic value; no mechanics read in frozen native source. No reference equivalence claimed."
+        }
+      }
+    },
+    "NativeBattle": {
+      "kind": "struct",
+      "source": "battle_loop.rs",
+      "declaration": "core:Dispatch, queue:Vec<Pending>, force:[u32;4],\n    queue_draws:u32,residual_draws:u32,winner:i32,residual_done:bool,reward_delivered:bool",
+      "fields": {
+        "core": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "queue": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "force": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "queue_draws": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "residual_draws": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "winner": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "residual_done": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "reward_delivered": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        }
+      }
+    },
+    "Pending": {
+      "kind": "struct",
+      "source": "battle_loop.rs",
+      "declaration": "kind:u32, slot:u32, uid:u32, choice:BattleChoice, speed:i32, priority:i32",
+      "fields": {
+        "kind": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "slot": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "uid": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "choice": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "speed": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "priority": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        }
+      }
+    },
+    "PreviewEnv": {
+      "kind": "struct",
+      "source": "preview.rs",
+      "declaration": "state:PreviewState,battle:Option<NativeBattle>,entry_public:[Option<J>;2],public_events:[Vec<J>;2],journal_aliases:[[i32;12];2],journal_cursor:usize,journal_valid:bool,knowledge:[Option<J>;2],knowledge_cursor:[usize;2]",
+      "fields": {
+        "state": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "battle": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "entry_public": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "public_events": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "journal_aliases": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "journal_cursor": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Future-relevant journal ingestion offset; must equal native journal length at every accepted boundary."
+        },
+        "journal_valid": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "knowledge": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "knowledge_cursor": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Future-relevant knowledge ingestion offsets; must equal each public prefix length at accepted boundaries."
+        }
+      }
+    },
+    "PreviewState": {
+      "kind": "struct",
+      "source": "preview.rs",
+      "declaration": "sets:[SetInput;12], genders:[u32;12], seed:[u32;4], construction_rng:[u32;4],\n    gender_draws:u32, coupling_seed:u32, mode:u32, phase:u32, revision:u32, selected:[i32;8],",
+      "fields": {
+        "sets": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "genders": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "seed": {
+          "comparison": "unresolved_constructor_entry_chance",
+          "evidence": "Constructor initial RNG state; immutable input binding only. Constructor/entry consumed-word comparison remains open."
+        },
+        "construction_rng": {
+          "comparison": "unresolved_constructor_entry_chance",
+          "evidence": "Post-gender constructor RNG used by entry ordering. Raw snapshot only; constructor/entry chance parity remains open."
+        },
+        "gender_draws": {
+          "comparison": "unresolved_constructor_entry_chance",
+          "evidence": "Constructor draw count used for diagnostic auditing. Constructor/entry chance parity remains open."
+        },
+        "coupling_seed": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "mode": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "phase": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "revision": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "selected": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        }
+      }
+    },
+    "RosterState": {
+      "kind": "struct",
+      "source": "combined.rs",
+      "declaration": "mons:[MonState;12], active:[i32;4], order:[u32;12], brought:[i32;12],\n    turn:u32, phase:u32, revision:u32, mega_used:[u32;2], terrain:u32, terrain_turns:u32,\n    weather:u32, weather_turns:u32,",
+      "fields": {
+        "mons": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "active": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "order": {
+          "comparison": "native_invariant_or_lexical_evidence_partial",
+          "evidence": "Legacy initial slot identity, never changed by battle switching. Constant modulo-six invariant. Current order is brought, independently compared."
+        },
+        "brought": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "turn": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "phase": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "revision": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "mega_used": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "terrain": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "terrain_turns": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "weather": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "weather_turns": {
+          "comparison": "independent_extension_projection_or_actor",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        }
+      }
+    },
+    "SetInput": {
+      "kind": "struct",
+      "source": "combined.rs",
+      "declaration": "species:u32, item:u32, ability:u32, nature:u32, gender:u32, level:u32,\n    points:[u32;6], ivs:[u32;6], moves:[u32;4],",
+      "fields": {
+        "species": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "item": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "ability": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "nature": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "gender": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "level": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "points": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "ivs": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        },
+        "moves": {
+          "comparison": "nested_retained_state",
+          "evidence": "Owned persistent state; see comparison class and frozen member occurrences. This entry alone does not prove simulator omission safety."
+        }
+      }
+    }
+  },
+  "reference_keys": {
+    "battle": {
+      "sentRequests": "unresolved_transitive_read_classification",
+      "toID": "unresolved_transitive_read_classification",
+      "log": "unresolved_transitive_read_classification",
+      "format": "unresolved_transitive_read_classification",
+      "dex": "unresolved_transitive_read_classification",
+      "gen": "unresolved_transitive_read_classification",
+      "ruleTable": "unresolved_transitive_read_classification",
+      "trunc": "unresolved_transitive_read_classification",
+      "clampIntRange": "unresolved_transitive_read_classification",
+      "init": "unresolved_transitive_read_classification",
+      "statModify": "unresolved_transitive_read_classification",
+      "calculatePP": "unresolved_transitive_read_classification",
+      "id": "unresolved_transitive_read_classification",
+      "debugMode": "unresolved_transitive_read_classification",
+      "forceRandomChance": "unresolved_transitive_read_classification",
+      "deserialized": "unresolved_transitive_read_classification",
+      "strictChoices": "unresolved_transitive_read_classification",
+      "formatData": "unresolved_transitive_read_classification",
+      "gameType": "unresolved_transitive_read_classification",
+      "field": "unresolved_transitive_read_classification",
+      "sides": "unresolved_transitive_read_classification",
+      "activePerHalf": "unresolved_transitive_read_classification",
+      "prng": "unresolved_transitive_read_classification",
+      "prngSeed": "unresolved_transitive_read_classification",
+      "rated": "unresolved_transitive_read_classification",
+      "reportExactHP": "unresolved_transitive_read_classification",
+      "reportPercentages": "unresolved_transitive_read_classification",
+      "supportCancel": "unresolved_transitive_read_classification",
+      "queue": "unresolved_transitive_read_classification",
+      "actions": "unresolved_transitive_read_classification",
+      "faintQueue": "guarded_empty",
+      "inputLog": "unresolved_transitive_read_classification",
+      "messageLog": "unresolved_transitive_read_classification",
+      "sentLogPos": "unresolved_transitive_read_classification",
+      "sentEnd": "unresolved_transitive_read_classification",
+      "requestState": "unresolved_transitive_read_classification",
+      "turn": "unresolved_transitive_read_classification",
+      "midTurn": "unresolved_transitive_read_classification",
+      "started": "unresolved_transitive_read_classification",
+      "ended": "unresolved_transitive_read_classification",
+      "effect": "unresolved_transitive_read_classification",
+      "effectState": "unresolved_transitive_read_classification",
+      "event": "unresolved_transitive_read_classification",
+      "events": "unresolved_transitive_read_classification",
+      "eventDepth": "guarded_zero",
+      "activeMove": "unresolved_transitive_read_classification",
+      "activePokemon": "unresolved_transitive_read_classification",
+      "activeTarget": "unresolved_transitive_read_classification",
+      "lastMove": "unresolved_transitive_read_classification",
+      "lastMoveLine": "unresolved_transitive_read_classification",
+      "lastSuccessfulMoveThisTurn": "unresolved_transitive_read_classification",
+      "lastDamage": "unresolved_transitive_read_classification",
+      "effectOrder": "unresolved_transitive_read_classification",
+      "quickClawRoll": "unresolved_transitive_read_classification",
+      "speedOrder": "unresolved_transitive_read_classification",
+      "teamGenerator": "unresolved_transitive_read_classification",
+      "hints": "unresolved_transitive_read_classification",
+      "NOT_FAIL": "unresolved_transitive_read_classification",
+      "HIT_SUBSTITUTE": "unresolved_transitive_read_classification",
+      "FAIL": "unresolved_transitive_read_classification",
+      "SILENT_FAIL": "unresolved_transitive_read_classification",
+      "send": "unresolved_transitive_read_classification",
+      "fieldEvent": "unresolved_transitive_read_classification",
+      "speedSort": "unresolved_transitive_read_classification",
+      "runAction": "unresolved_transitive_read_classification",
+      "winner": "unresolved_transitive_read_classification"
+    },
+    "side": {
+      "foe": "unresolved_transitive_read_classification",
+      "allySide": "unresolved_transitive_read_classification",
+      "lastSelectedMove": "unresolved_transitive_read_classification",
+      "lastSelectedMoveSlot": "unresolved_transitive_read_classification",
+      "lastEnemySelectedMove": "unresolved_transitive_read_classification",
+      "battle": "unresolved_transitive_read_classification",
+      "id": "unresolved_transitive_read_classification",
+      "n": "unresolved_transitive_read_classification",
+      "name": "unresolved_transitive_read_classification",
+      "avatar": "unresolved_transitive_read_classification",
+      "team": "unresolved_transitive_read_classification",
+      "pokemon": "unresolved_transitive_read_classification",
+      "pokemonLeft": "independent_retention_comparison",
+      "active": "unresolved_transitive_read_classification",
+      "faintedLastTurn": "unresolved_transitive_read_classification",
+      "faintedThisTurn": "unresolved_transitive_read_classification",
+      "totalFainted": "independent_retention_comparison",
+      "zMoveUsed": "unresolved_transitive_read_classification",
+      "dynamaxUsed": "unresolved_transitive_read_classification",
+      "sideConditions": "unresolved_transitive_read_classification",
+      "slotConditions": "unresolved_transitive_read_classification",
+      "activeRequest": "unresolved_transitive_read_classification",
+      "choice": "unresolved_transitive_read_classification",
+      "lastMove": "unresolved_transitive_read_classification",
+      "lastEnemyMove": "unresolved_transitive_read_classification"
+    },
+    "pokemon": {
+      "getFullDetails": "unresolved_transitive_read_classification",
+      "getHealth": "unresolved_transitive_read_classification",
+      "side": "unresolved_transitive_read_classification",
+      "battle": "unresolved_transitive_read_classification",
+      "m": "unresolved_transitive_read_classification",
+      "getActionSpeed": "unresolved_transitive_read_classification",
+      "formeChange": "unresolved_transitive_read_classification",
+      "clearVolatile": "unresolved_transitive_read_classification",
+      "baseSpecies": "unresolved_transitive_read_classification",
+      "set": "unresolved_transitive_read_classification",
+      "species": "unresolved_transitive_read_classification",
+      "speciesState": "unresolved_transitive_read_classification",
+      "name": "unresolved_transitive_read_classification",
+      "fullname": "unresolved_transitive_read_classification",
+      "level": "unresolved_transitive_read_classification",
+      "gender": "unresolved_transitive_read_classification",
+      "happiness": "unresolved_transitive_read_classification",
+      "pokeball": "unresolved_transitive_read_classification",
+      "dynamaxLevel": "unresolved_transitive_read_classification",
+      "gigantamax": "unresolved_transitive_read_classification",
+      "baseMoveSlots": "independent_retention_comparison",
+      "moveSlots": "unresolved_transitive_read_classification",
+      "ppUps": "unresolved_transitive_read_classification",
+      "position": "independent_retention_comparison",
+      "details": "unresolved_transitive_read_classification",
+      "status": "unresolved_transitive_read_classification",
+      "statusState": "unresolved_transitive_read_classification",
+      "volatiles": "unresolved_transitive_read_classification",
+      "showCure": "unresolved_transitive_read_classification",
+      "hpType": "unresolved_transitive_read_classification",
+      "hpPower": "unresolved_transitive_read_classification",
+      "baseHpType": "unresolved_transitive_read_classification",
+      "baseHpPower": "unresolved_transitive_read_classification",
+      "baseStoredStats": "independent_retention_comparison",
+      "storedStats": "unresolved_transitive_read_classification",
+      "boosts": "unresolved_transitive_read_classification",
+      "baseAbility": "unresolved_transitive_read_classification",
+      "ability": "unresolved_transitive_read_classification",
+      "abilityState": "unresolved_transitive_read_classification",
+      "item": "unresolved_transitive_read_classification",
+      "itemState": "unresolved_transitive_read_classification",
+      "lastItem": "unresolved_transitive_read_classification",
+      "usedItemThisTurn": "unresolved_transitive_read_classification",
+      "ateBerry": "independent_retention_comparison",
+      "itemKnockedOff": "guarded_inactive",
+      "trapped": "unresolved_transitive_read_classification",
+      "maybeTrapped": "unresolved_transitive_read_classification",
+      "maybeDisabled": "unresolved_transitive_read_classification",
+      "maybeLocked": "guarded_inactive",
+      "illusion": "unresolved_transitive_read_classification",
+      "transformed": "unresolved_transitive_read_classification",
+      "fainted": "unresolved_transitive_read_classification",
+      "faintQueued": "unresolved_transitive_read_classification",
+      "subFainted": "unresolved_transitive_read_classification",
+      "formeRegression": "unresolved_transitive_read_classification",
+      "types": "unresolved_transitive_read_classification",
+      "baseTypes": "independent_retention_comparison",
+      "addedType": "guarded_inactive",
+      "knownType": "unresolved_transitive_read_classification",
+      "apparentType": "unresolved_transitive_read_classification",
+      "teraType": "unresolved_transitive_read_classification",
+      "switchFlag": "unresolved_transitive_read_classification",
+      "forceSwitchFlag": "guarded_inactive",
+      "skipBeforeSwitchOutEventFlag": "unresolved_transitive_read_classification",
+      "draggedIn": "unresolved_transitive_read_classification",
+      "newlySwitched": "unresolved_transitive_read_classification",
+      "beingCalledBack": "guarded_inactive",
+      "lastMove": "unresolved_transitive_read_classification",
+      "lastMoveEncore": "unresolved_transitive_read_classification",
+      "lastMoveUsed": "unresolved_transitive_read_classification",
+      "moveThisTurn": "unresolved_transitive_read_classification",
+      "statsRaisedThisTurn": "unresolved_transitive_read_classification",
+      "statsLoweredThisTurn": "unresolved_transitive_read_classification",
+      "hurtThisTurn": "unresolved_transitive_read_classification",
+      "lastDamage": "unresolved_transitive_read_classification",
+      "attackedBy": "unresolved_transitive_read_classification",
+      "timesAttacked": "unresolved_transitive_read_classification",
+      "isActive": "unresolved_transitive_read_classification",
+      "activeTurns": "unresolved_transitive_read_classification",
+      "activeMoveActions": "unresolved_transitive_read_classification",
+      "previouslySwitchedIn": "unresolved_transitive_read_classification",
+      "truantTurn": "unresolved_transitive_read_classification",
+      "bondTriggered": "unresolved_transitive_read_classification",
+      "heroMessageDisplayed": "unresolved_transitive_read_classification",
+      "swordBoost": "unresolved_transitive_read_classification",
+      "shieldBoost": "unresolved_transitive_read_classification",
+      "syrupTriggered": "unresolved_transitive_read_classification",
+      "stellarBoostedTypes": "unresolved_transitive_read_classification",
+      "isStarted": "unresolved_transitive_read_classification",
+      "duringMove": "guarded_inactive",
+      "weighthg": "unresolved_transitive_read_classification",
+      "speed": "unresolved_transitive_read_classification",
+      "canMegaEvo": "independent_retention_comparison",
+      "canMegaEvoX": "unresolved_transitive_read_classification",
+      "canMegaEvoY": "unresolved_transitive_read_classification",
+      "canUltraBurst": "unresolved_transitive_read_classification",
+      "canGigantamax": "unresolved_transitive_read_classification",
+      "canTerastallize": "unresolved_transitive_read_classification",
+      "maxhp": "unresolved_transitive_read_classification",
+      "baseMaxhp": "independent_retention_comparison",
+      "hp": "unresolved_transitive_read_classification",
+      "moveLastTurnResult": "unresolved_transitive_read_classification",
+      "moveThisTurnResult": "unresolved_transitive_read_classification",
+      "volatileStaleness": "unresolved_transitive_read_classification",
+      "lastMoveTargetLoc": "unresolved_transitive_read_classification",
+      "pendingStaleness": "unresolved_transitive_read_classification",
+      "terastallized": "guarded_inactive"
+    },
+    "field": {
+      "battle": "unresolved_transitive_read_classification",
+      "id": "unresolved_transitive_read_classification",
+      "weather": "unresolved_transitive_read_classification",
+      "weatherState": "unresolved_transitive_read_classification",
+      "terrain": "unresolved_transitive_read_classification",
+      "terrainState": "unresolved_transitive_read_classification",
+      "pseudoWeather": "unresolved_transitive_read_classification"
+    },
+    "move_slot": {
+      "move": "retention_compared_or_guarded_except_used_flag_unresolved",
+      "id": "retention_compared_or_guarded_except_used_flag_unresolved",
+      "pp": "retention_compared_or_guarded_except_used_flag_unresolved",
+      "maxpp": "retention_compared_or_guarded_except_used_flag_unresolved",
+      "target": "retention_compared_or_guarded_except_used_flag_unresolved",
+      "disabled": "retention_compared_or_guarded_except_used_flag_unresolved",
+      "disabledSource": "retention_compared_or_guarded_except_used_flag_unresolved",
+      "used": "retention_compared_or_guarded_except_used_flag_unresolved"
+    }
+  },
+  "semantics": {
+    "mega_capability": "Simulator false and null both mean no available Mega forme; normalize to numeric zero. Native derives forme from exact current species/item and side Mega use.",
+    "base_moves": "Require base/current slot object identity; compare base PP/maxPP. Allow only the pinned Champions Fake Out disable warning (active requests independently compared). Used and retained bench disable flags remain unresolved.",
+    "native_occurrences": "Lexical member occurrences are drift evidence, not a semantic read/write or transitive callback proof.",
+    "ate_berry": "Exact cohort only: original Sitrus Berry consumed iff current item empty; reference compares ateBerry. Item theft/replacement unsupported; no generalization to other teams."
+  },
+  "remaining": [
+    "Classify all reference keys marked unresolved, every transitive data callback dependency and omission/ephemeral-state safety for exact teams.",
+    "Complete constructor/entry chance and semantic role/bound/distribution contracts.",
+    "Unchanged exact-team minimum admission games/boundaries and certificate; zero admitted."
+  ]
+}

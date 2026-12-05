@@ -263,11 +263,23 @@ def parse_hp_text(
 
     if len(digits) >= 2:
         current, maximum = int(digits[0]), int(digits[1])
-        if maximum > 0 and current <= maximum * _MAX_HP_SLACK:
+        if 0 < maximum <= 450 and current <= maximum * _MAX_HP_SLACK:
             return current, maximum
 
-    # Single number with no reference: assume it is the current value at full HP.
+    # Recover slash misread as '1'/'7' in a run-on fraction (e.g. "1517151" ->
+    # 151/151, "1641197" -> 164/197, even with a stray prefix token like "8 1641197").
+    for tok in reversed(digits):
+        if len(tok) >= 5:
+            for sep_idx in range(1, len(tok) - 2):
+                if tok[sep_idx] not in ("1", "7"):
+                    continue
+                lhs, rhs = int(tok[:sep_idx]), int(tok[sep_idx + 1 :])
+                if 50 <= rhs <= 450 and 0 <= lhs <= rhs:
+                    return lhs, rhs
+
     value = int(digits[0])
+    if value > 450:
+        return None
     return value, value
 
 
@@ -351,3 +363,27 @@ def get_hp_percentage_from_bar(cropped_image: np.ndarray) -> float:
     height = bar_mask.shape[0]
     filled_cols = int(np.count_nonzero(col_counts > max(1, height * 0.15)))
     return float(filled_cols) / float(width)
+
+
+def get_hp_bar_right_edge(cropped_image: np.ndarray) -> float:
+    """Estimate HP bar fill from the rightmost filled bar column in ``[0.0, 1.0]``.
+
+    Unlike :func:`get_hp_percentage_from_bar`, which counts every bar-coloured
+    column and undercounts full ally bars when white ``cur/max`` digits sit on
+    top of the bar, the rightmost filled column tracks the visual bar's fill
+    edge even through overlaid white text.
+    """
+    bar_mask = _hp_bar_colour_mask(cropped_image)
+    if bar_mask is None:
+        return 0.0
+
+    width = bar_mask.shape[1]
+    if width == 0:
+        return 0.0
+
+    col_counts = bar_mask.sum(axis=0)
+    height = bar_mask.shape[0]
+    filled_indices = np.flatnonzero(col_counts > max(1, height * 0.15))
+    if filled_indices.size == 0:
+        return 0.0
+    return float(int(filled_indices[-1]) + 1) / float(width)

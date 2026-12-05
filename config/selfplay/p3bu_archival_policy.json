@@ -1,0 +1,89 @@
+{
+  "schema": "p3bt-separate-archival-policy-v1",
+  "inputs": {
+    "proposal": {
+      "path": "C:\\Projects\\Fun\\PokemonChampBot\\tmp\\selfplay-p3bt-proposal-01\\run-manifest.json",
+      "sha256": "fc9e0794b6bc50965e60777eb09a44a18508e01ba3132106750eba378cd3f81f"
+    },
+    "failure": {
+      "path": "C:\\Projects\\Fun\\PokemonChampBot\\tmp\\selfplay-p3bt-failure-01\\run-manifest.json",
+      "sha256": "83882cc60888c5c8fb202e42369840957dba723fbcfc91d36761fa6a379753ea"
+    },
+    "result": {
+      "path": "C:\\Projects\\Fun\\PokemonChampBot\\tmp\\selfplay-competence-runs\\ecad41a969954b18950750e34cb4fd4f\\run-manifest.json",
+      "sha256": "3f305e6ced8fe0ca7d1e9f3eadafa19375d8a9ce2bb0822e41a0481ea4cd97fa"
+    },
+    "audit": {
+      "path": "C:\\Projects\\Fun\\PokemonChampBot\\tmp\\selfplay-competence-runs\\ecad41a969954b18950750e34cb4fd4f.audit\\run-manifest.json",
+      "sha256": "625fb8d04bc7a2acb329c4a76be980da72051ca58334463bfcb14645d2124d81"
+    }
+  },
+  "shutdown_review": {
+    "path": "C:\\Projects\\Fun\\PokemonChampBot\\tmp\\p3bt-shutdown-review-01\\review\\run-manifest.json",
+    "sha256": "fd9515407bf5e6de295ad06866d708e5e222431ec580990a2280f79bfb7051b5"
+  },
+  "clean_shutdown_pass": false,
+  "original_finalization_allowed": false,
+  "original_claim_stays_consumed": true,
+  "historical_resource_assurance": "not-established",
+  "acceptance_when_resource_assurance_missing": "provisional",
+  "historical_survivor_identity": "unresolved",
+  "assessment_sources": {
+    "src/doubles/selfplay/windows_job_v2.py": {
+      "path": "C:\\Projects\\Fun\\PokemonChampBot\\src\\doubles\\selfplay\\windows_job_v2.py",
+      "sha256": "bac76f00fe24ae9d42d8c546d81f796d84b92fcd96eab2a9f7ba7797c3e11d0f"
+    },
+    "src/doubles/selfplay/process_ownership_v2.py": {
+      "path": "C:\\Projects\\Fun\\PokemonChampBot\\src\\doubles\\selfplay\\process_ownership_v2.py",
+      "sha256": "c8845106008413c772c05503c4b1db3d18c39adb27cf923ca8326cd121adc202"
+    },
+    "src/doubles/selfplay/owned_host_v2.py": {
+      "path": "C:\\Projects\\Fun\\PokemonChampBot\\src\\doubles\\selfplay\\owned_host_v2.py",
+      "sha256": "aa3ee9ed9f0ed9136336d53a2a96e9c61d91a07b5dbf2df0f21b03c969f601bf"
+    },
+    "src/doubles/selfplay/p3bt_archive_v1.py": {
+      "path": "C:\\Projects\\Fun\\PokemonChampBot\\src\\doubles\\selfplay\\p3bt_archive_v1.py",
+      "sha256": "e651b0fb238aa89ff6cf76f6957a1baa6846044529f01f9b9f8478b9a5bd361d"
+    },
+    "scripts/owned_child_bootstrap_v2.py": {
+      "path": "C:\\Projects\\Fun\\PokemonChampBot\\scripts\\owned_child_bootstrap_v2.py",
+      "sha256": "fdf1b1d858ca069f8594ad9427af445407708494c8f4df63dd726108a920afd8"
+    },
+    "scripts/validate_shutdown_repair.py": {
+      "path": "C:\\Projects\\Fun\\PokemonChampBot\\scripts\\validate_shutdown_repair.py",
+      "sha256": "b60c3ead976abe1c9eff6758d261551a42177b39d4fc4b58ba6795533e6f5149"
+    },
+    "scripts/assess_p3bt_archive.py": {
+      "path": "C:\\Projects\\Fun\\PokemonChampBot\\scripts\\assess_p3bt_archive.py",
+      "sha256": "c5a089165284338ce9b89fcb45fce4ff5b0bc2f9c7daa5a79f968d6ff6810af8"
+    },
+    "tests/selfplay/test_owned_host_v2.py": {
+      "path": "C:\\Projects\\Fun\\PokemonChampBot\\tests\\selfplay\\test_owned_host_v2.py",
+      "sha256": "a6b906839fcd4b2eb9b530fc10811cbd75f083180ebb20ddeea6792b73cf2cc0"
+    },
+    "tests/selfplay/test_p3bt_archive_v1.py": {
+      "path": "C:\\Projects\\Fun\\PokemonChampBot\\tests\\selfplay\\test_p3bt_archive_v1.py",
+      "sha256": "5080dab5086f3fa7d97b9948d7a2489b2ed1a247e0ab0cba0bbc8685d1354c5b"
+    }
+  },
+  "preserved_old_sources": 405,
+  "preserved_source_digest": "8e07a0277e8812b43f7bcb89a4024d7bf035897faab31eaf5a41d9ce3692b4e9",
+  "raw_game_scope": "Every scheduled root game and all384precomputed teacher-state games;raw streams/rewards/semantic receipts",
+  "statistics_scope": "Recompute all frozen endpoints/contrasts from raw rewards;do not alter endpoints or thresholds",
+  "learning_scope": "Revalidate all288saved tensor/optimizer/RNG/clock chains,recorded objective audits,3teacher replay lineages and6recoveries",
+  "new_objective_or_gradient_replays": false,
+  "new_model_forward_calls": false,
+  "new_simulator_resets": false,
+  "new_optimizer_steps": 0,
+  "new_primary_sample_credit": 0,
+  "new_launch_authorized": false,
+  "historical_source_guard_override": false,
+  "resource_assurance_note": "The prior orphan counters can omit lifetime CPU/RSS;new clean lifecycle tests do not reconstruct historical usage",
+  "repaired_lifecycle": {
+    "path": "C:\\Projects\\Fun\\PokemonChampBot\\tmp\\selfplay-p3bu-lifecycle-01\\command.json",
+    "sha256": "23bf0f6edebacc9c0424578dee77de2023228647fd02f239515c1119f81d7377"
+  },
+  "native_admission": 3,
+  "reference_admission": 32,
+  "competitive_strength_claim": false
+}

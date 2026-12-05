@@ -8,6 +8,21 @@ from pathlib import Path
 import pytest
 
 from src.cv_bridge.battle_log_parser import parse_ability_item_popup, parse_string
+from src.cv_bridge.direct_battle_log import parse_direct_log_event
+
+
+@pytest.mark.parametrize("text", [
+    "If you forfeit, this battle will be counted as a loss.\nAre you sure you wish to forfeit?",
+    "Are you sure you wish to forfeit?",
+])
+def test_forfeit_confirmation_is_not_a_battle_result(text):
+    event = parse_direct_log_event(text)
+    assert event is None or event.get("kind") != "battle_end"
+
+
+def test_confirmed_forfeit_is_a_battle_result():
+    assert parse_direct_log_event("The battle has ended due to a forfeit.") == {
+        "type": "flavor", "kind": "battle_end"}
 
 
 def test_single_stat_rose():
@@ -402,6 +417,17 @@ def test_champions_omni_ring_mega_activation():
     assert ev["target"] == "raichu"
     assert ev["is_opponent"] is True
     assert ev["stone_id"] == "raichunitey"
+
+
+def test_lucarionite_z_reacting_line_with_curly_apostrophe():
+    ev = parse_direct_log_event(
+        "The opposing Lucario’s Lucarionite Z is reacting to SinNed’s Omni Ring!"
+    )
+    assert ev is not None
+    assert ev["type"] == "mega_evolve"
+    assert ev["target"] == "lucario"
+    assert ev["is_opponent"] is True
+    assert ev["stone_id"] == "lucarionitez"
 
 
 def test_flavor_effectiveness_and_recoil():
@@ -1412,6 +1438,9 @@ def test_latest_live_capture_terrain_and_rest_state_messages():
         "type": "terrain",
         "terrain": "electricterrain",
     }
+    assert parse_string("Psychic Terrain") is None
+    assert parse_string("Indeedee is protected by the Psychic Terrain!") is None
+    assert parse_string("If the user is under the effect of Psychic Terrain, this move's power is boosted.") is None
     sleep = parse_string("The opposing Snorlax slept and restored its HPI")
     assert sleep is not None
     assert sleep["type"] == "status"

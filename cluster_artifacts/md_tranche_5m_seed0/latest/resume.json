@@ -1,0 +1,194 @@
+{
+  "schema": "slot-v2-resume-v2",
+  "round": 20480,
+  "state_relpath": "state.pt",
+  "state_path": "/orcd/data/ldlewis/001/users/azeng/MLproject/Personal/PokeBot/slot_v2_md_engaging_v1/runs/md_tranche_5m_seed0/latest/state.pt",
+  "state_sha256": "2768f198cf3a73f478dda20a2f01c6788aee42b4933acc273ff024e1918f2c1e",
+  "model_sha256": "e53b3775ac361799d0ab70b58efab73bfb53c30e3587fd070b7863b54310913d",
+  "cursor": {
+    "rounds": 20480,
+    "games": 5242880,
+    "samples": 84109831,
+    "steps": 515910,
+    "inherited_games": 10485760
+  },
+  "config_sha256": "9eb07be81c6bdf309b14fd3f999a4c2e2b8a24e5f9c462632c735ddb2e2fe923",
+  "recent_rounds": [
+    {
+      "round": 20465,
+      "league": false,
+      "samples": 5444,
+      "steps": 33,
+      "kl": 0.004394657263997998,
+      "vloss": 0.38857534076228284,
+      "entropy": 0.4594338536262512,
+      "winrate": 0.5,
+      "seconds": 2.121220534085296
+    },
+    {
+      "round": 20466,
+      "league": true,
+      "samples": 2795,
+      "steps": 18,
+      "kl": 0.0015098561716765995,
+      "vloss": 0.3935718188683192,
+      "entropy": 0.44697248604562545,
+      "winrate": 0.5,
+      "seconds": 2.158708711969666
+    },
+    {
+      "round": 20467,
+      "league": false,
+      "samples": 5427,
+      "steps": 33,
+      "kl": 0.002799062650135029,
+      "vloss": 0.36404086062402435,
+      "entropy": 0.46364783157001843,
+      "winrate": 0.5,
+      "seconds": 2.062144831987098
+    },
+    {
+      "round": 20468,
+      "league": true,
+      "samples": 2698,
+      "steps": 18,
+      "kl": 0.0014738164187646258,
+      "vloss": 0.39112138251463574,
+      "entropy": 0.48456307252248126,
+      "winrate": 0.52734375,
+      "seconds": 1.9472374090692028
+    },
+    {
+      "round": 20469,
+      "league": false,
+      "samples": 5377,
+      "steps": 33,
+      "kl": 0.0024159836793635554,
+      "vloss": 0.4325219013474204,
+      "entropy": 0.4431318288499659,
+      "winrate": 0.5,
+      "seconds": 2.059860242996365
+    },
+    {
+      "round": 20470,
+      "league": true,
+      "samples": 2724,
+      "steps": 18,
+      "kl": 0.002125570532737382,
+      "vloss": 0.36390209363566506,
+      "entropy": 0.44771529568566215,
+      "winrate": 0.51953125,
+      "seconds": 1.8705394979333505
+    },
+    {
+      "round": 20471,
+      "league": false,
+      "samples": 5448,
+      "steps": 33,
+      "kl": 0.0021698526541058527,
+      "vloss": 0.3942551685102058,
+      "entropy": 0.4340315912709092,
+      "winrate": 0.5,
+      "seconds": 2.075306242913939
+    },
+    {
+      "round": 20472,
+      "league": true,
+      "samples": 2717,
+      "steps": 18,
+      "kl": 0.0015506400850047914,
+      "vloss": 0.3966149058606889,
+      "entropy": 0.45155416429042816,
+      "winrate": 0.5234375,
+      "seconds": 1.901263527921401
+    },
+    {
+      "round": 20473,
+      "league": false,
+      "samples": 5325,
+      "steps": 33,
+      "kl": 0.002974662930414111,
+      "vloss": 0.3949005965030555,
+      "entropy": 0.4356859461827712,
+      "winrate": 0.5,
+      "seconds": 2.0417463710764423
+    },
+    {
+      "round": 20474,
+      "league": true,
+      "samples": 2599,
+      "steps": 18,
+      "kl": 0.0014095991187951364,
+      "vloss": 0.35731789138582015,
+      "entropy": 0.4912264611985948,
+      "winrate": 0.51171875,
+      "seconds": 1.8186903530731797
+    },
+    {
+      "round": 20475,
+      "league": false,
+      "samples": 5429,
+      "steps": 33,
+      "kl": 0.002764964238815193,
+      "vloss": 0.385507836486354,
+      "entropy": 0.4622230150482871,
+      "winrate": 0.5,
+      "seconds": 2.0858584450324997
+    },
+    {
+      "round": 20476,
+      "league": true,
+      "samples": 2702,
+      "steps": 18,
+      "kl": 0.002642902172839159,
+      "vloss": 0.35657961666584015,
+      "entropy": 0.46154994600349003,
+      "winrate": 0.5234375,
+      "seconds": 1.9838395341066644
+    },
+    {
+      "round": 20477,
+      "league": false,
+      "samples": 5283,
+      "steps": 33,
+      "kl": 0.0025120206791028163,
+      "vloss": 0.393333608453924,
+      "entropy": 0.43864781748164783,
+      "winrate": 0.5,
+      "seconds": 2.0129499780014157
+    },
+    {
+      "round": 20478,
+      "league": true,
+      "samples": 2683,
+      "steps": 18,
+      "kl": 0.0019377803381088498,
+      "vloss": 0.3774215231339137,
+      "entropy": 0.44081196188926697,
+      "winrate": 0.5078125,
+      "seconds": 1.8115434050559998
+    },
+    {
+      "round": 20479,
+      "league": false,
+      "samples": 5420,
+      "steps": 33,
+      "kl": 0.0027264806945119994,
+      "vloss": 0.3807819359230273,
+      "entropy": 0.4439697094035871,
+      "winrate": 0.5,
+      "seconds": 2.083624877035618
+    },
+    {
+      "round": 20480,
+      "league": true,
+      "samples": 2670,
+      "steps": 18,
+      "kl": 0.0022806304293554705,
+      "vloss": 0.3801236268546846,
+      "entropy": 0.445518864525689,
+      "winrate": 0.50390625,
+      "seconds": 1.8730252069653943
+    }
+  ]
+}

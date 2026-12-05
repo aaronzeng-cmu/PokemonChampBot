@@ -1,0 +1,3 @@
+# Optional native companion. Not required for CLI text/JSON analysis.
+-r requirements-ui-runtime.txt
+pytest-qt>=4.4.0

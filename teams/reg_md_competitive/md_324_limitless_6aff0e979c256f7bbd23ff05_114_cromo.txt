@@ -1,0 +1,59 @@
+Archaludon @ Assault Vest
+Ability: Stamina
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Electro Shot
+- Dragon Pulse
+- Flash Cannon
+- Snarl
+
+Pelipper @ Focus Sash
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Tailwind
+- Protect
+- Icy Wind
+- Hurricane
+
+Meganium @ Meganiumite
+Ability: Overgrow
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- Solar Beam
+- Weather Ball
+- Dazzling Gleam
+- Protect
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Fake Out
+- High Horsepower
+- Wood Hammer
+- Grassy Glide
+
+Vivillon @ Choice Scarf
+Ability: Compound Eyes
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Sleep Powder
+- Rain Dance
+- Hurricane
+- Tailwind
+
+Greninja @ Greninjite
+Ability: Battle Bond
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Hydro Pump
+- Grass Knot
+- Ice Beam
+- Dark Pulse

@@ -1,0 +1,18 @@
+{
+  "schema": "exact-three-team-complete-gate-proposal-v1",
+  "origin": "Project preparation defaults, not disclosed author settings",
+  "status": "pending_independent_contract_review",
+  "execution": {"minimum_complete_games": 1000, "minimum_boundaries": 100000, "mismatches": 0, "unexplained_exits": 0, "maximum_attempts_per_shard": 1},
+  "historical": {"cells": 22, "minimum_eligible_games_per_cell": 64, "familywise_alpha": 0.01, "simultaneous_confidence": 0.95, "maximum_interval_width": 0.2, "deterministic_interval_width": 0.1, "rare_interval_width": 0.02},
+  "highhorsepower": {"minimum_eligible_games": 1000, "probability_numerator": 1020054733, "probability_denominator": 1073741824, "confidence": 0.99, "maximum_wilson_half_width": 0.025, "two_sided_binomial_alpha": 0.01},
+  "rare_protect": {"replaced_frequency_cells": [81, 243, 729], "integer_law_and_original_callback_required": true, "current_pool_transfer_review_required": true, "selected_witness_frequency_credit": 0, "further_success_seed_search_required": false},
+  "sampling": {"first_eligible_per_game": true, "include_misses": true, "no_guard_numeric_credit": false, "historical_pooling": false, "sample_extension": false, "retry": false, "partial_promotion": false},
+  "error_interpretation": "Two separate diagnostic families, with their unchanged criteria. Their conjunction is not a 23-cell 1-percent familywise test or a conditional Gen5 IID theorem.",
+  "required_comparisons": ["actors", "requests", "battle_state", "retained_state", "journals", "startup", "chance_words", "mechanic_applications", "restored_continuations", "terminal_rewards"],
+  "source_obligations": ["exact_training_pool", "engine_membership_content", "native_identity", "dex_rules_dependencies", "retention_and_logging_bounds", "connected_constructor_prng", "history_control_transport", "pending_payload_forward_queue", "flinch_lifetime", "rare_protect_transfer", "actual_application_observers"],
+  "review_requirements": ["independent_complete_contract_acceptance", "representative_balanced_concurrency_benchmark", "resource_refresh_and_prelaunch_warning", "independent_final_verdict_acceptance"],
+  "long_campaign_allowed": false,
+  "third_team_admission_allowed": false,
+  "learner_scaling_allowed": false,
+  "complete_admission_certificate": false
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "documentation-handoff-snapshot-v1",
+  "date": "2026-11-18",
+  "not_campaign_acceptance": true,
+  "local_links_checked": 188,
+  "historical_report_count": 134,
+  "files": {
+    "docs/selfplay/milestones/2026-11-18-p3bu/evidence-index.json": {
+      "sha256": "dd987972a784c716a9e65ebbc725c1847569d143076b75182c59de8180f84d8e",
+      "bytes": 39999
+    },
+    "docs/selfplay/milestones/2026-11-18-p3bu/FILE_MAP.md": {
+      "sha256": "7cd72926fe0e3f64b88d7618252d972d74568432ee135ea4ae9dbadf7e908af3",
+      "bytes": 19799
+    },
+    "docs/selfplay/milestones/2026-11-18-p3bu/NEXT_AGENT.md": {
+      "sha256": "b25f605262a93d082105df7cf13573cd6834c35efd253c19d8a5c12c1f1993b6",
+      "bytes": 7248
+    },
+    "docs/selfplay/milestones/2026-11-18-p3bu/README.md": {
+      "sha256": "a3f9216598211c6a583048bea14da0172c41de04fbb2962519d3922c18f66d3b",
+      "bytes": 6240
+    },
+    "docs/selfplay/milestones/2026-11-18-p3bu/archive/docs/AGENT_HANDOFF.md": {
+      "sha256": "4e8f075bb78663b4cfa38e46ab86b6e97e78a68c4a711ef1c8d7138da9e41fcc",
+      "bytes": 318164
+    },
+    "docs/selfplay/milestones/2026-11-18-p3bu/archive/docs/selfplay/CONTINUATION.md": {
+      "sha256": "90c73fda3e03f58cd18820dd7275c68871a75893a82496557028fbf6049303ac",
+      "bytes": 246997
+    },
+    "docs/selfplay/milestones/2026-11-18-p3bu/archive/docs/selfplay/EXECUTION_ROADMAP.md": {
+      "sha256": "eafef2cb9b171b8ee87d2a33445ed7f05a6e0d5528a63aafaa6cb1f0561ad7e5",
+      "bytes": 11160
+    },
+    "docs/selfplay/README.md": {
+      "sha256": "76ff3c9da4dd326abaef96138cd0cab6dc9946148a01da9e161b6d3c4a9e8cf4",
+      "bytes": 847
+    },
+    "docs/selfplay/CONTINUATION.md": {
+      "sha256": "2286fcab11bcfb71c6c7a5f8526b1bf7402816716ab4a090bdc528fc35b05f3c",
+      "bytes": 1082
+    },
+    "docs/AGENT_HANDOFF.md": {
+      "sha256": "2a3e3483c377687b9821e675fcea3454e99228264ea84d3bf4dbe2dbfbb5b0ae",
+      "bytes": 318786
+    },
+    "docs/selfplay/EXECUTION_ROADMAP.md": {
+      "sha256": "e53f5317778f0f231d33d91760654c0ca6559eae0c8fa3274f82550730c4d376",
+      "bytes": 11782
+    }
+  }
+}

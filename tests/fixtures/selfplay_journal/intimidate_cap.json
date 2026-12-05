@@ -1,0 +1,5 @@
+{
+  "origin": "Unchanged full legal prospective p3l-fresh-111; Intimidate reaches Attack lower cap, no patches",
+  "admission": false,
+  "games": [{"id":"p3l-fresh-111","seed":1767397758,"construction_seed":[50059,32892,6659,33773],"teams":[1,1],"permutations":[[1,4,0,5,3,2],[4,2,1,3,5,0]],"bring":[0,3,1,2,4,3,1,0],"mode":"ots","cap":200}]
+}

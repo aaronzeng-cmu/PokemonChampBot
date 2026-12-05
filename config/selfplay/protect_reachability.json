@@ -1,0 +1,40 @@
+{
+  "schema": "bounded-protect-witness-design-v1",
+  "origin": "Bounded diagnostic extraction from the already sealed P3x campaigns; outcome-selected witnesses, never IID samples",
+  "runs": [
+    {
+      "path": "tmp/selfplay-p3x-burn-final-01/run-manifest.json",
+      "sha256": "d64ee0da4923d0bae1ba674a172bef3fd512d600d43cf8ac90759641124febe9"
+    },
+    {
+      "path": "tmp/selfplay-p3x-freeze-final-01/run-manifest.json",
+      "sha256": "4d8f8eb5ebab938241274b7cdfec5ef2dcf5a12ef378d575603a6a527869c58a"
+    },
+    {
+      "path": "tmp/selfplay-p3x-contact-a-final-01/run-manifest.json",
+      "sha256": "10240e54464857832cd36706467eef33db734582df16dc3543f3061210801b89"
+    },
+    {
+      "path": "tmp/selfplay-p3x-contact-b-final-01/run-manifest.json",
+      "sha256": "0ab5e76c890a0b6b5a0f6a18504f2075875356d7de9178cc860193f4b34011fa"
+    },
+    {
+      "path": "tmp/selfplay-p3x-terrain-final-01/run-manifest.json",
+      "sha256": "4a4a87bd79653864c9a96d74a58cc5d04c55b10f47ae339fee6e278d46268039"
+    }
+  ],
+  "maximum_games": 1280,
+  "counters": [
+    3,
+    9,
+    27,
+    81,
+    243,
+    729
+  ],
+  "selection": "First observed Protect draw per counter in fixed run/game/boundary/event order; scan all 1280 games, record all missing counters; deduplicate witness games; fresh native/source rerun each selected game and uninstrumented original cross-check",
+  "prior_frequency_verdicts_unchanged": true,
+  "frequency_credit": 0,
+  "admission": false,
+  "complete_supported_domain_contract": false
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "promotion": false,
+  "session": "20260914_133006_3553ba26",
+  "ready": true,
+  "failed": false,
+  "exit_code": 0,
+  "control_enabled": false,
+  "terminal_health": "clean_shutdown",
+  "world_graph_candidates": 67,
+  "world_graph_unavailable": 11,
+  "world_root": "PKB.Battle.BattleUserData",
+  "weather_id_observed": [0, 1],
+  "effect_md_ids_observed": [5, 15, 28, 56, 66],
+  "reviewed_field_joins": {
+    "weather_id_1": "sunnyday",
+    "effect_md_id_28": "grassyterrain"
+  },
+  "unreviewed_pokemon_effect_md_ids": [5, 15, 56, 66],
+  "visible_field_events": ["grassy_terrain", "sunnyday", "misty_terrain_subtitle_only"],
+  "frame_joins": {
+    "weather_id_1": "frames\\000143.png"
+  },
+  "note": "Weather id 1 joined to sun from Torkoal Drought plus subtitle The sunlight turned harsh! on frame 143. Misty Terrain appeared in subtitles after the last world graph, so it has no native MdId yet. Player volatiles 5/15 appear together on Rillaboom after both Taunt and Encore, so they stay unreviewed. 56/66 still track the Golisopod Protect streak without unique per-id labels."
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "three-team-mechanic-statistics-proposal-v1",
+  "origin": "Project prospective diagnostic defaults, not disclosed author settings",
+  "review_status": "pending_independent_review",
+  "historical_family_sources": {
+    "config/selfplay/campaign_statistics.json": "ceed4ffe546e25670c56f111e223b0e2d06ae02fd0c88414dbeda4aca674fff9",
+    "config/selfplay/coverage_statistics.json": "d3ffe6ee55b2a0865768159e3e4023421046aaf05980b102e8ef514aba58ed79",
+    "config/selfplay/rare_protect_replacement.json": "39ddcf5fdd0487ea76af19b62a00a64fb6b2c59f63aa9cdb531f8d6f7f891fae",
+    "config/selfplay/application_validation_contract.json": "e6f8ccc832c35241bd37dcacc591a20f4b837ae78c1e09fc71d9337a0d1ea54f",
+    "src/doubles/selfplay/campaign_statistics.py": "eb6ba2b81d24343c829c413004bc8ffedc1b7c47cc7f14d2b67d0ffe5cede704",
+    "src/doubles/selfplay/effects_statistics.py": "20ed6288b4352616f38e1d3ee1cf83621a4fa6d38782e651f1b18985aecc9503",
+    "src/doubles/selfplay/mechanics_statistics.py": "5956c63d8b3ea6a02a3208f3a65780c7e1f8888634b252bcb9560e3985018d42",
+    "tmp/p3ao-independent-review-01/acceptance/run-manifest.json": "2726ce617bf2a48a42d300b07acf24d964f76c6060575606ac38876e35d4df41"
+  },
+  "historical_cells": 22,
+  "selection": "First eligible natural numeric zero-stage High Horsepower accuracy opportunity per complete uniquely seeded game, before its return; never first success",
+  "highhorsepower": {
+    "minimum_eligible_games": 1000,
+    "probability_numerator": 1020054733,
+    "probability_denominator": 1073741824,
+    "confidence": 0.99,
+    "maximum_wilson_half_width": 0.025,
+    "two_sided_binomial_alpha": 0.01
+  },
+  "interaction_minimum_eligible_games": {
+    "tailwind_start": 32,
+    "tailwind_restart_failure": 16,
+    "tailwind_expiration": 32,
+    "tailwind_source_switch_or_faint": 16,
+    "tailwind_paralysis_speed": 16,
+    "aerilate_hypervoice_damage": 32,
+    "aerilate_protect_or_immunity": 16,
+    "aerilate_pending_suffix": 16,
+    "tailwind_aerilate_same_side": 16
+  },
+  "sampling_scope": "First eligible event per cell per game. Natural draws from fixed seeds; no controlled words, repeated prefixes, counterfactuals, extension/pooling or success-based selection. This extension is a separate diagnostic family; no combined familywise error or conditional IID claim. Old twenty-two cells keep their unchanged design and must be collected anew in a future integrated campaign.",
+  "minimum_complete_games": 1000,
+  "minimum_boundaries": 100000,
+  "diagnostic_only": true,
+  "admission_campaign_allowed": false,
+  "complete_supported_domain_contract": false,
+  "admission": false,
+  "conditional_iid_claim": false
+}

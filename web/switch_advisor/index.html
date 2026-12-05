@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Switch 1.3.0 Live VGC Shadow Advisor (Reg M-D)</title>
+  <style>
+    :root {
+      --bg: #0b101b;
+      --panel: #131b2e;
+      --panel-alt: #18233b;
+      --border: #253352;
+      --text: #edf2ff;
+      --muted: #93a3c3;
+      --accent: #a3e635;
+      --accent-soft: rgba(163, 230, 53, 0.14);
+      --blue: #38bdf8;
+      --red: #fb7185;
+      --amber: #fbbf24;
+      --green: #4ade80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 16px;
+      line-height: 1.4;
+    }
+    .header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 16px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 12px; margin-bottom: 14px;
+    }
+    .title-row { display: flex; align-items: center; gap: 10px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot.warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
+    h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.2px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: var(--panel-alt); border: 1px solid var(--border); color: var(--muted);
+    }
+    .badge.state { color: #09111f; background: var(--accent); border-color: var(--accent); font-weight: 800; }
+    .badge.field { color: var(--blue); border-color: rgba(56,189,248,0.4); }
+    .grid {
+      display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px;
+    }
+    @media (max-width: 1020px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 14px;
+    }
+    .card h2 {
+      font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .rec-item {
+      padding: 12px 14px; border-radius: 10px; background: var(--panel-alt);
+      border: 1px solid var(--border); margin-bottom: 8px;
+    }
+    .rec-item.top {
+      background: var(--accent-soft); border-color: var(--accent);
+    }
+    .rec-top-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .rec-human { font-size: 17px; font-weight: 750; color: var(--text); }
+    .rec-item.top .rec-human { color: #f7fee7; }
+    .rec-prob { font-size: 15px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .rec-raw { font-size: 12px; color: var(--muted); margin-top: 3px; font-family: ui-monospace, Consolas, monospace; }
+    .win-bar-wrap { margin-top: 10px; }
+    .win-bar-track {
+      height: 10px; border-radius: 999px; background: #26324d; overflow: hidden; margin-top: 4px;
+    }
+    .win-bar-fill {
+      height: 100%; background: linear-gradient(90deg, var(--red), var(--amber), var(--green));
+      transition: width 0.25s ease;
+    }
+    .slots-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mon-card {
+      background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    }
+    .mon-card.opp { border-left: 3px solid var(--red); }
+    .mon-card.own { border-left: 3px solid var(--blue); }
+    .mon-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; }
+    .hp-track { height: 7px; border-radius: 999px; background: #0f172a; margin: 6px 0; overflow: hidden; }
+    .hp-fill { height: 100%; background: var(--green); transition: width 0.2s ease; }
+    .hp-fill.mid { background: var(--amber); }
+    .hp-fill.low { background: var(--red); }
+    .mon-sub { font-size: 12px; color: var(--muted); }
+    .roster-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .roster-chip {
+      padding: 7px 9px; border-radius: 8px; background: var(--panel-alt);
+      border: 1px solid var(--border); font-size: 13px;
+    }
+    .roster-chip.fainted { opacity: 0.45; text-decoration: line-through; }
+    .events {
+      max-height: 240px; overflow-y: auto; font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px; color: var(--muted);
+    }
+    .ev-line { padding: 3px 0; border-bottom: 1px solid rgba(37,51,82,0.45); }
+    .ev-t { color: var(--blue); margin-right: 6px; }
+    .preview-img {
+      width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block;
+    }
+    .btn {
+      background: var(--panel-alt); color: var(--text); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .banner {
+      padding: 10px 14px; border-radius: 10px; background: rgba(251,191,36,0.12);
+      border: 1px solid rgba(251,191,36,0.5); color: #fde68a; margin-bottom: 12px; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title-row">
+      <div id="statusDot" class="dot warn"></div>
+      <div>
+        <h1>Switch 1.3.0 Live VGC Shadow Advisor · Reg M-D</h1>
+        <div id="subMeta" style="font-size:12px;color:var(--muted);">Connecting...</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span id="stateBadge" class="badge state">WAITING</span>
+      <span id="battleBadge" class="badge">Battle #1 · Turn 0</span>
+      <span id="fieldBadges" class="badges"></span>
+      <button id="togglePreview" class="btn">Show Live Feed</button>
+    </div>
+  </div>
+
+  <div id="signalBanner" class="banner" style="display:none;"></div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>
+          <span>Recommended Plays (Read-Only Shadow)</span>
+          <span id="recMeta" style="font-weight:500;text-transform:none;">—</span>
+        </h2>
+        <div id="recList"><div style="color:var(--muted);font-size:14px;">Waiting for Team Preview or Turn Decision...</div></div>
+        <div class="win-bar-wrap" id="winWrap" style="display:none;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
+            <span>Critic Win Estimate</span>
+            <strong id="winPctText" style="color:var(--text);">50.0%</strong>
+          </div>
+          <div class="win-bar-track"><div id="winFill" class="win-bar-fill" style="width:50%;"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span>Active Board</span><span id="megaBadge" style="text-transform:none;"></span></h2>
+        <div style="font-size:11px;color:var(--red);margin-bottom:6px;font-weight:700;">OPPONENT ACTIVE</div>
+        <div id="oppActives" class="slots-grid" style="margin-bottom:12px;"></div>
+        <div style="font-size:11px;color:var(--blue);margin-bottom:6px;font-weight:700;">YOUR ACTIVE</div>
+        <div id="ownActives" class="slots-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2><span>Opponent Revealed Roster</span><span id="benchSummary" style="text-transform:none;"></span></h2>
+        <div id="enemyRoster" class="roster-row"></div>
+      </div>
+    </div>
+
+    <div>
+      <div id="previewCard" class="card" style="display:none;">
+        <h2><span>Live Capture Preview (1080p downscaled)</span><span id="fpsMeta"></span></h2>
+        <img id="previewImg" class="preview-img" alt="Switch live preview" />
+      </div>
+
+      <div class="card">
+        <h2><span>Battle Events &amp; Popups</span><span id="logDirMeta" style="text-transform:none;font-size:11px;"></span></h2>
+        <div id="eventList" class="events"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let showPreview = false;
+    document.getElementById('togglePreview').addEventListener('click', () => {
+      showPreview = !showPreview;
+      document.getElementById('previewCard').style.display = showPreview ? 'block' : 'none';
+      document.getElementById('togglePreview').textContent = showPreview ? 'Hide Live Feed' : 'Show Live Feed';
+    });
+
+    function hpClass(pct) {
+      if (pct <= 20) return 'low';
+      if (pct <= 50) return 'mid';
+      return '';
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    async function poll() {
+      try {
+        const res = await fetch('/api/state', { cache: 'no-store' });
+        const d = await res.json();
+        const dot = document.getElementById('statusDot');
+        dot.className = 'dot ' + (d.signal_ok ? '' : 'warn');
+        document.getElementById('subMeta').textContent =
+          `Source: ${d.source_name} · Model: ${d.model_label} · CV: ${d.cv_ms}ms · Frames: ${d.frames_processed}`;
+        document.getElementById('stateBadge').textContent = d.ui_state || 'WAITING';
+        document.getElementById('battleBadge').textContent =
+          `Battle #${d.memory.battle_index} · Turn ${d.memory.turn}`;
+        document.getElementById('logDirMeta').textContent = d.log_dir_short || '';
+
+        const banner = document.getElementById('signalBanner');
+        if (d.signal_warning) {
+          banner.style.display = 'block';
+          banner.textContent = d.signal_warning;
+        } else {
+          banner.style.display = 'none';
+        }
+
+        // Field badges
+        const fb = [];
+        if (d.memory.weather) fb.push(`<span class="badge field">Weather: ${esc(d.memory.weather)}</span>`);
+        if (d.memory.terrain) fb.push(`<span class="badge field">Terrain: ${esc(d.memory.terrain)}</span>`);
+        if (d.memory.trick_room) fb.push(`<span class="badge field">Trick Room</span>`);
+        for (const sc of (d.memory.own_side_conditions || [])) {
+          fb.push(`<span class="badge field">${esc(sc)}</span>`);
+        }
+        document.getElementById('fieldBadges').innerHTML = fb.join('');
+        document.getElementById('megaBadge').textContent = d.memory.own_mega_used ? 'Mega: USED' : 'Mega: Available';
+
+        // Recommendations
+        const rec = d.recommendation;
+        const recList = document.getElementById('recList');
+        const winWrap = document.getElementById('winWrap');
+        if (rec && rec.ok && rec.candidates && rec.candidates.length) {
+          document.getElementById('recMeta').textContent =
+            `${rec.phase} · ${rec.legal_actions} legal · ${rec.latency_ms}ms (${rec.engine})`;
+          recList.innerHTML = rec.candidates.map((c, idx) => `
+            <div class="rec-item ${idx === 0 ? 'top' : ''}">
+              <div class="rec-top-row">
+                <div class="rec-human">#${idx + 1} · ${esc(c.human)}</div>
+                <div class="rec-prob">${(c.prob * 100).toFixed(1)}%</div>
+              </div>
+              <div class="rec-raw">${esc(c.command)}</div>
+            </div>
+          `).join('');
+          winWrap.style.display = 'block';
+          document.getElementById('winPctText').textContent = `${rec.win_prob_pct.toFixed(1)}% (v=${rec.value.toFixed(3)})`;
+          document.getElementById('winFill').style.width = `${Math.max(2, Math.min(98, rec.win_prob_pct))}%`;
+        } else if (rec && rec.reason) {
+          document.getElementById('recMeta').textContent = rec.reason;
+        }
+
+        // Active cards
+        const oppHtml = (d.memory.opp_actives || []).map(m => `
+          <div class="mon-card opp">
+            <div class="mon-head"><span>${esc(m.species)}</span><span>${m.hp_pct}%</span></div>
+            <div class="hp-track"><div class="hp-fill ${hpClass(m.hp_pct)}" style="width:${m.hp_pct}%"></div></div>
+            <div class="mon-sub">
+              ${m.ability ? 'Ability: ' + esc(m.ability) + ' · ' : ''}${m.item ? 'Item: ' + esc(m.item) + ' · ' : ''}${(m.moves || []).length ? 'Moves: ' + esc(m.moves.join(', ')) : 'CTS unrevealed'}
+            </div>
+          </div>
+        `).join('');
+        document.getElementById('oppActives').innerHTML = oppHtml || '<div style="color:var(--muted);font-size:13px;">No opponent actives detected yet</div>';
+
+        const ownHtml = (d.memory.own_actives || []).map(m => {
+          const pct = m.max_hp > 0 ? Math.round(100 * m.hp / m.max_hp) : 0;
+          return `
+            <div class="mon-card own">
+              <div class="mon-head"><span>${esc(m.species)}${m.mega ? ' (Mega)' : ''}</span><span>${m.hp}/${m.max_hp}</span></div>
+              <div class="hp-track"><div class="hp-fill ${hpClass(pct)}" style="width:${pct}%"></div></div>
+              <div class="mon-sub">${esc(m.item)} · ${esc((m.moves || []).join(' / '))}</div>
+            </div>
+          `;
+        }).join('');
+        document.getElementById('ownActives').innerHTML = ownHtml || '<div style="color:var(--muted);font-size:13px;">Waiting for battle start...</div>';
+
+        // Bench & Enemy Roster
+        const benchTxt = (d.memory.own_bench || []).map(b => `${b.species} (${b.hp}/${b.max_hp})`).join(', ');
+        document.getElementById('benchSummary').textContent = benchTxt ? `Your Bench: ${benchTxt}` : '';
+        document.getElementById('enemyRoster').innerHTML = (d.memory.enemy_team || []).map(e => `
+          <div class="roster-chip ${e.fainted ? 'fainted' : ''}">
+            <strong>${esc(e.species)}</strong> ${e.hp_pct !== null ? `(${e.hp_pct}%)` : ''}
+            <div style="font-size:11px;color:var(--muted);">${esc([e.ability, e.item, ...(e.moves || [])].filter(Boolean).join(' · ') || '—')}</div>
+          </div>
+        `).join('') || '<div style="color:var(--muted);font-size:13px;">Waiting for Team Preview...</div>';
+
+        // Events
+        const evs = (d.memory.recent_events || []).slice().reverse();
+        document.getElementById('eventList').innerHTML = evs.map(e =>
+          `<div class="ev-line"><span class="ev-t">[${e.t}s]</span><strong>${esc(e.kind)}:</strong> ${esc(e.text)}</div>`
+        ).join('') || '<div style="color:var(--muted);">No events yet.</div>';
+
+        if (showPreview) {
+          document.getElementById('previewImg').src = '/api/preview.jpg?t=' + Date.now();
+        }
+      } catch (err) {
+        document.getElementById('statusDot').className = 'dot err';
+        document.getElementById('subMeta').textContent = 'Advisor disconnected: ' + err.message;
+      }
+    }
+    setInterval(poll, 300);
+    poll();
+  </script>
+</body>
+</html>

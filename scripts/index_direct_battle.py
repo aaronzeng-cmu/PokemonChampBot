@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from src.cv_bridge.direct_hud_adapter import normalize_snapshot, normalize_battle_info_panels
+from src.battle_helper.recording_archive import open_recorded_events
 
 
 def prior_observation(history, capture_started_ns, max_age_ns):
@@ -26,7 +27,7 @@ def index_session(session: Path, output: Path) -> dict:
     failure_kinds = {'error', 'overflow', 'host_error', 'agent_error', 'invalid_message',
                      'sequence_gap', 'cleanup_error', 'storage_limit'}
     failed, sequence, last_time, frames, paired, finished = False, 0, -1, 0, 0, False
-    with (session / 'events.jsonl').open(encoding='utf-8') as source, output.open('x', encoding='utf-8') as target:
+    with open_recorded_events(session) as source, output.open('x', encoding='utf-8') as target:
         for line in source:
             event = json.loads(line)
             if event['sequence'] != sequence + 1 or event['host_monotonic_ns'] < last_time:
@@ -60,7 +61,14 @@ def index_session(session: Path, output: Path) -> dict:
                          'source_sequences': {k: e['sequence'] if e else None for k, e in selected.items()},
                          'source_age_ms': {k: (started-e['host_monotonic_ns'])/1e6 if e else None for k,e in selected.items()},
                          'hud': hud, 'info_panels': info,
-                         'ui_text_count': len(selected['text']['payload']['texts']) if selected['text'] else None,
+                         'ui_text_count': (
+                             len(selected['text']['payload']['texts'])
+                             if selected['text'] and isinstance(
+                                 selected['text']['payload'].get('texts'), list)
+                             else (selected['text']['payload'].get('textCount')
+                                   or selected['text']['payload'].get('text_count'))
+                             if selected['text'] else None
+                         ),
                          'atomic': False, 'state_authority': False, 'integrity_failed_so_far': failed}
             target.write(json.dumps(reference, ensure_ascii=False) + '\n')
             frames += 1

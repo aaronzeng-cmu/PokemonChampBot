@@ -1,0 +1,59 @@
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Wood Hammer
+- Grassy Glide
+- U-turn
+
+Dondozo @ Life Orb
+Ability: Unaware
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Ice Fang
+- Earthquake
+- Body Press
+- Order Up
+
+Tatsugiri @ Choice Scarf
+Ability: Commander
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Muddy Water
+- Icy Wind
+- Dragon Pulse
+- Draco Meteor
+
+Regieleki @ Focus Sash
+Ability: Transistor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Electroweb
+- Thunder Cage
+- Protect
+- Volt Switch
+
+Heatran @ Leftovers
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Flash Cannon
+- Earth Power
+- Protect
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Brave Bird
+- Tailwind
+- Close Combat
+- Protect

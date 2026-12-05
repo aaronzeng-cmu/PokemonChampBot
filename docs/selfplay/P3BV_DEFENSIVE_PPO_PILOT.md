@@ -1,0 +1,67 @@
+# P3BV low-HP Protect pilot
+
+November 18, 2026 · America/New_York
+
+**No-go for confirmation.** After the Protect-adjusted fit, two PPO steps changed one of 96 paired development outcomes and added 1.04 percentage points. The adjusted PPO policy selected Protect in zero of its 56 eligible states. The bounded v3 launch, update, checkpoint, cold replay, and shutdown passed. The 55 eligible unexposed final families remain sealed.
+
+## Historical decision evidence
+
+The analysis rescored 2,772 decisions from 384 saved original-heuristic development games. Each actor's entire legal support went through the frozen parent, post-fit, continuation and post-PPO policy for its ancestry. The export contains the legal joint actions, teacher scores and probabilities, endpoint log probabilities and values, and the source game and decision index. Recorded choices reproduced their endpoint log probabilities and values within the established tolerance. The historical source is the provisional P3BT result. [Diagnosis and per-state evidence](../../tmp/selfplay-p3bv-diagnosis-01/run-manifest.json)
+
+- In 96 matched contexts, PPO improved 18 saved outcomes relative to post-fit, worsened 14 and tied 64. The score changes were −2, +3 and +3 games out of 32 by ancestry. The historical endpoints scored 51/96 parent, 49/96 post-fit, 50/96 continuation and 53/96 post-PPO.
+- Protect was selected zero times in 2,288 legal slot opportunities across 1,731 move decisions against the heuristic. A passive check of 1,152 additional saved development games found zero selections in 6,792 legal slot opportunities against the predecessor, ensemble and conservative variant. The additional audit compared stored choices and values on shared actor states, which were concentrated at preview. [Cross-opponent audit](../../tmp/selfplay-p3bv-opponent-audit-01/run-manifest.json)
+- Against the original heuristic, 278 move states had an eligible exact Protect alternative. The best eligible Protect pair ranked 12th–13th at the median across ancestries and never led the teacher's rankings. The teacher assigned these alternatives mean probability below 0.005% in each ancestry. The historical policies assigned mean probability below six billionths.
+- The standard post-fit actor agreed more closely with the teacher on all three ancestries, followed by higher teacher cross-entropy after PPO. P3BT's 410 episode-held-out teacher labels also showed better fit after supervision. The 48 candidate PPO boundaries per ancestry recorded 96 optimizer steps, no KL stops, average final KL of 0.00075–0.00106 and advantage standard deviations of 0.841–0.845. Value error against the same recorded episode returns improved after PPO in one ancestry and rose in two. These are errors against realized returns, which depend on the source policy's later decisions.
+
+### Matched Protect replays
+
+For each available context, the diagnostic took the earliest eligible selected attack pair in one of the post-fit or post-PPO streams. A stable context hash determined which stream to use when both qualified. The reference simulator reproduced the full original game, then replayed the prefix from the same seed through the next boundary with one attack changed to Protect. The partner command and opposing commands stayed fixed.
+
+- 59 eligible contexts yielded 32 gains, 16 regressions and 11 other outcomes. A gain saved the protected ally through the observed boundary, lowered allied faint count and preserved opposing knockouts. A regression added an allied faint or lost an opposing knockout.
+- By ancestry, the gain/regression/other counts were 11/3/4, 10/7/4 and 11/6/3. The branches covered 12 historically improved, 11 worsened and 36 tied contexts. The local replay law leaves future decisions and action adaptation unresolved.
+- In context `77ed185934…`, Mega Blastoise at 15% HP survived by using Protect in place of Water Spout. Incineroar still knocked out Meowscarada with Flare Blitz. In `a8e5513fac…`, Mega Dragonite survived at 17% by replacing Flamethrower, and the opposing Mega Mawile also stayed up at 17%. The exact KO trade depends on what the exposed attacker can accomplish while its partner attacks. [First ancestry's branch receipts](../../tmp/selfplay-p3bv-diagnosis-01/2026110101-branches.json)
+
+## Frozen intervention and pilot design
+
+The teacher transfers 20% of a damaging pair's target probability to its exact legal counterpart with Protect at a single ally slot at or below one third HP. The matching pair keeps the partner attack, target and Mega choice. The rule skips consecutive guard attempts visible in the event history, ambiguous two-slot edits and pairs that target an ally. The unchanged teacher and adjusted teacher use the same episode-split training labels, model, optimizer, minibatch indices and 64-step fit. Both retain their post-fit endpoints.
+
+Each P3BS ancestry supplies a frozen parent and three arms. Direct continuation, unchanged teacher plus PPO and adjusted teacher plus PPO share a 64-game collection schedule, inherited AdamW moments and the same stochastic action law. The opponent weights stay frozen at 32 original-heuristic games, 8 matched predecessor games and 8 games against each of the three P3BS priors per arm. The pilot development schedule uses 32 new contexts per ancestry against the original heuristic, balanced across eight existing development families, battle modes and learner sides. Each of six endpoints plays those same contexts.
+
+The decision requires a Protect mass lift of at least two percentage points after both fitting and PPO in every ancestry. The adjusted PPO policy also needs at least +5 points over the unchanged-teacher PPO policy and +3 points over its own post-fit checkpoint. Both paired score effects must be positive in all three ancestries with 95% lower bounds of at least −5 points. Score is `(reward + 1)/2`. The bound for acceptable outer runtime is 20 minutes. The caps and gates were frozen before collection. [Exact pilot design](../../tmp/selfplay-p3bv-pilot-01/basis/run-manifest.json)
+
+## Development result
+
+The adjustment changed 285 of 2,403 labels, including 229 training and 56 validation labels. Cross-entropy on the 410-label validation split with Protect-adjusted targets fell from 2.40–2.43 to 1.96–1.97 across ancestries. The policy comparison used 71 fixed eligible actor states from the frozen parents, with 21, 30 and 20 states per ancestry. The change raised mean eligible Protect probability in all three ancestries, by at most 0.00082 percentage points after fitting and 0.00079 after PPO. PPO slightly reduced that probability relative to the adjusted fit in each ancestry. Actual eligible Protect selections were 0/57 after the fit and 0/56 after PPO. The two-point behavior gate failed.
+
+- **PPO after the Protect fit** gained **+1.04 points** over its own post-fit checkpoint, with a 95% interval of `[0.00, +8.33]`. The three ancestry changes were 0.00, +3.13 and 0.00 points. Improved/worsened/tied counts were 0/0/32, 1/0/31 and 0/0/32. In the sole changed game, `ffe77f5c54…`, the action paths first diverged at team preview when PPO chose a different ordered bring-four. [Post-fit trajectory](../../tmp/selfplay-p3bv-pilot-01/results/2026110102/protect-fit/games/game-13.json.gz) · [Post-PPO trajectory](../../tmp/selfplay-p3bv-pilot-01/results/2026110102/protect-evaluation/games/game-13.json.gz)
+- **Protect fit plus PPO versus standard fit plus PPO** gained **+5.21 points**, with a 95% interval of `[−5.56, +18.06]`. The ancestry changes were +3.13, +6.25 and +6.25 points. Improved/worsened/tied counts were 2/1/29, 3/1/28 and 2/0/30. The lower bound missed the predeclared −5-point floor. The apparent advantage includes changes in decisions other than Protect.
+- **Standard-fit attribution and direct continuation.** Standard-teacher PPO lost 2.08 points versus its post-fit checkpoint `[−9.73, 0.00]`. Adjusted PPO gained 1.04 points versus direct continuation `[−25.00, +30.00]`, with ancestry changes of +3.13, −15.63 and +15.63 points. The six endpoint scores were 43/96 parent, 42/96 continuation, 40/96 standard fit, 38/96 standard fit plus PPO, 42/96 Protect fit and 43/96 Protect fit plus PPO.
+
+The score intervals use 10,000 paired bootstrap draws with shared weights for both team families and each ancestry. The measured effect covers one 64-game PPO batch and two optimizer steps per arm, on eight development families and three ancestries. The local advantage of Protect in the replay comparison supports the tactic in some states. This objective and update budget fell short of getting the policy to use it. [Paired scores, choice counts and timing](../../tmp/selfplay-p3bv-pilot-audit-01/metrics.json)
+
+## Launch, recovery and cost
+
+The new launcher runs its controller, CUDA worker and cold worker under separate nested Windows jobs using reviewed host package-02. The worker collected 576 diagnostic training games and completed 18 PPO optimizer steps plus six 64-step teacher fits. It ran 576 development games and eight raw/cached control games. Four raw/cached game pairs matched actor, choice and reward semantics, with behavior probabilities and values checked within tolerance.
+
+The cold worker restored 12 live prefix boundaries and replayed 64 games and two optimizer steps with exact trajectory hashes, learning metrics, model and optimizer state, and global and per-player RNG targets. Three partial Imprison fixture executions in the owned run checked raw, cached and cold recovery through the next committed turn. The non-rejected player's choice stayed held, received no extra information-boundary credit and committed once. Both fixture families were already exposed. The fixture stopped before scoring, and the complete pilot games produced zero natural correction replays. The historical diagnosis's 59 full replays and 59 partial branches are separate diagnostic executions. [CUDA and replay manifest](../../tmp/selfplay-p3bv-pilot-01/results/run-manifest.json)
+
+- **Whole owned path.** The outer capture took **17 min 7.6 s**, under the 20-minute decision threshold and 25-minute hard cap. Job CPU time was 1,025.2 s against a 3,600 s cap. Peak sampled tree RSS was **5.46 GiB** against 8 GiB. PyTorch reserved up to 402 MiB in the producer and 264 MiB in the cold worker, for a conservative simultaneous upper bound of 666 MiB against 4 GiB. Terminal storage including the receipts was **467.02 MiB** against 2 GiB.
+- **Sequential producer phases.** Collection took 241.2 s across training and evaluation, including 159.4 s for policy inference and sampling and 74.5 s for simulator requests and actor projection. Raw-game serialization took 61.2 s. Teacher fits and their held-out measurements took 200.0 s. Packing and behavior audits took 121.3 s, with 8.6 s for update-objective checks and 79.1 s for separate checkpoint-based update audits. Primary PPO optimization took **32.1 s**, about 3.1% of the owned wall clock. The cold job took 60.4 s and the controller's sealed file audit took 1.8 s. Cold time sits inside the worker wall clock. The listed producer phase totals exclude cold work and do not allocate startup, repeated initialization and all other overhead.
+- **Termination and storage.** The outer, worker and cold commands all exited normally with their jobs empty and power holds released. All required process inspections passed. The outer job's final receipt phase took about 1.2 s after the workload exit. A passive recount reconciled all three terminal storage byte counts, including the command receipts, and checked the membership and SHA-256 of all 1,364 result artifacts. The first launch call returned at the resource precheck before reservation. The completed attempt began after RAM and disk were rechecked. All 90 targeted tests passed. [Outer command](../../tmp/selfplay-p3bv-pilot-01/outer-capture/command.json) · [Controller release](../../tmp/selfplay-p3bv-pilot-01/controller-release/run-manifest.json) · [Passive verification](../../tmp/selfplay-p3bv-pilot-audit-01/run-manifest.json)
+
+The metadata recount found 119 eligible final families. The pinned ledger contains 104 exposed families across splits, including 64 of those eligible final families. That leaves **55** eligible unexposed families. The confirmation set stays sealed under the no-go decision. The historical P3BT evidence remains provisional. [Capacity and gate receipts](../../tmp/selfplay-p3bv-pilot-audit-01/metrics.json)
+
+## Reproduction
+
+Run the [pilot CLI](../../scripts/selfplay_defensive_pilot.py) from the repo root with the `PokemonChampBot` Python 3.11 environment and the deterministic CUDA workspace setting. Use a fresh output folder for each preparation. The launcher consumes the prepared folder once and writes separate outer, worker and recovery receipts.
+
+```powershell
+$env:CUBLAS_WORKSPACE_CONFIG = ':4096:8'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+$pilotPython = 'C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe'
+& $pilotPython -u scripts/selfplay_defensive_pilot.py prepare `
+    --diagnosis tmp/selfplay-p3bv-diagnosis-01/run-manifest.json --out tmp/p3bv-reproduction
+$pilotPlan = (Resolve-Path tmp/p3bv-reproduction/basis/run-manifest.json).Path
+$pilotSha = (Get-FileHash -LiteralPath $pilotPlan -Algorithm SHA256).Hash.ToLowerInvariant()
+& $pilotPython -u scripts/selfplay_defensive_pilot.py launch --plan $pilotPlan --sha256 $pilotSha
+```

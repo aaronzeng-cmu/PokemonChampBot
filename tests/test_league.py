@@ -31,6 +31,7 @@ def test_fresh_league_account_name_ignores_seeded_rng(monkeypatch) -> None:
 from src.doubles.teams.team_pool import candidate_team_path, load_agent_team
 from poke_env.teambuilder import Teambuilder
 from poke_env.data import to_id_str
+from src.core.data.roster_profile import roster_species_key
 
 
 def _manifest(*, sampler: str = "pfsp") -> LeagueManifest:
@@ -233,8 +234,8 @@ def test_champions_live_showdown_team_matches_live_profile_roster() -> None:
     )
     mons = Teambuilder.parse_showdown_team(load_agent_team(team_path))
 
-    assert [to_id_str(mon.species or mon.nickname) for mon in mons] == [
-        row["species"] for row in profile["pokemon"]
+    assert [roster_species_key(mon.species or mon.nickname) for mon in mons] == [
+        roster_species_key(row["species"]) for row in profile["pokemon"]
     ]
     assert [[to_id_str(move) for move in mon.moves] for mon in mons] == [
         row["moves"] for row in profile["pokemon"]
@@ -245,5 +246,5 @@ def test_champions_live_showdown_team_matches_live_profile_roster() -> None:
     assert [to_id_str(mon.item) for mon in mons] == [
         row["item"] for row in profile["pokemon"]
     ]
-    assert [mon.evs[0] for mon in mons] == [32, 31, 7, 2, 32, 32]
+    assert [mon.evs[0] for mon in mons] == [24, 8, 32, 21, 32, 18]
     assert all(sum(mon.evs) == 66 for mon in mons)

@@ -1,0 +1,50 @@
+{
+  "schema": "chance-lifecycle-contract-v1",
+  "foundation_sha256": "ad346e9ad11881ea97f2515803bf98c29029d29fd28821bfff01fb39daa2ef32",
+  "startup_roles": [
+    "gender",
+    "team-tie",
+    "entry-insertion",
+    "entry-order",
+    "entry-terrain",
+    "entry-update"
+  ],
+  "semantic_roles": [
+    "target",
+    "accuracy",
+    "thaw",
+    "paralysis",
+    "protect",
+    "critical",
+    "damage",
+    "self-drop",
+    "secondary",
+    "static",
+    "switch-insertion",
+    "queue-tie",
+    "residual-tie",
+    "dispatcher-tie"
+  ],
+  "startup_max_words": 24,
+  "argument": "Every original Pokemon is constructed in side/source roster order, before preview pruning. Only unspecified, non-fixed gender samples consume constructor words in the unchanged source sets. Entry first sorts eight team actions by position/priority and speed; four original leads then insert runSwitch actions among equal speeds, runSwitch sorts all active positions, Grassy Surge additionally sorts all active positions for TerrainChange, and Update sorts the original active positions again. Full raw Gen5 transitions, half-open ranges, results and source phase/role compare to an independent native replay from snapshot-owned original seeds/sets/selection, including omitted Pokemon. Selected SwitchIn handlers have distinct effectOrder values and selected entry callbacks draw only through the included Grassy Surge TerrainChange ordering. Unknown draw sites reject, rather than disappear. Twelve constructor words plus at most four team-action ties, two insertion ties, two entry-order ties, two TerrainChange ties and two Update ties bound this unchanged cohort by 24. Runtime chance semantics retain the existing coupled word execution; original reference PRNG.random ranges and call-site roles compare independently with native call sites. This is not a complete law-equivalence or admission proof.",
+  "source_paths": [
+    "dist/sim/prng.js:PRNG.random/sample/shuffle, Gen5RNG.next/nextFrame/multiplyAdd",
+    "dist/sim/pokemon.js:constructor",
+    "dist/sim/side.js:addPokemon/chooseTeam",
+    "dist/sim/battle-queue.js:resolveAction/insertChoice/sort",
+    "dist/sim/battle-actions.js:runSwitch/hitStepAccuracy/getDamage/selfDrops/secondaries",
+    "dist/sim/battle.js:runAction/speedSort/eachEvent/fieldEvent/randomizer/getRandomTarget",
+    "dist/data/mods/champions/conditions.js:par/frz",
+    "dist/data/conditions.js:stall",
+    "dist/data/abilities.js:static",
+    "dist/sim/field.js:setTerrain and its nested eachEvent(TerrainChange)"
+  ],
+  "complete_supported_domain_contract": false,
+  "remaining_unresolved_reference_keys": 2,
+  "admission": false,
+  "defaults": "Project lifecycle/semantic representations and primitive probability design; separate from disclosed author details",
+  "remaining": [
+    "Complete PRNG/driver ownership and future semantics, predeclared mechanic/combined-interaction stochastic checks; coupled words alone do not close these gates.",
+    "Freeze complete supported contract, then unchanged exact-team/opponent-pool/build/reference 1000-full-game/100000-boundary admission certification."
+  ]
+}

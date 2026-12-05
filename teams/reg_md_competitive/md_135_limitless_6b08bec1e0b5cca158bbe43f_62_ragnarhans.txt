@@ -1,0 +1,59 @@
+Inteleon @ Focus Sash
+Ability: Sniper
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Snipe Shot
+- Soak
+- Tearful Look
+- Protect
+
+Regidrago @ Choice Scarf
+Ability: Dragon's Maw
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Energy
+- Earth Power
+- Ancient Power
+- Hyper Beam
+
+Whimsicott @ Occa Berry
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dazzling Gleam
+- Tailwind
+- Beat Up
+- Fake Tears
+
+Heatran @ Heatranite
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Heavy Slam
+- Burning Jealousy
+- Earth Power
+- Protect
+
+Terrakion @ Hard Stone
+Ability: Justified
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Sacred Sword
+- Stomping Tantrum
+- Protect
+
+Primarina @ Life Orb
+Ability: Liquid Voice
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Hyper Voice
+- Moonblast
+- Helping Hand
+- Protect

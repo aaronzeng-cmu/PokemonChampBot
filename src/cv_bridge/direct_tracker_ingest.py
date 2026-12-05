@@ -31,6 +31,20 @@ from typing import Any, Literal, Mapping
 from poke_env.data import to_id_str
 
 from src.core.data.roster_profile import roster_species_key
+from src.cv_bridge.direct_field_inference import (
+    InferredFieldEffectTracker,
+    apply_inferred_field_to_tracker,
+)
+from src.cv_bridge.direct_field_review import (
+    apply_native_field_to_tracker,
+    unknown_native_state,
+)
+from src.cv_bridge.direct_mdid import (
+    ability_name_candidate,
+    item_empty_reviewed,
+    item_name_candidate,
+)
+from src.cv_bridge.direct_observation import REVIEWED_PLAYER_STATUS_CODES
 from src.cv_bridge.state_tracker import LiveBattleTracker
 
 
@@ -69,6 +83,16 @@ _QUARANTINE_FIELDS = (
     "_pending_roster_sequence",
     "_pending_roster_source_time_ns",
     "_pending_roster_count",
+)
+_WORLD_ARRAY_INDEX_TO_SLOT = {1: "a", 2: "b"}
+_WORLD_SLOT_FIELDS = (
+    "_pending_world_pair",
+    "_pending_world_count",
+    "_pending_world_root",
+    "_pending_world_scene",
+    "_pending_world_time_ns",
+    "_last_world_root",
+    "_world_slots_suppressed",
 )
 
 
@@ -195,6 +219,44 @@ class DirectEvidenceIssue:
             "status": self.status.value,
             "detail": self.detail,
         }
+
+
+@dataclass(frozen=True)
+class _WorldSlotView:
+    """Fail-closed read of local PositionData occupants. Opponent stays opaque."""
+
+    status: str = "absent"
+    mapping: dict[str, DirectOwnerIdentity] = field(default_factory=dict)
+    pair: tuple[str, str] | None = None
+    root: str | None = None
+    world_time_ns: int | None = None
+    suppress_carry: bool = False
+    issues: tuple[DirectEvidenceIssue, ...] = ()
+
+
+_UNKNOWN_NATIVE_DETAIL = {
+    "unknown_weather_id": "weather_ids",
+    "unknown_world_field_effects": "world_effect_md_ids",
+    "unknown_side_field_effects": "side_effect_md_ids",
+    "unknown_player_volatile_effects": "player_volatile_md_ids",
+    "unknown_player_pokemon_field_effects": "player_pokemon_field_effect_md_ids",
+}
+
+
+def _unknown_native_issues(
+    world: Mapping[str, Any] | None,
+) -> tuple[DirectEvidenceIssue, ...]:
+    state = unknown_native_state(world)
+    issues: list[DirectEvidenceIssue] = []
+    for code in state["blockers"]:
+        ids = state.get(_UNKNOWN_NATIVE_DETAIL.get(code, ""), ())
+        issues.append(DirectEvidenceIssue(
+            code=code,
+            path="ui.native_world_candidate",
+            status=EvidenceStatus.UNAVAILABLE,
+            detail=",".join(str(value) for value in ids) or None,
+        ))
+    return tuple(issues)
 
 
 @dataclass(frozen=True)
@@ -381,10 +443,11 @@ class DirectBattleIdentityResolver:
 
     The resolver accepts a complete observation packet (the output rows from
     ``DirectObservationAdapter.snapshot``).  A slot mapping is promoted only
-    from a complete, internally consistent target snapshot, or carried across a
+    from a complete, internally consistent target snapshot, carried across a
     same-scene/same-roster command snapshot while its own source timestamp is
-    still inside ``active_mapping_age_ns``.  Team index, not native address, is
-    the persistent key.
+    still inside ``active_mapping_age_ns``, or rebuilt on a command screen when
+    player HUD object identities confirm the previous pair or exactly one
+    replacement.  Team index, not native address, is the persistent key.
     """
 
     def __init__(
@@ -438,6 +501,13 @@ class DirectBattleIdentityResolver:
         self._pending_roster_sequence: int | None = None
         self._pending_roster_source_time_ns: int | None = None
         self._pending_roster_count = 0
+        self._pending_world_pair: tuple[str, str] | None = None
+        self._pending_world_count = 0
+        self._pending_world_root: str | None = None
+        self._pending_world_scene: int | None = None
+        self._pending_world_time_ns: int | None = None
+        self._last_world_root: str | None = None
+        self._world_slots_suppressed = False
 
     @property
     def battle_identity(self) -> DirectBattleIdentity | None:
@@ -849,6 +919,7 @@ class DirectBattleIdentityResolver:
         elif not extraction.contradictory:
             self._object_to_team.update(extraction.object_to_team)
 
+        previous_active = deepcopy(self._active_by_slot)
         active_slots, active_basis, active_issues, active_transitions = self._resolve_active_slots(
             ui,
             extraction,
@@ -886,6 +957,7 @@ class DirectBattleIdentityResolver:
             ui,
             extraction,
             active_slots,
+            previous_active=previous_active,
             source_time_ns=source_time_ns,
             active_basis=active_basis,
             blockers=blockers,
@@ -962,6 +1034,7 @@ class DirectBattleIdentityResolver:
             "_object_to_team",
             "_last_current",
             *_QUARANTINE_FIELDS,
+            *_WORLD_SLOT_FIELDS,
         ):
             setattr(self, name, deepcopy(getattr(working, name)))
         self._last_sequence = (
@@ -995,7 +1068,23 @@ class DirectBattleIdentityResolver:
             # A valid new identity without a tracker candidate still closes
             # the old active mapping; it must not be carried into the next
             # scene or roster epoch.
-            self._clear_active()
+            self._active_by_slot.clear()
+            self._active_source_time_ns = None
+            self._active_basis = None
+        elif (
+            set(working._active_by_slot) == set(_SLOTS)
+            and working._active_basis == "world_position_array_index_local_side"
+        ):
+            # World positions can establish slots before a command-phase
+            # tracker candidate exists.  Other incomplete candidates must not
+            # leak a mapping through this commit path.
+            self._active_by_slot = deepcopy(working._active_by_slot)
+            self._active_source_time_ns = working._active_source_time_ns
+            self._active_basis = working._active_basis
+        elif working._world_slots_suppressed:
+            self._active_by_slot.clear()
+            self._active_source_time_ns = None
+            self._active_basis = None
 
     def _adopt_quarantine_from(self, working: "DirectBattleIdentityResolver") -> None:
         for name in _QUARANTINE_FIELDS:
@@ -1166,6 +1255,7 @@ class DirectBattleIdentityResolver:
         self._identity = None
         self._roster_fingerprint = None
         self._clear_pending_roster()
+        self._clear_pending_world()
         self._object_to_team.clear()
         self._clear_active()
         self._last_current.clear()
@@ -1174,6 +1264,7 @@ class DirectBattleIdentityResolver:
         self._identity = None
         self._roster_fingerprint = None
         self._clear_pending_roster()
+        self._clear_pending_world()
         self._object_to_team.clear()
         self._clear_active()
         self._last_current.clear()
@@ -1185,6 +1276,14 @@ class DirectBattleIdentityResolver:
         self._pending_roster_sequence = None
         self._pending_roster_source_time_ns = None
         self._pending_roster_count = 0
+
+    def _clear_pending_world(self) -> None:
+        self._pending_world_pair = None
+        self._pending_world_count = 0
+        self._pending_world_root = None
+        self._pending_world_scene = None
+        self._pending_world_time_ns = None
+        self._world_slots_suppressed = False
 
     def _clear_active(self) -> None:
         self._active_by_slot.clear()
@@ -1298,6 +1397,20 @@ class DirectBattleIdentityResolver:
         issues: list[DirectEvidenceIssue] = []
         transitions: list[str] = []
         explicit: list[tuple[str, dict[str, DirectOwnerIdentity]]] = []
+        self._world_slots_suppressed = False
+        world_view = self._inspect_world_slots(
+            ui, extraction, source_time_ns=source_time_ns,
+        )
+        if (
+            world_view.root
+            and self._last_world_root is not None
+            and world_view.root != self._last_world_root
+        ):
+            self._clear_active()
+            self._clear_pending_world()
+            transitions.append("battle_slot_mapping_cleared_by_world_root_replacement")
+        if world_view.root:
+            self._last_world_root = world_view.root
 
         target = ui.get("target_selection")
         if isinstance(target, Mapping) and isinstance(target.get("active_player_slots"), Mapping):
@@ -1347,15 +1460,84 @@ class DirectBattleIdentityResolver:
                     ))
             if issues:
                 self._clear_active()
+                self._clear_pending_world()
                 return {}, None, issues, transitions
 
         if explicit and not issues:
             basis, mapping = explicit[0]
+            if world_view.status == "ready":
+                world_teams = {
+                    slot: owner.team_index for slot, owner in world_view.mapping.items()
+                }
+                explicit_teams = {
+                    slot: owner.team_index for slot, owner in mapping.items()
+                }
+                if world_teams != explicit_teams:
+                    issues.append(self._issue(
+                        "world_target_slot_sources_disagree",
+                        path="ui.native_world_candidate.sides.positions",
+                        status=EvidenceStatus.CONTRADICTORY,
+                        detail=f"{basis} != world_position_array_index_local_side",
+                    ))
+                    self._clear_active()
+                    self._clear_pending_world()
+                    return {}, None, issues, transitions
+            self._clear_pending_world()
             transitions.extend(self._record_active_transition(mapping, extraction))
             self._active_by_slot = deepcopy(mapping)
             self._active_source_time_ns = source_time_ns
             self._active_basis = basis
             return deepcopy(mapping), basis, issues, transitions
+
+        if world_view.status == "conflict":
+            issues.extend(world_view.issues)
+            self._clear_active()
+            self._clear_pending_world()
+            return {}, None, issues, transitions
+
+        if world_view.status == "ready" and not issues:
+            mapping, world_transitions, pending = self._corroborate_world_slots(
+                world_view,
+            )
+            transitions.extend(world_transitions)
+            if pending:
+                self._world_slots_suppressed = True
+                self._clear_active()
+                return {}, None, issues, transitions
+            if mapping:
+                transitions.extend(self._record_active_transition(mapping, extraction))
+                self._active_by_slot = deepcopy(mapping)
+                self._active_source_time_ns = source_time_ns
+                self._active_basis = "world_position_array_index_local_side"
+                return deepcopy(mapping), "world_position_array_index_local_side", issues, transitions
+
+        if world_view.status == "incomplete" and world_view.suppress_carry:
+            self._world_slots_suppressed = True
+            self._clear_pending_world()
+            self._clear_active()
+            return {}, None, issues, transitions
+
+        # Player HUD object identity can confirm the previous pair or fill exactly
+        # one vacated slot after Team Screen / Switch in.  This runs before the
+        # TTL carry so a fast replacement cannot keep the outgoing Pokémon.
+        hud_mapping, hud_basis, hud_transition = self._slot_mapping_from_player_hud(
+            ui, extraction)
+        if hud_basis and not issues:
+            if hud_mapping:
+                transitions.extend(self._record_active_transition(hud_mapping, extraction))
+                if hud_transition:
+                    transitions.append(hud_transition)
+                self._active_by_slot = deepcopy(hud_mapping)
+                self._active_source_time_ns = source_time_ns
+                self._active_basis = hud_basis
+                return deepcopy(hud_mapping), hud_basis, issues, transitions
+            # A complete HUD pair that cannot confirm or replace must not carry
+            # the previous mapping: both occupants changed, or the join is
+            # internally inconsistent.
+            self._clear_active()
+            if hud_transition:
+                transitions.append(hud_transition)
+            return {}, None, issues, transitions
 
         # Never carry an old mapping through the roster/team screen.  The only
         # continuity carry is for a command/top screen with a complete current
@@ -1385,6 +1567,297 @@ class DirectBattleIdentityResolver:
                     "continuity_same_scene_and_roster", issues, transitions
 
         return {}, None, issues, transitions
+
+    def _inspect_world_slots(
+        self,
+        ui: Mapping[str, Any],
+        extraction: _RosterExtraction,
+        *,
+        source_time_ns: int,
+    ) -> "_WorldSlotView":
+        world = ui.get("native_world_candidate")
+        world_time = ui.get("native_world_source_time_ns")
+        empty = _WorldSlotView()
+        if not isinstance(world, Mapping) or world.get("partial") is True:
+            return empty
+        if world.get("truncated") is True or world.get("state_authority") is True:
+            return empty
+        if type(world_time) is not int:
+            return empty
+        if abs(source_time_ns - world_time) > self.max_ui_age_ns:
+            return empty
+        root = world.get("snapshot_root")
+        if not _valid_object_id(root):
+            return empty
+        sides = world.get("sides")
+        if not isinstance(sides, list) or len(sides) != 2:
+            return empty
+        if self._identity is None:
+            return _WorldSlotView(status="incomplete", root=root, world_time_ns=world_time)
+
+        local_objects = {
+            object_id for object_id in extraction.object_to_team if _valid_object_id(object_id)
+        }
+        local_sides: list[tuple[int, Mapping[str, Any], dict[int, Mapping[str, Any]]]] = []
+        issues: list[DirectEvidenceIssue] = []
+        for side_index, side in enumerate(sides):
+            if not isinstance(side, Mapping):
+                return empty
+            positions = side.get("positions")
+            if not isinstance(positions, list):
+                return empty
+            by_index: dict[int, Mapping[str, Any]] = {}
+            for row in positions:
+                if not isinstance(row, Mapping):
+                    continue
+                array_index = row.get("array_index")
+                if type(array_index) is int:
+                    by_index[array_index] = row
+            occupants = set()
+            for row in by_index.values():
+                registered = row.get("registered_pokemon_object")
+                if registered in local_objects:
+                    occupants.add(registered)
+            if occupants:
+                local_sides.append((side_index, side, by_index))
+
+        if len(local_sides) > 1:
+            issues.append(self._issue(
+                "world_local_side_ambiguous",
+                path="ui.native_world_candidate.sides",
+                status=EvidenceStatus.CONTRADICTORY,
+            ))
+            return _WorldSlotView(
+                status="conflict",
+                root=root,
+                world_time_ns=world_time,
+                issues=tuple(issues),
+            )
+        if len(local_sides) != 1:
+            return _WorldSlotView(
+                status="incomplete",
+                root=root,
+                world_time_ns=world_time,
+            )
+
+        _side_index, _side, by_index = local_sides[0]
+        if set(by_index) != {0, 1, 2} or len(by_index) != 3:
+            return _WorldSlotView(
+                status="incomplete",
+                root=root,
+                world_time_ns=world_time,
+                suppress_carry=True,
+            )
+        index0 = by_index[0]
+        if index0.get("registered_pokemon_object") in local_objects:
+            issues.append(self._issue(
+                "world_position_index_zero_locally_occupied",
+                path="ui.native_world_candidate.sides.positions",
+                status=EvidenceStatus.CONTRADICTORY,
+            ))
+            return _WorldSlotView(
+                status="conflict",
+                root=root,
+                world_time_ns=world_time,
+                issues=tuple(issues),
+            )
+
+        mapping: dict[str, DirectOwnerIdentity] = {}
+        pair_objects: list[str] = []
+        suppress = False
+        for array_index, slot in _WORLD_ARRAY_INDEX_TO_SLOT.items():
+            row = by_index[array_index]
+            validation = row.get("validation")
+            registered = row.get("registered_pokemon_object")
+            last_registered = row.get("last_registered_pokemon_object")
+            if (
+                last_registered
+                and registered
+                and last_registered != registered
+            ):
+                suppress = True
+                break
+            if validation == "fainting" or validation == "empty":
+                suppress = True
+                break
+            if validation != "current" or not _valid_object_id(registered):
+                return _WorldSlotView(
+                    status="incomplete",
+                    root=root,
+                    world_time_ns=world_time,
+                    suppress_carry=True,
+                )
+            team_index = extraction.object_to_team.get(registered)
+            owner = self._owner_from_row(
+                extraction,
+                team_index,
+                slot=slot,
+                basis="world_position_array_index_local_side",
+            )
+            if owner is None or owner.object_id != registered:
+                issues.append(self._issue(
+                    "world_position_occupant_not_in_current_roster",
+                    path=f"ui.native_world_candidate.sides.positions[{array_index}]",
+                    status=EvidenceStatus.CONTRADICTORY,
+                ))
+                return _WorldSlotView(
+                    status="conflict",
+                    root=root,
+                    world_time_ns=world_time,
+                    issues=tuple(issues),
+                )
+            current = extraction.rows_by_team.get(team_index, {}).get("current")
+            if isinstance(current, Mapping) and (
+                current.get("fainting") is True or current.get("hp") == 0
+            ):
+                suppress = True
+                break
+            mapping[slot] = owner
+            pair_objects.append(registered)
+
+        if suppress or set(mapping) != set(_SLOTS):
+            return _WorldSlotView(
+                status="incomplete",
+                root=root,
+                world_time_ns=world_time,
+                suppress_carry=True,
+            )
+        if len(set(pair_objects)) != 2:
+            issues.append(self._issue(
+                "world_position_duplicate_occupant",
+                path="ui.native_world_candidate.sides.positions",
+                status=EvidenceStatus.CONTRADICTORY,
+            ))
+            return _WorldSlotView(
+                status="conflict",
+                root=root,
+                world_time_ns=world_time,
+                issues=tuple(issues),
+            )
+        return _WorldSlotView(
+            status="ready",
+            mapping=mapping,
+            pair=(pair_objects[0], pair_objects[1]),
+            root=root,
+            world_time_ns=world_time,
+        )
+
+    def _corroborate_world_slots(
+        self,
+        world_view: "_WorldSlotView",
+    ) -> tuple[dict[str, DirectOwnerIdentity], list[str], bool]:
+        mapping = deepcopy(world_view.mapping)
+        pair = world_view.pair
+        transitions: list[str] = []
+        if pair is None or world_view.world_time_ns is None or world_view.root is None:
+            return {}, transitions, True
+        current_pair = None
+        if set(self._active_by_slot) == set(_SLOTS):
+            objects = tuple(
+                self._active_by_slot[slot].object_id for slot in _SLOTS
+            )
+            if all(isinstance(value, str) for value in objects):
+                current_pair = objects
+        if current_pair == pair:
+            self._clear_pending_world()
+            transitions.append("battle_slot_mapping_confirmed_by_world_positions")
+            return mapping, transitions, False
+        scene = self._scene_generation
+        same_pending = (
+            self._pending_world_pair == pair
+            and self._pending_world_root == world_view.root
+            and self._pending_world_scene == scene
+        )
+        if same_pending:
+            if (
+                self._pending_world_time_ns is not None
+                and world_view.world_time_ns > self._pending_world_time_ns
+            ):
+                self._pending_world_count += 1
+                self._pending_world_time_ns = world_view.world_time_ns
+        else:
+            self._pending_world_pair = pair
+            self._pending_world_root = world_view.root
+            self._pending_world_scene = scene
+            self._pending_world_time_ns = world_view.world_time_ns
+            self._pending_world_count = 1
+        if self._pending_world_count < 2:
+            transitions.append("battle_slot_mapping_pending_world_corroboration")
+            return {}, transitions, True
+        self._clear_pending_world()
+        transitions.append("battle_slot_mapping_from_world_positions")
+        return mapping, transitions, False
+
+    def _slot_mapping_from_player_hud(
+        self,
+        ui: Mapping[str, Any],
+        extraction: _RosterExtraction,
+    ) -> tuple[dict[str, DirectOwnerIdentity], str | None, str | None]:
+        if ui.get("command_phase_candidate") not in {"top", "move"}:
+            return {}, None, None
+        if set(self._active_by_slot) != set(_SLOTS) or self._identity is None:
+            return {}, None, None
+        if set(extraction.rows_by_team) != _TEAM_INDICES:
+            return {}, None, None
+        rows = ui.get("hud_player_pokemon_candidates")
+        if not isinstance(rows, list) or len(rows) != 2:
+            return {}, None, None
+        hud_owners: list[DirectOwnerIdentity] = []
+        seen_objects: set[str] = set()
+        for row in rows:
+            if not isinstance(row, Mapping):
+                return {}, None, None
+            object_id = row.get("pokemon_object")
+            if not _valid_object_id(object_id) or object_id in seen_objects:
+                return {}, None, None
+            team_index = extraction.object_to_team.get(object_id)
+            owner = self._owner_from_row(
+                extraction, team_index, slot=None,
+                basis="player_hud_pokemon_object_identity")
+            if owner is None or owner.object_id != object_id:
+                return {}, None, None
+            hud_owners.append(owner)
+            seen_objects.add(object_id)
+        previous_by_object = {
+            owner.object_id: slot
+            for slot, owner in self._active_by_slot.items()
+            if owner.object_id
+        }
+        if len(previous_by_object) != 2:
+            return {}, None, None
+        matched = [
+            (owner, previous_by_object[owner.object_id])
+            for owner in hud_owners
+            if owner.object_id in previous_by_object
+        ]
+        if len({slot for _owner, slot in matched}) != len(matched):
+            return {}, None, None
+        if len(matched) == 2:
+            mapping = {
+                slot: owner.with_slot(
+                    slot, basis="player_hud_confirms_previous_battle_slots")
+                for owner, slot in matched
+            }
+            return mapping, "player_hud_confirms_previous_battle_slots", (
+                "battle_slot_mapping_confirmed_by_player_hud")
+        if len(matched) != 1:
+            return {}, "player_hud_unmapped_pair", (
+                "battle_slot_mapping_cleared_by_player_hud")
+        kept_owner, kept_slot = matched[0]
+        vacated = next(slot for slot in _SLOTS if slot != kept_slot)
+        incoming = next(
+            owner for owner in hud_owners if owner.object_id != kept_owner.object_id)
+        if incoming.team_index == kept_owner.team_index:
+            return {}, "player_hud_unmapped_pair", (
+                "battle_slot_mapping_cleared_by_player_hud")
+        mapping = {
+            kept_slot: kept_owner.with_slot(
+                kept_slot, basis="player_hud_keeps_unreplaced_battle_slot"),
+            vacated: incoming.with_slot(
+                vacated, basis="player_hud_replacement_fills_vacated_slot"),
+        }
+        return mapping, "player_hud_single_replacement", (
+            "battle_slot_mapping_replaced_from_player_hud")
 
     def _slot_mapping_from_values(
         self,
@@ -1547,16 +2020,8 @@ class DirectBattleIdentityResolver:
             status_code = current.get("status_code_candidate")
             status_basis = current.get("status_mapping_basis")
             reviewed_statuses = {
-                (
-                    "none",
-                    0,
-                    "screen_reviewed_native_no_status",
-                ),
-                (
-                    "psn",
-                    4,
-                    "screen_reviewed_native_v4_regular_poison",
-                ),
+                (name, code, basis)
+                for code, (name, basis) in REVIEWED_PLAYER_STATUS_CODES.items()
             }
             status_valid = (
                 type(status_code) is int
@@ -1605,6 +2070,49 @@ class DirectBattleIdentityResolver:
                 validation=("native_stage_values",) if stages_valid else (),
                 issue=None if stages_valid else "stat_stages_unavailable",
             ))
+            ability_md = current.get("ability_md_id_candidate")
+            ability_expected = ability_name_candidate(ability_md)
+            ability_valid = (
+                type(ability_md) is int
+                and isinstance(ability_expected, str)
+                and current.get("ability_name_candidate") == ability_expected
+            )
+            fields.append(self._field(
+                f"{prefix}.ability",
+                to_id_str(ability_expected) if ability_valid else None,
+                owner,
+                ability_valid,
+                source_time_ns,
+                observed_at_ns,
+                expires_at_ns,
+                provenance,
+                validation=("reviewed_mdid_name",) if ability_valid else (),
+                issue=None if ability_valid else "ability_name_unreviewed",
+            ))
+            item_md = current.get("item_md_id_candidate")
+            item_empty = item_empty_reviewed(item_md)
+            item_expected = item_name_candidate(item_md)
+            if item_empty:
+                item_valid = current.get("item_name_candidate") is None
+                item_value = ""
+            elif isinstance(item_expected, str):
+                item_valid = current.get("item_name_candidate") == item_expected
+                item_value = to_id_str(item_expected)
+            else:
+                item_valid = False
+                item_value = None
+            fields.append(self._field(
+                f"{prefix}.item",
+                item_value if item_valid else None,
+                owner,
+                item_valid,
+                source_time_ns,
+                observed_at_ns,
+                expires_at_ns,
+                provenance,
+                validation=("reviewed_mdid_name",) if item_valid else (),
+                issue=None if item_valid else "item_name_unreviewed",
+            ))
             if not hp_valid:
                 issues.append(self._issue("essential_hp_unavailable", path=f"{prefix}.hp"))
         return fields, issues
@@ -1648,6 +2156,7 @@ class DirectBattleIdentityResolver:
         extraction: _RosterExtraction,
         active_slots: Mapping[str, DirectOwnerIdentity],
         *,
+        previous_active: Mapping[str, DirectOwnerIdentity] | None = None,
         source_time_ns: int,
         active_basis: str | None,
         blockers: list[str],
@@ -1676,15 +2185,24 @@ class DirectBattleIdentityResolver:
                 and 0 <= hp <= max_hp
             ):
                 return None
-            if current.get("fainting") is True or hp == 0:
-                blockers.append(f"active_slot_fainted_or_fainting:{slot}")
-                return None
+            fainting = current.get("fainting") is True or hp == 0
+            if fainting:
+                previous = previous_active.get(slot) if isinstance(previous_active, Mapping) else None
+                same_occupant = (
+                    previous is not None
+                    and previous.team_index == owner.team_index
+                )
+                if not same_occupant:
+                    # A.1.5: a new fainted mapping must not leak into active slots.
+                    blockers.append(f"active_slot_fainted_or_fainting:{slot}")
+                    return None
             ocr[f"player_slot_{slot}"] = {
                 "species_id": owner.species_id,
                 "name": owner.display_name,
                 "hp": hp,
                 "max_hp": max_hp,
                 "hp_bar_present": True,
+                "fainted": fainting,
                 "types": deepcopy(current.get("types")),
                 "status": current.get("status"),
                 "status_code_candidate": current.get("status_code_candidate"),
@@ -1710,6 +2228,32 @@ class DirectBattleIdentityResolver:
         }
 
 
+def _preserve_native_faint_memory(tracker: LiveBattleTracker) -> None:
+    """Keep native bench faints across ``get_model_inputs`` remember-actives.
+
+    Policy encoding copies living actives into ``_mon_memory``.  A fainted
+    roster member can still occupy a stale active slot on non-command packets,
+    which would otherwise resurrect bench HP after ``_apply_native_party_faints``.
+    This wrap is private-clone only.
+    """
+
+    original = tracker._remember_actives
+
+    def remember_without_resurrecting_faints() -> None:
+        preserved = {
+            key: deepcopy(mon)
+            for key, mon in tracker._mon_memory.items()
+            if mon.fainted or mon.hp == 0
+        }
+        original()
+        for key, mon in preserved.items():
+            current = tracker._mon_memory.get(key)
+            if current is None or not current.fainted:
+                tracker._mon_memory[key] = mon
+
+    tracker._remember_actives = remember_without_resurrecting_faints
+
+
 class DirectTrackerShadowAdapter:
     """Apply direct candidates only to a private tracker shadow.
 
@@ -1725,6 +2269,10 @@ class DirectTrackerShadowAdapter:
         resolver: DirectBattleIdentityResolver | None = None,
         clock_mode: ClockMode | None = None,
         apply_a3_reviewed_fields: bool = False,
+        apply_inferred_field_effects: bool = False,
+        apply_reviewed_mdid_names: bool | None = None,
+        apply_reviewed_native_field_effects: bool | None = None,
+        advance_inferred_field_on_history_turn: bool = True,
     ) -> None:
         self.resolver = resolver or DirectBattleIdentityResolver()
         self.clock_mode: ClockMode = self.resolver.clock_mode if clock_mode is None else clock_mode
@@ -1732,6 +2280,17 @@ class DirectTrackerShadowAdapter:
             raise ValueError("clock_mode must be 'live' or 'replay'")
         self.tracker_apply_authorized = False
         self.apply_a3_reviewed_fields = bool(apply_a3_reviewed_fields)
+        self.apply_inferred_field_effects = bool(apply_inferred_field_effects)
+        self.apply_reviewed_mdid_names = (
+            bool(apply_a3_reviewed_fields)
+            if apply_reviewed_mdid_names is None
+            else bool(apply_reviewed_mdid_names)
+        )
+        self.apply_reviewed_native_field_effects = (
+            bool(apply_a3_reviewed_fields)
+            if apply_reviewed_native_field_effects is None
+            else bool(apply_reviewed_native_field_effects)
+        )
         self.field_policy_version = (
             A3_FIELD_POLICY_VERSION
             if self.apply_a3_reviewed_fields
@@ -1740,13 +2299,20 @@ class DirectTrackerShadowAdapter:
         self.shadow_tracker = deepcopy(tracker) if tracker is not None else LiveBattleTracker(
             battle_format="doubles", player_side="p1"
         )
+        _preserve_native_faint_memory(self.shadow_tracker)
         self.last_contract: DirectTrackerIngest | None = None
+        self._field_inference = InferredFieldEffectTracker(
+            advance_on_turn_clock=advance_inferred_field_on_history_turn,
+        )
+        self.last_inferred_field_effects = self._field_inference.snapshot()
         self._shadow_identity_key: str | None = None
 
     def reset(self) -> None:
         self.resolver.reset()
         self.shadow_tracker.reset()
         self.last_contract = None
+        self._field_inference.reset()
+        self.last_inferred_field_effects = self._field_inference.snapshot()
         self._shadow_identity_key = None
 
     def poison_integrity(
@@ -1769,6 +2335,8 @@ class DirectTrackerShadowAdapter:
         )
         self.shadow_tracker.reset()
         self._shadow_identity_key = None
+        self._field_inference.reset()
+        self.last_inferred_field_effects = self._field_inference.snapshot()
         self.last_contract = contract
         return contract
 
@@ -1787,6 +2355,21 @@ class DirectTrackerShadowAdapter:
             now_ns=now_ns,
             clock_mode=effective_clock,
         )
+        poisoned = self.resolver._poisoned or self.resolver._contract_is_lifecycle_poison(contract)
+        if poisoned:
+            self.shadow_tracker.reset()
+            self._shadow_identity_key = None
+            self._field_inference.reset()
+            self.last_inferred_field_effects = self._field_inference.snapshot()
+            blockers = tuple(dict.fromkeys((*contract.blockers, "clone_invalidated")))
+            contract = replace(
+                contract,
+                blockers=blockers,
+                shadow_tracker_applied=False,
+                shadow_applied_fields=(),
+            )
+            self.last_contract = contract
+            return contract
         if (
             contract.battle_identity is not None
             and contract.resolver_state_committed
@@ -1801,6 +2384,17 @@ class DirectTrackerShadowAdapter:
                 # tracker clone when the first committed identity is observed.
                 self.shadow_tracker.reset()
             self._shadow_identity_key = identity_key
+        ui = packet.get("ui") if isinstance(packet.get("ui"), Mapping) else None
+        self.last_inferred_field_effects = self._field_inference.consume(
+            event=packet.get("event"),
+            history=ui.get("history") if isinstance(ui, Mapping) else None,
+            identity_key=self._shadow_identity_key,
+            game_elapsed_turns=(
+                ui.get("game_elapsed_turns_candidate")
+                if isinstance(ui, Mapping)
+                else None
+            ),
+        )
         applied = False
         applied_fields: tuple[str, ...] = ()
         withheld_fields: tuple[DirectEvidenceIssue, ...] = ()
@@ -1821,6 +2415,33 @@ class DirectTrackerShadowAdapter:
                     )
                     applied_fields = (*applied_fields, *extra_applied)
                     withheld_fields = (*withheld_fields, *extra_withheld)
+                if self.apply_reviewed_mdid_names:
+                    name_applied, name_withheld = self._apply_reviewed_mdid_names(
+                        contract,
+                        now_ns=now_ns,
+                    )
+                    applied_fields = (*applied_fields, *name_applied)
+                    withheld_fields = (*withheld_fields, *name_withheld)
+                if self.apply_inferred_field_effects:
+                    inferred_applied = apply_inferred_field_to_tracker(
+                        self.shadow_tracker,
+                        self.last_inferred_field_effects,
+                    )
+                    applied_fields = (*applied_fields, *inferred_applied)
+        if self._shadow_identity_key is not None:
+            party_applied = self._apply_native_party_faints(contract, now_ns=now_ns)
+            vacated = self._vacate_native_fainted_actives()
+            if party_applied or vacated:
+                applied = True
+                applied_fields = (*applied_fields, *party_applied, *vacated)
+        if self.apply_reviewed_native_field_effects:
+            world = ui.get("native_world_candidate") if isinstance(ui, Mapping) else None
+            native_applied = apply_native_field_to_tracker(
+                self.shadow_tracker,
+                world,
+            )
+            applied_fields = (*applied_fields, *native_applied)
+            withheld_fields = (*withheld_fields, *_unknown_native_issues(world))
         contract = replace(
             contract,
             shadow_tracker_applied=applied,
@@ -1933,6 +2554,7 @@ class DirectTrackerShadowAdapter:
                 "hp": values["hp"],
                 "max_hp": values["max_hp"],
                 "hp_bar_present": True,
+                "fainted": values["hp"] == 0,
                 "direct_shadow_only": True,
                 "direct_source_time_ns": contract.source_time_ns,
                 "direct_identity_basis": owner.basis,
@@ -1959,6 +2581,177 @@ class DirectTrackerShadowAdapter:
             "direct_shadow_only": True,
             "state_authority": False,
         }, tuple(applied), ()
+
+    def _apply_native_party_faints(
+        self,
+        contract: DirectTrackerIngest,
+        *,
+        now_ns: int | None,
+    ) -> tuple[str, ...]:
+        """Mark player bench members fainted from native hp==0 without slot leak.
+
+        Force-switch replacements often leave the field before a command-phase
+        packet still lists the fainted occupant.  Species identity comes from
+        the already-resolved player roster, not a new active mapping.
+        """
+
+        evaluation_time_ns = (
+            now_ns
+            if _valid_int(now_ns)
+            else contract.observed_at_ns
+            if _valid_int(contract.observed_at_ns)
+            else contract.source_time_ns
+        )
+        if not _valid_int(evaluation_time_ns):
+            return ()
+        applied: list[str] = []
+        tracker = self.shadow_tracker
+        side = tracker.player_side
+        for owner in contract.roster:
+            if owner.side != "player" or not owner.species_id:
+                continue
+            hp_evidence = contract.field(f"roster[{owner.team_index}].hp")
+            max_evidence = contract.field(f"roster[{owner.team_index}].max_hp")
+            if (
+                hp_evidence is None
+                or max_evidence is None
+                or not hp_evidence.is_fresh(evaluation_time_ns)
+                or not max_evidence.is_fresh(evaluation_time_ns)
+                or type(hp_evidence.value) is not int
+                or type(max_evidence.value) is not int
+                or hp_evidence.value != 0
+                or max_evidence.value <= 0
+            ):
+                continue
+            key = tracker._mem_key(side, owner.species_id)
+            mem = tracker._mon_memory.get(key)
+            if mem is None:
+                continue
+            mem.hp = 0
+            mem.max_hp = max_evidence.value
+            mem.fainted = True
+            mem.focus_sash_survived = False
+            tracker._mon_memory[key] = mem
+            applied.append(f"roster[{owner.team_index}].fainted")
+        return tuple(applied)
+
+    def _vacate_native_fainted_actives(self) -> tuple[str, ...]:
+        """Clear a living on-field mapping whose native roster HP is already 0.
+
+        Idle packets can mark bench memory fainted without a command-phase slot
+        update, which leaves a zombie active.  Vacate the slot without setting
+        ``mon.fainted`` on the slot object: that flag blocks later replacements
+        in ``update_from_perception``.  The faint stays in ``_mon_memory``.
+        """
+
+        tracker = self.shadow_tracker
+        fainted = {
+            roster_species_key(mon.species)
+            for mon in tracker._mon_memory.values()
+            if mon.species and (mon.fainted or mon.hp == 0)
+        }
+        if not fainted:
+            return ()
+        applied: list[str] = []
+        side = tracker.player_side
+        for pos in ("a", "b"):
+            slot = f"{side}{pos}"
+            mon = tracker.state.mons.get(slot)
+            if mon is None or not mon.species:
+                continue
+            if roster_species_key(mon.species) not in fainted:
+                continue
+            if mon.fainted or mon.hp == 0:
+                continue
+            tracker._pending_replacement_slots[slot] = roster_species_key(mon.species)
+            tracker._authoritative_active.pop(slot, None)
+            tracker._pending_switch_out_species.add(roster_species_key(mon.species))
+            mon.active = False
+            mon.fainted = False
+            mon.hp = 0
+            mon.species = ""
+            tracker.state.active.pop(slot, None)
+            applied.append(f"active_slot_vacated:{pos}")
+        return tuple(applied)
+
+    def _apply_reviewed_mdid_names(
+        self,
+        contract: DirectTrackerIngest,
+        *,
+        now_ns: int | None,
+    ) -> tuple[tuple[str, ...], tuple[DirectEvidenceIssue, ...]]:
+        """Copy reviewed ability/item names onto the private clone only."""
+
+        evaluation_time_ns = (
+            now_ns
+            if _valid_int(now_ns)
+            else contract.observed_at_ns
+            if _valid_int(contract.observed_at_ns)
+            else contract.source_time_ns
+        )
+        if not _valid_int(evaluation_time_ns):
+            return (), (
+                DirectEvidenceIssue(
+                    code="field_application_time_unavailable",
+                    status=EvidenceStatus.UNAVAILABLE,
+                ),
+            )
+        applied: list[str] = []
+        withheld: list[DirectEvidenceIssue] = []
+        for slot, owner in sorted(contract.active_slots.items()):
+            mon = self.shadow_tracker.state.mons.get(f"p1{slot}")
+            if mon is None:
+                withheld.append(DirectEvidenceIssue(
+                    code="approved_tracker_slot_unavailable",
+                    path=f"active_slots.{slot}",
+                    status=EvidenceStatus.UNAVAILABLE,
+                ))
+                continue
+            for name in ("ability", "item"):
+                path = f"roster[{owner.team_index}].{name}"
+                evidence = contract.field(path)
+                if evidence is None or evidence.status is not EvidenceStatus.AVAILABLE:
+                    continue
+                if (
+                    evidence.owner is None
+                    or evidence.owner.identity_key != owner.identity_key
+                    or evidence.owner.battle_slot != slot
+                ):
+                    withheld.append(DirectEvidenceIssue(
+                        code="approved_field_owner_mismatch",
+                        path=path,
+                        status=EvidenceStatus.CONTRADICTORY,
+                    ))
+                    continue
+                if not evidence.is_fresh(evaluation_time_ns):
+                    withheld.append(DirectEvidenceIssue(
+                        code="approved_field_not_fresh",
+                        path=path,
+                        status=EvidenceStatus.STALE,
+                    ))
+                    continue
+                if name == "ability":
+                    if not isinstance(evidence.value, str) or not evidence.value:
+                        withheld.append(DirectEvidenceIssue(
+                            code="ability_name_invalid",
+                            path=path,
+                            status=EvidenceStatus.INVALID,
+                        ))
+                        continue
+                    mon.ability = evidence.value
+                    mon.ability_revealed = True
+                else:
+                    if evidence.value is None or not isinstance(evidence.value, str):
+                        withheld.append(DirectEvidenceIssue(
+                            code="item_name_invalid",
+                            path=path,
+                            status=EvidenceStatus.INVALID,
+                        ))
+                        continue
+                    mon.item = evidence.value
+                    mon.item_revealed = True
+                applied.append(path)
+        return tuple(applied), tuple(withheld)
 
     def _apply_a3_fields(
         self,
@@ -2046,7 +2839,9 @@ class DirectTrackerShadowAdapter:
                     continue
 
                 if name == "status":
-                    if evidence.value not in {"none", "psn"}:
+                    if evidence.value not in {
+                        name for name, _basis in REVIEWED_PLAYER_STATUS_CODES.values()
+                    }:
                         withheld.append(DirectEvidenceIssue(
                             code="status_mapping_not_reviewed",
                             path=path,
@@ -2086,10 +2881,28 @@ class DirectTrackerShadowAdapter:
                 applied.append(path)
         return tuple(applied), tuple(withheld)
 
-    def comparison_snapshot(self) -> dict[str, Any]:
-        """Serialize private tracker state and non-advancing policy inputs."""
+    def comparison_snapshot(self, *, include_policy: bool = True) -> dict[str, Any]:
+        """Serialize private state, optionally including non-advancing policy inputs.
 
-        observation, masks = self.shadow_tracker.get_model_inputs(advance=False)
+        Passive helper consumers only need state/field values. Keep the active
+        memory update performed by get_model_inputs, but skip tensor encoding,
+        bench reconstruction, and legal-action masks for those consumers.
+        """
+
+        policy = None
+        if include_policy:
+            observation, masks = self.shadow_tracker.get_model_inputs(advance=False)
+            policy = {
+                "observation_shape": list(observation.shape),
+                "observation": observation.tolist(),
+                "masks": (
+                    {slot: value.tolist() for slot, value in sorted(masks.items())}
+                    if masks is not None else None
+                ),
+                "advance": False,
+            }
+        else:
+            self.shadow_tracker._remember_actives()
         mons = {}
         for slot in ("p1a", "p1b"):
             mon = self.shadow_tracker.state.mons.get(slot)
@@ -2102,7 +2915,7 @@ class DirectTrackerShadowAdapter:
                 "active": mon.active,
                 "fainted": mon.fainted,
             }
-        return {
+        snapshot = {
             "schema_version": 1,
             "field_policy_version": self.field_policy_version,
             "state": {
@@ -2110,19 +2923,7 @@ class DirectTrackerShadowAdapter:
                 "active": dict(sorted(self.shadow_tracker.state.active.items())),
                 "mons": mons,
             },
-            "policy": {
-                "observation_shape": list(observation.shape),
-                "observation": observation.tolist(),
-                "masks": (
-                    {
-                        slot: value.tolist()
-                        for slot, value in sorted(masks.items())
-                    }
-                    if masks is not None
-                    else None
-                ),
-                "advance": False,
-            },
+            "policy": policy,
             "applied_fields": (
                 list(self.last_contract.shadow_applied_fields)
                 if self.last_contract is not None
@@ -2132,3 +2933,16 @@ class DirectTrackerShadowAdapter:
             "state_authority": False,
             "command_ready": False,
         }
+        if self.apply_reviewed_native_field_effects:
+            snapshot["field"] = {
+                "weather": self.shadow_tracker.state.field.weather,
+                "terrain": self.shadow_tracker.state.field.terrain,
+                "trick_room": self.shadow_tracker.state.field.trick_room,
+                "tailwind_p1": self.shadow_tracker.state.field.tailwind_p1,
+                "tailwind_p2": self.shadow_tracker.state.field.tailwind_p2,
+                "light_screen_p1": self.shadow_tracker.state.field.light_screen_p1,
+                "light_screen_p2": self.shadow_tracker.state.field.light_screen_p2,
+                "reflect_p1": self.shadow_tracker.state.field.reflect_p1,
+                "reflect_p2": self.shadow_tracker.state.field.reflect_p2,
+            }
+        return snapshot

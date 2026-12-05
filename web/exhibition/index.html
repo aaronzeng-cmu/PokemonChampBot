@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pokémon Champions VGC Exhibition — Challenge the Self-Play Bot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Pokémon Champions VGC Exhibition</h1>
+      <div class="badges">
+        <span id="badge-reg" class="badge accent">Reg —</span>
+        <span id="badge-model" class="badge">Model —</span>
+        <span id="badge-fmt" class="badge muted">Format —</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-toggle-scoreboard" class="btn secondary">Scoreboard</button>
+      <button id="btn-home" class="btn secondary hidden">Team Picker</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Scoreboard Drawer / Summary Strip -->
+    <section id="scoreboard-panel" class="panel">
+      <div class="panel-head">
+        <h2>Official Exhibition Scoreboard (<span id="sb-reg">—</span> · Doubles)</h2>
+        <span class="sub">Adjudicated human games only · Tests &amp; unresolved disconnects excluded</span>
+      </div>
+      <div id="sb-cards" class="stat-grid"></div>
+      <div id="sb-breakdown-wrap" class="table-wrap"></div>
+      <details class="policy-box">
+        <summary>Published Disconnect, Forfeit &amp; Scoring Rules</summary>
+        <p id="policy-text"></p>
+      </details>
+    </section>
+
+    <!-- Resume Banner -->
+    <section id="resume-banner" class="banner hidden">
+      <div>
+        <strong>Active battle found in this browser</strong>
+        <span id="resume-meta" class="sub"></span>
+      </div>
+      <div class="banner-actions">
+        <button id="btn-resume" class="btn primary">Resume Battle</button>
+        <button id="btn-discard-saved" class="btn secondary">Start Fresh</button>
+      </div>
+    </section>
+
+    <!-- Error Notice -->
+    <div id="error-box" class="alert hidden"></div>
+
+    <!-- Screen 1: Pool-Team Picker -->
+    <section id="screen-picker" class="panel">
+      <div class="panel-head">
+        <h2>1. Choose a Validated Pool Team</h2>
+        <div class="sheet-toggle">
+          <label><input type="radio" name="sheet" value="ots" checked /> Open Team Sheet (OTS)</label>
+          <label><input type="radio" name="sheet" value="cts" /> Closed Team Sheet (CTS)</label>
+        </div>
+      </div>
+      <p class="sub">
+        Best-of-one bring-4 doubles on the pinned Pokémon Showdown simulator against the frozen self-play policy.
+        Each side receives only its own private player channel; simultaneous orders resolve only after both choices arrive.
+      </p>
+      <div id="team-grid" class="team-grid"></div>
+      <div class="picker-footer">
+        <div id="selected-team-label" class="sub">Select a team card above to begin.</div>
+        <button id="btn-start-battle" class="btn primary lg" disabled>Start Exhibition Match</button>
+      </div>
+    </section>
+
+    <!-- Screen 2: Team Preview (Bring-4) -->
+    <section id="screen-preview" class="panel hidden">
+      <div class="panel-head">
+        <h2>2. Team Preview — Select 4 Pokémon in Order</h2>
+        <span id="preview-sheet-badge" class="badge accent">OTS</span>
+      </div>
+      <p class="sub">Click 4 of your Pokémon: <strong>1 &amp; 2 lead</strong>, <strong>3 &amp; 4 wait in reserve</strong>.</p>
+      <div class="preview-columns">
+        <div>
+          <h3>Your Team (Click 4)</h3>
+          <div id="preview-your-team" class="mon-list"></div>
+        </div>
+        <div>
+          <h3>Opponent Team (<span id="preview-opp-mode">Open Sheet</span>)</h3>
+          <div id="preview-opp-team" class="mon-list"></div>
+        </div>
+      </div>
+      <div class="picker-footer">
+        <div id="preview-order-status" class="sub">Selected: 0 / 4</div>
+        <div class="btn-row">
+          <button id="btn-preview-clear" class="btn secondary">Reset Order</button>
+          <button id="btn-preview-submit" class="btn primary lg" disabled>Confirm Leads &amp; Begin</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Live Battle Arena + Result -->
+    <section id="screen-arena" class="hidden">
+      <div class="arena-grid">
+        <div class="arena-left">
+          <!-- Field Status & Battlers -->
+          <div class="panel field-panel">
+            <div class="field-header">
+              <div>
+                <span id="arena-turn" class="badge accent">Turn 1</span>
+                <span id="arena-sheet" class="badge">OTS</span>
+                <span id="arena-battle-id" class="sub mono"></span>
+              </div>
+              <div class="btn-row">
+                <button id="btn-refresh-sync" class="btn secondary sm">Sync State</button>
+                <button id="btn-forfeit" class="btn danger sm">Forfeit</button>
+              </div>
+            </div>
+
+            <div class="side-block opp-side">
+              <div class="side-title">
+                <span>Opponent (<span id="opp-model-name">Bot</span>)</span>
+                <span id="opp-bench-balls" class="balls"></span>
+              </div>
+              <div id="opp-actives" class="active-pair"></div>
+            </div>
+
+            <div id="field-effects" class="field-effects"></div>
+
+            <div class="side-block own-side">
+              <div class="side-title">
+                <span>Your Side</span>
+                <span id="own-bench-balls" class="balls"></span>
+              </div>
+              <div id="own-actives" class="active-pair"></div>
+            </div>
+          </div>
+
+          <!-- Action Controls OR Terminal Result Card -->
+          <div id="controls-panel" class="panel">
+            <h3 id="controls-heading">Choose Your Turn Orders</h3>
+            <div id="slot-controls" class="slot-controls"></div>
+            <div class="picker-footer">
+              <div id="chosen-command-preview" class="mono sub">No order selected</div>
+              <button id="btn-submit-turn" class="btn primary lg" disabled>Submit Orders</button>
+            </div>
+          </div>
+
+          <div id="result-panel" class="panel result-card hidden">
+            <h2 id="result-headline">Battle Complete</h2>
+            <p id="result-summary" class="sub"></p>
+            <div class="btn-row">
+              <a id="link-replay" class="btn primary" target="_blank" rel="noopener">Watch / Download Showdown Replay</a>
+              <button id="btn-play-again" class="btn secondary">Play Another Match</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Public Battle Log + Opponent Sheet Reference -->
+        <div class="arena-right">
+          <div class="panel log-panel">
+            <h3>Battle Log (Your Player Channel)</h3>
+            <div id="battle-log" class="battle-log"></div>
+          </div>
+          <details class="panel sheet-ref" open>
+            <summary>Opponent Sheet Reference</summary>
+            <div id="arena-opp-sheet" class="mini-sheet"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

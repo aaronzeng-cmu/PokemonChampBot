@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "capture_policy": "preview_ui_identity_v1",
+  "metadata_sha256": "c2fc7164b5009431940fca93e6bcccca00dbb909de00f7eeb055b75a1608ab57",
+  "entries": [
+    {
+      "personal_id": 398,
+      "form": 0,
+      "gender": 0,
+      "base_species": "staraptor",
+      "species": "staraptor",
+      "visually_distinguishable": true,
+      "evidence": {
+        "session": "20260929_174436_963af71e",
+        "sequence": 1592,
+        "frame": "frames/000031.png",
+        "frame_sha256": "c88277512191c3969d0728550f2600275d935fc6e262561b2a852fde998383b5",
+        "slot": 0
+      }
+    },
+    {
+      "personal_id": 445,
+      "form": 0,
+      "gender": 0,
+      "base_species": "garchomp",
+      "species": "garchomp",
+      "visually_distinguishable": true,
+      "evidence": {
+        "session": "20260929_174436_963af71e",
+        "sequence": 1592,
+        "frame": "frames/000031.png",
+        "frame_sha256": "c88277512191c3969d0728550f2600275d935fc6e262561b2a852fde998383b5",
+        "slot": 1
+      }
+    },
+    {
+      "personal_id": 94,
+      "form": 0,
+      "gender": 1,
+      "base_species": "gengar",
+      "species": "gengar",
+      "visually_distinguishable": true,
+      "evidence": {
+        "session": "20260929_174436_963af71e",
+        "sequence": 1592,
+        "frame": "frames/000031.png",
+        "frame_sha256": "c88277512191c3969d0728550f2600275d935fc6e262561b2a852fde998383b5",
+        "slot": 2
+      }
+    },
+    {
+      "personal_id": 908,
+      "form": 0,
+      "gender": 0,
+      "base_species": "meowscarada",
+      "species": "meowscarada",
+      "visually_distinguishable": true,
+      "evidence": {
+        "session": "20260929_174436_963af71e",
+        "sequence": 1592,
+        "frame": "frames/000031.png",
+        "frame_sha256": "c88277512191c3969d0728550f2600275d935fc6e262561b2a852fde998383b5",
+        "slot": 3
+      }
+    },
+    {
+      "personal_id": 730,
+      "form": 0,
+      "gender": 0,
+      "base_species": "primarina",
+      "species": "primarina",
+      "visually_distinguishable": true,
+      "evidence": {
+        "session": "20260929_174436_963af71e",
+        "sequence": 1592,
+        "frame": "frames/000031.png",
+        "frame_sha256": "c88277512191c3969d0728550f2600275d935fc6e262561b2a852fde998383b5",
+        "slot": 4
+      }
+    },
+    {
+      "personal_id": 26,
+      "form": 0,
+      "gender": 0,
+      "base_species": "raichu",
+      "species": "raichu",
+      "visually_distinguishable": true,
+      "evidence": {
+        "session": "20260929_174436_963af71e",
+        "sequence": 1592,
+        "frame": "frames/000031.png",
+        "frame_sha256": "c88277512191c3969d0728550f2600275d935fc6e262561b2a852fde998383b5",
+        "slot": 5
+      }
+    },
+    {
+      "personal_id": 876,
+      "form": 0,
+      "gender": 0,
+      "base_species": "indeedee",
+      "species": "indeedee",
+      "visually_distinguishable": true,
+      "evidence": {
+        "session": "20260930_223718_bbd7adf3",
+        "sequence": 2690,
+        "frame": "frames/000031.png",
+        "frame_sha256": "672a912a39ec00b36a415aa6f41ff03473edf304843e72211150d29abe8323f0",
+        "slot": 0
+      }
+    },
+    {
+      "personal_id": 479,
+      "form": 1,
+      "gender": 2,
+      "base_species": "rotom",
+      "species": "rotomheat",
+      "visually_distinguishable": true,
+      "evidence": {
+        "session": "20260930_223718_bbd7adf3",
+        "sequence": 2690,
+        "frame": "frames/000031.png",
+        "frame_sha256": "672a912a39ec00b36a415aa6f41ff03473edf304843e72211150d29abe8323f0",
+        "slot": 2
+      }
+    },
+    {
+      "personal_id": 706,
+      "form": 1,
+      "gender": 1,
+      "base_species": "goodra",
+      "species": "goodrahisui",
+      "visually_distinguishable": true,
+      "evidence": {
+        "session": "20260930_223718_bbd7adf3",
+        "sequence": 2690,
+        "frame": "frames/000031.png",
+        "frame_sha256": "672a912a39ec00b36a415aa6f41ff03473edf304843e72211150d29abe8323f0",
+        "slot": 3
+      }
+    },
+    {
+      "personal_id": 902,
+      "form": 0,
+      "gender": 0,
+      "base_species": "basculegion",
+      "species": "basculegion",
+      "visually_distinguishable": true,
+      "evidence": {
+        "session": "20260930_223718_bbd7adf3",
+        "sequence": 2690,
+        "frame": "frames/000031.png",
+        "frame_sha256": "672a912a39ec00b36a415aa6f41ff03473edf304843e72211150d29abe8323f0",
+        "slot": 4
+      }
+    },
+    {
+      "personal_id": 38,
+      "form": 1,
+      "gender": 1,
+      "base_species": "ninetales",
+      "species": "ninetalesalola",
+      "visually_distinguishable": true,
+      "evidence": {
+        "session": "20260930_223718_bbd7adf3",
+        "sequence": 2690,
+        "frame": "frames/000031.png",
+        "frame_sha256": "672a912a39ec00b36a415aa6f41ff03473edf304843e72211150d29abe8323f0",
+        "slot": 5
+      }
+    },
+    {
+      "personal_id": 876,
+      "form": 1,
+      "gender": 1,
+      "base_species": "indeedee",
+      "species": "indeedeef",
+      "visually_distinguishable": true,
+      "evidence": {
+        "session": "20261001_102701_7e9ff214",
+        "sequence": 8947,
+        "corroborating_sequence": 1709,
+        "slot": 1,
+        "review_basis": "User identified female Indeedee in the second live battle; the exact public preview tuple also appears in the first battle."
+      }
+    }
+  ],
+  "note": "Six base tuples reviewed in 20260929_174436_963af71e frame 000031. Five additional exact tuples reviewed in 20260930_223718_bbd7adf3 frame 000031, including Heat Rotom, Hisuian Goodra, and Alolan Ninetales. Female Indeedee reviewed from explicit user visual confirmation linked to 20261001_102701_7e9ff214 sequence 8947, corroborated by sequence 1709. Other forms and genders remain unreviewed."
+}

@@ -32,6 +32,8 @@
     function scan(patterns, callback, complete) {
         const scanStarted = Date.now();
         const chunks = [];
+        const deadlineMs = READER_CONFIG.mode === "memory-battle" ? 120000 :
+            READER_CONFIG.mode === "memory-hud" ? 45000 : 15000;
         eligibleBytes = 0;
         for (const range of Process.enumerateRanges({protection: "rw-", coalesce: false})) {
             if (range.file) continue;
@@ -42,11 +44,20 @@
                 chunks.push({base: range.base.add(offset), size});
             }
         }
-        let index = 0, failures = 0;
+        let index = 0, failures = 0, lastProgress = scanStarted;
         function step() {
             if (stopped) return;
-            const deadlineMs = ["memory-hud", "memory-battle"].includes(READER_CONFIG.mode) ? 45000 : 15000;
-            if (Date.now() - scanStarted > deadlineMs) { fail("Scan deadline exceeded"); return; }
+            const now = Date.now(), elapsedMs = now - scanStarted;
+            if (elapsedMs > deadlineMs) {
+                fail("Scan deadline exceeded after " + elapsedMs + " ms (" + index + "/" +
+                    chunks.length + " chunks, " + patterns.length + " patterns)");
+                return;
+            }
+            if (now - lastProgress >= 10000) {
+                emit("scan_progress", {patterns: patterns.length, completedChunks: index,
+                    totalChunks: chunks.length, scannedBytes: eligibleBytes, elapsedMs});
+                lastProgress = now;
+            }
             if (index === chunks.length) {
                 emit("scan_complete", {patterns: patterns.length, scannedBytes: eligibleBytes, failures,
                     elapsedMs: Date.now() - scanStarted});
@@ -78,30 +89,62 @@
         const signals = READER_CONFIG.mode === "memory-signals";
         const battle = READER_CONFIG.mode === "memory-battle";
         const hud = READER_CONFIG.mode === "memory-hud" || battle;
+        const previewValueClass = t => READER_CONFIG.previewIdentities === true && t.namespace === "" && t.name === "ViewData";
         const targets = READER_CONFIG.metadata.types.filter(t => hud ?
+            previewValueClass(t) ||
             (t.namespace === "PKB.MessageStudio" && ["MSText", "MSTextInspector", "MSTextInspectorBase"].includes(t.name)) ||
             (t.namespace === "PKB.Battle.UserInterface" && ["BattleUIHub", "HeadUpDisplayManager",
                 "HeadUpDisplayItem", "HeadUpItemBase", "BattleCanvasBase", "BattleInfomationManager",
                 "BattleInfomationPoke", "BattleInfomationType"].includes(t.name)) ||
             (t.namespace === "UI.CommonScripts" && t.name === "PokeTypeIcon") ||
             (t.namespace === "TMPro" && ["TMP_Text", "TextMeshProUGUI"].includes(t.name)) ||
-            (t.namespace === "System" && t.name === "String") : signals ?
+            (t.namespace === "System" && t.name === "String") ||
+            (battle && ((t.namespace === "PKB.Battle" && ["BattleUserData", "BattleLocalUserData",
+                    "BattleScene", "CmdProductManager"].includes(t.name)) ||
+                (t.namespace === "" && ["WorldData", "SideData", "EffectManagement", "TeamData"].includes(t.name)))) : signals ?
             t.namespace === "PKB.Battle.UserInterface" && ["BattleUIHub", "BattleCanvasBase",
                 "BattleTopManager", "BattleMoveBtnManager", "BattleUIAnimSequencerModule"].includes(t.name) :
             (t.namespace === "TMPro" && ["TMP_Text", "TextMeshProUGUI"].includes(t.name)) ||
             (t.namespace === "System" && t.name === "String"));
         const classes = new Map();
-        const patterns = targets.map(t => ({type: t,
-            bytes: pointerPattern(metadataBase.add(t.nameFileOffset)) + " " +
-                pointerPattern(metadataBase.add(t.namespaceFileOffset))}));
-        scan(patterns, (pattern, address) => {
-            const klass = address.sub(16);
-            if (!klass.add(120).readPointer().equals(klass)) return;
-            if (cstring(klass.add(16).readPointer()) !== pattern.type.name) return;
-            if (cstring(klass.add(24).readPointer()) !== pattern.type.namespace) return;
-            const key = pattern.type.namespace + "." + pattern.type.name;
-            if (classes.has(key) && !classes.get(key).pointer.equals(klass)) throw new Error("Ambiguous runtime class " + key);
-            classes.set(key, {pointer: klass, type: pattern.type});
+        // Namespace pointers into this reviewed metadata mapping often share
+        // their high five bytes. Scan each distinct five-byte suffix once, then
+        // require the full namespace pointer, exact reviewed name pointer, and
+        // class self-pointer. All eligible ranges are still visited so a second
+        // valid class address cannot slip past the ambiguity check.
+        const classGroups = new Map();
+        const prefixGroups = new Map();
+        for (const type of targets) {
+            const namespacePointer = metadataBase.add(type.namespaceFileOffset);
+            const id = namespacePointer.toString();
+            if (!classGroups.has(id)) classGroups.set(id, {
+                namespacePointer, names: new Map(),
+            });
+            const group = classGroups.get(id);
+            group.names.set(metadataBase.add(type.nameFileOffset).toString(), type);
+            const bytes = pointerPattern(namespacePointer).split(" ").slice(3).join(" ");
+            if (!prefixGroups.has(bytes)) prefixGroups.set(bytes, {bytes, namespaces: new Map()});
+            prefixGroups.get(bytes).namespaces.set(id, group);
+        }
+        scan([...prefixGroups.values()], (prefix, address) => {
+            const namespaceSlot = address.sub(3);
+            if (!namespaceSlot.and(7).isNull()) return;
+            try {
+                const group = prefix.namespaces.get(namespaceSlot.readPointer().toString());
+                if (!group) return;
+                const klass = namespaceSlot.sub(24);
+                if (!klass.add(120).readPointer().equals(klass)) return;
+                const namePointer = klass.add(16).readPointer();
+                const type = group.names.get(namePointer.toString());
+                if (!type || !klass.add(24).readPointer().equals(group.namespacePointer)) return;
+                if (cstring(namePointer) !== type.name || cstring(group.namespacePointer) !== type.namespace) return;
+                const key = type.namespace + "." + type.name;
+                if (classes.has(key) && !classes.get(key).pointer.equals(klass)) {
+                    fail("Ambiguous runtime class " + key);
+                    return;
+                }
+                classes.set(key, {pointer: klass, type});
+            } catch (_) { /* Non-class references to namespace strings are rejected. */ }
         }, () => {
             try {
                 for (const target of targets) {
@@ -110,6 +153,11 @@
                         "BattleInfomationType", "PokeTypeIcon"].includes(target.name) && !classes.has(name)) {
                         emit("optional_class_unavailable", {name}); continue;
                     }
+                    if (battle && ["BattleUserData", "WorldData", "SideData", "EffectManagement",
+                        "TeamData", "BattleLocalUserData", "BattleScene", "CmdProductManager"].includes(target.name) && !classes.has(name)) {
+                        emit("optional_class_unavailable", {name, retry: "after_battle_ui_ready"}); continue;
+                    }
+                    if (previewValueClass(target) && !classes.has(name)) { emit("optional_class_unavailable", {name}); continue; }
                     if (!classes.has(name)) throw new Error("No validated runtime class for " + name);
                     emit("validated_class", {name, pointer: classes.get(name).pointer.toString()});
                 }
@@ -203,7 +251,7 @@
                             }
                         }
                     }, 100);
-                    if (battle) setInterval(() => {
+                    if (battle && READER_CONFIG.compactTextSnapshots !== true) setInterval(() => {
                         if (stopped) return;
                         const now = Date.now();
                         const texts = [...objects.values()].filter(o => now - o.lastReadMs <= 250)
@@ -332,6 +380,111 @@
             const staticFields = get("BattleUIHub").pointer.add(184).readPointer();
             if (staticFields.isNull()) throw new Error("Missing HUD singleton storage");
             const singleton = address(staticFields, hubFields, "_instance", true);
+            if (battle && READER_CONFIG.previewIdentities === true) {
+                function previewClass(object, expected) {
+                    let klass = object.readPointer();
+                    const ancestry = [];
+                    for (let depth = 0; !klass.isNull() && depth < 8; depth++, klass = klass.add(88).readPointer()) {
+                        if (!klass.add(120).readPointer().equals(klass)) throw new Error("Invalid preview class");
+                        const name = cstring(klass.add(16).readPointer()), namespace = cstring(klass.add(24).readPointer());
+                        ancestry.push(namespace + "." + name);
+                        if (namespace + "." + name === expected) {
+                            const matches = READER_CONFIG.metadata.types.filter(t => t.name === name && t.namespace === namespace);
+                            if (matches.length !== 1) throw new Error("Ambiguous preview type " + expected);
+                            return {pointer: klass, type: matches[0]};
+                        }
+                    }
+                    throw new Error("Unexpected preview type; expected " + expected + "; ancestry: " + ancestry.join(" -> "));
+                }
+                function previewField(object, typeName, name, unboxed = false) {
+                    const target = unboxed ? classes.get(typeName) : previewClass(object, typeName);
+                    if (!target) throw new Error("Preview value class unavailable: " + typeName);
+                    const fields = fieldMap(target), offset = fields[name];
+                    if (!Number.isInteger(offset) || offset < 16) throw new Error("Invalid preview field " + name);
+                    const field = target.type.fields.find(f => f.name === name);
+                    const type = target.pointer.add(128).readPointer().add(field.index * 32 + 8).readPointer();
+                    const bits = type.add(8).readU32();
+                    if (bits & 0x10) throw new Error("Static preview field rejected");
+                    return {value: object.add(offset - (unboxed ? 16 : 0)), type, code: (bits >>> 16) & 255};
+                }
+                function exactValueType(field, expected) {
+                    const target = classes.get(expected);
+                    // Il2CppClass.byval_arg identifies the exact inline type; no
+                    // guessed struct stride, pointer cast, or four-byte prefix.
+                    if (!target || field.code !== 17 ||
+                        !field.type.readPointer().equals(target.pointer.add(32).readPointer()) ||
+                        ((target.pointer.add(40).readU32() >>> 16) & 255) !== 17)
+                        throw new Error("Unverified preview value type " + expected);
+                    return target;
+                }
+                let lastPreviewLayout = "";
+                const previewPoll = createPreviewIdentityReader({
+                    hub() { const hub = singleton.readPointer(); verify(hub, "BattleUIHub"); return hub; },
+                    assertType: previewClass,
+                    ref(object, type, name) {
+                        const field = previewField(object, type, name);
+                        if (![18, 21, 29].includes(field.code)) throw new Error("Expected preview reference " + name + ": " + field.code);
+                        const pointer = field.value.readPointer();
+                        if (pointer.isNull()) throw new Error("Missing preview reference " + name);
+                        return pointer;
+                    },
+                    bool(object, type, name) {
+                        const field = previewField(object, type, name);
+                        if (field.code !== 2) throw new Error("Expected preview Boolean " + name);
+                        const value = field.value.readU8();
+                        if (value > 1) throw new Error("Invalid preview Boolean");
+                        return value === 1;
+                    },
+                    label(object, type, name) {
+                        const target = previewClass(object, type);
+                        return (readLabel(object, name, fieldMap(target)) || {}).text || "";
+                    },
+                    items(collection, type, maximum) {
+                        const entries = arrayItems(collection, type);
+                        if (entries.length > maximum) throw new Error("Preview roster exceeds bound");
+                        return entries;
+                    },
+                    inline(object, type, name, valueType) {
+                        const field = previewField(object, type, name);
+                        exactValueType(field, valueType);
+                        return field.value;
+                    },
+                    describeIdentityLayout(pokemon) {
+                        // FieldInfo only: no values, raw struct bytes, or private
+                        // PokemonData members are captured by this diagnostic.
+                        const layout = [];
+                        for (const [owner, name, unboxed] of [
+                            [".PokemonData", "UIViewData", false],
+                            [".ViewData", "PersonalId", true],
+                            [".ViewData", "FormNo", true],
+                            [".ViewData", "Gender", true],
+                        ]) {
+                            try {
+                                const field = previewField(pokemon, owner, name, unboxed);
+                                layout.push({owner, field: name, type_code: field.code,
+                                    unboxed, offset: field.value.sub(pokemon).toInt32()});
+                            } catch (error) {
+                                layout.push({owner, field: name, unavailable: String(error)});
+                            }
+                        }
+                        const encoded = JSON.stringify(layout);
+                        if (encoded !== lastPreviewLayout) {
+                            emit("preview_identity_layout", {capture_policy: "preview_ui_identity_v1", layout});
+                            lastPreviewLayout = encoded;
+                        }
+                    },
+                    int(object, type, name, unboxed) {
+                        const field = previewField(object, type, name, unboxed);
+                        // The screenshot-paired 20260929 capture confirms all
+                        // three UIViewData identity fields are signed Int32.
+                        if (field.code !== 8) throw new Error("Unverified preview integer " + name + ": " + field.code);
+                        return field.value.readS32();
+                    },
+                    emit,
+                });
+                setInterval(() => { if (!stopped) previewPoll(); }, 400);
+            }
+
             function snapshot() {
                 const hub = singleton.readPointer(); verify(hub, "BattleUIHub");
                 const manager = address(hub, hubFields, "<HeadUpDisplayManager>k__BackingField").readPointer();
@@ -353,29 +506,58 @@
                             for (const field of (side === "player" ? ["Name", "CurrentHitPoint", "MaxHitPoint"] : ["Name", "CurrentHitRate"]))
                                 labels[field] = readLabel(item, field);
                         }
+                        let pokemonObject = null;
+                        if (side === "player") {
+                            const pokemon = address(item, baseFields, "_pokemon").readPointer();
+                            pokemonObject = pokemon.isNull() ? null : pokemon.toString();
+                        }
                         items.push({side, collectionIndex: index, object: item.toString(), cached: cached.toString(),
-                            displayFlag, hpAnimating, labels});
+                            displayFlag, hpAnimating, labels, pokemonObject});
                     }
                 }
                 return {hub: hub.toString(), manager: manager.toString(), items, commandReady: null,
                     visibility: "display_flag_only", slotMapping: "collection_index_unverified"};
             }
             emit("hud_fields", {hub: hubFields, manager: managerFields, item: itemFields, base: baseFields});
+            function inheritsBattleUserClass(klass) {
+                const userClass = classes.get("PKB.Battle.BattleUserData");
+                if (!userClass || !klass) return false;
+                try {
+                    if (klass.isNull()) return false;
+                    let current = klass;
+                    for (let depth = 0; depth < 6; depth++) {
+                        if (!current || current.isNull()) return false;
+                        const identity = current.add(120).readPointer();
+                        if (identity.isNull() || !identity.equals(current)) return false;
+                        if (current.equals(userClass.pointer)) return true;
+                        current = current.add(88).readPointer();
+                    }
+                } catch (_) { return false; }
+                return false;
+            }
             // Bounded UI graph for offline attribution. Runtime FieldInfo supplies
             // primitive encodings; value types stay opaque. Never call Unity APIs.
             // Nodes outside the metadata allowlist remain references, not expanded.
-            function captureUiGraph() {
+            function localPlayerTeam(object, offsets) {
+                const offset = offsets["<IsLocalPlayer>k__BackingField"];
+                if (!Number.isInteger(offset) || offset < 16) return false;
+                const value = object.add(offset).readU8();
+                if (value > 1) throw new Error("Invalid IsLocalPlayer");
+                return value === 1;
+            }
+            function captureGraph(rootObject, options) {
                 const nodes = [], queue = [], seen = new Set();
                 const selectedFields = READER_CONFIG.uiFields;
                 const trustedPlayerPokemon = new Set();
+                const ownedPokemonArrays = new Set();
                 let truncated = false;
-                const hub = singleton.readPointer(); verify(hub, "BattleUIHub");
+                const maxDepth = options.maxDepth, maxNodes = options.maxNodes;
                 function reference(object, depth, playerOwnedPokemon) {
                     if (object.isNull()) return null;
                     const id = object.toString();
                     // Do not spend the node budget on engine objects or delegates.
                     // Only explicitly selected gameplay objects reached from the
-                    // BattleUIHub graph may be expanded.
+                    // chosen root may be expanded.
                     try {
                         const k = object.readPointer();
                         if (!k.add(120).readPointer().equals(k)) throw new Error("Invalid reference class");
@@ -386,17 +568,19 @@
                                 return {object: id, type: ".PokemonData", opaque: true,
                                     withheld: "not_proven_player_owned"};
                         }
+                        if (name === "PokemonData[]" && ns === "" && playerOwnedPokemon)
+                            ownedPokemonArrays.add(id);
                         const element = name.endsWith("[]") ? name.slice(0, -2) : name;
                         if (!READER_CONFIG.metadata.types.some(t => t.name === element && t.namespace === ns))
                             return {object: id, type: ns + "." + name, opaque: true};
                     } catch (error) { return {object: id, unavailable: String(error)}; }
                     if (!seen.has(id)) {
-                        if (depth > 14 || seen.size >= 1536) truncated = true;
+                        if (depth > maxDepth || seen.size >= maxNodes) truncated = true;
                         else { seen.add(id); queue.push({object, depth}); }
                     }
                     return {object: id};
                 }
-                const root = reference(hub, 0);
+                const root = reference(rootObject, 0);
                 while (queue.length) {
                     const {object, depth} = queue.shift();
                     const node = {object: object.toString(), fields: {}};
@@ -437,7 +621,10 @@
                                 }));
                                 continue;
                             }
-                            node.elements = Array.from({length: count}, (_, i) => reference(object.add(32 + i * 8).readPointer(), depth + 1));
+                            const ownedArray = ownedPokemonArrays.has(object.toString()) &&
+                                elementName === "PokemonData" && namespace === "";
+                            node.elements = Array.from({length: count}, (_, i) =>
+                                reference(object.add(32 + i * 8).readPointer(), depth + 1, ownedArray));
                             continue;
                         }
                         const matches = READER_CONFIG.metadata.types.filter(t => t.name === name && t.namespace === namespace);
@@ -498,6 +685,8 @@
                                         // Player-owned only. Do not trust EffectList._poke,
                                         // BattleInfomationItem._pokemonData, enemy HUD, or
                                         // target-button BattlePokemon: those can be opponents.
+                                        // HeadUpDisplayItem._pokemon is safe only because the
+                                        // capture policy omits _enemyheadUpDisplayItems.
                                         const playerPokemonReference =
                                             (node.type === "PKB.Battle.UserInterface.BattleTopManager" &&
                                                 f.name === "<PlayerPoke>k__BackingField") ||
@@ -509,9 +698,19 @@
                                                 f.name === "<BattlePokemon>k__BackingField") ||
                                             (node.type === "PKB.Battle.UserInterface.ChangeOverView" &&
                                                 f.name === "_pokemon") ||
+                                            (node.type === "PKB.Battle.UserInterface.HeadUpDisplayItem" &&
+                                                f.name === "_pokemon") ||
                                             (node.type === ".PokePlateSelectProcessor" && f.name === "_pokemon") ||
-                                            (node.type === ".MegaSelectProcessor" && f.name === "_pokemon");
-                                        field.reference = reference(value.readPointer(), depth + 1, playerPokemonReference);
+                                            (node.type === ".MegaSelectProcessor" && f.name === "_pokemon") ||
+                                            (node.type === ".TeamData" &&
+                                                ["_arrayPoke", "_arrayEntryPoke"].includes(f.name) &&
+                                                localPlayerTeam(object, offsets));
+                                        if (options.withholdSides && f.name === "_arraySide") {
+                                            field.opaque = true;
+                                            field.withheld = "side_orientation_unproven";
+                                        } else {
+                                            field.reference = reference(value.readPointer(), depth + 1, playerPokemonReference);
+                                        }
                                     }
                                     else field.opaque = true;
                                     node.fields[key] = field;
@@ -522,11 +721,594 @@
                         if (!object.readPointer().equals(klass)) throw new Error("Object class changed during read");
                     } catch (error) { node.unavailable = String(error); }
                 }
-                if (!singleton.readPointer().equals(hub)) throw new Error("UI singleton changed during graph read");
-                return {root, nodes, truncated, maxNodes: 1536, maxDepth: 14, capturePolicy: "focused_ui_native_v4",
+                if (typeof options.verifyRoot === "function") options.verifyRoot();
+                return {root, nodes, truncated, maxNodes, maxDepth, capturePolicy: options.capturePolicy,
                     visibility: "unverified", atomic: false, stateAuthority: false};
             }
+            function captureUiGraph() {
+                const hub = singleton.readPointer(); verify(hub, "BattleUIHub");
+                return captureGraph(hub, {
+                    capturePolicy: "focused_ui_native_v4", maxNodes: 1536, maxDepth: 14,
+                    verifyRoot() {
+                        if (!singleton.readPointer().equals(hub))
+                            throw new Error("UI singleton changed during graph read");
+                    },
+                });
+            }
+            function captureWorldGraph(user) {
+                const userClass = classes.get("PKB.Battle.BattleUserData");
+                if (!userClass) throw new Error("BattleUserData class unavailable");
+                if (user.isNull() || !inheritsBattleUserClass(user.readPointer()))
+                    throw new Error("BattleUserData unavailable");
+                if (user.add(16).readPointer().isNull()) throw new Error("Destroyed BattleUserData");
+                return captureGraph(user, {
+                    capturePolicy: "focused_world_native_v1", maxNodes: 384, maxDepth: 10,
+                    verifyRoot() {
+                        if (!inheritsBattleUserClass(user.readPointer()) ||
+                            user.add(16).readPointer().isNull())
+                            throw new Error("BattleUserData changed during graph read");
+                    },
+                });
+            }
+            function captureWorldOnlyGraph(world) {
+                const worldClass = classes.get(".WorldData");
+                if (!worldClass) throw new Error("WorldData class unavailable");
+                if (world.isNull() || !world.readPointer().equals(worldClass.pointer))
+                    throw new Error("WorldData unavailable");
+                if (world.add(16).readPointer().isNull()) throw new Error("Destroyed WorldData");
+                return captureGraph(world, {
+                    capturePolicy: "focused_world_native_v1", maxNodes: 384, maxDepth: 10,
+                    withholdSides: true,
+                    verifyRoot() {
+                        if (!world.readPointer().equals(worldClass.pointer) ||
+                            world.add(16).readPointer().isNull())
+                            throw new Error("WorldData changed during graph read");
+                    },
+                });
+            }
             if (battle) {
+                let battleUser = null, worldRoot = null, worldError = "", lastRetained = "";
+                let worldPartial = false, acquisitionState = "unresolved", lockedSource = "";
+                let pendingKey = "", pendingHits = 0, hubGeneration = "", uiReadyMs = 0;
+                let heapRunning = false, lastOwnedPointee = "", cachedScene = null, graphReady = false;
+                let classRediscoveryRunning = false, classRediscoveryAttempts = 0;
+                let lastHeapCounts = {instanceCount: 0, filteredInstanceCount: 0, worldInstanceCount: 0,
+                    liveWorldInstanceCount: 0, sceneInstanceCount: 0};
+                const optionalBattleNames = ["BattleUserData", "WorldData", "SideData", "EffectManagement",
+                    "TeamData", "BattleLocalUserData", "BattleScene", "CmdProductManager"];
+                let userClass = classes.get("PKB.Battle.BattleUserData");
+                let worldClass = classes.get(".WorldData");
+                let userOffsets = null, worldOffsets = null;
+                try {
+                    if (userClass) userOffsets = fieldMap(userClass);
+                    if (worldClass) worldOffsets = fieldMap(worldClass);
+                } catch (error) {
+                    emit("battle_world_graph_unavailable", {reason: String(error)});
+                }
+                function refreshWorldRootClasses() {
+                    const nextUser = classes.get("PKB.Battle.BattleUserData");
+                    const nextWorld = classes.get(".WorldData");
+                    if (nextUser) userClass = nextUser;
+                    if (nextWorld) worldClass = nextWorld;
+                    try {
+                        if (userClass && !userOffsets) userOffsets = fieldMap(userClass);
+                        if (worldClass && !worldOffsets) worldOffsets = fieldMap(worldClass);
+                    } catch (error) {
+                        emit("battle_world_graph_unavailable", {reason: String(error)});
+                    }
+                }
+                function missingOptionalBattleTypes() {
+                    return targets.filter(t => optionalBattleNames.includes(t.name) &&
+                        !classes.has(t.namespace + "." + t.name));
+                }
+                function rediscoveryTypes() {
+                    return targets.filter(t => (optionalBattleNames.includes(t.name) || previewValueClass(t)) &&
+                        !classes.has(t.namespace + "." + t.name));
+                }
+                function installDiscoveredClass(pattern, address, rejected) {
+                    const klass = address.sub(16);
+                    if (!klass.add(120).readPointer().equals(klass)) return;
+                    if (cstring(klass.add(16).readPointer()) !== pattern.type.name) return;
+                    if (cstring(klass.add(24).readPointer()) !== pattern.type.namespace) return;
+                    const key = pattern.type.namespace + "." + pattern.type.name;
+                    if (rejected.has(key)) return;
+                    if (classes.has(key) && !classes.get(key).pointer.equals(klass)) {
+                        rejected.add(key);
+                        classes.delete(key);
+                        emit("optional_class_unavailable", {name: key, reason: "ambiguous_runtime_class"});
+                        return;
+                    }
+                    if (!classes.has(key))
+                        classes.set(key, {pointer: klass, type: pattern.type});
+                }
+                function scheduleClassRediscovery() {
+                    if (stopped || classRediscoveryRunning || heapRunning) return;
+                    const missing = rediscoveryTypes();
+                    if (!missing.length || classRediscoveryAttempts >= 8) return;
+                    classRediscoveryRunning = true;
+                    classRediscoveryAttempts += 1;
+                    emit("battle_class_rediscovery", {
+                        attempt: classRediscoveryAttempts,
+                        missing: missing.map(t => t.namespace + "." + t.name),
+                    });
+                    const rejected = new Set();
+                    const patterns = missing.map(t => ({type: t,
+                        bytes: pointerPattern(metadataBase.add(t.nameFileOffset)) + " " +
+                            pointerPattern(metadataBase.add(t.namespaceFileOffset))}));
+                    scan(patterns, (pattern, address) => {
+                        try { installDiscoveredClass(pattern, address, rejected); }
+                        catch (_) { /* Non-class hits with a matching word are rejected. */ }
+                    }, () => {
+                        classRediscoveryRunning = false;
+                        const found = [];
+                        for (const t of missing) {
+                            const name = t.namespace + "." + t.name;
+                            if (rejected.has(name) || !classes.has(name)) continue;
+                            found.push(name);
+                            emit("validated_class", {name, pointer: classes.get(name).pointer.toString(),
+                                rediscovered: true});
+                        }
+                        refreshWorldRootClasses();
+                        if (found.length)
+                            emit("battle_class_rediscovered", {found, attempt: classRediscoveryAttempts});
+                        const stillMissing = rediscoveryTypes();
+                        if (stillMissing.length && classRediscoveryAttempts < 8 && !stopped)
+                            setTimeout(scheduleClassRediscovery, 1000);
+                    });
+                }
+                function readWorld(user) {
+                    const offset = userOffsets && userOffsets["<World>k__BackingField"];
+                    if (!Number.isInteger(offset) || offset < 16 || !worldClass) return null;
+                    const world = user.add(offset).readPointer();
+                    if (world.isNull() || !world.readPointer().equals(worldClass.pointer)) return null;
+                    if (world.add(16).readPointer().isNull()) return null;
+                    return world;
+                }
+                function elapsedTurns(world) {
+                    const offset = worldOffsets && worldOffsets["<GameElapsedTurns>k__BackingField"];
+                    if (!world || !Number.isInteger(offset) || offset < 16) return null;
+                    const value = world.add(offset).readS32();
+                    return value >= 0 && value <= 200 ? value : null;
+                }
+                function localTeamIndex(user) {
+                    const offset = userOffsets && userOffsets["<LocalPlayerTeamIndex>k__BackingField"];
+                    if (!Number.isInteger(offset) || offset < 16) return null;
+                    const value = user.add(offset).readS32();
+                    return value >= 0 && value <= 3 ? value : null;
+                }
+                function liveWorld(object) {
+                    if (!worldClass || object.isNull() || !object.readPointer().equals(worldClass.pointer))
+                        return false;
+                    return !object.add(16).readPointer().isNull() && elapsedTurns(object) !== null;
+                }
+                function plausibleUser(object) {
+                    try {
+                        if (!userClass || !object || object.isNull()) return false;
+                        if (!inheritsBattleUserClass(object.readPointer())) return false;
+                        if (object.add(16).readPointer().isNull()) return false;
+                        return !!(readWorld(object) && localTeamIndex(object) !== null);
+                    } catch (_) { return false; }
+                }
+                function stillPlausibleUser(object) {
+                    if (!object) return false;
+                    try { return plausibleUser(object); }
+                    catch (_) { return false; }
+                }
+                function stillLiveWorld(object) {
+                    if (!object) return false;
+                    try { return liveWorld(object); }
+                    catch (_) { return false; }
+                }
+                function keepLastUniqueRoot() {
+                    if (stillPlausibleUser(battleUser)) {
+                        worldRoot = readWorld(battleUser);
+                        worldPartial = false;
+                        return "battle_user";
+                    }
+                    if (stillLiveWorld(worldRoot)) {
+                        battleUser = null;
+                        worldPartial = true;
+                        return "world";
+                    }
+                    return "";
+                }
+                function chooseBattleUser(candidates) {
+                    const live = candidates.filter(plausibleUser);
+                    if (live.length === 1)
+                        return {user: live[0], world: readWorld(live[0]), filtered: live.length};
+                    if (live.length > 1) {
+                        let best = [], bestTurn = -1;
+                        for (const user of live) {
+                            const turns = elapsedTurns(readWorld(user));
+                            if (turns === null) continue;
+                            if (turns > bestTurn) {
+                                best = [user];
+                                bestTurn = turns;
+                            } else if (turns === bestTurn) best.push(user);
+                        }
+                        const worldIds = new Set(best.map(user => readWorld(user).toString()));
+                        if (best.length === 1 || (best.length > 1 && worldIds.size === 1))
+                            return {user: best[0], world: readWorld(best[0]), filtered: live.length,
+                                tieBreak: "game_elapsed_turns"};
+                    }
+                    return {user: null, world: null, filtered: live.length};
+                }
+                function runtimeTypeName(object) {
+                    if (!object || object.isNull()) return null;
+                    const klass = object.readPointer();
+                    if (!klass.add(120).readPointer().equals(klass)) return null;
+                    return cstring(klass.add(24).readPointer()) + "." + cstring(klass.add(16).readPointer());
+                }
+                function readOwnedLocalUser() {
+                    const localClass = classes.get("PKB.Battle.BattleLocalUserData");
+                    if (!localClass) return {status: "owned_root_unavailable"};
+                    let offsets;
+                    try { offsets = fieldMap(localClass); }
+                    catch (error) { return {status: "owned_root_unavailable", error: String(error)}; }
+                    const storage = localClass.pointer.add(184).readPointer();
+                    if (storage.isNull()) return {status: "owned_root_unavailable"};
+                    const offset = offsets["_battleLocalUserData"];
+                    if (!Number.isInteger(offset) || offset < 0) return {status: "owned_root_unavailable"};
+                    const pointee = storage.add(offset).readPointer();
+                    if (!pointee || pointee.isNull()) return {status: "owned_root_unavailable"};
+                    const pointeeType = runtimeTypeName(pointee);
+                    if (pointee.add(16).readPointer().isNull())
+                        return {status: "owned_root_unavailable", pointeeType};
+                    if (plausibleUser(pointee))
+                        return {user: pointee, world: readWorld(pointee), pointeeType, source: "owned_local_user"};
+                    try {
+                        const table = pointee.readPointer().add(128).readPointer();
+                        if (table.isNull()) return {status: "owned_root_unavailable", pointeeType};
+                        for (const field of localClass.type.fields) {
+                            if (field.name !== "_battleLocalUserData") continue;
+                            const fieldOffset = offsets[field.name];
+                            if (!Number.isInteger(fieldOffset) || fieldOffset < 16) continue;
+                            const type = table.add(field.index * 32 + 8).readPointer();
+                            const bits = type.add(8).readU32();
+                            if ((bits & 0x10) !== 0) continue;
+                            const value = pointee.add(fieldOffset).readPointer();
+                            if (!value.isNull() && plausibleUser(value))
+                                return {user: value, world: readWorld(value), pointeeType, source: "owned_local_user"};
+                        }
+                    } catch (_) { /* Wrapper instance fields stay unfollowed. */ }
+                    return {status: "owned_root_unavailable", pointeeType};
+                }
+                function inspectScene(scene) {
+                    const sceneClass = classes.get("PKB.Battle.BattleScene");
+                    const cmdClass = classes.get("PKB.Battle.CmdProductManager");
+                    if (!sceneClass || !cmdClass || !scene || scene.isNull()) return null;
+                    if (!scene.readPointer().equals(sceneClass.pointer)) return null;
+                    if (scene.add(16).readPointer().isNull()) return null;
+                    const sceneFields = fieldMap(sceneClass);
+                    const cmdOffset = sceneFields["_cmdProductManager"];
+                    if (!Number.isInteger(cmdOffset) || cmdOffset < 16) return null;
+                    const cmd = scene.add(cmdOffset).readPointer();
+                    if (cmd.isNull() || !cmd.readPointer().equals(cmdClass.pointer)) return null;
+                    if (cmd.add(16).readPointer().isNull()) return null;
+                    const cmdFields = fieldMap(cmdClass);
+                    const backOffset = cmdFields["<BattleScene>k__BackingField"];
+                    if (!Number.isInteger(backOffset) || backOffset < 16) return null;
+                    if (!cmd.add(backOffset).readPointer().equals(scene)) return null;
+                    let duplicate = null;
+                    const dupOffset = cmdFields["DuplicateBattleUserData"];
+                    if (Number.isInteger(dupOffset) && dupOffset >= 16) {
+                        const dup = cmd.add(dupOffset).readPointer();
+                        if (!dup.isNull() && plausibleUser(dup)) duplicate = dup;
+                    }
+                    return {scene, cmd, duplicate};
+                }
+                function emitUnavailable(detail) {
+                    const serialized = JSON.stringify(detail);
+                    if (serialized !== worldError) emit("battle_world_graph_unavailable", detail);
+                    worldError = serialized;
+                }
+                function clearRoot() {
+                    battleUser = null;
+                    worldRoot = null;
+                    worldPartial = false;
+                    acquisitionState = "invalidated";
+                    pendingKey = "";
+                    pendingHits = 0;
+                    lockedSource = "";
+                }
+                function lockedValid() {
+                    return !!keepLastUniqueRoot();
+                }
+                function ownedAgreesWithLock(owned) {
+                    if (!owned || !owned.user || !battleUser) return false;
+                    try { return owned.user.equals(battleUser); }
+                    catch (_) { return false; }
+                }
+                function invalidateMovedOwned(owned) {
+                    const detail = {
+                        reason: "owned_pointer_moved",
+                        previousUser: battleUser ? battleUser.toString() : null,
+                        previousWorld: worldRoot ? worldRoot.toString() : null,
+                        nextUser: owned && owned.user ? owned.user.toString() : null,
+                        nextWorld: owned && owned.world ? owned.world.toString() : null,
+                        source: "owned_local_user",
+                    };
+                    clearRoot();
+                    emit("battle_world_graph_root_invalidated", detail);
+                    emitUnavailable({reason: "owned_pointer_moved", state: "pending_initialization"});
+                }
+                function considerCandidate(user, world, source, partial, pointeeType) {
+                    if (acquisitionState === "locked") {
+                        if (lockedValid()) {
+                            const sameUser = !!(user && battleUser && user.equals(battleUser));
+                            const samePartialWorld = !battleUser && !!(world && worldRoot && world.equals(worldRoot));
+                            if (user ? sameUser : samePartialWorld) return "locked";
+                            invalidateMovedOwned({user, world});
+                        } else clearRoot();
+                    }
+                    const key = (user ? user.toString() : "") + "|" + (world ? world.toString() : "") + "|" + source;
+                    if (pendingKey === key) pendingHits += 1;
+                    else { pendingKey = key; pendingHits = 1; acquisitionState = "candidate"; }
+                    if (pendingHits >= 2) {
+                        battleUser = user;
+                        worldRoot = world || (user ? readWorld(user) : null);
+                        worldPartial = !!partial || (!user && !!worldRoot);
+                        acquisitionState = "locked";
+                        lockedSource = source;
+                        pendingKey = "";
+                        pendingHits = 0;
+                        worldError = "";
+                        lastRetained = "";
+                        emit("battle_world_graph_root_locked", {
+                            source, partial: worldPartial, pointeeType: pointeeType || null,
+                            user: user ? user.toString() : null,
+                            world: worldRoot ? worldRoot.toString() : null,
+                        });
+                        return "locked";
+                    }
+                    return "candidate";
+                }
+                function heapReason(counts, chosenUser, liveWorldCount) {
+                    if (chosenUser || liveWorldCount === 1) return "";
+                    if (counts.instanceCount <= 0 && counts.worldInstanceCount <= 0)
+                        return "battle_user_data_not_found";
+                    if (counts.liveWorldInstanceCount <= 0 && counts.worldInstanceCount <= 0) {
+                        if (counts.filteredInstanceCount <= 0)
+                            return counts.instanceCount ? "battle_user_candidates_implausible" : "world_data_not_found";
+                        return "world_data_not_found";
+                    }
+                    if (counts.filteredInstanceCount <= 0) {
+                        if (counts.liveWorldInstanceCount === 0) return "world_data_not_found";
+                        return "battle_user_candidates_ambiguous";
+                    }
+                    if (counts.filteredInstanceCount > 1) return "battle_user_candidates_ambiguous";
+                    return "battle_user_candidates_implausible";
+                }
+                function observeHubGeneration() {
+                    try {
+                        const hub = singleton.readPointer();
+                        verify(hub, "BattleUIHub");
+                        const id = hub.toString();
+                        if (hubGeneration && id !== hubGeneration) {
+                            clearRoot();
+                            cachedScene = null;
+                            emitUnavailable({reason: "world_root_pending", state: "pending_initialization",
+                                acquisitionLatencyMs: 0});
+                        }
+                        hubGeneration = id;
+                    } catch (_) {
+                        if (hubGeneration) {
+                            clearRoot();
+                            cachedScene = null;
+                            hubGeneration = "";
+                        }
+                    }
+                }
+                function pollOwnedRoot() {
+                    if (stopped) return;
+                    observeHubGeneration();
+                    const now = Date.now();
+                    if (graphReady && !uiReadyMs) uiReadyMs = now;
+                    if (graphReady && rediscoveryTypes().length)
+                        scheduleClassRediscovery();
+                    if (acquisitionState === "locked") {
+                        let owned = {status: "owned_root_unavailable"};
+                        try { owned = readOwnedLocalUser(); }
+                        catch (error) { owned = {status: "owned_root_unavailable", error: String(error)}; }
+                        if (owned.pointeeType && owned.pointeeType !== lastOwnedPointee) {
+                            emit("battle_world_owned_pointee", {pointeeType: owned.pointeeType, source: "owned_local_user"});
+                            lastOwnedPointee = owned.pointeeType;
+                        }
+                        if (owned.user && stillPlausibleUser(owned.user)) {
+                            if (ownedAgreesWithLock(owned)) {
+                                if (!lockedValid()) {
+                                    clearRoot();
+                                    emitUnavailable({reason: "owned_root_unavailable", state: "invalidated"});
+                                }
+                                return;
+                            }
+                            invalidateMovedOwned(owned);
+                            considerCandidate(owned.user, owned.world, "owned_local_user", false, owned.pointeeType);
+                            return;
+                        }
+                        if (!lockedValid()) {
+                            clearRoot();
+                            emitUnavailable({reason: "owned_root_unavailable", state: "invalidated"});
+                        }
+                        return;
+                    }
+                    let owned = {status: "owned_root_unavailable"};
+                    try { owned = readOwnedLocalUser(); }
+                    catch (error) { owned = {status: "owned_root_unavailable", error: String(error)}; }
+                    if (owned.pointeeType && owned.pointeeType !== lastOwnedPointee) {
+                        emit("battle_world_owned_pointee", {pointeeType: owned.pointeeType, source: "owned_local_user"});
+                        lastOwnedPointee = owned.pointeeType;
+                    }
+                    let sceneInfo = null;
+                    try {
+                        if (cachedScene) sceneInfo = inspectScene(cachedScene);
+                        if (!sceneInfo) cachedScene = null;
+                    } catch (_) { cachedScene = null; }
+                    const ownedUser = owned.user || null;
+                    const duplicate = sceneInfo && sceneInfo.duplicate ? sceneInfo.duplicate : null;
+                    if (ownedUser && duplicate && !ownedUser.equals(duplicate)) {
+                        emitUnavailable({reason: "world_root_conflict", state: "invalidated", sticky: true,
+                            sources: ["owned_local_user", "battle_scene"]});
+                        return;
+                    }
+                    if (ownedUser && stillPlausibleUser(ownedUser)) {
+                        considerCandidate(ownedUser, owned.world, "owned_local_user", false, owned.pointeeType);
+                        return;
+                    }
+                    const elapsed = uiReadyMs ? now - uiReadyMs : null;
+                    const counts = lastHeapCounts;
+                    const missingNames = missingOptionalBattleTypes().map(t => t.namespace + "." + t.name);
+                    const rediscoveryPending = missingNames.length > 0 && classRediscoveryAttempts < 8;
+                    if (graphReady && (rediscoveryPending || elapsed === null || elapsed < 2000)) {
+                        emitUnavailable({reason: "world_root_pending", state: "pending_initialization",
+                            acquisitionLatencyMs: elapsed, ownedAvailable: false, sceneAvailable: !!sceneInfo,
+                            missingClasses: missingNames,
+                            instanceCount: counts.instanceCount, filteredInstanceCount: counts.filteredInstanceCount,
+                            worldInstanceCount: counts.worldInstanceCount,
+                            liveWorldInstanceCount: counts.liveWorldInstanceCount,
+                            sceneInstanceCount: counts.sceneInstanceCount});
+                        return;
+                    }
+                    if (!graphReady) {
+                        emitUnavailable({reason: "owned_root_unavailable", state: "unresolved", ownedAvailable: false});
+                        return;
+                    }
+                    emitUnavailable({
+                        reason: heapReason(counts, null, counts.liveWorldInstanceCount) || "owned_root_unavailable",
+                        state: "unresolved", acquisitionLatencyMs: elapsed, ownedAvailable: false,
+                        sceneAvailable: !!sceneInfo, instanceCount: counts.instanceCount,
+                        filteredInstanceCount: counts.filteredInstanceCount,
+                        worldInstanceCount: counts.worldInstanceCount,
+                        liveWorldInstanceCount: counts.liveWorldInstanceCount,
+                        sceneInstanceCount: counts.sceneInstanceCount,
+                    });
+                }
+                function uniqueObjects(list) {
+                    const out = [], seen = new Set();
+                    for (const object of list) {
+                        const id = object.toString();
+                        if (seen.has(id)) continue;
+                        seen.add(id);
+                        out.push(object);
+                    }
+                    return out;
+                }
+                function scheduleHeapFallback() {
+                    if (stopped || heapRunning) return;
+                    if (classRediscoveryRunning) {
+                        setTimeout(scheduleHeapFallback, 500);
+                        return;
+                    }
+                    heapRunning = true;
+                    const foundUsers = [], foundWorlds = [], foundScenes = [];
+                    const patterns = [];
+                    const sceneClass = classes.get("PKB.Battle.BattleScene");
+                    if (userClass) patterns.push({kind: "user", bytes: pointerPattern(userClass.pointer)});
+                    if (worldClass) patterns.push({kind: "world", bytes: pointerPattern(worldClass.pointer)});
+                    if (sceneClass) patterns.push({kind: "scene", bytes: pointerPattern(sceneClass.pointer)});
+                    if (!patterns.length) {
+                        heapRunning = false;
+                        if (!stopped) setTimeout(scheduleHeapFallback, 8000);
+                        return;
+                    }
+                    scan(patterns, (pattern, address) => {
+                        if (!address.and(7).isNull()) return;
+                        try {
+                            if (pattern.kind === "user") {
+                                if (!address.readPointer().equals(userClass.pointer)) return;
+                                if (address.add(16).readPointer().isNull()) return;
+                                foundUsers.push(address);
+                            } else if (pattern.kind === "world") {
+                                if (!address.readPointer().equals(worldClass.pointer)) return;
+                                if (address.add(16).readPointer().isNull()) return;
+                                foundWorlds.push(address);
+                            } else {
+                                if (!address.readPointer().equals(sceneClass.pointer)) return;
+                                if (address.add(16).readPointer().isNull()) return;
+                                foundScenes.push(address);
+                            }
+                        } catch (_) { /* Non-objects with a matching word are rejected. */ }
+                    }, () => {
+                        heapRunning = false;
+                        const uniqueUsers = uniqueObjects(foundUsers);
+                        const uniqueWorlds = uniqueObjects(foundWorlds);
+                        const uniqueScenes = uniqueObjects(foundScenes);
+                        const chosen = chooseBattleUser(uniqueUsers);
+                        const liveWorlds = uniqueWorlds.filter(liveWorld);
+                        lastHeapCounts = {
+                            instanceCount: uniqueUsers.length, filteredInstanceCount: chosen.filtered,
+                            worldInstanceCount: uniqueWorlds.length, liveWorldInstanceCount: liveWorlds.length,
+                            sceneInstanceCount: uniqueScenes.length,
+                        };
+                        let sceneInfo = null;
+                        for (const scene of uniqueScenes) {
+                            try {
+                                const info = inspectScene(scene);
+                                if (info) { sceneInfo = info; cachedScene = scene; break; }
+                            } catch (_) { /* Destroyed scene hits are ignored. */ }
+                        }
+                        if (acquisitionState === "locked" && lockedValid()) {
+                            let owned = null;
+                            try { owned = readOwnedLocalUser(); } catch (_) { owned = null; }
+                            if (owned && owned.user && stillPlausibleUser(owned.user) && !ownedAgreesWithLock(owned)) {
+                                invalidateMovedOwned(owned);
+                                considerCandidate(owned.user, owned.world, "owned_local_user", false, owned.pointeeType);
+                                if (!stopped) setTimeout(scheduleHeapFallback, 8000);
+                                return;
+                            }
+                            if (!chosen.user && liveWorlds.length !== 1) {
+                                const detail = {
+                                    reason: "last_unique_still_alive", retainedRoot: battleUser ? "battle_user" : "world",
+                                    source: lockedSource || "owned_local_user",
+                                    instanceCount: uniqueUsers.length, filteredInstanceCount: chosen.filtered,
+                                    worldInstanceCount: uniqueWorlds.length, liveWorldInstanceCount: liveWorlds.length,
+                                    sceneInstanceCount: uniqueScenes.length,
+                                };
+                                const serialized = JSON.stringify(detail);
+                                if (serialized !== lastRetained) {
+                                    emit("battle_world_graph_root_retained", detail);
+                                    lastRetained = serialized;
+                                }
+                            }
+                            if (!stopped) setTimeout(scheduleHeapFallback, 8000);
+                            return;
+                        }
+                        let owned = null;
+                        try { owned = readOwnedLocalUser(); } catch (_) { owned = null; }
+                        const ownedUser = owned && owned.user;
+                        if (ownedUser && chosen.user && !ownedUser.equals(chosen.user)) {
+                            emitUnavailable({reason: "world_root_conflict", state: "invalidated", sticky: true,
+                                sources: ["owned_local_user", "heap_user"],
+                                instanceCount: uniqueUsers.length, filteredInstanceCount: chosen.filtered,
+                                worldInstanceCount: uniqueWorlds.length, liveWorldInstanceCount: liveWorlds.length,
+                                sceneInstanceCount: uniqueScenes.length});
+                            if (!stopped) setTimeout(scheduleHeapFallback, 8000);
+                            return;
+                        }
+                        if (ownedUser && stillPlausibleUser(ownedUser))
+                            considerCandidate(ownedUser, owned.world, "owned_local_user", false, owned.pointeeType);
+                        else if (chosen.user)
+                            considerCandidate(chosen.user, chosen.world, "heap_user", false, null);
+                        else if (liveWorlds.length === 1)
+                            considerCandidate(null, liveWorlds[0], "unique_world", true, null);
+                        else {
+                            const elapsed = uiReadyMs ? Date.now() - uiReadyMs : null;
+                            const pending = graphReady && (elapsed === null || elapsed < 2000);
+                            emitUnavailable({
+                                reason: pending ? "world_root_pending" :
+                                    (heapReason(lastHeapCounts, chosen.user, liveWorlds.length) || "owned_root_unavailable"),
+                                state: pending ? "pending_initialization" : "unresolved",
+                                acquisitionLatencyMs: elapsed, ownedAvailable: !!ownedUser,
+                                sceneAvailable: !!sceneInfo, instanceCount: uniqueUsers.length,
+                                filteredInstanceCount: chosen.filtered, worldInstanceCount: uniqueWorlds.length,
+                                liveWorldInstanceCount: liveWorlds.length, sceneInstanceCount: uniqueScenes.length,
+                            });
+                        }
+                        if (!stopped) setTimeout(scheduleHeapFallback, 8000);
+                    });
+                }
+                setInterval(pollOwnedRoot, 400);
+                setTimeout(scheduleHeapFallback, 8000);
                 // Popup lifecycle evidence is small enough to poll at text cadence.
                 // Repeated identical text can still produce animation/time changes.
                 function popupFields(object, name) {
@@ -554,7 +1336,7 @@
                             const animation = popupFields(controller, "BattleUITweenController");
                             const time = address(controller, animation, "_currentTime").readFloat();
                             if (!Number.isFinite(time) || time < 0) throw new Error("Invalid popup animation time");
-                            return {object: item.toString(), collectionIndex: index,
+                            const result = {object: item.toString(), collectionIndex: index,
                                 description: readLabel(item, "Description", itemFields),
                                 afterDescription: readLabel(item, "AfterDescription", itemFields),
                                 animationPlaying: boolean(controller, animation, "<IsPlayAnimation>k__BackingField"),
@@ -562,6 +1344,7 @@
                                 animationState: address(controller, animation, "_currentState").readS32(),
                                 controller: controller.toString(),
                                 visibility: "unverified", side: null, activationVerified: false};
+                            return result;
                         });
                         if (!singleton.readPointer().equals(hub)) throw new Error("Popup hub changed");
                         const value = {manager: manager.toString(), items, pollIntervalMs: 100,
@@ -577,7 +1360,7 @@
                         popupError = String(error); previousPopup = "";
                     }
                 }, 100);
-                let graphError = "", graphReady = false;
+                let graphError = "";
                 setInterval(() => {
                     if (stopped) return;
                     try {
@@ -587,11 +1370,34 @@
                             graphReady = true;
                             emit("ready", {source: "bounded battle UI graph", pollIntervalMs: 1000,
                                 commandReadiness: "unverified", fieldsValidatedAgainstScreen: false});
+                            scheduleClassRediscovery();
                         }
                     }
                     catch (error) {
                         if (String(error) !== graphError) emit("battle_ui_graph_unavailable", {reason: String(error)});
                         graphError = String(error);
+                    }
+                    if (acquisitionState === "locked" && !lockedValid()) {
+                        clearRoot();
+                        emitUnavailable({reason: "owned_root_unavailable", state: "invalidated"});
+                    }
+                    if (!battleUser && !worldRoot) return;
+                    try {
+                        if (battleUser) {
+                            const graph = captureWorldGraph(battleUser);
+                            graph.source = lockedSource || "owned_local_user";
+                            emit("battle_world_graph_candidate", graph);
+                        } else {
+                            const graph = captureWorldOnlyGraph(worldRoot);
+                            graph.partial = true;
+                            graph.source = lockedSource || "unique_world";
+                            emit("battle_world_graph_partial", graph);
+                        }
+                        worldError = "";
+                    } catch (error) {
+                        if (String(error) !== worldError)
+                            emit("battle_world_graph_unavailable", {reason: String(error)});
+                        worldError = String(error);
                     }
                 }, 1000);
             }
@@ -609,12 +1415,34 @@
                 const collection = address(manager, fields, "_battleInfomationPoke").readPointer();
                 const items = arrayItems(collection, "BattleInfomationPoke");
                 const itemMap = fieldMap(get("BattleInfomationPoke"));
+                let typeMap = null, iconMap = null;
+                try {
+                    typeMap = fieldMap(get("BattleInfomationType"));
+                    iconMap = fieldMap(get("UI.CommonScripts.PokeTypeIcon"));
+                } catch (_) {}
                 const panels = items.map((item, index) => {
                     verify(item, "BattleInfomationPoke");
                     const labels = {};
                     for (const field of ["Name", "_conditionText", "_abilityText", "_itemText"])
                         labels[field] = readLabel(item, field, itemMap);
-                    return {panelIndex: index, object: item.toString(), labels, visibility: "unverified"};
+                    let typeIds = null;
+                    if (typeMap && iconMap && Number.isInteger(itemMap["_battleInfomationType"])) {
+                        try {
+                            const typeHost = address(item, itemMap, "_battleInfomationType").readPointer();
+                            if (!typeHost.isNull()) {
+                                verify(typeHost, "BattleInfomationType");
+                                const icon = address(typeHost, typeMap, "_pokeTypeIcon").readPointer();
+                                if (!icon.isNull()) {
+                                    verify(icon, "UI.CommonScripts.PokeTypeIcon");
+                                    typeIds = [
+                                        address(icon, iconMap, "_type0").readS32(),
+                                        address(icon, iconMap, "_type1").readS32(),
+                                    ];
+                                }
+                            }
+                        } catch (_) { typeIds = null; }
+                    }
+                    return {panelIndex: index, object: item.toString(), labels, typeIds, visibility: "unverified"};
                 });
                 return {manager: manager.toString(), controllerActive: active,
                     panels, visibility: "unverified", stateAuthority: false};

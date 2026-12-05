@@ -32,6 +32,9 @@ def summarize(session: Path) -> dict:
                 continue
             counts['snapshots'] += 1
             counts['truncated_snapshots'] += bool(payload.get('truncated'))
+            if payload.get('payload_form') == 'observation' or 'nodes' not in payload:
+                counts['observation_payloads'] += 1
+                continue
             for node in payload['nodes']:
                 types[node.get('type', 'unresolved')] += 1
                 if node.get('unavailable'):

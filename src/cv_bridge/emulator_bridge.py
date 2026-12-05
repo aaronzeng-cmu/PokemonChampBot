@@ -124,33 +124,18 @@ class EmulatorBridge:
         self._last_raw_size: Optional[tuple[int, int]] = None
         self._last_applied_rotation: Rotation = "none"
 
-        if device_serial is None and auto_connect:
-            device_serial = f"{connect_host}:{connect_port}"
+        if auto_connect:
+            from src.cv_bridge.adb_serial import DEFAULT_EMULATOR_SERIAL, resolve_ldplayer_serial
+
+            device_serial = resolve_ldplayer_serial(
+                self.adb_path,
+                preferred=device_serial or DEFAULT_EMULATOR_SERIAL,
+            )
         self.device_serial = device_serial
 
         self.base_cmd = [self.adb_path]
         if self.device_serial:
             self.base_cmd.extend(["-s", self.device_serial])
-
-        if auto_connect:
-            self._connect_device()
-
-    def _connect_device(self) -> bool:
-        target = f"{self.connect_host}:{self.connect_port}"
-        try:
-            result = subprocess.run(
-                [self.adb_path, "connect", target],
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                check=False,
-                timeout=15,
-            )
-            output = (result.stdout + result.stderr).decode("utf-8", errors="replace").lower()
-            return result.returncode == 0 and (
-                "connected" in output or "already connected" in output
-            )
-        except (subprocess.SubprocessError, OSError):
-            return False
 
     def _capture_raw_screen(self) -> Optional[np.ndarray]:
         metrics = self.last_capture_metrics = {
@@ -536,7 +521,7 @@ def _add_bridge_args(parser: argparse.ArgumentParser) -> None:
         "--serial",
         dest="device_serial",
         default=None,
-        help="ADB device serial (default: <connect-host>:<connect-port>).",
+        help="ADB device serial (default: live emulator-* transport, not a TCP duplicate).",
     )
     parser.add_argument(
         "--connect-host",

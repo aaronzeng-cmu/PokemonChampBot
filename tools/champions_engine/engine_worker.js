@@ -25,7 +25,10 @@ const readline = require('readline');
 const {
 	ROLL_COUNT,
 	STAT_IDS,
+	captureBoard,
 	hpFromPercent,
+	prepareCalcMove,
+	restoreBoard,
 	rollLadder,
 	zeroStats,
 } = require('./sim_support');
@@ -290,6 +293,9 @@ class EngineContext {
 
 		(payload.sides || []).forEach((side, index) => {
 			const target = battle.sides[index];
+			if (typeof side.total_fainted === 'number') {
+				target.totalFainted = Math.max(0, Math.floor(side.total_fainted));
+			}
 			for (const [rawId, value] of Object.entries(side.side_conditions || {})) {
 				const id = toID(rawId);
 				if (!value) continue;
@@ -354,10 +360,26 @@ class EngineContext {
 			const ability = Dex.abilities.get(state.ability);
 			if (!ability.exists) {
 				this.unsupported.push({code: 'unknown_ability', entity_id: entityId, value: state.ability});
-			} else {
+			} else if (!(mon.megaApplied && this.isBaseFormeAbility(mon, ability.id))) {
 				mon.ability = ability.id;
 				mon.baseAbility = ability.id;
 				mon.abilityState = {id: ability.id, target: mon};
+			}
+		}
+		if (Array.isArray(state.types) && state.types.length) {
+			const types = state.types.map(raw => Dex.types.get(raw));
+			if (types.some(type => !type.exists)) {
+				this.unsupported.push({code: 'unknown_observed_type', entity_id: entityId, value: state.types});
+			} else {
+				const observed = types.map(type => type.name);
+				if (observed.join('/') !== mon.types.join('/')) {
+					mon.setType(observed, true);
+					// A non-base observed type on Libero/Protean means the one-use
+					// switch-in change already happened; future moves keep this type.
+					if (mon.ability === 'libero' || mon.ability === 'protean') {
+						mon.abilityState[mon.ability] = true;
+					}
+				}
 			}
 		}
 
@@ -475,6 +497,21 @@ class EngineContext {
 			mon.abilityState = {id: mon.ability, target: mon};
 		}
 		mon.megaApplied = true;
+	}
+
+	isBaseFormeAbility(mon, abilityId) {
+		const current = Dex.species.get(mon.species);
+		const baseName = current.baseSpecies || current.name;
+		if (!current.isMega || toID(baseName) === current.id) return false;
+		const megaIds = new Set(
+			Object.values(current.abilities || {}).map(name => toID(name)).filter(Boolean)
+		);
+		if (megaIds.has(abilityId)) return false;
+		const base = Dex.species.get(baseName);
+		const baseIds = new Set(
+			Object.values((base && base.abilities) || {}).map(name => toID(name)).filter(Boolean)
+		);
+		return baseIds.has(abilityId);
 	}
 
 	pokemon(entityId) {
@@ -676,12 +713,20 @@ class EngineContext {
 			return result;
 		}
 
-		result.type_effectiveness_exponent = Math.max(-6, Math.min(6, target.runEffectiveness(probe)));
+		const previewSaved = captureBoard(this.battle);
+		const prepared = prepareCalcMove(this.battle, attacker, target, query.move, {
+			spreadHit: result.is_spread,
+			basePowerOverride: query.base_power_override,
+		});
+		result.move_type = prepared.type;
+		result.type_effectiveness_exponent = Math.max(-6, Math.min(6, target.runEffectiveness(prepared)));
 		// runEffectiveness reports the type chart only; Ground/Levitate-style
 		// immunity lives in runImmunity, so the multiplier has to combine both.
-		result.type_immune = !target.runImmunity(probe, false);
+		result.type_immune = !target.runImmunity(prepared, false);
 		result.type_effectiveness = result.type_immune ? 0 : Math.pow(2, result.type_effectiveness_exponent);
-		result.feasibility = this.feasibility(attacker, target, probe);
+		result.feasibility = this.feasibility(attacker, target, prepared);
+		this.battle.activeMove = null;
+		restoreBoard(previewSaved);
 
 		if (probe.has_damage_callback || typeof probe.damageCallback === 'function') {
 			result.notes.push({code: 'fixed_or_derived_damage'});
@@ -732,6 +777,7 @@ class EngineContext {
 		result.rolls = plain.rolls;
 		result.crit_rolls = critical.rolls;
 		result.base_power = plain.basePower;
+		if (plain.moveType) result.move_type = plain.moveType;
 		result.target_max_hp = target.maxhp;
 		result.target_current_hp = target.hp;
 		if (plain.rolls.some(value => value === null)) {

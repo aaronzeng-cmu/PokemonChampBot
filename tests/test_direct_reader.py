@@ -1,6 +1,7 @@
 """Offline integrity tests. These do not pretend to validate device layouts."""
 import json
 import struct
+from pathlib import Path
 
 import pytest
 
@@ -49,6 +50,38 @@ def test_same_text_is_not_silently_deduplicated(tmp_path):
     journal.close()
 
 
+def test_compact_journal_stores_observations_not_raw_dumps(tmp_path):
+    journal = EvidenceJournal(tmp_path / "events.jsonl", compact_journal=True)
+    journal.on_message(send(
+        1, "ui_text_snapshot",
+        texts=[{"object": "0x1", "text": "Protect", "ageMs": 4}],
+        trackedObjects=1,
+        omittedStaleObjects=0,
+        snapshotIntervalMs=1000,
+        atomic=False,
+    ), None)
+    journal.on_message(send(
+        2, "battle_ui_graph_candidate",
+        nodes=[
+            {"object": "move", "type": "PKB.Battle.UserInterface.BattleMoveBtn",
+             "fields": {"Move.Name": {"reference": {"object": "text"}},
+                        "Move._index": {"value": 1}}},
+            {"object": "text", "type": "PKB.MessageStudio.MSText",
+             "text": {"text": "Protect"}},
+        ],
+        truncated=False,
+    ), None)
+    journal.close()
+    rows = [json.loads(line) for line in (tmp_path / "events.jsonl").read_text(encoding="utf-8").splitlines()]
+    snapshot, graph = rows
+    assert snapshot["payload"]["texts_omitted"] is True
+    assert snapshot["payload"]["text_count"] == 1
+    assert "texts" not in snapshot["payload"]
+    assert graph["payload"]["payload_form"] == "observation"
+    assert "nodes" not in graph["payload"]
+    assert graph["payload"]["moves"][0]["name"] == "Protect"
+
+
 def minimal_metadata():
     data = bytearray(256)
     struct.pack_into("<II", data, 0, 0xFAB11BAF, 31)
@@ -94,6 +127,7 @@ def test_capture_policy_includes_bounded_native_paths():
     from pathlib import Path
     from src.cv_bridge.direct_ui_policy import CAPTURE_FIELDS
     assert 'PKB.Battle.UserInterface.HistoryContentHp' in CAPTURE_FIELDS
+    assert '<HistoryContainer>k__BackingField' in CAPTURE_FIELDS['PKB.Battle.UserInterface.BattleUIHub']
     assert '<CanMega>k__BackingField' in CAPTURE_FIELDS['.PokemonData']
     assert '<IsLock>k__BackingField' in CAPTURE_FIELDS['.MoveSlotData']
     assert CAPTURE_FIELDS['.MegaSelectProcessor'] == ['_pokemon']
@@ -104,14 +138,50 @@ def test_capture_policy_includes_bounded_native_paths():
     assert '_isInputEnabled' in CAPTURE_FIELDS['PKBUI.CommonUI.ContextMenu']
     assert CAPTURE_FIELDS['PKB.Battle.UserInterface.ChangeOverView'] == [
         '<IsOpen>k__BackingField', '_pokemon']
+    assert CAPTURE_FIELDS['PKB.Battle.UserInterface.HeadUpDisplayManager'] == [
+        '_playerheadUpDisplayItems']
+    assert '_infomationSub' in CAPTURE_FIELDS['PKB.Battle.UserInterface.SubAnnounceManager']
+    assert 'PokemonIcon' not in CAPTURE_FIELDS['PKB.Battle.UserInterface.SubAnnounceItem']
+    assert '.PokemonIcon' not in CAPTURE_FIELDS
+    assert '_titleText' in CAPTURE_FIELDS['PKB.Battle.UserInterface.InfomationSub']
+    assert '_contentArray' in CAPTURE_FIELDS['PKB.Battle.UserInterface.ContentSelectModule`1']
+    assert CAPTURE_FIELDS['System.Collections.Generic.Dictionary`2'] == [
+        '_entries', '_count', '_freeCount', '_version']
+    assert 'LifeSpanTurn' in CAPTURE_FIELDS['.EffectData']
+    assert 'SourcePokemonData' in CAPTURE_FIELDS['.EffectData']
+    assert '<FieldEffectManagement>k__BackingField' in CAPTURE_FIELDS['.PokemonData']
+    assert '<IsSubstitute>k__BackingField' in CAPTURE_FIELDS['.PokemonData']
+    assert '<IsPokeIllusion>k__BackingField' in CAPTURE_FIELDS['.PokemonData']
+    assert 'IsEnterField' in CAPTURE_FIELDS['.PokemonData']
+    assert '<GameElapsedTurns>k__BackingField' in CAPTURE_FIELDS['.WorldData']
+    assert '_listTeamData' in CAPTURE_FIELDS['PKB.Battle.BattleUserData']
+    assert '_arrayPoke' in CAPTURE_FIELDS['.TeamData']
+    assert '<RegistedPokemon>k__BackingField' in CAPTURE_FIELDS['.PositionData']
     source = Path('src/cv_bridge/direct_reader_memory.js').read_text(encoding='utf-8')
     start = source.index('const playerPokemonReference =')
     allowlist = source[start:source.index('field.reference = reference', start)]
     assert 'ChangeOverView' in allowlist
+    assert 'HeadUpDisplayItem' in allowlist
     # Opponent PokemonData must stay opaque unless a later reviewed path proves
     # player ownership. EffectList._poke and enemy HUD can name foes.
     assert 'EffectList' not in allowlist
+    assert 'SourcePokemonData' not in allowlist
     assert '_enemyheadUpDisplayItems' not in allowlist
+    assert 'BattleInfomationItem' not in allowlist
+    assert 'pokemon_icon_decode_unavailable' not in source
+    assert 'pokemonIconCandidate:' not in source
+    assert 'pokemonIconRawCandidate:' not in source
+
+
+def test_popup_icon_field_is_a_reviewed_render_reference_not_native_identity():
+    evidence = json.loads(Path(
+        'tests/fixtures/direct_reader/popup_icon_field_disproof_v1.json'
+    ).read_text(encoding='utf-8'))
+    assert evidence['runtime_field']['il2cpp_type_code'] == 18
+    assert evidence['runtime_field']['referenced_runtime_type'] == 'UnityEngine.UI.Image'
+    assert evidence['similarly_named_metadata_type']['reachable_from_subannounceitem_field'] is False
+    assert evidence['conclusion']['popup_form_gender_path'] == 'disproved'
+    assert evidence['conclusion']['promotion'] is False
 
 
 def test_installed_metadata_contains_native_battle_types_when_fixture_is_available():
@@ -123,6 +193,31 @@ def test_installed_metadata_contains_native_battle_types_when_fixture_is_availab
     names = {(row['namespace'], row['name']) for row in metadata['types']}
     assert ('', 'PokemonData') in names and ('', 'MoveSlotData') in names
     assert ('PKBUI.CommonUI', 'ContextMenu') in names
+    assert ('PKB.Battle.UserInterface', 'InfomationSub') in names
+    assert ('System.Collections.Generic', 'Dictionary`2') in names
+    assert ('', 'EffectData') in names
+    teams = [row for row in metadata['types'] if row['name'] == 'TeamData']
+    assert len(teams) == 1
+    assert any(entry['name'] == '_arrayPoke' for entry in teams[0]['fields'])
+    effects = [row for row in metadata['types'] if row['name'] == 'EffectData' and row['namespace'] == '']
+    assert len(effects) == 1
+    assert any(entry['name'] == 'LifeSpanTurn' for entry in effects[0]['fields'])
+    popup_items = [row for row in metadata['types']
+                   if row['name'] == 'SubAnnounceItem'
+                   and row['namespace'] == 'PKB.Battle.UserInterface']
+    assert len(popup_items) == 1
+    assert any(entry['name'] == 'PokemonIcon' for entry in popup_items[0]['fields'])
+    positions = [row for row in metadata['types'] if row['name'] == 'PositionData']
+    assert len(positions) == 1
+    assert any(entry['name'] == '<RegistedPokemon>k__BackingField' for entry in positions[0]['fields'])
+    worlds = [row for row in metadata['types'] if row['name'] == 'WorldData']
+    field_sets = [{entry['name'] for entry in row['fields']} for row in worlds]
+    assert any(
+        '<CurrentWeatherIifeSpanTurn>k__BackingField' in names
+        and '<CurrentWeatherElapsedTurn>k__BackingField' in names
+        and '<GameElapsedTurns>k__BackingField' in names
+        for names in field_sets
+    )
 
 
 def test_battle_value_type_arrays_are_not_treated_as_managed_references():
@@ -134,6 +229,20 @@ def test_battle_value_type_arrays_are_not_treated_as_managed_references():
     assert '["SelectPosition", "SelectErrorCode"].includes(elementName)' in source
     assert 'elementName === "SelectPosition" ? 4 : 1' in source
     assert 'capturePolicy: "focused_ui_native_v4"' in source
+    assert 'capturePolicy: "focused_world_native_v1"' in source
+    assert 'battle_user_candidates_implausible' in source
+    assert 'battle_user_candidates_ambiguous' in source
+    assert 'world_root_pending' in source
+    assert 'owned_local_user' in source
+    assert 'filteredInstanceCount' in source
+    assert 'game_elapsed_turns' in source
+    assert 'keepLastUniqueRoot' in source
+    assert 'last_unique_still_alive' in source
+    assert 'battle_world_graph_root_retained' in source
+    assert 'owned_pointer_moved' in source
+    assert 'battle_world_graph_root_invalidated' in source
+    assert 'ownedPokemonArrays' in source
+    assert 'IsLocalPlayer' in source
 
 
 def test_existing_journal_is_never_overwritten(tmp_path):
@@ -146,12 +255,13 @@ def test_existing_journal_is_never_overwritten(tmp_path):
 
 def test_reinstalled_build_cannot_use_old_metadata():
     old = REVIEWED_BUILDS['1.1.5', '3191']
-    new = REVIEWED_BUILDS['1.2.0', '3762']
-    assert validate_build_metadata('1.2.0', '3762', new) == new
+    mid = REVIEWED_BUILDS['1.2.0', '3762']
+    new = REVIEWED_BUILDS['1.2.1', '3796']
+    assert validate_build_metadata('1.2.1', '3796', new) == new
     with pytest.raises(ValueError, match='does not match'):
-        validate_build_metadata('1.2.0', '3762', old)
+        validate_build_metadata('1.2.1', '3796', mid)
     with pytest.raises(ValueError, match='Unreviewed'):
-        validate_build_metadata('1.2.0', '3191', old)
+        validate_build_metadata('1.2.1', '3762', old)
 
 
 def test_subtitle_cleanup_preserves_content_and_unknown_markup():

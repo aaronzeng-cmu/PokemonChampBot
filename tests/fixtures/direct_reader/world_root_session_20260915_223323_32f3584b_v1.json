@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "promotion": false,
+  "session": "20260915_223323_32f3584b",
+  "note": "Negative diagnostic only. Heap enumeration reported 245-250 BattleUserData class hits with zero plausible live users and zero WorldData. The owned BattleLocalUserData pointer was not recorded, so this fixture cannot prove the new first-scan path offline.",
+  "world_graph_candidates": 0,
+  "world_graph_unavailable": 5,
+  "world_graph_unavailable_reason": "ambiguous_battle_user_data",
+  "migrated_reason": "battle_user_candidates_implausible",
+  "unavailable": [
+    {"sequence": 561, "reason": "ambiguous_battle_user_data", "instanceCount": 245, "filteredInstanceCount": 0, "worldInstanceCount": 0, "liveWorldInstanceCount": 0},
+    {"sequence": 2519, "reason": "ambiguous_battle_user_data", "instanceCount": 246, "filteredInstanceCount": 0, "worldInstanceCount": 0, "liveWorldInstanceCount": 0},
+    {"sequence": 2982, "reason": "ambiguous_battle_user_data", "instanceCount": 247, "filteredInstanceCount": 0, "worldInstanceCount": 0, "liveWorldInstanceCount": 0},
+    {"sequence": 3079, "reason": "ambiguous_battle_user_data", "instanceCount": 249, "filteredInstanceCount": 0, "worldInstanceCount": 0, "liveWorldInstanceCount": 0},
+    {"sequence": 3198, "reason": "ambiguous_battle_user_data", "instanceCount": 250, "filteredInstanceCount": 0, "worldInstanceCount": 0, "liveWorldInstanceCount": 0}
+  ]
+}

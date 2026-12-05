@@ -1,0 +1,4 @@
+# Shared by the full project and lean helper; maintain these constraints once.
+poke-env>=0.11.0
+numpy>=1.24.0
+python-dotenv>=1.0.0

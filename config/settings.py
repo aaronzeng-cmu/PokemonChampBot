@@ -15,10 +15,13 @@ from .regulation import (
 )
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
+from .helper_paths import resource_root, standalone, user_root
 
 
 def _load_dotenv() -> None:
     """Load secrets from repo-root .env (gitignored — see .env.example)."""
+    if standalone():
+        return
     env_file = ROOT_DIR / ".env"
     if not env_file.is_file():
         return
@@ -106,9 +109,11 @@ SHOWDOWN_DIR = Path(os.environ.get("SHOWDOWN_DIR", str(SHOWDOWN_DATA_DIR.parent)
 # data path; only small fixtures belong in the repository.
 BATTLE_HELPER_DIR = DATA_DIR / "battle_helper"
 BATTLE_HELPER_DEX_PATH = BATTLE_HELPER_DIR / f"champions_dex_{REGULATION.slug}.json"
+BATTLE_HELPER_SINGLES_DEX_PATH = BATTLE_HELPER_DIR / f"champions_dex_singles_{REGULATION.slug}.json"
 # In-game Champions usage, including stat-point spread distributions, cached from
 # championsbattledata.com. Refreshed only by scripts/fetch_champions_battle_data.py.
 BATTLE_HELPER_BATTLE_DATA_PATH = BATTLE_HELPER_DIR / "champions_battle_data_doubles.json"
+BATTLE_HELPER_SINGLES_BATTLE_DATA_PATH = BATTLE_HELPER_DIR / "champions_battle_data_singles.json"
 CHAMPIONS_BATTLE_DATA_BASE = os.environ.get(
     "CHAMPIONS_BATTLE_DATA_BASE", "https://championsbattledata.com"
 )
@@ -119,6 +124,23 @@ BATTLE_HELPER_NODE = os.environ.get("BATTLE_HELPER_NODE", "node")
 BATTLE_HELPER_LATENCY_BUDGET_MS = 250.0
 BATTLE_HELPER_ENGINE_TIMEOUT_S = 10.0
 BATTLE_HELPER_MAX_SNAPSHOT_AGE_NS = 2_500_000_000
+
+if standalone():
+    # Only the helper gets portable paths; source/OCR/training defaults remain
+    # compatible. User files are never written into the application bundle.
+    BATTLE_HELPER_DIR = resource_root() / "data" / "battle_helper"
+    BATTLE_HELPER_DEX_PATH = BATTLE_HELPER_DIR / f"champions_dex_{REGULATION.slug}.json"
+    BATTLE_HELPER_SINGLES_DEX_PATH = BATTLE_HELPER_DIR / f"champions_dex_singles_{REGULATION.slug}.json"
+    BATTLE_HELPER_BATTLE_DATA_PATH = BATTLE_HELPER_DIR / "champions_battle_data_doubles.json"
+    BATTLE_HELPER_SINGLES_BATTLE_DATA_PATH = BATTLE_HELPER_DIR / "champions_battle_data_singles.json"
+    BATTLE_HELPER_TEAM_INDEX_PATH = user_root() / "cache" / f"team_index_{REGULATION.slug}.sqlite"
+    BATTLE_HELPER_ENGINE_SCRIPT = resource_root() / "tools" / "champions_engine" / "engine_worker.js"
+    BATTLE_HELPER_NODE = str(resource_root() / "vendor" / "node.exe")
+    SHOWDOWN_DIR = resource_root() / "vendor" / "showdown"
+    SHOWDOWN_DATA_DIR = SHOWDOWN_DIR / "data"
+    PIKALYTICS_META_PATH = resource_root() / "teams" / "meta" / REGULATION.pikalytics_filename
+    OPPONENT_POOL_DIR = resource_root() / "teams" / "opponents"
+    OPPONENT_CSV_CACHE = resource_root() / "teams" / "sources" / REGULATION.opponent_csv_filename
 
 # DeepSeek macro strategist (API key via .env; empty = heuristic fallback)
 # NEVER commit .env — it is gitignored. Copy .env.example to .env locally.

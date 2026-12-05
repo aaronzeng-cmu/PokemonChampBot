@@ -22,7 +22,9 @@ from pathlib import Path
 
 import pytest
 
-from src.battle_helper.contracts import FieldConditions, FieldEffect, Side
+from src.battle_helper.contracts import FieldConditions, FieldEffect, PokemonState, Side, observed
+from config.regulation import REGULATION
+from src.battle_helper.damage import DamageQuery, ShowdownDamageCalculator
 from src.battle_helper.dex import DexUnavailable, get_dex
 from src.battle_helper.engine import (
     ChampionsEngine,
@@ -31,6 +33,8 @@ from src.battle_helper.engine import (
     EngineUnavailable,
     build_context_payload,
 )
+from src.battle_helper.engine.context import ContextBuilder
+from src.battle_helper.spec import snapshot_from_spec
 from src.battle_helper.stats import STAT_IDS, compatible_hp_values
 
 FIXTURES = Path(__file__).parent / "fixtures" / "battle_helper"
@@ -38,6 +42,31 @@ BOARDS_PATH = FIXTURES / "reference_boards.json"
 EXPECTED_PATH = FIXTURES / "reference_expected.json"
 
 _SIDE_ORDER: tuple[Side, ...] = ("us", "them")
+
+
+def test_rivalry_uses_visible_gender_in_each_damage_context(engine, dex):
+    calculator = ShowdownDamageCalculator(engine, dex)
+    first_rolls, fingerprints = {}, set()
+    for gender in ("F", "N", "M"):
+        spec = {
+            "us": {"A": {"species": "Pyroar", "gender": "F", "ability": "Rivalry", "moves": ["Flamethrower"]}},
+            "them": {"A": {"species": "Sneasler", "gender": gender}},
+        }
+        source = snapshot_from_spec(spec, dex)
+        attacker, target = source.snapshot.active_entity("us", "A"), source.snapshot.active_entity("them", "A")
+        query = DamageQuery(attacker, target, "Flamethrower")
+        rolls = []
+        for _ in range(4):
+            handle = calculator.open_context(source.snapshot, own_sets=source.own_sets)
+            try:
+                rolls.append(calculator.raw_damage(handle, [query])[query.key]["rolls"])
+            finally:
+                calculator.close_context(handle)
+        assert all(result == rolls[0] for result in rolls)
+        first_rolls[gender] = min(rolls[0])
+        fingerprints.add(source.snapshot.context_fingerprint())
+    assert first_rolls["F"] > first_rolls["N"] > first_rolls["M"]
+    assert len(fingerprints) == 3
 
 
 @pytest.fixture(scope="module")
@@ -132,6 +161,7 @@ def _open(engine, dex, board):
         actives={side: ids[:2] for side, ids in actives.items()},
         conditions=_conditions(board),
         format_id=dex.format_id,
+        faint_counts=board.get("faint_counts"),
     )
     assert not unsupported, f"{board['board_id']} used unsupported context features: {unsupported}"
     return engine.create_context(payload)
@@ -203,6 +233,106 @@ def test_damage_ladders_match_the_reference(engine, dex, boards):
     assert checked >= 20, "reference should cover a meaningful number of ladders"
 
 
+def test_psychic_terrain_expiry_removes_damage_bonus_with_libero_type_retained():
+    """The recorded Singles case kept Psychic typing after terrain expired."""
+
+    if shutil.which("node") is None:
+        pytest.skip("node is not on PATH")
+    try:
+        singles = get_dex(format_id=REGULATION.singles_format)
+        calculator = ChampionsEngine(format_id=singles.format_id)
+    except (DexUnavailable, EngineUnavailable) as exc:
+        pytest.skip(str(exc))
+    entities = (
+        ContextEntity(
+            entity_id="us:0", side="us", species="Cinderace", ability="Libero",
+            item="Life Orb", moves=("Zen Headbutt",), types=("psychic",),
+            stat_points={"atk": 32, "spe": 32},
+        ),
+        ContextEntity(entity_id="them:0", side="them", species="Azumarill", moves=("Tackle",)),
+    )
+    actives = {"us": ["us:0"], "them": ["them:0"]}
+    query = [{"query_id": "zen", "attacker": "us:0", "target": "them:0", "move": "Zen Headbutt"}]
+    try:
+        ladders = []
+        for conditions in (FieldConditions(terrain=FieldEffect("psychicterrain")), FieldConditions()):
+            payload, unsupported = build_context_payload(
+                entities, actives=actives, conditions=conditions, format_id=singles.format_id,
+            )
+            assert not unsupported
+            context = calculator.create_context(payload)
+            try:
+                assert context["field"]["terrain"] == ("psychicterrain" if conditions.terrain else "")
+                ladders.append(calculator.damage(context["context_id"], query)[0]["rolls"])
+            finally:
+                calculator.release_context(context["context_id"])
+        assert min(ladders[0]) > min(ladders[1])
+        assert max(ladders[0]) > max(ladders[1])
+    finally:
+        calculator.close()
+
+
+def test_libero_and_protean_stab_follow_observed_one_use_type():
+    if shutil.which("node") is None:
+        pytest.skip("node is not on PATH")
+    try:
+        singles_dex = get_dex(format_id=REGULATION.singles_format)
+        calculator = ChampionsEngine(format_id=singles_dex.format_id)
+    except (DexUnavailable, EngineUnavailable) as exc:
+        pytest.skip(str(exc))
+
+    def damage(ability: str, observed_types: tuple[str, ...] = ()) -> tuple[int, ...]:
+        attacker = ContextEntity(
+            entity_id="us:0", side="us", species="Cinderace", ability=ability,
+            types=observed_types, moves=("Zen Headbutt", "Shadow Ball", "Low Kick"),
+        )
+        target = ContextEntity(entity_id="them:0", side="them", species="Hippowdon")
+        payload, unsupported = build_context_payload(
+            (attacker, target), actives={"us": ["us:0"], "them": ["them:0"]},
+            conditions=FieldConditions(), format_id=singles_dex.format_id,
+        )
+        assert not unsupported
+        context = calculator.create_context(payload)
+        try:
+            queries = [
+                {"query_id": move, "attacker": "us:0", "target": "them:0", "move": move}
+                for move in ("zenheadbutt", "shadowball", "zenheadbutt", "lowkick")
+            ]
+            result = calculator.damage(context["context_id"], queries)
+            assert all(not entry.get("error") for entry in result)
+            return tuple(max(entry["rolls"]) for entry in result)
+        finally:
+            calculator.release_context(context["context_id"])
+
+    try:
+        baseline = damage("Blaze")
+        libero = damage("Libero")
+        protean = damage("Protean")
+        spent = damage("Libero", ("Fighting",))
+        assert libero[0] > baseline[0]
+        assert protean[0] == libero[0]
+        assert libero[1] > baseline[1]
+        assert libero[0] == libero[2]  # independent hypothetical moves never spend the ability
+        assert spent[0] == baseline[0]
+        assert spent[3] > baseline[3]  # observed Fighting type now gives Fighting STAB
+    finally:
+        calculator.close()
+
+
+def test_context_builder_passes_observed_types_to_libero_engine():
+    dex = get_dex(format_id=REGULATION.singles_format)
+    mon = PokemonState(
+        entity_id="us:0", side="us",
+        species=observed("Cinderace", field_name="species"),
+        types=observed(("Fighting",), field_name="types"),
+    )
+    entity, _ = ContextBuilder(dex).entity_for_own_mon(
+        mon, ability="Libero", moves=("Low Kick", "Zen Headbutt"),
+    )
+    assert entity.types == ("Fighting",)
+    assert entity.to_payload()["state"]["types"] == ["Fighting"]
+
+
 def test_effective_priority_matches_the_reference(engine, dex, boards):
     for board, expected in boards:
         result = _open(engine, dex, board)
@@ -257,6 +387,77 @@ def test_spread_and_single_target_damage_differ(engine, dex, boards):
     engine.release_context(context["context_id"])
     assert max(results["spread"]["rolls"]) < max(results["single"]["rolls"])
     assert results["spread"]["is_spread"] is True
+
+
+def test_aerilate_hyper_voice_is_flying_and_stronger_than_intimidate(engine, dex):
+    board = {
+        "board_id": "mega_salamence_hyper_voice",
+        "sides": [
+            [
+                {
+                    "entity_id": "us:0",
+                    "species": "Salamence",
+                    "nature": "Modest",
+                    "stat_points": {"hp": 4, "atk": 0, "def": 20, "spa": 32, "spd": 0, "spe": 10},
+                    "item": "Salamencite",
+                    "ability": "Intimidate",
+                    "moves": ["Hyper Voice", "Draco Meteor", "Tailwind", "Protect"],
+                    "state": {"mega": True},
+                },
+                {
+                    "entity_id": "us:1",
+                    "species": "Pelipper",
+                    "nature": "Modest",
+                    "stat_points": {"hp": 20, "atk": 0, "def": 8, "spa": 26, "spd": 4, "spe": 8},
+                    "item": "Focus Sash",
+                    "ability": "Drizzle",
+                    "moves": ["Hurricane", "Weather Ball", "Tailwind", "Protect"],
+                    "state": {},
+                },
+            ],
+            [
+                {
+                    "entity_id": "them:0",
+                    "species": "Rillaboom",
+                    "nature": "Adamant",
+                    "stat_points": {"hp": 16, "atk": 32, "def": 0, "spa": 0, "spd": 8, "spe": 10},
+                    "item": "Assault Vest",
+                    "ability": "Grassy Surge",
+                    "moves": ["Grassy Glide", "Wood Hammer", "U-turn", "Fake Out"],
+                    "state": {},
+                },
+                {
+                    "entity_id": "them:1",
+                    "species": "Indeedee-F",
+                    "nature": "Calm",
+                    "stat_points": {"hp": 32, "atk": 0, "def": 12, "spa": 4, "spd": 18, "spe": 0},
+                    "item": "Psychic Seed",
+                    "ability": "Psychic Surge",
+                    "moves": ["Follow Me", "Helping Hand", "Dazzling Gleam", "Protect"],
+                    "state": {},
+                },
+            ],
+        ],
+        "field": {},
+        "side_conditions": [{}, {}],
+    }
+    mega = _open(engine, dex, board)
+    mega_result = engine.damage(
+        mega["context_id"],
+        [{"query_id": "hv", "attacker": "us:0", "target": "them:0", "move": "Hyper Voice"}],
+    )[0]
+    engine.release_context(mega["context_id"])
+    board["sides"][0][0]["state"] = {}
+    base = _open(engine, dex, board)
+    base_result = engine.damage(
+        base["context_id"],
+        [{"query_id": "hv", "attacker": "us:0", "target": "them:0", "move": "Hyper Voice"}],
+    )[0]
+    engine.release_context(base["context_id"])
+    assert mega_result["move_type"] == "Flying"
+    assert base_result["move_type"] == "Normal"
+    assert max(mega_result["rolls"]) > max(base_result["rolls"])
+    assert mega_result["is_spread"] is True
 
 
 def test_mega_forme_changes_stats_types_and_ability(engine, dex, boards):
@@ -406,3 +607,160 @@ def test_resist_berry_applies_to_every_roll_of_a_ladder(engine, dex, boards):
     # every roll must be reduced, leaving a monotonically decreasing ladder.
     assert rolls == sorted(rolls, reverse=True)
     assert max(rolls) < 2 * min(rolls)
+
+
+def test_unburden_after_psychic_seed_outspeeds_scarf_basculegion(engine, dex):
+    partner = {
+        "entity_id": "them:1",
+        "species": "Indeedee-F",
+        "nature": "Timid",
+        "stat_points": {"hp": 20, "atk": 0, "def": 12, "spa": 20, "spd": 4, "spe": 10},
+        "item": "Focus Sash",
+        "ability": "Psychic Surge",
+        "moves": ["Follow Me", "Psychic", "Helping Hand", "Protect"],
+        "state": {},
+    }
+    us = [
+        {
+            "entity_id": "us:0",
+            "species": "Basculegion-M",
+            "nature": "Jolly",
+            "stat_points": {"hp": 0, "atk": 20, "def": 14, "spa": 0, "spd": 0, "spe": 32},
+            "item": "Choice Scarf",
+            "ability": "Adaptability",
+            "moves": ["Flip Turn", "Wave Crash", "Aqua Jet", "Last Respects"],
+            "state": {},
+        },
+        {
+            "entity_id": "us:1",
+            "species": "Pelipper",
+            "nature": "Modest",
+            "stat_points": {"hp": 4, "atk": 0, "def": 20, "spa": 32, "spd": 0, "spe": 10},
+            "item": "Choice Specs",
+            "ability": "Drizzle",
+            "moves": ["Weather Ball", "Hurricane", "Hydro Pump", "Protect"],
+            "state": {},
+        },
+    ]
+    seeded = {
+        "board_id": "sneasler_holding_psychic_seed",
+        "sides": [
+            us,
+            [
+                {
+                    "entity_id": "them:0",
+                    "species": "Sneasler",
+                    "nature": "Jolly",
+                    "stat_points": {"hp": 4, "atk": 20, "def": 0, "spa": 0, "spd": 10, "spe": 32},
+                    "item": "Psychic Seed",
+                    "ability": "Unburden",
+                    "moves": ["Close Combat", "Dire Claw", "Throat Chop", "Protect"],
+                    "state": {},
+                },
+                partner,
+            ],
+        ],
+        "field": {"terrain": "psychicterrain"},
+        "side_conditions": [{}, {}],
+    }
+    unburdened = {
+        "board_id": "sneasler_unburden_after_seed",
+        "sides": [
+            us,
+            [
+                {
+                    "entity_id": "them:0",
+                    "species": "Sneasler",
+                    "nature": "Jolly",
+                    "stat_points": {"hp": 4, "atk": 20, "def": 0, "spa": 0, "spd": 10, "spe": 32},
+                    "item": "",
+                    "ability": "Unburden",
+                    "moves": ["Close Combat", "Dire Claw", "Throat Chop", "Protect"],
+                    "state": {"volatiles": ["unburden"]},
+                },
+                partner,
+            ],
+        ],
+        "field": {"terrain": "psychicterrain"},
+        "side_conditions": [{}, {}],
+    }
+
+    held = _open(engine, dex, seeded)
+    held_speeds = engine.speed(held["context_id"])["speeds"]
+    engine.release_context(held["context_id"])
+    consumed = _open(engine, dex, unburdened)
+    consumed_speeds = engine.speed(consumed["context_id"])["speeds"]
+    engine.release_context(consumed["context_id"])
+
+    scarf = held_speeds["us:0"]["effective_spe"]
+    assert held_speeds["them:0"]["effective_spe"] < scarf
+    assert consumed_speeds["them:0"]["effective_spe"] > scarf
+    assert consumed_speeds["them:0"]["effective_spe"] == 2 * held_speeds["them:0"]["effective_spe"]
+
+
+def _last_respects_board(fainted: int) -> dict:
+    return {
+        "board_id": f"last_respects_{fainted}",
+        "faint_counts": {"us": fainted, "them": 0},
+        "sides": [
+            [
+                {
+                    "entity_id": "us:0",
+                    "species": "Basculegion",
+                    "nature": "Jolly",
+                    "stat_points": {"hp": 0, "atk": 20, "def": 14, "spa": 0, "spd": 0, "spe": 32},
+                    "item": "Choice Scarf",
+                    "ability": "Adaptability",
+                    "moves": ["Last Respects", "Wave Crash", "Aqua Jet", "Flip Turn"],
+                    "state": {},
+                },
+                {
+                    "entity_id": "us:1",
+                    "species": "Archaludon",
+                    "nature": "Calm",
+                    "stat_points": {"hp": 32, "atk": 0, "def": 8, "spa": 0, "spd": 25, "spe": 1},
+                    "item": "Leftovers",
+                    "ability": "Stamina",
+                    "moves": ["Electro Shot", "Body Press", "Protect", "Dragon Pulse"],
+                    "state": {},
+                },
+            ],
+            [
+                {
+                    "entity_id": "them:0",
+                    "species": "Dragonite",
+                    "nature": "Adamant",
+                    "stat_points": {"hp": 4, "atk": 32, "def": 0, "spa": 0, "spd": 0, "spe": 30},
+                    "item": "Clear Amulet",
+                    "ability": "Inner Focus",
+                    "moves": ["Extreme Speed", "Dragon Claw", "Protect", "Stomping Tantrum"],
+                    "state": {},
+                },
+                {
+                    "entity_id": "them:1",
+                    "species": "Garchomp",
+                    "nature": "Jolly",
+                    "stat_points": {"hp": 0, "atk": 32, "def": 0, "spa": 0, "spd": 4, "spe": 30},
+                    "item": "Life Orb",
+                    "ability": "Rough Skin",
+                    "moves": ["Earthquake", "Dragon Claw", "Protect", "Rock Slide"],
+                    "state": {},
+                },
+            ],
+        ],
+        "field": {},
+        "side_conditions": [{}, {}],
+    }
+
+
+def test_last_respects_scales_with_fainted_allies(engine, dex):
+    base = _open(engine, dex, _last_respects_board(0))
+    scaled = _open(engine, dex, _last_respects_board(1))
+    query = [{"query_id": "lr", "attacker": "us:0", "target": "them:0", "move": "Last Respects"}]
+    plain = engine.damage(base["context_id"], query)[0]
+    boosted = engine.damage(scaled["context_id"], query)[0]
+    engine.release_context(base["context_id"])
+    engine.release_context(scaled["context_id"])
+    assert plain["base_power"] == 50
+    assert boosted["base_power"] == 100
+    assert max(boosted["rolls"]) > max(plain["rolls"]) * 1.5

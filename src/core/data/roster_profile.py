@@ -2,44 +2,17 @@
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass, field
 
 from poke_env.data import to_id_str
 
 from src.core.data.log_tracker import _species_name, _slot_key
 from src.core.data.mega_items import is_mega_stone_item
+from src.core.data.species_key import roster_species_key
 
 BROUGHT_BY_FORMAT = {"doubles": 4, "singles": 3}
 BENCH_BY_FORMAT = {"doubles": 4, "singles": 2}
 ACTIVE_SUFFIXES_BY_FORMAT = {"doubles": ("a", "b"), "singles": ("a",)}
-
-# Showdown forme suffixes merged onto team-roster |poke| species (e.g. cameruptmega -> camerupt).
-_MEGA_FORM_SUFFIXES = ("megax", "megay", "mega")
-# Battle-only formes that share roster/mega state with the base species (e.g. Floette-Eternal).
-_ETERNAL_FORM_SUFFIX = "eternal"
-# Gender forme markers in battle ids (Meowstic-M-Mega -> Meowstic-Mega).
-_GENDER_FORME_RE = re.compile(r"-[mf](?=-|$)", re.IGNORECASE)
-_GENDER_FORME_BASES = frozenset(
-    {"basculegion", "indeedee", "meowstic", "oinkologne"}
-)
-
-
-def roster_species_key(species: str) -> str:
-    """Map battle forme ids to the species key used in |poke| team rosters."""
-    raw = _species_name(species) if "," in species else species
-    raw = _GENDER_FORME_RE.sub("", raw)
-    sid = to_id_str(raw)
-    for suffix in _MEGA_FORM_SUFFIXES:
-        if sid.endswith(suffix) and len(sid) > len(suffix):
-            sid = sid[: -len(suffix)]
-            break
-    if sid.endswith(_ETERNAL_FORM_SUFFIX) and len(sid) > len(_ETERNAL_FORM_SUFFIX):
-        sid = sid[: -len(_ETERNAL_FORM_SUFFIX)]
-    if sid[-1:] in "mf" and sid[:-1] in _GENDER_FORME_BASES:
-        sid = sid[:-1]
-    return sid
-
 
 @dataclass
 class MonRosterEntry:

@@ -1,0 +1,15 @@
+{
+  "schema": "fresh-accepted-campaign-plan-v1",
+  "origin": "Project validation defaults; not author settings or policy-strength evidence",
+  "accepted_contract_sha256": "9274a6a13b723317f0a7e652804f4c4a748d1b03af5f2e2ddf288104b102e351",
+  "template": "tmp/selfplay-p3ad-preparation-01/schedule.json",
+  "template_repetitions": 96,
+  "games": 6144,
+  "project_seed": 2026101802,
+  "campaign_tag": "p3ah",
+  "lanes": 2,
+  "shard_size": 16,
+  "stopping_rule": "Execute the entire frozen schedule exactly once; stop launching shards on the first failure, allow in-flight shards to finish. No outcome-dependent extension, retry, replacement or pooling. Insufficient floors or statistics fail this campaign.",
+  "minimum_free_bytes": 34359738368,
+  "training_admitted": false
+}

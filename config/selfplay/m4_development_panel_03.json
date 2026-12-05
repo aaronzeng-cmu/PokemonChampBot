@@ -1,0 +1,730 @@
+{
+  "schema": "m4-development-supplement-03",
+  "date": "2026-11-29",
+  "status": "reserved for one prospective development decision; unopened",
+  "counts": {
+    "eligible_after_panel_01_02": 438,
+    "excluded_by_recent": 0,
+    "eligible": 438,
+    "reserved": 64,
+    "reserved_teams": 69,
+    "panel_games_played": 0
+  },
+  "eligible_ids_digest": "bd665236c52e7502bd0cca89be3d0c6483536e9832219f87217e289d1af1196a",
+  "panel_digest": "a35cb68050def64dbd6f2a845165415396da8dbe13d908c96d4377b60e5bb292",
+  "panel": [
+    {
+      "family_id": "04eeb765d2a7d352d1918c18a25eeeab13abe19809eee09af245928fa2cfcf23",
+      "team_id": "0735230f87b26dddb5ab94b810402440b1240ae4f1128067cecee567a34292c7",
+      "all_team_ids": [
+        "0735230f87b26dddb5ab94b810402440b1240ae4f1128067cecee567a34292c7"
+      ],
+      "family_aliases": [
+        "04eeb765d2a7d352d1918c18a25eeeab13abe19809eee09af245928fa2cfcf23",
+        "9160ddfc0d3b9734919f51eba884da61031d6e2e0e0b8f44f757bb6852d898ba"
+      ]
+    },
+    {
+      "family_id": "3da48647462de370869fb1ed5e43e2dd01e1b269b3f9479f5c5f777e007bbe9f",
+      "team_id": "26ddd25238809403d2e3048d3362672a48622dc490107a118c0272a25a652077",
+      "all_team_ids": [
+        "26ddd25238809403d2e3048d3362672a48622dc490107a118c0272a25a652077"
+      ],
+      "family_aliases": [
+        "1813b532872efce9a9d9c43b4f44f8f15d1f8a75a22fd2887f950baee9859af9",
+        "31e4366232e6ed94122db8b35f4dfb1b0fd8c1bb5a29343726dcc859ca9a775c",
+        "3da48647462de370869fb1ed5e43e2dd01e1b269b3f9479f5c5f777e007bbe9f"
+      ]
+    },
+    {
+      "family_id": "a7139bdc2e97a345e08d12052b6b92bc1b98bfce37aba3fa7a590505fd7ebe72",
+      "team_id": "025043afb7b23d725aeceddfcde3169ec703621933c6271c72853ed53ffffdb1",
+      "all_team_ids": [
+        "025043afb7b23d725aeceddfcde3169ec703621933c6271c72853ed53ffffdb1",
+        "2fa4ddbd7f36f916e474a076060e6a6ac239988979e8f45d3c0c3f923422cc12"
+      ],
+      "family_aliases": [
+        "497d2947b528b700744b5b4ed9c9f5b715964918020ff6269729ddb38552bc23",
+        "a7139bdc2e97a345e08d12052b6b92bc1b98bfce37aba3fa7a590505fd7ebe72"
+      ]
+    },
+    {
+      "family_id": "4f6723c2005f8b7622b7fb26953aad64922c13a9d8fa013181db7277c993817b",
+      "team_id": "ccff0d5dd28268c5cd55291008860a79e1b38c7fb0b86a60babb3c45387e916a",
+      "all_team_ids": [
+        "ccff0d5dd28268c5cd55291008860a79e1b38c7fb0b86a60babb3c45387e916a"
+      ],
+      "family_aliases": [
+        "4f6723c2005f8b7622b7fb26953aad64922c13a9d8fa013181db7277c993817b",
+        "de699c787a24e76c30734dfcac56eead80e097a304a46cab2ee7104d764dab83"
+      ]
+    },
+    {
+      "family_id": "913654dd9181b81796c7b72b7a510da1eec18c934c6753fbb602f369051783c0",
+      "team_id": "768f7bd44d39f409e788dba7b493c3e27d59b29875aabbbed3bdaddd44785652",
+      "all_team_ids": [
+        "768f7bd44d39f409e788dba7b493c3e27d59b29875aabbbed3bdaddd44785652"
+      ],
+      "family_aliases": [
+        "913654dd9181b81796c7b72b7a510da1eec18c934c6753fbb602f369051783c0",
+        "f86c518624c1151c34635fe570fe35bbfd031704d819c55d96355b751c1f2fb6"
+      ]
+    },
+    {
+      "family_id": "daf7d99612e6a317b8ba62dfbb298e5f2bb47e0f39b40cf76eadeeb22185c360",
+      "team_id": "d1232f98eb543ac696204d8027ea4a2fb148b76ff51e590759f4a66044898eb5",
+      "all_team_ids": [
+        "d1232f98eb543ac696204d8027ea4a2fb148b76ff51e590759f4a66044898eb5"
+      ],
+      "family_aliases": [
+        "7d681edab5db492d6906abd6cdd5dbf044abda7dd90a8b10af5d11c94615445b",
+        "daf7d99612e6a317b8ba62dfbb298e5f2bb47e0f39b40cf76eadeeb22185c360"
+      ]
+    },
+    {
+      "family_id": "d6ca82acf0a506795e9413fdc538ac26088c7e8975022a5a02d83c93aeb8c320",
+      "team_id": "ab164026e935293c9f96635cd0a02f66171e185f8c352d59764b6ab82eef894f",
+      "all_team_ids": [
+        "ab164026e935293c9f96635cd0a02f66171e185f8c352d59764b6ab82eef894f"
+      ],
+      "family_aliases": [
+        "91d250491f0d6d312c98271103d2b3ac16935fd72c626d2ba7f85854b59d7970",
+        "d6ca82acf0a506795e9413fdc538ac26088c7e8975022a5a02d83c93aeb8c320"
+      ]
+    },
+    {
+      "family_id": "c06aa3dfaf0e79f53399038aa9efb093977748750471d762dd3e357960778e66",
+      "team_id": "802d6eb88162098e71b830dcbcd319192d5981df3db99de3a8bee2ac1b6fcaa1",
+      "all_team_ids": [
+        "802d6eb88162098e71b830dcbcd319192d5981df3db99de3a8bee2ac1b6fcaa1"
+      ],
+      "family_aliases": [
+        "7b31ec302a6757f0ec0c6295b0d5de2f1eba6a0184ec129f237a6d08f5112dbf",
+        "c06aa3dfaf0e79f53399038aa9efb093977748750471d762dd3e357960778e66"
+      ]
+    },
+    {
+      "family_id": "3a481766c7ec33443e736bf4a221242271087f2c28ac5924b8b49ed7a2a763a5",
+      "team_id": "a29fff06d10b397531f36063321ba98fc7ef6ca5062d84962e5fffab42e6cd30",
+      "all_team_ids": [
+        "a29fff06d10b397531f36063321ba98fc7ef6ca5062d84962e5fffab42e6cd30"
+      ],
+      "family_aliases": [
+        "3a481766c7ec33443e736bf4a221242271087f2c28ac5924b8b49ed7a2a763a5",
+        "d987bb6e5ef72a3e4662b2e64585129e01f50308c1dfbd1aae3a2ccf34905174"
+      ]
+    },
+    {
+      "family_id": "42ea913b19a632911b6eb282f560536499642ef27814894a73dd48d1de6bc74a",
+      "team_id": "959c2fdb8e2c8903b08119f51c3b144f607105bc761b8e3ad036570ef532b8c1",
+      "all_team_ids": [
+        "959c2fdb8e2c8903b08119f51c3b144f607105bc761b8e3ad036570ef532b8c1"
+      ],
+      "family_aliases": [
+        "42ea913b19a632911b6eb282f560536499642ef27814894a73dd48d1de6bc74a",
+        "6c5005d33f9bece9f1bafc5c9f07e9b4ddf2cd1be2a600e91e60150322c0748d"
+      ]
+    },
+    {
+      "family_id": "596e275ef7c5a9297ea4490f711a9e6eff1cbff9661f410ebde1664bc49286d0",
+      "team_id": "ed0656705e6ffe39b500128711d52147a38db2d021dca156e5cdf6bcf70fc508",
+      "all_team_ids": [
+        "47116f6626d6c2bc55d03914b5b4414ee4e45ac99f3bb8ed0fa6db93aef45a5f",
+        "ed0656705e6ffe39b500128711d52147a38db2d021dca156e5cdf6bcf70fc508"
+      ],
+      "family_aliases": [
+        "1603087f740a6d800af54be93badabd34af9e3e4fb25cd7b40eefc7fa990444e",
+        "596e275ef7c5a9297ea4490f711a9e6eff1cbff9661f410ebde1664bc49286d0"
+      ]
+    },
+    {
+      "family_id": "4d0a3ec9b847ff6b8e49123fc10e45736131c778843e4be463df62b24b46bef6",
+      "team_id": "d06b7fb60925290f5b5a0543aee4f09e06b21b0db640bd2681f5393b84ee9ae2",
+      "all_team_ids": [
+        "d06b7fb60925290f5b5a0543aee4f09e06b21b0db640bd2681f5393b84ee9ae2"
+      ],
+      "family_aliases": [
+        "06616531c9b3529d1d6db5631cfa6edd09914cc6b8a314c5243fe05cb3a963f9",
+        "4d0a3ec9b847ff6b8e49123fc10e45736131c778843e4be463df62b24b46bef6"
+      ]
+    },
+    {
+      "family_id": "ac1ba46025b45de624e2808bfb16b5a52e6ed8e4ed4f3cb540264c6398ccf5a9",
+      "team_id": "8a6bd34669f2d27c8538837cd6989da24fda444fb4c0d2114608a35de8d06881",
+      "all_team_ids": [
+        "8a6bd34669f2d27c8538837cd6989da24fda444fb4c0d2114608a35de8d06881"
+      ],
+      "family_aliases": [
+        "583ff9bff5b95233d0f229618ab938d99d34e47c39aab8951be4749d4b6ddda7",
+        "ac1ba46025b45de624e2808bfb16b5a52e6ed8e4ed4f3cb540264c6398ccf5a9"
+      ]
+    },
+    {
+      "family_id": "928d5fafea7913e6bc42df1ec887ea3078178fff09b7674a0507b078e834c0f2",
+      "team_id": "9ef73f76c77e63fcdd77ca1d4492c658762ebd8b83377d72b1a6be6e32b83903",
+      "all_team_ids": [
+        "9ef73f76c77e63fcdd77ca1d4492c658762ebd8b83377d72b1a6be6e32b83903"
+      ],
+      "family_aliases": [
+        "11a3a745742bfd286738d3c97332f3d128f8ccd4105e3d6978a2b6c4e0416925",
+        "928d5fafea7913e6bc42df1ec887ea3078178fff09b7674a0507b078e834c0f2"
+      ]
+    },
+    {
+      "family_id": "c92a55001d9ea4cf946759f00977d18584384a58a898628b810e40ad37823adb",
+      "team_id": "55a6f06913e37b3e75ea63d92d1464717ac42f62560aedc22ab019de6d5de151",
+      "all_team_ids": [
+        "55a6f06913e37b3e75ea63d92d1464717ac42f62560aedc22ab019de6d5de151"
+      ],
+      "family_aliases": [
+        "2d8153ecda79c98923ab96e08aedc1ee34498f6e24c58c08f5a6014d23808df6",
+        "c92a55001d9ea4cf946759f00977d18584384a58a898628b810e40ad37823adb"
+      ]
+    },
+    {
+      "family_id": "df02b0fc1c683095ad1cad570e154e2abbdb4b7af929c48c0794b5ca271f247b",
+      "team_id": "807085b4cf4902efc62bfe3ab0d4a67ea70240a331ed25b224e97f9525750262",
+      "all_team_ids": [
+        "807085b4cf4902efc62bfe3ab0d4a67ea70240a331ed25b224e97f9525750262"
+      ],
+      "family_aliases": [
+        "bc6b649b032cc7c8b495e832d63ccb24e654eb82a07eaa4471d4731c907bc063",
+        "df02b0fc1c683095ad1cad570e154e2abbdb4b7af929c48c0794b5ca271f247b"
+      ]
+    },
+    {
+      "family_id": "7609afcbfab063bc298b353a50b4a5f773fbd8c3cfc4d7dfee4430ba479b8f85",
+      "team_id": "9968505d5d60614b53ecc123bd7a0ce5439dea7e832077e2bc16f584deafddb7",
+      "all_team_ids": [
+        "9968505d5d60614b53ecc123bd7a0ce5439dea7e832077e2bc16f584deafddb7"
+      ],
+      "family_aliases": [
+        "7609afcbfab063bc298b353a50b4a5f773fbd8c3cfc4d7dfee4430ba479b8f85",
+        "9e1dddeaac6d2400859da9505acab4b166da5dd2b8e63cb62820b447e2f6aac7"
+      ]
+    },
+    {
+      "family_id": "84886b7ccb626bdb0b2bfe6bb2e5479443519943af827041fdfce5804a75fd48",
+      "team_id": "cad34d0e052c681a5749a43d803bf56ce9845b0e3d0bd3c4d31aacd314107078",
+      "all_team_ids": [
+        "cad34d0e052c681a5749a43d803bf56ce9845b0e3d0bd3c4d31aacd314107078"
+      ],
+      "family_aliases": [
+        "84886b7ccb626bdb0b2bfe6bb2e5479443519943af827041fdfce5804a75fd48",
+        "bba343f907befcc9ea3a7c9039e45325fa33c611c95582c118a66fa113bed69f",
+        "ceb88ef0507277f43679051d8e1a4b2b30a1656a08adc0bb82f83d498ebef82f"
+      ]
+    },
+    {
+      "family_id": "46406920351d7f35e9297e4c6de18a4e61aed484b071ba9b36d82dcfd3fc81d8",
+      "team_id": "3be02303b9749f569a519a3ef5936e9dac2cc8f079dac31552bd2024865c1476",
+      "all_team_ids": [
+        "3be02303b9749f569a519a3ef5936e9dac2cc8f079dac31552bd2024865c1476"
+      ],
+      "family_aliases": [
+        "46406920351d7f35e9297e4c6de18a4e61aed484b071ba9b36d82dcfd3fc81d8",
+        "9c015de774253d29ae4a7cda0479f331dde4f461e4e1ef31e6c06853e8ee5f4e"
+      ]
+    },
+    {
+      "family_id": "5a52e4efa239321e9739b57b7d7aa66a288d4ea5de9941b3a8ef50d86de2857f",
+      "team_id": "a28a6deb7cfa81c2d9f75e021123a044b63f41d27b442e5432e255b9323e9301",
+      "all_team_ids": [
+        "a28a6deb7cfa81c2d9f75e021123a044b63f41d27b442e5432e255b9323e9301"
+      ],
+      "family_aliases": [
+        "20d972f850d8f0695cfafc11f611dd2dec73f75134f492071e78ace5bd5c235c",
+        "5a52e4efa239321e9739b57b7d7aa66a288d4ea5de9941b3a8ef50d86de2857f"
+      ]
+    },
+    {
+      "family_id": "ce2647f4ef326a999b0d44286af571c595a32a5ebd99f02abd7bed34a1b9f352",
+      "team_id": "522bcfeffc259d11a62f996a8391e834e9fb1d51c7457a832649759b9c8e3506",
+      "all_team_ids": [
+        "522bcfeffc259d11a62f996a8391e834e9fb1d51c7457a832649759b9c8e3506"
+      ],
+      "family_aliases": [
+        "2a46d883c02da8ebe89ee366fe6712f16f69d423e914c7552b252d059bdbf398",
+        "ce2647f4ef326a999b0d44286af571c595a32a5ebd99f02abd7bed34a1b9f352"
+      ]
+    },
+    {
+      "family_id": "62e23d7c92de8364bafa92ed5812bb3fc6e2e864fefea447e84281522bf54cb4",
+      "team_id": "ad59492f7a5ec96680ad06a186d0c370a7ba28de19a6497caf3d038362c7b90e",
+      "all_team_ids": [
+        "ad59492f7a5ec96680ad06a186d0c370a7ba28de19a6497caf3d038362c7b90e"
+      ],
+      "family_aliases": [
+        "2ee461db096251ca0d0064a3ee8b30876d299e0f7ba61b74cfa3cb3ca6d74808",
+        "62e23d7c92de8364bafa92ed5812bb3fc6e2e864fefea447e84281522bf54cb4",
+        "cf4161ed8fd6fb6e37459489df9d09a653f644f2ac75db1af4bd373e4ab061fc"
+      ]
+    },
+    {
+      "family_id": "537a944c6ea3cbb219261ed50389c4d5ace1e881c6dfa5eb00336f761d8fa292",
+      "team_id": "545f75372ffb41bfa14d8284d55ad35bb101154d06b75ab7fa75bc6052138501",
+      "all_team_ids": [
+        "545f75372ffb41bfa14d8284d55ad35bb101154d06b75ab7fa75bc6052138501"
+      ],
+      "family_aliases": [
+        "537a944c6ea3cbb219261ed50389c4d5ace1e881c6dfa5eb00336f761d8fa292",
+        "71ef6c00e79f941fe697899dd7e45576f6d5e869dee34e7e2d5819284084cd6f"
+      ]
+    },
+    {
+      "family_id": "1575c58681fdcd3585352335b8b0aa4170e33db4e58b7c86aafd0a6059fdd2e1",
+      "team_id": "d0702bc4a2e666ff0cda203c8fbf45fee7b7478f578b557d8ec34407aa509663",
+      "all_team_ids": [
+        "d0702bc4a2e666ff0cda203c8fbf45fee7b7478f578b557d8ec34407aa509663"
+      ],
+      "family_aliases": [
+        "1575c58681fdcd3585352335b8b0aa4170e33db4e58b7c86aafd0a6059fdd2e1",
+        "c31734fac311c9c7a82c120ae63b88c9ea21e7dcbbb4debe50da281ab3f83597"
+      ]
+    },
+    {
+      "family_id": "08afbdf15a9828d7d557beee62e34bce047da203e720c1fa928cf66948234b31",
+      "team_id": "645cf7e035bc4568e6303d4688e70570d7ed32294704440520ed0021fb3fde6e",
+      "all_team_ids": [
+        "645cf7e035bc4568e6303d4688e70570d7ed32294704440520ed0021fb3fde6e"
+      ],
+      "family_aliases": [
+        "08afbdf15a9828d7d557beee62e34bce047da203e720c1fa928cf66948234b31",
+        "9eade86e5eab57d2325683ae016d0def9bf53e1217c1378e1908bceed2ac6d64"
+      ]
+    },
+    {
+      "family_id": "2d882a8e2ca03a33baf174f55cf53a17dfd27743c08dcd2f4d8adda0bc0da1f3",
+      "team_id": "e0c5198ef2336ca6a8df4e0fa7ff005ea1576826470388f50c6c1943b39bbe3c",
+      "all_team_ids": [
+        "e0c5198ef2336ca6a8df4e0fa7ff005ea1576826470388f50c6c1943b39bbe3c"
+      ],
+      "family_aliases": [
+        "2d882a8e2ca03a33baf174f55cf53a17dfd27743c08dcd2f4d8adda0bc0da1f3",
+        "ce4276646818e9583c8bdb7db782fb85cb8551003357c19897bae9cd0b123e21"
+      ]
+    },
+    {
+      "family_id": "9c062d726c5227e08868bb3dc66de36d6297289f2a3893f0a01be56c02ab4872",
+      "team_id": "69527d7173df548e142b02cbf044dc84ea641438d5ddb8b00a006e388fdc60dd",
+      "all_team_ids": [
+        "69527d7173df548e142b02cbf044dc84ea641438d5ddb8b00a006e388fdc60dd"
+      ],
+      "family_aliases": [
+        "00c20732ebca294ee11067febb929f6dedb7213589bc4acbd2e7fbc33671272d",
+        "9c062d726c5227e08868bb3dc66de36d6297289f2a3893f0a01be56c02ab4872"
+      ]
+    },
+    {
+      "family_id": "5cdc5ae8f09c51e41946cde8d1ff5f2329f9e6b45bb72dff1f8361135bc95678",
+      "team_id": "7e23225c433639376154ba08cdb024299be8f7f5fa22cfa0a14846346ce2c92c",
+      "all_team_ids": [
+        "7e23225c433639376154ba08cdb024299be8f7f5fa22cfa0a14846346ce2c92c"
+      ],
+      "family_aliases": [
+        "5cdc5ae8f09c51e41946cde8d1ff5f2329f9e6b45bb72dff1f8361135bc95678",
+        "8a94541d50179f22b48fb09b10007cd1500218bca2c9dc3b82d2a3d4ef48c4af"
+      ]
+    },
+    {
+      "family_id": "59aa31c79b94abe1b9169c3f779ea79dd31ac636ee782be4771e481a930ad5f8",
+      "team_id": "a6fb0394eb902851d8cd9b2d2d6b4619e7a5582fbd3dc9125a75ff7d9445232b",
+      "all_team_ids": [
+        "a6fb0394eb902851d8cd9b2d2d6b4619e7a5582fbd3dc9125a75ff7d9445232b"
+      ],
+      "family_aliases": [
+        "59aa31c79b94abe1b9169c3f779ea79dd31ac636ee782be4771e481a930ad5f8",
+        "854d3be5314d9d012f548cfb8e3b3b66dd6d7ff592f65eddfe4f28cb57e5025a"
+      ]
+    },
+    {
+      "family_id": "180d43b06e21636aeab23a1d08c3f84432f73f6d854be17558daa1c99a003679",
+      "team_id": "02935dffb4f311701a92a481a61e40a9cbd96d5e07b3bb980b583df8b48ab55f",
+      "all_team_ids": [
+        "02935dffb4f311701a92a481a61e40a9cbd96d5e07b3bb980b583df8b48ab55f"
+      ],
+      "family_aliases": [
+        "180d43b06e21636aeab23a1d08c3f84432f73f6d854be17558daa1c99a003679",
+        "94cd53980841590d99df0dda5fb64de8658de1170dce38f60737a6fa6f22c086"
+      ]
+    },
+    {
+      "family_id": "bf666be2d473bc94f00dfb34c8e8c4f5b5bf8c20c37eebaabf233859ed3a4c3d",
+      "team_id": "8ff67bb3b4816cf5b3a8ac5fb3e5a4f6ff50bbeef2f830211a20f1c18adad634",
+      "all_team_ids": [
+        "8ff67bb3b4816cf5b3a8ac5fb3e5a4f6ff50bbeef2f830211a20f1c18adad634"
+      ],
+      "family_aliases": [
+        "b5da465c71542eeb419447bf8e4d21da247254714b9553c9939d9d730305278c",
+        "bf666be2d473bc94f00dfb34c8e8c4f5b5bf8c20c37eebaabf233859ed3a4c3d"
+      ]
+    },
+    {
+      "family_id": "9789c163bfc262a9a16c5968e6857552a9cb6c4449a9a6797ac51de455e1b7be",
+      "team_id": "b7fece28e926ebdb59040824b5488283dfa410c67698d90e928a765a06f23970",
+      "all_team_ids": [
+        "b7fece28e926ebdb59040824b5488283dfa410c67698d90e928a765a06f23970"
+      ],
+      "family_aliases": [
+        "2251438502aecc8a778aabc2b0486df0a2bca0021568ea8f4e652a52b996290a",
+        "9789c163bfc262a9a16c5968e6857552a9cb6c4449a9a6797ac51de455e1b7be"
+      ]
+    },
+    {
+      "family_id": "559e930846f2fa7a11c17abe9565bef45206101a0f87eba32f35faf1577b7bdb",
+      "team_id": "462e3c59fc6457f84ce1b375bbf2a4631bd810e8c2f8e1bfe3aa2d1cb9fd8468",
+      "all_team_ids": [
+        "462e3c59fc6457f84ce1b375bbf2a4631bd810e8c2f8e1bfe3aa2d1cb9fd8468"
+      ],
+      "family_aliases": [
+        "3924dbff4e1251c8bff7c5da2e104503bc31647dce23461c8fa2e2b823391864",
+        "559e930846f2fa7a11c17abe9565bef45206101a0f87eba32f35faf1577b7bdb"
+      ]
+    },
+    {
+      "family_id": "99636908ba2878a0715962b6cb749c9fd47dcf678b8e6d63784f3b12a3a4c14c",
+      "team_id": "e89f8ba7b5350b0c7cbb89afd1f939581c7d9c3e1fb772f8d9449b073f2f6e12",
+      "all_team_ids": [
+        "74869e7ec233fde94f5eac5e57857f851475ebc0fc5e6af15318d8e29fd0fd60",
+        "e89f8ba7b5350b0c7cbb89afd1f939581c7d9c3e1fb772f8d9449b073f2f6e12"
+      ],
+      "family_aliases": [
+        "6b9191e2e74901e5c5700533db6e4f106ab28b275c42f65d7802301e2fbc6527",
+        "99636908ba2878a0715962b6cb749c9fd47dcf678b8e6d63784f3b12a3a4c14c"
+      ]
+    },
+    {
+      "family_id": "156cc3260f2e44b32b839e8d744dfb443b6a152787baa80ef4fd2e3356976c4a",
+      "team_id": "a24fe640a98a3cdf49a7ec6bb7911ea3acdaeaa1d551854909ad3242270c03fb",
+      "all_team_ids": [
+        "a24fe640a98a3cdf49a7ec6bb7911ea3acdaeaa1d551854909ad3242270c03fb"
+      ],
+      "family_aliases": [
+        "156cc3260f2e44b32b839e8d744dfb443b6a152787baa80ef4fd2e3356976c4a",
+        "e849680f4ffa7557b378d9b9e65026cd2b000cb68843bcf18b564c64b7e60ee4"
+      ]
+    },
+    {
+      "family_id": "c5d7667394a9a179df515cd920589a3abd68a3b2a258131bdd065b1c619ababa",
+      "team_id": "a32f6048c482c4eec9c340153b26dd9ff38b1eef70ec61af778605e7acd29c35",
+      "all_team_ids": [
+        "a32f6048c482c4eec9c340153b26dd9ff38b1eef70ec61af778605e7acd29c35"
+      ],
+      "family_aliases": [
+        "c5d7667394a9a179df515cd920589a3abd68a3b2a258131bdd065b1c619ababa",
+        "fe453e5176126c89e0b5ddc7d72354872b8c4b0f280a5abce719842627002f05"
+      ]
+    },
+    {
+      "family_id": "53b7ae99ae0da8e4e7dd333f9834af738cfd4cd0cd95b329e84a59f0fc505876",
+      "team_id": "d9036a0c72d5aed15b5237b426d8eea11b663cd80eb8ce33565e868bcf82897d",
+      "all_team_ids": [
+        "d9036a0c72d5aed15b5237b426d8eea11b663cd80eb8ce33565e868bcf82897d"
+      ],
+      "family_aliases": [
+        "53b7ae99ae0da8e4e7dd333f9834af738cfd4cd0cd95b329e84a59f0fc505876",
+        "e501aa6cbf83c572ad2429acd53fd63e3a5b777496ab61d0ccce43ef2d5d6b24"
+      ]
+    },
+    {
+      "family_id": "a75ae91e467e9ef6a5cfdc712a17b0245b394c6a89b8eeb136bf031ba68a173d",
+      "team_id": "1582be9dae64e7b31870d3935ea7af168707bacd997d11a8eb97ee9eb6a6b760",
+      "all_team_ids": [
+        "1582be9dae64e7b31870d3935ea7af168707bacd997d11a8eb97ee9eb6a6b760"
+      ],
+      "family_aliases": [
+        "a75ae91e467e9ef6a5cfdc712a17b0245b394c6a89b8eeb136bf031ba68a173d",
+        "b27d1c5edc600e30bc9f332a1bba47a0fc7814a09d62cf91194ac889b46a4874"
+      ]
+    },
+    {
+      "family_id": "547937a16b430f4ac6ee8cd3c0bd3bf56b7c1398a4c8c44ad7a54f247bc71d43",
+      "team_id": "4af793a4acdc770b0519e5bc8ed024b940e69aafe0ce4071f7fe8c01aea785a3",
+      "all_team_ids": [
+        "4af793a4acdc770b0519e5bc8ed024b940e69aafe0ce4071f7fe8c01aea785a3"
+      ],
+      "family_aliases": [
+        "16bffe38d0f78be4d7de49f5922196178ebd1cac5cff257b402aeb7d6c80d644",
+        "547937a16b430f4ac6ee8cd3c0bd3bf56b7c1398a4c8c44ad7a54f247bc71d43"
+      ]
+    },
+    {
+      "family_id": "504caa7dfb726594691b1fd9e3dd97c30fe5e2278df43963e4ac2ba2414a9dfb",
+      "team_id": "a4b1249bfd2a1b86aaa270bbba21f11ef11789cf6677c0fed00e89333ec223fa",
+      "all_team_ids": [
+        "a4b1249bfd2a1b86aaa270bbba21f11ef11789cf6677c0fed00e89333ec223fa"
+      ],
+      "family_aliases": [
+        "504caa7dfb726594691b1fd9e3dd97c30fe5e2278df43963e4ac2ba2414a9dfb",
+        "c9259854e6866260799b5949a079c60711039cc13dfa05a642b5a837926715d9"
+      ]
+    },
+    {
+      "family_id": "c38d93be1e9785efd3f39f801eb580d6d946f7795667a3d58cd94019cc90e265",
+      "team_id": "a48af95560a3cd0e364a7aa9fa7f8bcadfb650bce0bc4d72cc2c6b38bceca898",
+      "all_team_ids": [
+        "a48af95560a3cd0e364a7aa9fa7f8bcadfb650bce0bc4d72cc2c6b38bceca898"
+      ],
+      "family_aliases": [
+        "827ebad884644e5b0449f62dc6db2605c4958951d6b094f48572e0a5a777cd90",
+        "c38d93be1e9785efd3f39f801eb580d6d946f7795667a3d58cd94019cc90e265"
+      ]
+    },
+    {
+      "family_id": "cfec336b645ae22b256f2df602c66cc80d7f46152c95af4b4d7dd398846e6ec9",
+      "team_id": "c0788ae39a62dace350dba2073b3df54ed851dfc9ab68df0f2f06cca48ba1ab6",
+      "all_team_ids": [
+        "38651701d933239520f70c2ffcacc867ce69f8eefb1ccf30cc434a8ee75050ef",
+        "791d7a05db96dd3340fadaa3679c215d41be4a59339de4e4bd081b06d53fde89",
+        "c0788ae39a62dace350dba2073b3df54ed851dfc9ab68df0f2f06cca48ba1ab6"
+      ],
+      "family_aliases": [
+        "7aa6764095fd2bbe421b045fd038763c5c271ebd1034380eef254698479e6bb7",
+        "cfec336b645ae22b256f2df602c66cc80d7f46152c95af4b4d7dd398846e6ec9"
+      ]
+    },
+    {
+      "family_id": "2a51d857a4d7bd0429acc9a667d2add84a7d47e559aa5fc336ceca2a19263008",
+      "team_id": "54b37b44639602851e488fdf41229d1f2846622e142327aca47d63a4058c2d27",
+      "all_team_ids": [
+        "54b37b44639602851e488fdf41229d1f2846622e142327aca47d63a4058c2d27"
+      ],
+      "family_aliases": [
+        "2a51d857a4d7bd0429acc9a667d2add84a7d47e559aa5fc336ceca2a19263008",
+        "9ad75162e694a273f0e5a71b496fe86277373964d82d36d762433b6abd8904db"
+      ]
+    },
+    {
+      "family_id": "faa0b98d06cf5349233e3b12605eac7d5cbd534c5a74b6041c04e2f2f45adc65",
+      "team_id": "29fb95558e9590e661908a094f5dea64ebb29eb6d064c66a714ce8e8b6c6aaa0",
+      "all_team_ids": [
+        "29fb95558e9590e661908a094f5dea64ebb29eb6d064c66a714ce8e8b6c6aaa0"
+      ],
+      "family_aliases": [
+        "e0f200860ebd9aa7f37e446d3942de2af7bb17af10aae01f2123c1593458417c",
+        "faa0b98d06cf5349233e3b12605eac7d5cbd534c5a74b6041c04e2f2f45adc65"
+      ]
+    },
+    {
+      "family_id": "06d5b04b65055a267cc9dac271f64bee4ce1f4c55de2424011a358206a354f4c",
+      "team_id": "eb2a7817038a92f83b2eb9d6b7961f98a181474c68f99d14c07e4ccf9aec5c71",
+      "all_team_ids": [
+        "eb2a7817038a92f83b2eb9d6b7961f98a181474c68f99d14c07e4ccf9aec5c71"
+      ],
+      "family_aliases": [
+        "06d5b04b65055a267cc9dac271f64bee4ce1f4c55de2424011a358206a354f4c",
+        "824e57e571d7754fd2350ff8c141246cb047afc5ab74a4345cdc7fa9317a3032"
+      ]
+    },
+    {
+      "family_id": "aa40bb74a31e95e952831d25a2cd855b84c6070ba99df8ce63ba1e2c5f93a474",
+      "team_id": "d2c3e8ad84226975533e60087cee3f0eecc8f00d771b2e36e73a799bb6789fbf",
+      "all_team_ids": [
+        "d2c3e8ad84226975533e60087cee3f0eecc8f00d771b2e36e73a799bb6789fbf"
+      ],
+      "family_aliases": [
+        "aa40bb74a31e95e952831d25a2cd855b84c6070ba99df8ce63ba1e2c5f93a474",
+        "c69d9a4d52a06f950330187ab441029c1af0f5f31a401af10cef037a6bdb0646"
+      ]
+    },
+    {
+      "family_id": "a9767e6922ecb1fe25dda6f183359d7ec24c137e871563930ea8b21526735a05",
+      "team_id": "4e357850b1b6e0b367f5c56e34318a18b080704c53d000c08cc1d86c2150abc2",
+      "all_team_ids": [
+        "4e357850b1b6e0b367f5c56e34318a18b080704c53d000c08cc1d86c2150abc2"
+      ],
+      "family_aliases": [
+        "a9767e6922ecb1fe25dda6f183359d7ec24c137e871563930ea8b21526735a05",
+        "d8d27af8282a879bd60d61c975879b1e12a1ad3bb4b4f859424023027ec73eae"
+      ]
+    },
+    {
+      "family_id": "656ea0e5df2f6ea6c382a4cccf9db6b6e12af02031d0ee0f6ead3dde9a6585b9",
+      "team_id": "4da7a249dddfd9ea21fea48e4b32e6f738996ea7ae52e59816a694eafc71554e",
+      "all_team_ids": [
+        "4da7a249dddfd9ea21fea48e4b32e6f738996ea7ae52e59816a694eafc71554e"
+      ],
+      "family_aliases": [
+        "656ea0e5df2f6ea6c382a4cccf9db6b6e12af02031d0ee0f6ead3dde9a6585b9",
+        "696d3764253e491912f7120ad763541c4ec41b46ed62e2a21cdb63e44be2a40d"
+      ]
+    },
+    {
+      "family_id": "9e55e63c8369b69afea17be8eace37ef1279d4989104932b84b2156044016a55",
+      "team_id": "fa78e154e38caa03f12cfa0d3ac25b703e91cdb84c1e38fff91369be5234d2f8",
+      "all_team_ids": [
+        "fa78e154e38caa03f12cfa0d3ac25b703e91cdb84c1e38fff91369be5234d2f8"
+      ],
+      "family_aliases": [
+        "08d9c52e1e9c9c8feedac703ab9163b8e36aafe9ce30ff482dbae51632d51afe",
+        "9e55e63c8369b69afea17be8eace37ef1279d4989104932b84b2156044016a55"
+      ]
+    },
+    {
+      "family_id": "2882c560582371cbe1d2cde60ce2cb77654b87f362086e9cb8196de71c3bd981",
+      "team_id": "417ac7b39567e0450547d64487e669c6f0dba0e6cacbee35af6caf903b2ad444",
+      "all_team_ids": [
+        "417ac7b39567e0450547d64487e669c6f0dba0e6cacbee35af6caf903b2ad444"
+      ],
+      "family_aliases": [
+        "2882c560582371cbe1d2cde60ce2cb77654b87f362086e9cb8196de71c3bd981",
+        "95a2b5c2c352cae6345d307759335374a78a08fedc26b8b0e3f36bd9bc79d7ed"
+      ]
+    },
+    {
+      "family_id": "75c3a4bb2ae292102bcfa5b397a6f407d2274baddcc33af3def9396479598a61",
+      "team_id": "b64e41b85388cf30d0f114e56386febec7c5d07a570bd682d76fa4cff4cba0b9",
+      "all_team_ids": [
+        "b64e41b85388cf30d0f114e56386febec7c5d07a570bd682d76fa4cff4cba0b9"
+      ],
+      "family_aliases": [
+        "75c3a4bb2ae292102bcfa5b397a6f407d2274baddcc33af3def9396479598a61",
+        "a867815a27cf0bd71ae6fdcacaa4c663693e6003e8849629b86171888eac32b8"
+      ]
+    },
+    {
+      "family_id": "ceb0f5e7366c298ceab2afd89e6ed0c09923b112ec2c3d09c89e81b583d461f9",
+      "team_id": "14b2335395453704bebb878957cd05348ed57013123e61f22f12d1014929ca77",
+      "all_team_ids": [
+        "14b2335395453704bebb878957cd05348ed57013123e61f22f12d1014929ca77"
+      ],
+      "family_aliases": [
+        "ae57d5f25f196b4caa265c5105629f8458a8abf49ae7ecfa917d69af83385908",
+        "ceb0f5e7366c298ceab2afd89e6ed0c09923b112ec2c3d09c89e81b583d461f9"
+      ]
+    },
+    {
+      "family_id": "15da768b97d443dba9a7f6b933e6a59597996abfeaccbde2c081492095725338",
+      "team_id": "2e85c4616ed2b9f2f5d2e31ad222518dc4871ee733a4e3444dba62e4b0f5b63b",
+      "all_team_ids": [
+        "2e85c4616ed2b9f2f5d2e31ad222518dc4871ee733a4e3444dba62e4b0f5b63b"
+      ],
+      "family_aliases": [
+        "15da768b97d443dba9a7f6b933e6a59597996abfeaccbde2c081492095725338",
+        "379b793c2be6f959fb96b8e34bbf3ee889d1b3e7761b801b2ca7707266017465"
+      ]
+    },
+    {
+      "family_id": "701af41c30464fb91baa2ab7f156d3751de3b31e38d01fdd32a3e663458920ba",
+      "team_id": "6e5b3f5b2e52c7991ee1734442d70e60871db55918f00ecfdf40a85f16fb6937",
+      "all_team_ids": [
+        "6e5b3f5b2e52c7991ee1734442d70e60871db55918f00ecfdf40a85f16fb6937"
+      ],
+      "family_aliases": [
+        "68f23ecc0ac1e320181ec8bbdf76ac88f92ab3fd9bd572a536b3b76f747809c0",
+        "701af41c30464fb91baa2ab7f156d3751de3b31e38d01fdd32a3e663458920ba"
+      ]
+    },
+    {
+      "family_id": "0bd7f670917c9b7156cac6c5ad71954bb92b4c319da2fe94662f3ce8966e1288",
+      "team_id": "4d4c02f86d3a341d4545b786a5326c41838c5acb095f79f553f20abc8e03a85b",
+      "all_team_ids": [
+        "4d4c02f86d3a341d4545b786a5326c41838c5acb095f79f553f20abc8e03a85b"
+      ],
+      "family_aliases": [
+        "0bd7f670917c9b7156cac6c5ad71954bb92b4c319da2fe94662f3ce8966e1288",
+        "14dd5928c43b9e7c5998177d9a5e323ecfcde53fac1ee594e0dfaa5c0d560a33"
+      ]
+    },
+    {
+      "family_id": "4b3610383649a0787d8eeaf553cdc27ffee21bd0e5050be1e96217a888fea6e9",
+      "team_id": "18a6491534169631ecb4475a1c3b4f9c7906e869c5426861d47d0e86f13dc822",
+      "all_team_ids": [
+        "18a6491534169631ecb4475a1c3b4f9c7906e869c5426861d47d0e86f13dc822"
+      ],
+      "family_aliases": [
+        "1679978edd72e167283cc4ae88bcf8fc5df6d7416298da1c2cf04ccec256a751",
+        "4b3610383649a0787d8eeaf553cdc27ffee21bd0e5050be1e96217a888fea6e9"
+      ]
+    },
+    {
+      "family_id": "71f262d887a66b9cd23bb70639f69517afb4429deda7aa6c42e98a95544fc15f",
+      "team_id": "604ff3a8f04364bf7674cefec29b6adcbb3573e1276562f361d7681e4f584bd4",
+      "all_team_ids": [
+        "604ff3a8f04364bf7674cefec29b6adcbb3573e1276562f361d7681e4f584bd4"
+      ],
+      "family_aliases": [
+        "71f262d887a66b9cd23bb70639f69517afb4429deda7aa6c42e98a95544fc15f",
+        "89d48d461dfda255d5974b9f338196e11f8fe246522adca38dacb25abbc82647"
+      ]
+    },
+    {
+      "family_id": "cde97d9dc0bc6a12affdb9c139a3e2e0e5837e39a2aa0961458d5bdffc0ee2ef",
+      "team_id": "2f7c94ec59fffc85d3248f6a8c404fe9f5e06b75f98664fc8489788597a1809d",
+      "all_team_ids": [
+        "2f7c94ec59fffc85d3248f6a8c404fe9f5e06b75f98664fc8489788597a1809d"
+      ],
+      "family_aliases": [
+        "5b49c84962ccb43abcffb9a3e9e135ccc9d60b5c356585428916054630f798c5",
+        "cde97d9dc0bc6a12affdb9c139a3e2e0e5837e39a2aa0961458d5bdffc0ee2ef"
+      ]
+    },
+    {
+      "family_id": "bde9da4637d61005b53e92b8595c527b2e880523813576711860a68520c31a2c",
+      "team_id": "e01efa94223e719d915b55fe93f9539572e0e9cb05e9f9f3e4f6905d32eafab2",
+      "all_team_ids": [
+        "e01efa94223e719d915b55fe93f9539572e0e9cb05e9f9f3e4f6905d32eafab2"
+      ],
+      "family_aliases": [
+        "33610fe69653c676a9526df70b4593fc9f899c5d70c8704d1c1f5221678ebff3",
+        "bde9da4637d61005b53e92b8595c527b2e880523813576711860a68520c31a2c"
+      ]
+    },
+    {
+      "family_id": "8d7d956b0769701b6d588fb813aa9f6ca3482df0f08185a1d06a414d2da8f0de",
+      "team_id": "2ea2bd1700339d2a65a901e1873f9f9f77ee1f7b0d6b298994c9ad6a3275e101",
+      "all_team_ids": [
+        "2ea2bd1700339d2a65a901e1873f9f9f77ee1f7b0d6b298994c9ad6a3275e101"
+      ],
+      "family_aliases": [
+        "8d7d956b0769701b6d588fb813aa9f6ca3482df0f08185a1d06a414d2da8f0de",
+        "9a836eedc3d0714567e1c50680c3670fea5860fa46e25a2cbeb65b01f38a4002"
+      ]
+    },
+    {
+      "family_id": "e1feaa78034e8ab9316b747797ea7bb93c97ad4030db2fd9d0a2033a81678fa9",
+      "team_id": "e2ae016edeca9f32a2724f5b1ce331ff34fbb084de60239333cbba05dfc3304a",
+      "all_team_ids": [
+        "e2ae016edeca9f32a2724f5b1ce331ff34fbb084de60239333cbba05dfc3304a"
+      ],
+      "family_aliases": [
+        "e1505fe6eeb0640fe7bad957cdb8e9c7da25c3abe8abfcca677cbea9a56313b0",
+        "e1feaa78034e8ab9316b747797ea7bb93c97ad4030db2fd9d0a2033a81678fa9"
+      ]
+    },
+    {
+      "family_id": "6b782b57cfdd1891fe35aee98e1351bd58d4ec0e4207e60464acd321c75050c7",
+      "team_id": "76890a046608ec7b6c127a45ecd615c2059eb22a343cf7664f9517aacc31f0f6",
+      "all_team_ids": [
+        "76890a046608ec7b6c127a45ecd615c2059eb22a343cf7664f9517aacc31f0f6"
+      ],
+      "family_aliases": [
+        "6b782b57cfdd1891fe35aee98e1351bd58d4ec0e4207e60464acd321c75050c7",
+        "8d439a9dc3c9f498ddc4404b7966a8347be5d069ae97b15da57d701e649d8b18"
+      ]
+    },
+    {
+      "family_id": "48bbd6aa53605d753ee07fd2c6b1d640738751534b3930c403990fff32768619",
+      "team_id": "c531f3293b0084299604a234b2c4a7091b49aba306fbfd53f972e6c77def583d",
+      "all_team_ids": [
+        "c531f3293b0084299604a234b2c4a7091b49aba306fbfd53f972e6c77def583d"
+      ],
+      "family_aliases": [
+        "0f273d00cc1b759a8dbee1e5a4a04d7a037fa196906c547626a85f6864d119f1",
+        "3eea7ab0152f93e1a2d8514c729ee3c7f8c13665dcbfb0168746b10ff4bac55f",
+        "48bbd6aa53605d753ee07fd2c6b1d640738751534b3930c403990fff32768619"
+      ]
+    },
+    {
+      "family_id": "122d8470c4366aeb8c88203ba8483b75c2784da8ca3887c9561799c69c30727c",
+      "team_id": "32b436f99ad80e170e17094694dd74ae2f60bf110b50e56dff6c58ab68b950b5",
+      "all_team_ids": [
+        "32b436f99ad80e170e17094694dd74ae2f60bf110b50e56dff6c58ab68b950b5"
+      ],
+      "family_aliases": [
+        "122d8470c4366aeb8c88203ba8483b75c2784da8ca3887c9561799c69c30727c",
+        "40460ec3a13f732c37d7725436de6fdb51a0abb7f2f60eee7a490b110287acda"
+      ]
+    }
+  ]
+}

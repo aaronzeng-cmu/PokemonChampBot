@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "promotion": false,
+  "session": "20260914_110618_89966d2d",
+  "ready": true,
+  "failed": false,
+  "exit_code": 0,
+  "control_enabled": false,
+  "terminal_health": "clean_shutdown",
+  "world_graph_candidates": 203,
+  "world_graph_unavailable": 27,
+  "world_root": "PKB.Battle.BattleUserData",
+  "stable_user_object": "0x7fd8be148e70",
+  "local_player_team_index": 1,
+  "effect_data_opaque": false,
+  "position_data_opaque": false,
+  "weather_id_observed": [0, 4],
+  "effect_md_ids_observed": [8, 28, 49, 56, 66],
+  "reviewed_field_joins": {
+    "weather_id_4": "sandstorm",
+    "effect_md_id_28": "grassyterrain",
+    "effect_md_id_8": "tailwind_opponent_side_0"
+  },
+  "unreviewed_pokemon_effect_md_ids": [49, 56, 66],
+  "reviewed_ability_joins": {
+    "ability_md_id_22": "Intimidate"
+  },
+  "visible_field_events": ["sandstorm", "grassy_terrain", "opponent_tailwind"],
+  "a3_replay": {
+    "output": "observations_a3_v2.jsonl",
+    "shadow_field_sandstorm": 326,
+    "shadow_field_grassyterrain": 808,
+    "shadow_field_tailwind_p2": 498
+  },
+  "note": "First session with non-opaque EffectData and PositionData. Weather id 4 joined to Sandstorm. World MdId 28 joined to Grassy Terrain. Side 0 MdId 8 joined to opposing Tailwind. Pokemon-level MdIds 49/56/66 stay unreviewed. Native field names apply on the A.3 private clone from the world graph, not only on A.2 slot packets."
+}

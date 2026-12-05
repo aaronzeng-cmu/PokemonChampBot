@@ -38,7 +38,10 @@ def _packet(
     types: tuple[list[str], ...] | None = None,
     names: tuple[str, ...] | None = None,
     phase: str = "target",
+    hud: tuple[int, int] | None = None,
     metadata_fingerprint: str | None = None,
+    world: dict | None = None,
+    world_time_ns: int | None = None,
 ) -> dict:
     names = list(names or (
         "Vanilluxe", "Farigiraf", "Camerupt", "Staraptor", "Kingambit", "Blastoise"
@@ -94,8 +97,9 @@ def _packet(
         }
         for slot, index in zip(("a", "b"), active)
     }
-    for slot, index in zip(("a", "b"), active):
-        native[index]["identity"]["battle_slot"] = slot
+    if phase == "target":
+        for slot, index in zip(("a", "b"), active):
+            native[index]["identity"]["battle_slot"] = slot
     packet = {
         "sequence": sequence,
         "host_monotonic_ns": source_time_ns,
@@ -113,9 +117,91 @@ def _packet(
             "command_phase_candidate": phase,
         },
     }
+    if hud is not None:
+        packet["ui"]["hud_player_pokemon_candidates"] = [
+            {
+                "hud_index": index,
+                "pokemon_object": objects[team_index],
+                "identity": {
+                    "pokemon_object": objects[team_index],
+                    "name": names[team_index],
+                    "team_index": team_index,
+                    "side": "player",
+                    "battle_slot": None,
+                },
+                "battle_slot": None,
+            }
+            for index, team_index in enumerate(hud)
+        ]
     if metadata_fingerprint is not None:
         packet["metadata_fingerprint"] = metadata_fingerprint
+    if world is not None:
+        packet["ui"]["native_world_candidate"] = world
+        packet["ui"]["native_world_source_time_ns"] = (
+            world_time_ns if world_time_ns is not None else source_time_ns
+        )
+        packet["source_times_ns"]["world"] = packet["ui"]["native_world_source_time_ns"]
     return packet
+
+
+def _compact_world(
+    *,
+    object_a: str,
+    object_b: str,
+    world_root: str = "0x200",
+    side_index: int = 1,
+    last_a: str | None = None,
+    last_b: str | None = None,
+    validation_a: str = "current",
+    validation_b: str = "current",
+) -> dict:
+    def position(index: int, registered: str | None, last: str | None, validation: str, prefix: str) -> dict:
+        emit = registered if validation in ("current", "fainting") else None
+        return {
+            "array_index": index,
+            "position_object": f"0x{prefix}{index}",
+            "registered_pokemon_object": emit,
+            "last_registered_pokemon_object": last,
+            "posinf_prefix_hex": "01000000" if prefix == "loc" else "00000000",
+            "validation": validation,
+            "state_authority": False,
+        }
+
+    local_side = {
+        "object": "0xlocalside",
+        "side_index_candidate": side_index,
+        "effects": [],
+        "position_objects": ["0xloc0", "0xloc1", "0xloc2"],
+        "positions": [
+            position(0, None, None, "empty", "loc"),
+            position(1, object_a, last_a or object_a, validation_a, "loc"),
+            position(2, object_b, last_b or object_b, validation_b, "loc"),
+        ],
+        "state_authority": False,
+    }
+    foe_side = {
+        "object": "0xfoeside",
+        "side_index_candidate": 0 if side_index == 1 else 1,
+        "effects": [],
+        "position_objects": ["0xfoe0", "0xfoe1", "0xfoe2"],
+        "positions": [
+            position(0, None, None, "empty", "foe"),
+            position(1, None, None, "withheld", "foe"),
+            position(2, None, None, "withheld", "foe"),
+        ],
+        "state_authority": False,
+    }
+    sides = [foe_side, local_side] if side_index == 1 else [local_side, foe_side]
+    return {
+        "schema_version": 1,
+        "capture_policy": "focused_world_native_v1",
+        "snapshot_root": world_root,
+        "truncated": False,
+        "partial": False,
+        "state_authority": False,
+        "sides": sides,
+        "teams": [],
+    }
 
 
 def _replay_rows() -> list[dict]:
@@ -348,7 +434,7 @@ def test_a3_history_popup_and_subtitle_candidates_never_mutate_private_state():
     packet.update(
         event={
             "type": "weather",
-            "weather": "rain",
+            "weather": "snowscape",
             "visibility": "unverified",
         },
         popup_events=[{
@@ -370,10 +456,433 @@ def test_a3_history_popup_and_subtitle_candidates_never_mutate_private_state():
 
     assert contract.shadow_tracker_applied
     assert adapter.shadow_tracker.state.field.weather == ""
+    assert adapter.last_inferred_field_effects["weather"] == "snowscape"
+    assert adapter.last_inferred_field_effects["state_authority"] is False
     assert mon.ability == ""
     assert mon.item == ""
     assert mon.ability_revealed is False
     assert mon.item_revealed is False
+
+
+def test_opt_in_inferred_weather_reaches_private_field_only():
+    adapter = DirectTrackerShadowAdapter(
+        clock_mode="replay",
+        apply_a3_reviewed_fields=True,
+        apply_inferred_field_effects=True,
+    )
+    adapter.consume(_packet(sequence=1, source_time_ns=100), now_ns=100)
+    packet = _packet(sequence=2, source_time_ns=200, phase="top")
+    packet["event"] = {
+        "text": "It started to snow!",
+        "candidate": {"type": "weather", "weather": "snowscape"},
+        "visibility": "unverified",
+    }
+    packet["ui"]["history"] = {"selected_turn_candidate": 1, "event_authority": False}
+
+    contract = adapter.consume(packet, now_ns=200)
+
+    assert contract.shadow_tracker_applied
+    assert adapter.shadow_tracker.state.field.weather == "snowscape"
+    assert "field.weather" in contract.shadow_applied_fields
+    assert adapter.last_inferred_field_effects["weather_remaining_turns"] == 5
+    assert adapter.last_inferred_field_effects["history_turn_decrement"] is True
+
+
+def _native_world(**overrides):
+    world = {
+        "schema_version": 1,
+        "capture_policy": "focused_world_native_v1",
+        "local_player_team_index_candidate": 1,
+        "weather_id_candidate": 4,
+        "weather_lifespan_turn_candidate": 5,
+        "weather_elapsed_turn_candidate": 1,
+        "world_effects": [{
+            "effect_md_id_candidate": 28,
+            "life_span_turn_candidate": 5,
+            "elapsed_turn_candidate": 1,
+            "state_authority": False,
+        }],
+        "sides": [
+            {
+                "side_index_candidate": 0,
+                "effects": [{
+                    "effect_md_id_candidate": 8,
+                    "life_span_turn_candidate": 4,
+                    "elapsed_turn_candidate": 3,
+                    "state_authority": False,
+                }],
+                "state_authority": False,
+            },
+            {"side_index_candidate": 1, "effects": [], "state_authority": False},
+        ],
+        "state_authority": False,
+    }
+    world.update(overrides)
+    return world
+
+
+def test_a2_replay_does_not_apply_reviewed_native_weather():
+    adapter = DirectTrackerShadowAdapter(clock_mode="replay")
+    adapter.consume(_packet(sequence=1, source_time_ns=100), now_ns=100)
+    packet = _packet(sequence=2, source_time_ns=200, phase="top")
+    packet["ui"]["native_world_candidate"] = _native_world()
+    contract = adapter.consume(packet, now_ns=200)
+    assert contract.shadow_tracker_applied
+    assert adapter.shadow_tracker.state.field.weather == ""
+    assert adapter.shadow_tracker.state.field.terrain == ""
+    assert adapter.shadow_tracker.state.field.tailwind_p2 == 0
+    assert "field" not in adapter.comparison_snapshot()
+
+
+def test_a3_applies_reviewed_native_sandstorm_terrain_and_opponent_tailwind():
+    adapter = DirectTrackerShadowAdapter(
+        clock_mode="replay",
+        apply_a3_reviewed_fields=True,
+    )
+    adapter.consume(_packet(sequence=1, source_time_ns=100), now_ns=100)
+    packet = _packet(sequence=2, source_time_ns=200, phase="top")
+    packet["ui"]["native_world_candidate"] = _native_world()
+    contract = adapter.consume(packet, now_ns=200)
+    field = adapter.shadow_tracker.state.field
+    assert contract.shadow_tracker_applied
+    assert field.weather == "sandstorm"
+    assert field.terrain == "grassyterrain"
+    assert field.tailwind_p2 == 1
+    assert field.tailwind_p1 == 0
+    assert "field.weather" in contract.shadow_applied_fields
+    assert "field.terrain" in contract.shadow_applied_fields
+    assert "field.tailwind_p2" in contract.shadow_applied_fields
+    snap = adapter.comparison_snapshot()
+    assert snap["field"]["weather"] == "sandstorm"
+    assert snap["field"]["terrain"] == "grassyterrain"
+    assert snap["field"]["tailwind_p2"] == 1
+    assert not any(
+        issue.code.startswith("unknown_") for issue in contract.shadow_withheld_fields
+    )
+
+
+def test_a3_applies_reviewed_native_light_screen():
+    from src.cv_bridge.direct_field_review import reviewed_field_table
+    reviewed_field_table.cache_clear()
+    adapter = DirectTrackerShadowAdapter(
+        clock_mode="replay",
+        apply_a3_reviewed_fields=True,
+    )
+    adapter.consume(_packet(sequence=1, source_time_ns=100), now_ns=100)
+    packet = _packet(sequence=2, source_time_ns=200, phase="top")
+    packet["ui"]["native_world_candidate"] = _native_world(
+        weather_id_candidate=0,
+        world_effects=[],
+        sides=[
+            {
+                "side_index_candidate": 0,
+                "effects": [{
+                    "effect_md_id_candidate": 2,
+                    "life_span_turn_candidate": 5,
+                    "elapsed_turn_candidate": 0,
+                    "state_authority": False,
+                }],
+                "state_authority": False,
+            },
+            {"side_index_candidate": 1, "effects": [], "state_authority": False},
+        ],
+    )
+    contract = adapter.consume(packet, now_ns=200)
+    field = adapter.shadow_tracker.state.field
+    assert field.light_screen_p2 == 5
+    assert field.light_screen_p1 == 0
+    assert field.tailwind_p2 == 0
+    assert "field.light_screen_p2" in contract.shadow_applied_fields
+    snap = adapter.comparison_snapshot()
+    assert snap["field"]["light_screen_p2"] == 5
+
+
+def test_a3_applies_reviewed_native_sun():
+    from src.cv_bridge.direct_field_review import reviewed_field_table
+    reviewed_field_table.cache_clear()
+    adapter = DirectTrackerShadowAdapter(
+        clock_mode="replay",
+        apply_a3_reviewed_fields=True,
+    )
+    adapter.consume(_packet(sequence=1, source_time_ns=100), now_ns=100)
+    packet = _packet(sequence=2, source_time_ns=200, phase="top")
+    packet["ui"]["native_world_candidate"] = _native_world(
+        weather_id_candidate=1,
+        world_effects=[],
+        sides=[
+            {"side_index_candidate": 0, "effects": [], "state_authority": False},
+            {"side_index_candidate": 1, "effects": [], "state_authority": False},
+        ],
+    )
+    contract = adapter.consume(packet, now_ns=200)
+    assert adapter.shadow_tracker.state.field.weather == "sunnyday"
+    assert "field.weather" in contract.shadow_applied_fields
+    assert not any(
+        issue.code == "unknown_weather_id" for issue in contract.shadow_withheld_fields
+    )
+
+
+def test_a3_withholds_unknown_player_volatile_effects():
+    adapter = DirectTrackerShadowAdapter(
+        clock_mode="replay",
+        apply_a3_reviewed_fields=True,
+    )
+    adapter.consume(_packet(sequence=1, source_time_ns=100), now_ns=100)
+    packet = _packet(sequence=2, source_time_ns=200, phase="top")
+    packet["ui"]["native_world_candidate"] = _native_world(teams=[{
+        "local_player_candidate": True,
+        "pokemon": [{
+            "expanded": True,
+            "volatile_effects": [{
+                "effect_md_id_candidate": 49,
+                "life_span_turn_candidate": 0,
+                "elapsed_turn_candidate": 0,
+            }],
+            "pokemon_field_effects": [],
+        }],
+        "entry_pokemon": [],
+    }])
+    contract = adapter.consume(packet, now_ns=200)
+    assert adapter.shadow_tracker.state.field.weather == "sandstorm"
+    assert any(
+        issue.code == "unknown_player_volatile_effects"
+        for issue in contract.shadow_withheld_fields
+    )
+    assert adapter.shadow_tracker.state.mons["p1a"].protect_counter == 0
+
+
+def test_a3_native_field_applies_from_world_graph_without_active_slots():
+    adapter = DirectTrackerShadowAdapter(
+        clock_mode="replay",
+        apply_a3_reviewed_fields=True,
+    )
+    packet = {
+        "sequence": 1,
+        "host_monotonic_ns": 100,
+        "source_times_ns": {"ui": 100},
+        "integrity_failed": False,
+        "ui": {
+            "truncated": False,
+            "native_world_candidate": _native_world(),
+        },
+    }
+    contract = adapter.consume(packet, now_ns=100)
+    field = adapter.shadow_tracker.state.field
+    assert field.weather == "sandstorm"
+    assert field.terrain == "grassyterrain"
+    assert field.tailwind_p2 == 1
+    assert "field.weather" in contract.shadow_applied_fields
+
+
+def test_a3_leaves_unknown_native_weather_id_unapplied():
+    adapter = DirectTrackerShadowAdapter(
+        clock_mode="replay",
+        apply_a3_reviewed_fields=True,
+    )
+    adapter.consume(_packet(sequence=1, source_time_ns=100), now_ns=100)
+    packet = _packet(sequence=2, source_time_ns=200, phase="top")
+    packet["ui"]["native_world_candidate"] = _native_world(
+        weather_id_candidate=99,
+        world_effects=[],
+        sides=[
+            {"side_index_candidate": 0, "effects": [], "state_authority": False},
+            {"side_index_candidate": 1, "effects": [], "state_authority": False},
+        ],
+    )
+    contract = adapter.consume(packet, now_ns=200)
+    field = adapter.shadow_tracker.state.field
+    assert field.weather == ""
+    assert field.terrain == ""
+    assert field.tailwind_p2 == 0
+    assert any(
+        issue.code == "unknown_weather_id" for issue in contract.shadow_withheld_fields
+    )
+
+
+def test_inferred_weather_ignores_history_browse_and_ticks_on_high_water():
+    adapter = DirectTrackerShadowAdapter(clock_mode="replay")
+    packet = _packet(sequence=1, source_time_ns=100, phase="top")
+    packet["event"] = {
+        "text": "It started to snow!",
+        "candidate": {"type": "weather", "weather": "snowscape"},
+        "visibility": "unverified",
+    }
+    packet["ui"]["history"] = {"selected_turn_candidate": 5, "event_authority": False}
+    adapter.consume(packet, now_ns=100)
+
+    packet = _packet(sequence=2, source_time_ns=200, phase="top")
+    packet["ui"]["history"] = {"selected_turn_candidate": 4, "event_authority": False}
+    adapter.consume(packet, now_ns=200)
+    assert adapter.last_inferred_field_effects["weather_remaining_turns"] == 5
+    assert adapter.shadow_tracker.state.field.weather == ""
+
+    packet = _packet(sequence=3, source_time_ns=300, phase="top")
+    packet["ui"]["history"] = {"selected_turn_candidate": 5, "event_authority": False}
+    adapter.consume(packet, now_ns=300)
+    assert adapter.last_inferred_field_effects["weather_remaining_turns"] == 5
+
+    packet = _packet(sequence=4, source_time_ns=400, phase="top")
+    packet["ui"]["history"] = {"selected_turn_candidate": 6, "event_authority": False}
+    adapter.consume(packet, now_ns=400)
+    assert adapter.last_inferred_field_effects["weather_remaining_turns"] == 4
+    assert adapter.shadow_tracker.state.field.weather == ""
+
+
+def test_reviewed_mdid_names_reach_private_tracker():
+    adapter = DirectTrackerShadowAdapter(
+        clock_mode="replay",
+        apply_a3_reviewed_fields=True,
+    )
+    packet = _packet(sequence=1, source_time_ns=100)
+    packet["ui"]["native_pokemon"][0]["current"].update(
+        ability_md_id_candidate=229,
+        ability_name_candidate="Grassy Surge",
+        item_md_id_candidate=239,
+        item_name_candidate="Miracle Seed",
+    )
+    packet["ui"]["native_pokemon"][1]["current"].update(
+        ability_md_id_candidate=31,
+        ability_name_candidate="Lightning Rod",
+        item_md_id_candidate=0,
+        item_name_candidate=None,
+    )
+
+    contract = adapter.consume(packet, now_ns=100)
+    first = adapter.shadow_tracker.state.mons["p1a"]
+    second = adapter.shadow_tracker.state.mons["p1b"]
+
+    assert contract.shadow_tracker_applied
+    assert first.ability == "grassysurge"
+    assert first.ability_revealed is True
+    assert first.item == "miracleseed"
+    assert first.item_revealed is True
+    assert second.ability == "lightningrod"
+    assert second.item == ""
+    assert second.item_revealed is True
+    assert "roster[0].ability" in contract.shadow_applied_fields
+    assert "roster[1].item" in contract.shadow_applied_fields
+    assert adapter.shadow_tracker.state.field.weather == ""
+
+
+def test_a3_reviewed_paralysis_reaches_private_tracker():
+    adapter = DirectTrackerShadowAdapter(
+        clock_mode="replay",
+        apply_a3_reviewed_fields=True,
+    )
+    packet = _packet(sequence=1, source_time_ns=100)
+    packet["ui"]["native_pokemon"][0]["current"].update(
+        status="par",
+        status_code_candidate=1,
+        status_mapping_basis="screen_reviewed_native_v4_paralysis",
+    )
+
+    contract = adapter.consume(packet, now_ns=100)
+
+    assert contract.shadow_tracker_applied
+    assert adapter.shadow_tracker.state.mons["p1a"].status == "par"
+    assert contract.shadow_withheld_fields == ()
+
+
+def test_a3_reviewed_freeze_and_toxic_reach_private_tracker():
+    adapter = DirectTrackerShadowAdapter(
+        clock_mode="replay",
+        apply_a3_reviewed_fields=True,
+    )
+    packet = _packet(sequence=1, source_time_ns=100)
+    packet["ui"]["native_pokemon"][0]["current"].update(
+        status="frz",
+        status_code_candidate=2,
+        status_mapping_basis="screen_reviewed_native_v4_freeze",
+    )
+    packet["ui"]["native_pokemon"][1]["current"].update(
+        status="tox",
+        status_code_candidate=5,
+        status_mapping_basis="screen_reviewed_native_v4_toxic",
+    )
+
+    contract = adapter.consume(packet, now_ns=100)
+
+    assert contract.shadow_tracker_applied
+    assert adapter.shadow_tracker.state.mons["p1a"].status == "frz"
+    assert adapter.shadow_tracker.state.mons["p1b"].status == "tox"
+    assert contract.shadow_withheld_fields == ()
+
+
+def test_a3_reviewed_status_clears_after_screen_reviewed_cure():
+    adapter = DirectTrackerShadowAdapter(
+        clock_mode="replay",
+        apply_a3_reviewed_fields=True,
+    )
+    asleep = _packet(sequence=1, source_time_ns=100)
+    asleep["ui"]["native_pokemon"][0]["current"].update(
+        status="slp",
+        status_code_candidate=6,
+        status_mapping_basis="screen_reviewed_native_v4_sleep",
+    )
+    first = adapter.consume(asleep, now_ns=100)
+    assert first.shadow_tracker_applied
+    assert adapter.shadow_tracker.state.mons["p1a"].status == "slp"
+
+    cured = _packet(sequence=2, source_time_ns=200)
+    cured["ui"]["native_pokemon"][0]["current"].update(
+        status="none",
+        status_code_candidate=0,
+        status_mapping_basis="screen_reviewed_native_no_status",
+    )
+    second = adapter.consume(cured, now_ns=200)
+    assert second.shadow_tracker_applied
+    assert adapter.shadow_tracker.state.mons["p1a"].status == ""
+    assert second.shadow_withheld_fields == ()
+
+
+def test_player_hud_confirms_and_replaces_active_slots_without_using_index():
+    resolver = DirectBattleIdentityResolver(
+        session_id="hud-slots", clock_mode="replay")
+    established = resolver.resolve(
+        _packet(sequence=1, source_time_ns=100, phase="target", active=(0, 1)),
+        now_ns=100,
+    )
+    assert established.complete_active_slots
+    assert established.active_slots["a"].display_name == "Vanilluxe"
+    assert established.active_slots["b"].display_name == "Farigiraf"
+
+    confirmed = resolver.resolve(
+        _packet(sequence=2, source_time_ns=10_000_000_000, phase="top",
+                hud=(1, 0)),
+        now_ns=10_000_000_000,
+    )
+    assert confirmed.complete_active_slots
+    assert "battle_slot_mapping_confirmed_by_player_hud" in confirmed.transitions
+    assert confirmed.active_slots["a"].display_name == "Vanilluxe"
+    assert confirmed.active_slots["b"].display_name == "Farigiraf"
+
+    replaced = resolver.resolve(
+        _packet(sequence=3, source_time_ns=20_000_000_000, phase="top",
+                hud=(2, 1)),
+        now_ns=20_000_000_000,
+    )
+    assert replaced.complete_active_slots
+    assert replaced.active_slots["a"].display_name == "Camerupt"
+    assert replaced.active_slots["b"].display_name == "Farigiraf"
+    assert "battle_slot_mapping_replaced_from_player_hud" in replaced.transitions
+    assert "active_occupant_changed:a" in replaced.transitions
+
+
+def test_player_hud_does_not_invent_slots_when_both_actives_change():
+    resolver = DirectBattleIdentityResolver(
+        session_id="hud-slots-both", clock_mode="replay")
+    resolver.resolve(
+        _packet(sequence=1, source_time_ns=100, phase="target", active=(0, 1)),
+        now_ns=100,
+    )
+    lost = resolver.resolve(
+        _packet(sequence=2, source_time_ns=10_000_000_000, phase="top",
+                hud=(2, 3)),
+        now_ns=10_000_000_000,
+    )
+    assert not lost.complete_active_slots
+    assert lost.active_slots == {}
+    assert "battle_slot_mapping_cleared_by_player_hud" in lost.transitions
 
 
 def test_scene_reset_accepts_address_reuse_only_after_new_scene_identity():
@@ -461,6 +970,132 @@ def test_incomplete_active_candidate_cannot_leak_slot_mapping_to_followup():
     assert {slot: owner.team_index for slot, owner in carried.active_slots.items()} == {
         "a": 0, "b": 1
     }
+
+
+def test_same_occupant_faint_applies_native_hp_zero():
+    adapter = DirectTrackerShadowAdapter(clock_mode="replay")
+    first = adapter.consume(_packet(sequence=1, source_time_ns=100), now_ns=100)
+    assert first.shadow_tracker_applied
+    fainted = adapter.consume(
+        _packet(
+            sequence=2,
+            source_time_ns=200,
+            hp=(0, 195, 177, 192, 207, 186),
+        ),
+        now_ns=200,
+    )
+    assert fainted.tracker_update_candidate is not None
+    assert fainted.shadow_tracker_applied
+    assert "active_slot_fainted_or_fainting:a" not in fainted.blockers
+    slot_a = fainted.tracker_update_candidate["ocr"]["player_slot_a"]
+    assert slot_a["hp"] == 0
+    assert slot_a["fainted"] is True
+    mon = adapter.shadow_tracker.state.mons["p1a"]
+    assert mon.hp == 0
+    assert mon.fainted is True
+    partner = adapter.shadow_tracker.state.mons["p1b"]
+    assert partner.hp == 195
+    assert partner.fainted is False
+
+
+def test_bench_faint_syncs_after_force_switch_replacement():
+    adapter = DirectTrackerShadowAdapter(clock_mode="replay")
+    first = adapter.consume(_packet(sequence=1, source_time_ns=100), now_ns=100)
+    assert first.shadow_tracker_applied
+    replaced = adapter.consume(
+        _packet(
+            sequence=2,
+            source_time_ns=200,
+            active=(4, 5),
+            hp=(0, 195, 177, 192, 207, 186),
+        ),
+        now_ns=200,
+    )
+    assert replaced.shadow_tracker_applied
+    assert "roster[0].fainted" in replaced.shadow_applied_fields
+    assert "active_slot_fainted_or_fainting:a" not in replaced.blockers
+    slot_a = replaced.tracker_update_candidate["ocr"]["player_slot_a"]
+    assert slot_a["species_id"] == "kingambit"
+    assert slot_a["hp"] == 207
+    memory = adapter.shadow_tracker._mon_memory
+    fainted = [
+        mon for mon in memory.values()
+        if mon.fainted or mon.hp == 0
+    ]
+    assert any(mon.species == "vanilluxe" and mon.hp == 0 for mon in fainted)
+
+
+def test_native_faint_clears_stale_active_without_command_phase():
+    adapter = DirectTrackerShadowAdapter(clock_mode="replay")
+    first = adapter.consume(_packet(sequence=1, source_time_ns=100), now_ns=100)
+    assert first.shadow_tracker_applied
+    assert adapter.shadow_tracker.state.mons["p1a"].species == "vanilluxe"
+    assert adapter.shadow_tracker.state.mons["p1a"].hp == 178
+
+    contract = adapter.consume(
+        _packet(
+            sequence=2,
+            source_time_ns=200,
+            active=(0, 1),
+            hp=(0, 195, 177, 192, 207, 186),
+            phase="idle",
+        ),
+        now_ns=200,
+    )
+    assert "roster[0].fainted" in contract.shadow_applied_fields
+    assert "active_slot_vacated:a" in contract.shadow_applied_fields
+    slot_a = adapter.shadow_tracker.state.mons["p1a"]
+    assert slot_a.species == ""
+    assert slot_a.active is False
+    assert slot_a.fainted is False
+    assert slot_a.hp == 0
+    assert adapter.shadow_tracker.state.active.get("p1a") is None
+    memory = adapter.shadow_tracker._mon_memory
+    fainted = memory[adapter.shadow_tracker._mem_key("p1", "vanilluxe")]
+    assert fainted.hp == 0
+    assert fainted.fainted is True
+
+    adapter.comparison_snapshot()
+    fainted = memory[adapter.shadow_tracker._mem_key("p1", "vanilluxe")]
+    assert fainted.hp == 0
+    assert fainted.fainted is True
+    assert adapter.shadow_tracker.state.mons["p1a"].species == ""
+    assert adapter.shadow_tracker.state.mons["p1a"].hp == 0
+
+
+def test_vacated_idle_faint_slot_accepts_later_replacement():
+    adapter = DirectTrackerShadowAdapter(clock_mode="replay")
+    adapter.consume(_packet(sequence=1, source_time_ns=100), now_ns=100)
+    vacated = adapter.consume(
+        _packet(
+            sequence=2,
+            source_time_ns=200,
+            active=(0, 1),
+            hp=(0, 195, 177, 192, 207, 186),
+            phase="idle",
+        ),
+        now_ns=200,
+    )
+    assert "active_slot_vacated:a" in vacated.shadow_applied_fields
+    replaced = adapter.consume(
+        _packet(
+            sequence=3,
+            source_time_ns=300,
+            active=(4, 1),
+            hp=(0, 195, 177, 192, 207, 186),
+        ),
+        now_ns=300,
+    )
+    assert replaced.shadow_tracker_applied
+    slot_a = adapter.shadow_tracker.state.mons["p1a"]
+    assert slot_a.species == "kingambit"
+    assert slot_a.hp == 207
+    assert slot_a.fainted is False
+    assert slot_a.active is True
+    memory = adapter.shadow_tracker._mon_memory
+    fainted = memory[adapter.shadow_tracker._mem_key("p1", "vanilluxe")]
+    assert fainted.hp == 0
+    assert fainted.fainted is True
 
 
 def test_roster_corroboration_requires_strictly_newer_sequence_and_source_time():
@@ -1501,3 +2136,306 @@ def test_a2_ocr_disagreement_stays_diagnostic_and_cannot_blend(tmp_path):
     assert report["legacy_ocr_summary"]["state_failed"] > 0
     assert report["tracker_apply_authorized"] is False
     assert report["state_authority"] is False
+
+
+def _world_objects():
+    return tuple(f"0x{100 + index:x}" for index in range(6))
+
+
+def test_world_positions_establish_slots_without_target_select():
+    objects = _world_objects()
+    world = _compact_world(object_a=objects[1], object_b=objects[0], side_index=1)
+    resolver = DirectBattleIdentityResolver(clock_mode="replay")
+    first = resolver.resolve(
+        _packet(
+            sequence=1, source_time_ns=100, phase="top", world=world, world_time_ns=100,
+        ),
+        now_ns=100,
+    )
+    assert first.active_slots == {}
+    assert "stable_battle_slot_mapping_unavailable" in first.blockers
+    assert "battle_slot_mapping_pending_world_corroboration" in first.transitions
+    assert first.state_authority is False
+
+    second = resolver.resolve(
+        _packet(
+            sequence=2, source_time_ns=200, phase="top", world=world, world_time_ns=200,
+        ),
+        now_ns=200,
+    )
+    assert {slot: owner.team_index for slot, owner in second.active_slots.items()} == {
+        "a": 1, "b": 0,
+    }
+    assert second.roster[1].battle_slot == "a"
+    assert second.roster[0].battle_slot == "b"
+    assert "battle_slot_mapping_from_world_positions" in second.transitions
+    assert "stable_battle_slot_mapping_unavailable" not in second.blockers
+    assert second.state_authority is False
+    assert second.command_ready is False
+
+
+def test_world_positions_do_not_promote_same_world_capture_twice():
+    objects = _world_objects()
+    world = _compact_world(object_a=objects[0], object_b=objects[1])
+    resolver = DirectBattleIdentityResolver(clock_mode="replay")
+    first = resolver.resolve(
+        _packet(sequence=1, source_time_ns=100, phase="top", world=world, world_time_ns=50),
+        now_ns=100,
+    )
+    second = resolver.resolve(
+        _packet(sequence=2, source_time_ns=200, phase="top", world=world, world_time_ns=50),
+        now_ns=200,
+    )
+    assert first.active_slots == {}
+    assert second.active_slots == {}
+    assert "stable_battle_slot_mapping_unavailable" in second.blockers
+
+
+def test_world_positions_identify_local_side_by_roster_intersection():
+    objects = _world_objects()
+    world = _compact_world(
+        object_a=objects[0], object_b=objects[1], side_index=0,
+    )
+    resolver = DirectBattleIdentityResolver(clock_mode="replay")
+    resolver.resolve(
+        _packet(sequence=1, source_time_ns=100, phase="top", world=world, world_time_ns=100),
+        now_ns=100,
+    )
+    second = resolver.resolve(
+        _packet(sequence=2, source_time_ns=200, phase="top", world=world, world_time_ns=200),
+        now_ns=200,
+    )
+    assert {slot: owner.team_index for slot, owner in second.active_slots.items()} == {
+        "a": 0, "b": 1,
+    }
+
+
+def test_world_positions_single_switch_requires_new_pair_corroboration():
+    objects = _world_objects()
+    leads = _compact_world(object_a=objects[0], object_b=objects[1])
+    switched = _compact_world(object_a=objects[2], object_b=objects[1])
+    resolver = DirectBattleIdentityResolver(clock_mode="replay")
+    resolver.resolve(
+        _packet(sequence=1, source_time_ns=100, phase="top", world=leads, world_time_ns=100),
+        now_ns=100,
+    )
+    established = resolver.resolve(
+        _packet(sequence=2, source_time_ns=200, phase="top", world=leads, world_time_ns=200),
+        now_ns=200,
+    )
+    assert {slot: owner.team_index for slot, owner in established.active_slots.items()} == {
+        "a": 0, "b": 1,
+    }
+    pending = resolver.resolve(
+        _packet(sequence=3, source_time_ns=300, phase="top", world=switched, world_time_ns=300),
+        now_ns=300,
+    )
+    assert pending.active_slots == {}
+    assert "battle_slot_mapping_pending_world_corroboration" in pending.transitions
+    promoted = resolver.resolve(
+        _packet(sequence=4, source_time_ns=400, phase="top", world=switched, world_time_ns=400),
+        now_ns=400,
+    )
+    assert {slot: owner.team_index for slot, owner in promoted.active_slots.items()} == {
+        "a": 2, "b": 1,
+    }
+    assert "battle_slot_mapping_from_world_positions" in promoted.transitions
+
+
+def test_world_positions_double_replacement_clears_outgoing_pair():
+    objects = _world_objects()
+    leads = _compact_world(object_a=objects[0], object_b=objects[1])
+    replaced = _compact_world(object_a=objects[2], object_b=objects[3])
+    resolver = DirectBattleIdentityResolver(clock_mode="replay")
+    resolver.resolve(
+        _packet(sequence=1, source_time_ns=100, phase="top", world=leads, world_time_ns=100),
+        now_ns=100,
+    )
+    resolver.resolve(
+        _packet(sequence=2, source_time_ns=200, phase="top", world=leads, world_time_ns=200),
+        now_ns=200,
+    )
+    pending = resolver.resolve(
+        _packet(sequence=3, source_time_ns=300, phase="top", world=replaced, world_time_ns=300),
+        now_ns=300,
+    )
+    assert pending.active_slots == {}
+    promoted = resolver.resolve(
+        _packet(sequence=4, source_time_ns=400, phase="top", world=replaced, world_time_ns=400),
+        now_ns=400,
+    )
+    assert {slot: owner.team_index for slot, owner in promoted.active_slots.items()} == {
+        "a": 2, "b": 3,
+    }
+
+
+def test_world_positions_faint_or_vacancy_is_unavailable():
+    objects = _world_objects()
+    leads = _compact_world(object_a=objects[0], object_b=objects[1])
+    vacant = _compact_world(
+        object_a=objects[0], object_b=objects[1], validation_b="empty",
+    )
+    resolver = DirectBattleIdentityResolver(clock_mode="replay")
+    resolver.resolve(
+        _packet(sequence=1, source_time_ns=100, phase="top", world=leads, world_time_ns=100),
+        now_ns=100,
+    )
+    resolver.resolve(
+        _packet(sequence=2, source_time_ns=200, phase="top", world=leads, world_time_ns=200),
+        now_ns=200,
+    )
+    vacant_contract = resolver.resolve(
+        _packet(sequence=3, source_time_ns=300, phase="top", world=vacant, world_time_ns=300),
+        now_ns=300,
+    )
+    assert vacant_contract.active_slots == {}
+    assert "stable_battle_slot_mapping_unavailable" in vacant_contract.blockers
+    fainting = _compact_world(
+        object_a=objects[0], object_b=objects[1], validation_b="fainting",
+    )
+    faint_contract = resolver.resolve(
+        _packet(sequence=4, source_time_ns=400, phase="top", world=fainting, world_time_ns=400),
+        now_ns=400,
+    )
+    assert faint_contract.active_slots == {}
+
+
+def test_world_positions_mid_switch_last_registered_is_not_occupant():
+    objects = _world_objects()
+    leads = _compact_world(object_a=objects[0], object_b=objects[1])
+    mid = _compact_world(
+        object_a=objects[2], object_b=objects[1], last_a=objects[0],
+    )
+    resolver = DirectBattleIdentityResolver(clock_mode="replay")
+    resolver.resolve(
+        _packet(sequence=1, source_time_ns=100, phase="top", world=leads, world_time_ns=100),
+        now_ns=100,
+    )
+    resolver.resolve(
+        _packet(sequence=2, source_time_ns=200, phase="top", world=leads, world_time_ns=200),
+        now_ns=200,
+    )
+    mid_contract = resolver.resolve(
+        _packet(sequence=3, source_time_ns=300, phase="top", world=mid, world_time_ns=300),
+        now_ns=300,
+    )
+    assert mid_contract.active_slots == {}
+    assert {owner.team_index for owner in mid_contract.active_slots.values()} != {0, 1}
+
+
+def test_world_and_target_disagreement_fails_closed():
+    objects = _world_objects()
+    world = _compact_world(object_a=objects[1], object_b=objects[0])
+    resolver = DirectBattleIdentityResolver(clock_mode="replay")
+    contract = resolver.resolve(
+        _packet(
+            sequence=1,
+            source_time_ns=100,
+            phase="target",
+            active=(0, 1),
+            world=world,
+            world_time_ns=100,
+        ),
+        now_ns=100,
+    )
+    assert contract.active_slots == {}
+    assert any(
+        issue.code == "world_target_slot_sources_disagree"
+        for issue in contract.contradictory
+    )
+
+
+def test_world_and_target_agreement_keeps_target_truth():
+    objects = _world_objects()
+    world = _compact_world(object_a=objects[0], object_b=objects[1])
+    resolver = DirectBattleIdentityResolver(clock_mode="replay")
+    contract = resolver.resolve(
+        _packet(
+            sequence=1,
+            source_time_ns=100,
+            phase="target",
+            active=(0, 1),
+            world=world,
+            world_time_ns=100,
+        ),
+        now_ns=100,
+    )
+    assert {slot: owner.team_index for slot, owner in contract.active_slots.items()} == {
+        "a": 0, "b": 1,
+    }
+    assert contract.roster[0].basis == "explicit_target_snapshot"
+    assert contract.state_authority is False
+
+
+def test_stale_world_times_are_ignored():
+    objects = _world_objects()
+    world = _compact_world(object_a=objects[0], object_b=objects[1])
+    resolver = DirectBattleIdentityResolver(clock_mode="replay")
+    contract = resolver.resolve(
+        _packet(
+            sequence=1,
+            source_time_ns=3_000_000_000,
+            phase="top",
+            world=world,
+            world_time_ns=100,
+        ),
+        now_ns=3_000_000_000,
+    )
+    assert contract.active_slots == {}
+    assert "battle_slot_mapping_pending_world_corroboration" not in contract.transitions
+
+
+def test_world_root_replacement_clears_prior_mapping():
+    objects = _world_objects()
+    first_world = _compact_world(
+        object_a=objects[0], object_b=objects[1], world_root="0x200",
+    )
+    next_world = _compact_world(
+        object_a=objects[2], object_b=objects[3], world_root="0x300",
+    )
+    resolver = DirectBattleIdentityResolver(clock_mode="replay")
+    resolver.resolve(
+        _packet(sequence=1, source_time_ns=100, phase="top", world=first_world, world_time_ns=100),
+        now_ns=100,
+    )
+    established = resolver.resolve(
+        _packet(sequence=2, source_time_ns=200, phase="top", world=first_world, world_time_ns=200),
+        now_ns=200,
+    )
+    assert established.complete_active_slots
+    replaced = resolver.resolve(
+        _packet(sequence=3, source_time_ns=300, phase="top", world=next_world, world_time_ns=300),
+        now_ns=300,
+    )
+    assert replaced.active_slots == {}
+    assert "battle_slot_mapping_cleared_by_world_root_replacement" in replaced.transitions
+    recovered = resolver.resolve(
+        _packet(sequence=4, source_time_ns=400, phase="top", world=next_world, world_time_ns=400),
+        now_ns=400,
+    )
+    assert {slot: owner.team_index for slot, owner in recovered.active_slots.items()} == {
+        "a": 2, "b": 3,
+    }
+
+
+def test_world_slot_session_89966d2d_reviewed_overlap_and_rate():
+    table = json.loads((
+        Path(__file__).parent / "fixtures/direct_reader/world_slot_session_20260914_89966d2d_v1.json"
+    ).read_text(encoding="utf-8"))
+    replay = table["replay_measurement"]
+    world = table["world_3524_local_positions"]
+    target = table["target_3537_active_player_slots"]
+    assert table["positional_rule"]["array_index_1"] == "a"
+    assert table["positional_rule"]["array_index_2"] == "b"
+    assert table["positional_rule"]["posinf_decoded_as_left_right"] is False
+    assert world["1"]["registered_pokemon_object"] == target["a"]["pokemon_object"]
+    assert world["2"]["registered_pokemon_object"] == target["b"]["pokemon_object"]
+    assert world["1"]["name"] == "Rillaboom"
+    assert world["2"]["name"] == "Golisopod"
+    assert replay["target_disagree"] == 0
+    assert replay["target_agree"] == replay["target_overlaps"] == 171
+    assert replay["after_unavailable"] < replay["before_unavailable"]
+    assert replay["after_mapped"] > replay["before_mapped"]
+    assert replay["state_authority"] is False
+    assert replay["command_ready"] is False
+    assert table["promotion"] is False

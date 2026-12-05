@@ -28,7 +28,7 @@ from src.battle_helper.contracts import (
     unknown_alternative,
     unknown_fact,
 )
-from src.battle_helper.dex import DexUnavailable, get_dex
+from src.battle_helper.dex import DexUnavailable, get_dex, to_id
 from src.battle_helper.spec import SpecError, parse_team_paste, snapshot_from_spec
 from src.battle_helper.stats import StatSystem, champions_points_spread, hp_observed_percent
 
@@ -312,3 +312,204 @@ def test_snapshot_staleness_and_age():
     assert not snapshot.is_stale(1_500, max_age_ns=1_000)
     assert snapshot.age_ns(None) is None
     assert not snapshot.coverage.complete
+
+
+def test_own_mega_and_gender_formes_keep_paste_moves(dex):
+    spec = {
+        "our_team_paste": (
+            "Golisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\n"
+            "EVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Leech Life\n- Protect\n- Aqua Jet\n- Swords Dance\n\n"
+            "Basculegion (M) @ Choice Scarf\nAbility: Adaptability\nLevel: 50\n"
+            "EVs: 20 Atk / 14 Def / 32 Spe\nJolly Nature\n- Wave Crash\n- Last Respects\n- Aqua Jet\n- Flip Turn\n"
+        ),
+        "us": {
+            "A": {"species": "Golisopod-Mega", "mega": True, "hp": 182, "max_hp": 182},
+            "B": {"species": "Basculegion-M", "hp": 195, "max_hp": 195},
+        },
+        "them": {
+            "A": {"species": "Pelipper", "hp_percent": 100},
+        },
+    }
+    built = snapshot_from_spec(spec, dex)
+    golisopod = built.snapshot.active("us", "A")
+    basculegion = built.snapshot.active("us", "B")
+    assert golisopod is not None and golisopod.entity_id == "us:0"
+    assert basculegion is not None and basculegion.entity_id == "us:1"
+    assert "leechlife" in golisopod.revealed_move_ids
+    assert "flipturn" in basculegion.revealed_move_ids
+    assert built.own_sets[golisopod.entity_id]["item"]
+    assert basculegion.item.value == "Choice Scarf"
+    assert "wavecrash" in basculegion.revealed_move_ids
+
+
+def test_own_mega_salamence_uses_aerilate_not_intimidate(dex):
+    spec = {
+        "our_team_paste": (
+            "Salamence @ Salamencite\nAbility: Intimidate\nLevel: 50\n"
+            "EVs: 4 HP / 20 Def / 32 SpA / 10 Spe\nModest Nature\n"
+            "- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n"
+        ),
+        "us": {
+            "A": {"species": "Salamence", "mega": True, "hp": 171, "max_hp": 171},
+        },
+        "them": {
+            "A": {"species": "Pelipper", "hp_percent": 100},
+        },
+    }
+    built = snapshot_from_spec(spec, dex)
+    salamence = built.snapshot.active("us", "A")
+    assert salamence is not None
+    from src.battle_helper.engine.context import ContextBuilder
+
+    profile = built.own_sets[salamence.entity_id]
+    entity, _notes = ContextBuilder(dex).entity_for_own_mon(
+        salamence,
+        spread=profile.get("spread"),
+        moves=profile.get("moves"),
+        item=profile.get("item"),
+        ability=profile.get("ability"),
+    )
+    assert entity.mega is True
+    assert to_id(entity.current_species or "") == "salamencemega"
+    assert to_id(entity.ability or "") == "aerilate"
+
+
+def test_empty_observed_item_does_not_drop_choice_scarf(dex):
+    spec = {
+        "our_team_paste": (
+            "Basculegion (M) @ Choice Scarf\nAbility: Adaptability\nLevel: 50\n"
+            "EVs: 20 Atk / 14 Def / 32 Spe\nJolly Nature\n- Wave Crash\n- Last Respects\n- Aqua Jet\n- Flip Turn\n"
+        ),
+        "us": {
+            "A": {"species": "Basculegion-M", "hp": 195, "max_hp": 195, "item": "", "ability": ""},
+        },
+        "them": {
+            "A": {"species": "Pelipper", "hp_percent": 100},
+        },
+    }
+    built = snapshot_from_spec(spec, dex)
+    basculegion = built.snapshot.active("us", "A")
+    assert basculegion is not None
+    assert basculegion.item.value == "Choice Scarf"
+    assert "item_absent" not in basculegion.notes
+    from src.battle_helper.engine.context import ContextBuilder, own_moves_for
+
+    profile = built.own_sets[basculegion.entity_id]
+    entity, _notes = ContextBuilder(dex).entity_for_own_mon(
+        basculegion,
+        spread=profile["spread"],
+        moves=profile["moves"],
+        item=profile["item"],
+        ability=profile["ability"],
+    )
+    assert entity.item and "scarf" in entity.item.lower()
+    assert "wavecrash" in own_moves_for(basculegion, built.own_sets)
+
+
+def test_consumed_item_clears_choice_scarf(dex):
+    spec = {
+        "our_team_paste": (
+            "Basculegion (M) @ Choice Scarf\nAbility: Adaptability\nLevel: 50\n"
+            "EVs: 20 Atk / 14 Def / 32 Spe\nJolly Nature\n- Wave Crash\n- Last Respects\n- Aqua Jet\n- Flip Turn\n"
+        ),
+        "us": {
+            "A": {"species": "Basculegion-M", "hp": 195, "max_hp": 195, "item_absent": True},
+        },
+        "them": {
+            "A": {"species": "Pelipper", "hp_percent": 100},
+        },
+    }
+    built = snapshot_from_spec(spec, dex)
+    basculegion = built.snapshot.active("us", "A")
+    assert basculegion is not None
+    assert "item_absent" in basculegion.notes
+    from src.battle_helper.engine.context import ContextBuilder
+
+    profile = built.own_sets[basculegion.entity_id]
+    entity, _notes = ContextBuilder(dex).entity_for_own_mon(
+        basculegion,
+        spread=profile["spread"],
+        moves=profile["moves"],
+        item=profile["item"],
+        ability=profile["ability"],
+    )
+    assert not entity.item
+
+
+def test_opponent_psychic_seed_clears_item_and_applies_unburden(dex):
+    spec = {
+        "our_team_paste": (
+            "Basculegion (M) @ Choice Scarf\nAbility: Adaptability\nLevel: 50\n"
+            "EVs: 20 Atk / 14 Def / 32 Spe\nJolly Nature\n- Wave Crash\n- Last Respects\n- Aqua Jet\n- Flip Turn\n"
+        ),
+        "us": {
+            "A": {"species": "Basculegion-M", "hp": 195, "max_hp": 195},
+        },
+        "them": {
+            "A": {
+                "species": "Sneasler",
+                "hp_percent": 100,
+                "item_absent": True,
+                "ability": "unburden",
+                "volatiles": ["unburden"],
+                "revealed_items": ["psychicseed"],
+            },
+        },
+    }
+    built = snapshot_from_spec(spec, dex)
+    sneasler = built.snapshot.active("them", "A")
+    assert sneasler is not None
+    assert "item_absent" in sneasler.notes
+    assert sneasler.item.known and sneasler.item.value == ""
+    assert "unburden" in (sneasler.volatiles.value or ())
+    from src.battle_helper.engine.context import ContextBuilder
+
+    candidate = SetCandidate(
+        candidate_id="seed",
+        species="Sneasler",
+        item="Psychic Seed",
+        ability="Poison Touch",
+    )
+    entity, _notes = ContextBuilder(dex).entity_for_candidate(sneasler, candidate)
+    assert not entity.item
+    assert to_id(entity.ability or "") == "unburden"
+    assert "unburden" in entity.volatiles
+
+
+def test_switched_out_ally_still_scales_last_respects(dex):
+    spec = {
+        "our_team_paste": (
+            "Basculegion (M) @ Choice Scarf\nAbility: Adaptability\nLevel: 50\n"
+            "EVs: 20 Atk / 14 Def / 32 Spe\nJolly Nature\n"
+            "- Wave Crash\n- Last Respects\n- Aqua Jet\n- Flip Turn\n"
+            "\n"
+            "Archaludon @ Leftovers\nAbility: Stamina\nLevel: 50\n"
+            "EVs: 32 HP / 8 Def / 25 SpD / 1 Spe\nCalm Nature\n"
+            "- Electro Shot\n- Body Press\n- Protect\n- Dragon Pulse\n"
+        ),
+        "us": {
+            "A": {"species": "Basculegion-M", "hp": 195, "max_hp": 195},
+            "B": {"species": "Archaludon", "hp": 197, "max_hp": 197},
+        },
+        "them": {
+            "A": {"species": "Dragonite", "hp_percent": 100},
+            "B": {"species": "Garchomp", "hp_percent": 100},
+        },
+        "fainted_species": {"us": ["Pelipper"], "them": ["Volcarona"]},
+    }
+    built = snapshot_from_spec(spec, dex)
+    assert built.snapshot.fainted_species["us"] == ("pelipper",)
+    assert built.snapshot.fainted_species["them"] == ("volcarona",)
+    from src.battle_helper.engine.context import ContextBuilder
+
+    payload, _assumptions, _unsupported = ContextBuilder(dex).build(
+        built.snapshot, own_sets=built.own_sets
+    )
+    us = next(side for side in payload["sides"] if side["player"] == "p1")
+    them = next(side for side in payload["sides"] if side["player"] == "p2")
+    assert us["total_fainted"] == 1
+    assert them["total_fainted"] == 1
+    from dataclasses import replace
+
+    cleared = replace(built.snapshot, fainted_species={})
+    assert cleared.context_fingerprint() != built.snapshot.context_fingerprint()

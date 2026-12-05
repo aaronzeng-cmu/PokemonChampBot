@@ -1,0 +1,206 @@
+{
+  "schema": "forward-contract-v1",
+  "foundation_sha256": "11128b1e842c0de90d01824de375240ea0810859ddf4de9a847214000b2049ea",
+  "proofs": [
+    {
+      "id": "field_container",
+      "kind": "captured_forward_container_with_resolved_children",
+      "fields": [
+        "battle.field"
+      ],
+      "argument": "The Field is the same captured constructor object with the same prototype chain, own descriptor shape and resolved callable function identities. Its battle owner is the exact current Battle. Every Field child has a prior explicit decision; this closes the forward container through those child contracts, not by JSON omission. Field.id and canonical owner are independently exported. Constructor assigns Field once, and destroy is excluded from accepted continuations. Its dynamic terrain/weather/effect values remain independently compared by P3p and earlier layers. Prototype/own-method changes, hidden/symbol keys, owner drift or replacement reject. No Dex or queue contents are closed by this graph edge.",
+      "paths": [
+        "battle.js:constructor/destroy",
+        "field.js:constructor and resolved prototype methods",
+        "P3o/P3p resolved field children",
+        "native: forward_state"
+      ],
+      "excluded": [
+        "foreign/replaced Field",
+        "prototype or method rebinding",
+        "destroy lifecycle",
+        "unreviewed field child keys"
+      ]
+    },
+    {
+      "id": "side_container",
+      "kind": "captured_forward_container_with_resolved_children",
+      "fields": [
+        "battle.sides"
+      ],
+      "argument": "The exact captured two-entry sides array contains the two original distinct Side objects in n=0,1 order. Array keys are exactly 0,1,length. Each Side keeps its captured own/prototype descriptor shapes and all effective function/getter/setter identities. Battle, foe and allySide links must resolve to the canonical owners. Every Side child already has an explicit prior decision; their values, source teams, roster order and active/request/choice state remain checked by the existing layers. Pokemon roster arrays may change through normal preview/switching while the Side and sides container identities remain fixed. Side constructor and Battle.setPlayer fill these two owners before reference preview; destroy is excluded.",
+      "paths": [
+        "battle.js:constructor/setPlayer/getSide/destroy",
+        "side.js:constructor and resolved methods/accessors",
+        "existing source-team/roster/primitive/raw/control/retention comparisons",
+        "native: forward_state"
+      ],
+      "excluded": [
+        "side/container replacement",
+        "foreign/reordered/duplicate Side owners",
+        "additional/sparse/hidden array keys",
+        "prototype/function rebinding",
+        "destruction"
+      ]
+    },
+    {
+      "id": "action_container",
+      "kind": "captured_action_implementation_with_complete_static_tables",
+      "fields": [
+        "battle.actions"
+      ],
+      "argument": "BattleActions is captured once with the exact effective prototype and script-override function/getter/setter identities after source-body matching against the pinned build domain. Own descriptor keys include only battle, dex, the two complete static MAX_MOVES/Z_MOVES tables and the exact Champions script methods. Battle and Dex references are canonical captured owners; Dex data itself remains unresolved. Both tables are independently encoded from pinned constructor metadata in the native build and complete actual key/string values are exported at preview/entry/later/restored boundaries. Unknown/undefined/hidden/symbol table keys, accessors, aliases and object replacement reject. The constructor and script overrides supply the callable implementation; no supported future method assigns another actions property. Selected mechanics remain unchanged. Arbitrary table value edits differ from native metadata rather than being silently dropped.",
+      "paths": [
+        "battle.js:constructor",
+        "battle-actions.js:constructor and effective method bodies",
+        "champions scripts.actions overrides",
+        "battle-actions.js:getZMove/getActiveZMove/getMaxMove/getActiveMaxMove",
+        "native: fw_tables and forward_state"
+      ],
+      "excluded": [
+        "Dex data/format/rule mutation equivalence",
+        "new action state or methods",
+        "method/prototype replacement",
+        "Z/Max mechanic admission",
+        "unknown table fields"
+      ]
+    },
+    {
+      "id": "dispatcher_ownership",
+      "kind": "captured_dispatcher_implementation_and_private_context",
+      "fields": [
+        "battle.fieldEvent",
+        "battle.speedSort",
+        "battle.runAction"
+      ],
+      "argument": "Initial dispatcher methods match pinned source bodies and are captured by function identity once per ReferenceBattle in a private WeakMap. Known source-bound factory functions install ordering wrappers after bring-four and the residual wrapper before the entry export, once only, closing over those exact captured originals. Replacement or duplicate installation rejects. Every later boundary requires the exact installed wrapper identities, private field-event context empty and coupling channel restored to 7. Preview requires the unwrapped stage and all 12 Pokemon; retained boundaries require both wrappers and all 8 brought Pokemon, independently compared through native dispatch_phase. Wrapper finally blocks restore event/channel context, and residual completion remains independently checked by callback metadata. This is a source/identity/context argument for the instrumented implementation, not a new chance-distribution proof or closure of queue/action payloads.",
+      "paths": [
+        "battle.js:fieldEvent/speedSort/runAction",
+        "scripts/selfplay_forward_state.js:private capture/installForwardOrdering/installForwardResidual/guardForward",
+        "old payload oracle ordering/residual wrapper semantics",
+        "existing callback residual-completion and ordered post-entry trace comparisons",
+        "native: forward_state dispatch_phase"
+      ],
+      "excluded": [
+        "foreign/equal-body replacement functions",
+        "recapture/reinstall",
+        "persisting nonempty event/channel context",
+        "queue/full Move contract",
+        "constructor/entry consumption or distribution certification"
+      ]
+    }
+  ],
+  "reviewed_core_methods": {
+    "actions": [
+      "battle-actions.js:constructor",
+      "battle-queue.js:insertChoice",
+      "battle.js:constructor",
+      "battle.js:getActionSpeed",
+      "battle.js:runAction",
+      "battle.js:undoChoice",
+      "pokemon.js:constructor",
+      "pokemon.js:getDynamaxRequest",
+      "pokemon.js:getMoveRequestData",
+      "side.js:chooseMove",
+      "side.js:choosePass",
+      "side.js:chooseShift",
+      "side.js:chooseSwitch",
+      "side.js:chooseTeam",
+      "side.js:commitChoices",
+      "side.js:destroy",
+      "side.js:getChoice",
+      "side.js:getChoiceIndex",
+      "side.js:isChoiceDone",
+      "side.js:updateDisabledRequest"
+    ],
+    "field": [
+      "battle-actions.js:runMoveEffects",
+      "battle-stream.js:editbattle",
+      "battle.js:constructor",
+      "battle.js:destroy",
+      "battle.js:fieldEvent",
+      "battle.js:findEventHandlers",
+      "battle.js:findFieldEventHandlers",
+      "battle.js:runEvent",
+      "battle.js:singleEvent",
+      "field.js:constructor",
+      "pokemon.js:calculateStat",
+      "pokemon.js:effectiveWeather",
+      "pokemon.js:getActionSpeed",
+      "pokemon.js:getStat",
+      "pokemon.js:ignoringItem",
+      "pokemon.js:isGrounded",
+      "state.js:deserializeBattle",
+      "state.js:fromRef",
+      "state.js:serializeBattle"
+    ],
+    "fieldEvent": [
+      "battle-actions.js:runSwitch",
+      "battle.js:runAction"
+    ],
+    "runAction": [
+      "battle.js:turnLoop"
+    ],
+    "sides": [
+      "battle-stream.js:_writeLine",
+      "battle-stream.js:editbattle",
+      "battle.js:allChoicesDone",
+      "battle.js:checkEVBalance",
+      "battle.js:checkFainted",
+      "battle.js:checkWin",
+      "battle.js:clearRequest",
+      "battle.js:commitChoices",
+      "battle.js:constructor",
+      "battle.js:destroy",
+      "battle.js:endTurn",
+      "battle.js:fieldEvent",
+      "battle.js:findEventHandlers",
+      "battle.js:fromJSON",
+      "battle.js:getAllActive",
+      "battle.js:getAllPokemon",
+      "battle.js:getAtSlot",
+      "battle.js:getPokemon",
+      "battle.js:getRequests",
+      "battle.js:getSide",
+      "battle.js:makeChoices",
+      "battle.js:makeRequest",
+      "battle.js:maybeTriggerEndlessBattleClause",
+      "battle.js:runAction",
+      "battle.js:sendUpdates",
+      "battle.js:setPlayer",
+      "battle.js:showOpenTeamSheets",
+      "battle.js:start",
+      "battle.js:tiebreak",
+      "battle.js:win",
+      "field.js:addPseudoWeather",
+      "field.js:setTerrain",
+      "field.js:setWeather",
+      "field.js:suppressingWeather",
+      "pokemon.js:getAtLoc",
+      "pokemon.js:getFieldPositionValue",
+      "side.js:activeTeam",
+      "side.js:foePokemonLeft",
+      "side.js:foeSidesWithConditions",
+      "side.js:foes",
+      "state.js:deserializeBattle",
+      "state.js:fromRef",
+      "state.js:serializeBattle"
+    ],
+    "speedSort": [
+      "battle-actions.js:runSwitch",
+      "battle-queue.js:sort",
+      "battle.js:eachEvent",
+      "battle.js:endTurn",
+      "battle.js:fieldEvent",
+      "battle.js:runEvent"
+    ]
+  },
+  "complete_supported_domain_contract": false,
+  "admission": false,
+  "defaults": "Project canonical owner graph and instrumentation, not disclosed author layout",
+  "remaining": [
+    "Dex/format/rule data, pending queue/full Move payloads, raw log mapping and sentLogPos bound.",
+    "Constructor/entry and omitted-preview chance consumption; semantic roles/bounds and predeclared stochastic/interaction checks.",
+    "Complete contract and unchanged 1000-full-game/100000-boundary exact-team/opponent-pool admission certificate, then admitted diversity/P4."
+  ]
+}

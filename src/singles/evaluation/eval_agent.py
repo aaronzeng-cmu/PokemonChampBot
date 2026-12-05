@@ -7,11 +7,11 @@ from typing import Union
 
 from poke_env.ps_client.account_configuration import AccountConfiguration
 from poke_env.teambuilder import Teambuilder
-from sb3_contrib import MaskablePPO
 
 from config.settings import SINGLES_BATTLE_FORMAT, SINGLES_BC_MODEL_PATH
 from src.doubles.teams.team_pool import opponent_pool_description
 from src.singles.preview_orchestrator import SinglesPreviewOrchestrator
+from src.singles.rl.checkpoints import load_singles_rl_checkpoint
 from src.singles.rl.rl_replay_player import SinglesRLReplayPlayer
 from src.singles.teams.team_pool import (
     load_agent_team,
@@ -64,7 +64,7 @@ def build_singles_eval_agent(
         account_configuration=account,
     )
     if rl_checkpoint is not None:
-        model = MaskablePPO.load(str(rl_checkpoint), device=device)
+        model = load_singles_rl_checkpoint(rl_checkpoint, device=device)
         return SinglesRLReplayPlayer(
             model,
             deterministic=deterministic,

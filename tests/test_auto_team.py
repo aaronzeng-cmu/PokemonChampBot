@@ -68,8 +68,8 @@ def test_loop_waits_for_distinct_frames_and_reloads_clean_team_each_battle(tmp_p
     roster = loop.tracker.state.team_roster["p1"]
     assert len(roster) == 6
     assert {roster_species_key(s) for s in roster} == set(clams.ordered_species)
-    assert loop.tracker._known_team["milotic"]["max_hp"] == 202
-    assert loop.tracker._known_team["golisopod"]["moves"][0] == "firstimpression"
+    assert loop.tracker._known_team["metagross"]["max_hp"] == 179
+    assert loop.tracker._known_team["sneasler"]["moves"][0] == "closecombat"
     loop._reset_battle_context()
     assert not loop._auto_team_ready
     perception.species = list(pool[1].ordered_species)

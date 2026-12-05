@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "promotion": false,
+  "note": "Screen-joined native field IDs from WorldData / SideData EffectData. promotion remains false so lookup stays accumulate-only. Remaining turns use lifespan minus elapsed while the row is present; a listed row with a non-positive difference stays 1 until the row disappears.",
+  "remaining_formula": "lifespan_minus_elapsed_listed_min_1",
+  "side_index_basis": "matches_team_index_local_player",
+  "session": "20260914_133006_3553ba26",
+  "weather": [
+    {
+      "weather_id": 1,
+      "name": "sunnyday",
+      "lifespan_turn": 5,
+      "texts": ["The sunlight turned harsh!"],
+      "frame": "frames\\000143.png",
+      "session": "20260914_133006_3553ba26"
+    },
+    {
+      "weather_id": 4,
+      "name": "sandstorm",
+      "lifespan_turn": 5,
+      "texts": ["A sandstorm kicked up!", "The sandstorm subsided."]
+    }
+  ],
+  "effects": [
+    {
+      "md_id": 30,
+      "kind": "terrain",
+      "name": "psychicterrain",
+      "home": "world",
+      "ex_kind_id": 227,
+      "session": "20260924_143207_6c2a99cd",
+      "texts": ["Indeedee’s Psychic Surge", "The battlefield got weird!", "The weirdness disappeared from the battlefield!"],
+      "lifespan_turn": 5
+    },
+    {
+      "md_id": 28,
+      "kind": "terrain",
+      "name": "grassyterrain",
+      "home": "world",
+      "ex_kind_id": 229,
+      "texts": ["Grassy Terrain", "Rillaboom’s Grassy Surge"]
+    },
+    {
+      "md_id": 8,
+      "kind": "side",
+      "name": "tailwind",
+      "home": "side",
+      "ex_kind_id": 366,
+      "texts": [
+        "The opposing Salamence used Tailwind!",
+        "A tailwind started blowing on the opposing side!",
+        "The opposing side’s tailwind petered out!"
+      ]
+    },
+    {
+      "md_id": 2,
+      "kind": "side",
+      "name": "lightscreen",
+      "home": "side",
+      "ex_kind_id": 113,
+      "session": "20260914_165150_f1850ab2",
+      "texts": [
+        "The opposing Grimmsnarl used Light Screen!",
+        "Light Screen made the opposing side stronger against special moves!"
+      ]
+    }
+  ]
+}

@@ -45,12 +45,22 @@ def render_header(analysis: AnalysisSnapshot) -> list[str]:
 
 def render_speed(view: SpeedView) -> list[str]:
     lines = ["SPEED" + ("  [TRICK ROOM " + (view.trick_room_turns or "?") + "]" if view.trick_room else "")]
+    if view.evidence_count:
+        if view.posterior_contradiction:
+            lines.append(
+                f"  posterior: contradictory order evidence; retained all {view.prior_bundle_count} prior bundles"
+            )
+        elif view.rejected_bundle_ids:
+            lines.append(
+                f"  posterior: {view.posterior_bundle_count}/{view.prior_bundle_count} bundles remain "
+                f"after {view.evidence_count} order observation(s)"
+            )
     for profile in view.profiles:
         side = "us " if profile.side == "us" else "opp"
         slot = profile.slot or "-"
         detail = profile.describe()
         if not profile.is_exact and profile.candidate_count > 1:
-            detail += f"  (range over {profile.candidate_count} candidate sets)"
+            detail += f"  (range over {profile.candidate_count} posterior candidate sets)"
         lines.append(f"  {side} {slot}  {detail}")
     if view.relationships:
         lines.append("  order at equal priority:")

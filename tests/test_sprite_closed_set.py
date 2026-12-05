@@ -3,11 +3,43 @@
 from __future__ import annotations
 
 import types
+from pathlib import Path
+from shutil import copy2
 
 import numpy as np
 
 import src.cv_bridge.sprite_matcher as smod
 from src.cv_bridge.sprite_matcher import SpriteMatcher, _norm_species, mega_forms_in_vocab
+
+
+def test_new_icon_invalidates_cached_index(tmp_path: Path):
+    icons = tmp_path / "icons"
+    icons.mkdir()
+    source = Path(__file__).resolve().parents[1] / "src/cv_bridge/assets/pokemon_icons"
+    copy2(source / "goodra.png", icons / "goodra.png")
+    cache = tmp_path / "icon_index.pkl"
+    assert SpriteMatcher(icons_dir=icons, index_path=cache).build_index() == 1
+
+    copy2(source / "goodrahisui.png", icons / "goodrahisui.png")
+    matcher = SpriteMatcher(icons_dir=icons, index_path=cache)
+    assert matcher.known_species_ids() == {"goodra", "goodrahisui"}
+
+
+def test_replaced_icon_invalidates_cached_features(tmp_path: Path):
+    icons = tmp_path / "icons"
+    icons.mkdir()
+    source = Path(__file__).resolve().parents[1] / "src/cv_bridge/assets/pokemon_icons"
+    target = icons / "goodra.png"
+    copy2(source / "goodra.png", target)
+    cache = tmp_path / "icon_index.pkl"
+    old = SpriteMatcher(icons_dir=icons, index_path=cache)
+    old.build_index()
+    old_hashes = tuple(str(value) for value in old._index[0].phashes)
+
+    copy2(source / "goodrahisui.png", target)
+    refreshed = SpriteMatcher(icons_dir=icons, index_path=cache)
+    refreshed.build_index()
+    assert tuple(str(value) for value in refreshed._index[0].phashes) != old_hashes
 
 
 def test_norm_species_strips_separators():

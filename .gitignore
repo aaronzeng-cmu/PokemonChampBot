@@ -98,5 +98,6 @@ node_modules/
 # ─────────────────────────────────────────────────────────────
 .vscode/
 .cursor/plans/
+/.agent-docs/
 .DS_Store
 Thumbs.db

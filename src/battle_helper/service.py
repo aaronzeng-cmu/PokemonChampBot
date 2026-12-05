@@ -24,6 +24,7 @@ from config.settings import (
     BATTLE_HELPER_LATENCY_BUDGET_MS,
     BATTLE_HELPER_MAX_SNAPSHOT_AGE_NS,
 )
+from config.regulation import REGULATION
 
 from .contracts import (
     BattleSnapshot,
@@ -37,7 +38,9 @@ from .damage import DamageQuery, DamageService, ShowdownDamageCalculator, querie
 from .dex import ChampionsDex, get_dex, to_id
 from .engine import BundleContext, ChampionsEngine
 from .engine.client import EngineError, EngineTimeout, EngineUnavailable
+from .engine.context import own_moves_for
 from .providers.champions_battle_data import (
+    MEGA_STONE_USAGE_THRESHOLD,
     ChampionsBattleDataProvider,
     load_champions_battle_data,
 )
@@ -62,6 +65,7 @@ from .team_index import (
     match_teams,
     meta_bundles,
 )
+from .calculation_receipts import build_inputs
 
 # Abilities whose presence on the field implies a condition we should have seen.
 _WEATHER_ABILITIES: Mapping[str, str] = {
@@ -106,8 +110,15 @@ class HelperConfig:
     """Bounds on what one analysis is allowed to cost."""
 
     max_bundles: int = 4
+    # Speed evidence must see more than the four builds shown in the damage UI.
+    # Otherwise an uncommon fast spread can be truncated before an observed
+    # action order gets the chance to eliminate the common slow spreads.
+    max_inference_bundles: int = 24
+    max_meta_spreads_per_species: int = 10
     max_incoming_candidate_moves: int = 4
     include_meta_fallback: bool = True
+    include_public_teams: bool = True
+    mega_stone_usage_threshold: float = MEGA_STONE_USAGE_THRESHOLD
     max_snapshot_age_ns: int = BATTLE_HELPER_MAX_SNAPSHOT_AGE_NS
     latency_budget_ms: float = BATTLE_HELPER_LATENCY_BUDGET_MS
     selected_bundle_id: str = ""
@@ -132,6 +143,25 @@ class IncomingBatch:
     unsupported: tuple[str, ...] = ()
 
 
+def _select_analysis_contexts(
+    contexts: Sequence[BundleContext],
+    *,
+    selected_bundle_id: str,
+    limit: int,
+) -> tuple[BundleContext, ...]:
+    """Cap the posterior without dropping an explicitly selected candidate."""
+    if limit <= 0 or len(contexts) <= limit:
+        return tuple(contexts)
+    chosen = list(contexts[:limit])
+    selected = next(
+        (context for context in contexts if context.bundle_id == selected_bundle_id),
+        None,
+    )
+    if selected is not None and all(context.bundle_id != selected.bundle_id for context in chosen):
+        chosen[-1] = selected
+    return tuple(chosen)
+
+
 class BattleHelperService:
     """Builds :class:`AnalysisSnapshot` objects from board snapshots."""
 
@@ -147,22 +177,53 @@ class BattleHelperService:
         clock=time.monotonic_ns,
     ):
         self.dex = dex or get_dex()
-        self.engine = engine or ChampionsEngine()
+        self.engine = engine or ChampionsEngine(format_id=self.dex.format_id)
+        if getattr(self.engine, "format_id", self.dex.format_id) != self.dex.format_id:
+            raise ValueError("Helper engine and dex formats differ")
         self.config = config or HelperConfig()
         self.clock = clock
-        self.meta = meta if meta is not None else load_pikalytics()
-        self.battle_data = (
-            battle_data if battle_data is not None else load_champions_battle_data()
-        )
-        self.team_index = team_index if team_index is not None else build_team_index(self.dex, meta=self.meta)
+        singles = self.dex.format_id == REGULATION.singles_format
+        if meta is not None:
+            self.meta = meta
+        elif singles:
+            self.meta = None
+        elif self.config.include_meta_fallback or self.config.include_public_teams:
+            self.meta = load_pikalytics()
+        else:
+            self.meta = MetaProvider({})
+        if battle_data is not None:
+            self.battle_data = battle_data
+        elif not self.config.include_meta_fallback:
+            self.battle_data = None if singles else ChampionsBattleDataProvider({})
+        else:
+            self.battle_data = load_champions_battle_data(battle_format="Singles" if singles else "Doubles")
+        if not self.config.include_public_teams:
+            self.team_index = TeamIndex(version="disabled")
+        elif team_index is not None:
+            self.team_index = team_index
+        elif singles:
+            self.team_index = TeamIndex(version="singles-no-public-teams")
+        else:
+            self.team_index = build_team_index(self.dex, meta=self.meta)
+        if self.battle_data is not None and self.battle_data.format != ("Singles" if singles else "Doubles"):
+            raise ValueError("Helper battle-data cache has the wrong format")
         self.calculator = ShowdownDamageCalculator(self.engine, self.dex)
         self.damage = DamageService(self.calculator, self.dex)
-        self.speed = SpeedService(self.engine)
+        self.speed = SpeedService(self.engine, dex=self.dex)
         self.state = HelperState(selected_bundle_id=self.config.selected_bundle_id)
+
+    def set_battle_data(self, provider: ChampionsBattleDataProvider | None) -> None:
+        """Install a detached cache snapshot at a safe battle boundary."""
+        expected = "Singles" if self.dex.format_id == REGULATION.singles_format else "Doubles"
+        if provider is not None and provider.format != expected:
+            raise ValueError("Helper battle-data cache has the wrong format")
+        self.battle_data = provider
 
     # --- candidate selection ------------------------------------------------
 
     def hypotheses_for(self, snapshot: BattleSnapshot) -> tuple[TeamHypothesis, ...]:
+        if not self.config.include_public_teams:
+            return ()
         preview = tuple(snapshot.preview_roster.get("them", ()))
         constraints = constraints_from_snapshot(snapshot, self.dex)
         if not preview and not constraints:
@@ -181,7 +242,11 @@ class BattleHelperService:
     def bundles_for(
         self, snapshot: BattleSnapshot, hypotheses: Sequence[TeamHypothesis]
     ) -> tuple[CandidateBundle, ...]:
-        """Bundles to calculate with, in display order.
+        """Candidate pool to constrain with evidence, in prior order.
+
+        This pool is intentionally wider than ``max_bundles``. Speed inference
+        runs over it first; only then is the posterior capped for the more
+        expensive damage calculations and for display.
 
         The sources are used as coherent modes rather than mixed, because their
         weights mean different things and combining them would destroy both:
@@ -197,20 +262,35 @@ class BattleHelperService:
         exact = [item for item in hypotheses if item.match_category == "exact_roster"]
         if exact:
             bundles = list(
-                bundles_from_hypotheses(exact, snapshot, dex=self.dex, limit=self.config.max_bundles)
+                bundles_from_hypotheses(
+                    exact,
+                    snapshot,
+                    dex=self.dex,
+                    limit=self.config.max_inference_bundles,
+                )
             )
             if bundles:
-                return tuple(bundles[: self.config.max_bundles])
+                return tuple(bundles[: self.config.max_inference_bundles])
 
         if self.config.include_meta_fallback:
             weighted = battle_data_bundles(
-                snapshot, self.battle_data, dex=self.dex, max_bundles=self.config.max_bundles
+                snapshot,
+                self.battle_data,
+                dex=self.dex,
+                max_bundles=self.config.max_inference_bundles,
+                spreads_per_species=self.config.max_meta_spreads_per_species,
+                mega_stone_threshold=self.config.mega_stone_usage_threshold,
             )
             if weighted:
                 return weighted
 
         bundles = list(
-            bundles_from_hypotheses(hypotheses, snapshot, dex=self.dex, limit=self.config.max_bundles)
+            bundles_from_hypotheses(
+                hypotheses,
+                snapshot,
+                dex=self.dex,
+                limit=self.config.max_inference_bundles,
+            )
         )
         if self.config.include_meta_fallback and not any(
             all(candidate.has_spread for candidate in bundle.assignment.values())
@@ -219,7 +299,7 @@ class BattleHelperService:
             bundles.extend(meta_bundles(snapshot, self.meta, dex=self.dex))
         if not bundles:
             return (OBSERVED_ONLY_BUNDLE,)
-        return tuple(bundles[: self.config.max_bundles])
+        return tuple(bundles[: self.config.max_inference_bundles])
 
     # --- analysis -----------------------------------------------------------
 
@@ -231,6 +311,12 @@ class BattleHelperService:
         bundles: Sequence[CandidateBundle] | None = None,
         hypotheses: Sequence[TeamHypothesis] | None = None,
     ) -> AnalysisSnapshot:
+        if snapshot.format_id != self.dex.format_id:
+            raise ValueError(f"Battle format {snapshot.format_id} does not match helper data {self.dex.format_id}")
+        if self.dex.format_id == REGULATION.singles_format and any(
+            len(snapshot.actives_for(side)) > 1 for side in ("us", "them")
+        ):
+            raise ValueError("Singles helper received multiple active Pokémon on one side")
         started = time.perf_counter()
         timings: dict[str, float] = {}
         resolved_hypotheses = tuple(hypotheses) if hypotheses is not None else self.hypotheses_for(snapshot)
@@ -246,6 +332,8 @@ class BattleHelperService:
         mark = time.perf_counter()
         contexts, failures = self.damage.open_contexts(snapshot, resolved_bundles, own_sets=own_sets)
         timings["context_ms"] = (time.perf_counter() - mark) * 1000.0
+        analysis_contexts = contexts
+        retained_bundles = resolved_bundles
 
         assumptions: list[Assumption] = []
         unsupported: list[str] = list(failures)
@@ -253,19 +341,36 @@ class BattleHelperService:
         outgoing: tuple[MoveDamageResult, ...] = ()
         incoming_results: tuple[IncomingThreatResult, ...] = ()
         degraded = False
+        calculation_inputs = None
         try:
             mark = time.perf_counter()
-            speed_view = self.speed.build_view(snapshot, contexts)
+            speed_inference = self.speed.infer(snapshot, contexts)
+            speed_view = speed_inference.view
+            analysis_contexts = _select_analysis_contexts(
+                speed_inference.contexts,
+                selected_bundle_id=selected,
+                limit=self.config.max_bundles,
+            )
+            speed_view = replace(
+                speed_view,
+                analyzed_bundle_ids=tuple(context.bundle_id for context in analysis_contexts),
+            )
+            retained_bundles = tuple(context.bundle for context in analysis_contexts)
+            if analysis_contexts and selected not in {item.bundle_id for item in analysis_contexts}:
+                selected = analysis_contexts[0].bundle_id
             timings["speed_ms"] = (time.perf_counter() - mark) * 1000.0
 
             mark = time.perf_counter()
             outgoing_batch = self.damage.evaluate_in_contexts(
-                snapshot, self._outgoing_queries(snapshot), contexts, selected_bundle_id=selected
+                snapshot,
+                self._outgoing_queries(snapshot, own_sets),
+                analysis_contexts,
+                selected_bundle_id=selected,
             )
             timings["outgoing_ms"] = (time.perf_counter() - mark) * 1000.0
 
             mark = time.perf_counter()
-            incoming_batch = self._incoming(snapshot, contexts, selected)
+            incoming_batch = self._incoming(snapshot, analysis_contexts, selected)
             timings["incoming_ms"] = (time.perf_counter() - mark) * 1000.0
 
             assumptions.extend(outgoing_batch.assumptions)
@@ -285,7 +390,21 @@ class BattleHelperService:
         survival = self._survival(snapshot, incoming_results)
         conditions = self._conditions(snapshot)
         assumptions.extend(self._condition_assumptions(snapshot))
-        assumptions.extend(self._candidate_assumptions(resolved_bundles))
+        assumptions.extend(self._speed_posterior_assumptions(speed_view))
+        assumptions.extend(self._candidate_assumptions(retained_bundles))
+
+        try:
+            calculation_inputs = build_inputs(
+                analysis_contexts, snapshot=snapshot, own_sets=own_sets, bundles=retained_bundles,
+                selected=selected, outgoing=outgoing, incoming=incoming_results,
+                assumptions=assumptions, unsupported=unsupported, engine=self.engine, dex=self.dex,
+                providers={"team_index_version": self.team_index.version,
+                           "battle_data_sha256": getattr(self.battle_data, "content_sha256", None),
+                           "meta_sha256": getattr(self.meta, "content_sha256", None)},
+            )
+        except Exception:
+            # Receipt capture is best effort and cannot discard valid damage.
+            unsupported.append("calculation_inputs_unavailable")
 
         age = snapshot.age_ns(self.clock())
         elapsed = (time.perf_counter() - started) * 1000.0
@@ -321,17 +440,22 @@ class BattleHelperService:
             blockers=snapshot.coverage.blockers,
             timings_ms=timings,
             notes=tuple(dict.fromkeys(notes)),
+            calculation_inputs=calculation_inputs,
         )
 
     # --- query construction -------------------------------------------------
 
-    def _outgoing_queries(self, snapshot: BattleSnapshot) -> tuple[DamageQuery, ...]:
+    def _outgoing_queries(
+        self,
+        snapshot: BattleSnapshot,
+        own_sets: Mapping[str, Mapping[str, Any]] | None = None,
+    ) -> tuple[DamageQuery, ...]:
         targets = [mon for mon in snapshot.actives_for("them") if not self._is_fainted(mon)]
         queries: list[DamageQuery] = []
         for attacker in snapshot.actives_for("us"):
             if self._is_fainted(attacker):
                 continue
-            moves = [move.move_id for move in attacker.revealed_moves][:4]
+            moves = list(own_moves_for(attacker, own_sets))
             if not moves:
                 continue
             queries.extend(queries_for_attacker(attacker, targets, moves))
@@ -611,6 +735,32 @@ class BattleHelperService:
                 )
             )
         return tuple(out)
+
+    @staticmethod
+    def _speed_posterior_assumptions(view: SpeedView) -> tuple[Assumption, ...]:
+        if view.posterior_contradiction:
+            return (
+                Assumption(
+                    scope="speed evidence",
+                    text=(
+                        "Observed action order contradicts every modelled candidate; "
+                        "the prior candidate set was retained instead of forcing an impossible Speed."
+                    ),
+                    provenance=Provenance.INFERRED,
+                ),
+            )
+        if view.rejected_bundle_ids:
+            return (
+                Assumption(
+                    scope="speed evidence",
+                    text=(
+                        f"{view.posterior_bundle_count} of {view.prior_bundle_count} joint candidate "
+                        f"bundles remain after {view.evidence_count} trusted action-order observation(s)."
+                    ),
+                    provenance=Provenance.INFERRED,
+                ),
+            )
+        return ()
 
     @staticmethod
     def _candidate_assumptions(bundles: Sequence[CandidateBundle]) -> tuple[Assumption, ...]:

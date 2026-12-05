@@ -1,0 +1,59 @@
+Regieleki @ Choice Specs
+Ability: Transistor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Rising Voltage
+- Ancient Power
+- Volt Switch
+- Thunderbolt
+
+Raichu @ Raichunite X
+Ability: Static
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Protect
+- Fake Out
+- Volt Tackle
+- Play Rough
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 2 SpD / 32 Spe
+Timid Nature
+- Fake Tears
+- Encore
+- Tickle
+- Moonblast
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- Protect
+- Blizzard
+- Shadow Ball
+- Nasty Plot
+
+Milotic @ Life Orb
+Ability: Competitive
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Life Dew
+- Ice Beam
+- Scald
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Protect
+- Darkest Lariat
+- Flare Blitz
+- Fake Out

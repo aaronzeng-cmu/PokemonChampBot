@@ -9,57 +9,57 @@
       "team_id": "champions_live_clams",
       "profile": "champions_live_team.json",
       "showdown_export": "champions_live_team.txt",
-      "profile_sha256": "a888aeb024ee2714ec8bd0d8f35bbf87bfdd04947811164297dca2341ce9554a",
-      "showdown_sha256": "33ba92353db5c6e3c1f1f659d023db8d3523e9dd66692f837015be5767857d1f",
+      "profile_sha256": "c6b5c01fa005b098164164e9739ddcd7ced890a524259856962847b108e0dc0a",
+      "showdown_sha256": "630e61ace25ba228c244356147098e422836109fc9e3ace51b391117f41361c5",
       "species": [
-        "golisopod",
-        "rillaboom",
-        "kingambit",
+        "metagross",
+        "garchomp",
         "incineroar",
-        "raichu",
-        "milotic"
+        "volcarona",
+        "rillaboom",
+        "sneasler"
       ],
       "moves": {
-        "golisopod": [
-          "firstimpression",
+        "metagross": [
           "ironhead",
-          "uturn",
+          "psychicfangs",
+          "stompingtantrum",
           "protect"
         ],
-        "rillaboom": [
-          "woodhammer",
-          "grassyglide",
-          "uturn",
-          "fakeout"
-        ],
-        "kingambit": [
-          "kowtowcleave",
-          "suckerpunch",
-          "swordsdance",
+        "garchomp": [
+          "dracometeor",
+          "powergem",
+          "flamethrower",
           "protect"
         ],
         "incineroar": [
           "flareblitz",
           "throatchop",
-          "fakeout",
-          "partingshot"
+          "partingshot",
+          "fakeout"
         ],
-        "raichu": [
-          "zapcannon",
-          "focusblast",
-          "fakeout",
+        "volcarona": [
+          "flamethrower",
+          "gigadrain",
+          "quiverdance",
           "protect"
         ],
-        "milotic": [
-          "muddywater",
-          "hypnosis",
-          "coil",
-          "protect"
+        "rillaboom": [
+          "woodhammer",
+          "grassyglide",
+          "highhorsepower",
+          "fakeout"
+        ],
+        "sneasler": [
+          "closecombat",
+          "direclaw",
+          "fakeout",
+          "coaching"
         ]
       },
       "execution_status": "current_mc_candidate",
       "registered_by_acknowledgement": true,
-      "profile_source": "Operator supplied current in-game moves/items/abilities and stats screenshots, 2026-09-13; roster order, genders, natures, 66-point allocations and max HP transcribed from the images."
+      "profile_source": "Operator supplied the current in-game team paste on 2026-09-21; roster order, genders, natures, 66-point allocations, and max HP taken from that paste."
     },
     {
       "team_id": "mb_current_camerupt_room_v3",

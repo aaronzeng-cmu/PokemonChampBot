@@ -1,0 +1,62 @@
+{
+  "schema": "ordinary-campaign-design-v1",
+  "origin": "Project preparation defaults, not disclosed author details. No post-review or admission credit in this revision.",
+  "review_status": "pending_independent_review",
+  "family": {
+    "cells": [
+      "secondary-brn-10",
+      "secondary-brn-30",
+      "secondary-frz-10",
+      "secondary-par-100",
+      "secondary-spd-10",
+      "secondary-spd-20",
+      "secondary-spa-10",
+      "static-par",
+      "thaw",
+      "paralysis",
+      "protect-3",
+      "protect-9",
+      "protect-27",
+      "startup-gender",
+      "startup-team-tie",
+      "startup-entry-insertion",
+      "startup-entry-order",
+      "startup-entry-terrain",
+      "startup-entry-update",
+      "combined-par-block",
+      "combined-protect-success",
+      "combined-protect-failure"
+    ],
+    "test_count": 22,
+    "minimum_eligible_games": 64,
+    "familywise_alpha": 0.01,
+    "simultaneous_confidence": 0.95,
+    "maximum_interval_width": 0.2,
+    "deterministic_interval_width": 0.1,
+    "rare_interval_width": 0.02,
+    "selection": "First eligible actual opportunity per cell per newly seeded game, chosen before the tested return; no selected witnesses, pooling, duplicate prefixes or blocked applications",
+    "null": "Ideal independent uniform-word diagnostic null only; not a conditional Gen5 IID theorem",
+    "must_run_fresh_after_review": true
+  },
+  "gate": {
+    "path": "config/selfplay/rare_protect_replacement.json",
+    "sha256": "39ddcf5fdd0487ea76af19b62a00a64fb6b2c59f63aa9cdb531f8d6f7f891fae"
+  },
+  "source_candidate": {
+    "path": "tmp/selfplay-p3ac-release-01/run-manifest.json",
+    "sha256": "19c6cf0d7372365cb74b2076d3ca910e83bcc781bb97fb734ca9ceebb4b77818"
+  },
+  "application_design": {
+    "path": "config/selfplay/coverage_statistics.json",
+    "sha256": "d3ffe6ee55b2a0865768159e3e4023421046aaf05980b102e8ef514aba58ed79"
+  },
+  "admission_minimum": {
+    "full_games": 1000,
+    "boundaries": 100000,
+    "mismatches": 0,
+    "unexplained_exits": 0
+  },
+  "admission_campaign_allowed": false,
+  "admission": false,
+  "complete_supported_domain_contract": false
+}

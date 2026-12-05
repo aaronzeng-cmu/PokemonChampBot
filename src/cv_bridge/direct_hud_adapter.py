@@ -10,6 +10,14 @@ import re
 
 from src.cv_bridge.direct_text import plain_text
 
+# Same order as player-owned PokemonData type ids. Battle Info icons are UI
+# evidence, not opponent PokemonData internals.
+_POKE_TYPE_NAMES = (
+    'normal', 'fighting', 'flying', 'poison', 'ground', 'rock', 'bug',
+    'ghost', 'steel', 'fire', 'water', 'grass', 'electric', 'psychic',
+    'ice', 'dragon', 'dark', 'fairy',
+)
+
 
 def _label(labels: dict, key: str) -> str:
     value = labels.get(key)
@@ -48,8 +56,16 @@ def normalize_snapshot(payload: dict) -> list[dict]:
         seen.add((side, index)); identities.add(identity)
         if type(item.get('displayFlag')) is not bool or type(item.get('hpAnimating')) is not bool:
             raise ValueError('Invalid HUD flags')
+        pokemon_object = item.get('pokemonObject')
+        if side == 'enemy' and pokemon_object not in (None,):
+            raise ValueError('Enemy HUD pokemon reference captured')
+        if pokemon_object is not None and (
+                not isinstance(pokemon_object, str) or not re.fullmatch(r'0x[0-9a-f]+', pokemon_object)
+                or int(pokemon_object, 16) == 0):
+            raise ValueError('Invalid HUD pokemon identity')
         row = {'side': side, 'hud_index': index, 'object': identity[0], 'cached': identity[1],
                'name': None, 'hp': None, 'max_hp': None, 'hp_percent': None,
+               'pokemon_object_candidate': pokemon_object if side == 'player' else None,
                'visibility': 'unverified', 'battle_slot': None, 'state_authority': False}
         if not item['displayFlag']:
             row['status'] = 'hidden'
@@ -81,12 +97,27 @@ def normalize_snapshot(payload: dict) -> list[dict]:
     return result
 
 
+def types_from_icon_ids(type_ids) -> list[str] | None:
+    """Map PokeTypeIcon integer ids. Unknown or empty ids stay missing."""
+
+    if not isinstance(type_ids, (list, tuple)):
+        return None
+    names: list[str] = []
+    for raw in type_ids[:2]:
+        if type(raw) is not int or not 0 <= raw < len(_POKE_TYPE_NAMES):
+            continue
+        name = _POKE_TYPE_NAMES[raw]
+        if name not in names:
+            names.append(name)
+    return names or None
+
+
 def normalize_battle_info(payload: dict) -> dict:
     """Text owned by the selected Battle Info panel; empty labels mean unknown."""
     if payload.get('visibility') != 'unverified' or type(payload.get('controllerActive')) is not bool:
         raise ValueError('Invalid Battle Info provenance')
     result = {'name': None, 'condition_text': None, 'ability_text': None, 'item_text': None,
-              'status': 'inactive', 'visibility': 'unverified', 'state_authority': False}
+              'types': None, 'status': 'inactive', 'visibility': 'unverified', 'state_authority': False}
     if not payload['controllerActive']:
         return result
     labels = payload.get('labels')
@@ -96,6 +127,7 @@ def normalize_battle_info(payload: dict) -> dict:
                            ('_abilityText', 'ability_text'), ('_itemText', 'item_text')]:
         if labels.get(source) is not None:
             result[target] = _label(labels, source) or None
+    result['types'] = types_from_icon_ids(payload.get('typeIds'))
     result['status'] = 'candidate'
     return result
 
@@ -113,7 +145,11 @@ def normalize_battle_info_panels(payload: dict) -> list[dict]:
         if type(index) is not int or index < 0 or index in seen:
             raise ValueError('Invalid information panel index')
         seen.add(index)
-        value = normalize_battle_info({**payload, 'labels': panel.get('labels')})
+        value = normalize_battle_info({
+            **payload,
+            'labels': panel.get('labels'),
+            'typeIds': panel.get('typeIds'),
+        })
         result.append({'panel_index': index, **value})
     return result
 

@@ -1,0 +1,236 @@
+{
+  "retrieved_date": "2026-10-10",
+  "scope": "All pages of the three user-provided threads; every thread-author post read. Later changes are outside this snapshot.",
+  "page_count": 10,
+  "post_count": 202,
+  "author_post_count": 26,
+  "pages": [
+    {
+      "project": "mikumiku",
+      "page": 1,
+      "url": "https://www.smogon.com/forums/threads/mikumiku37-a-self-play-vgc-bot-reached-1-on-the-vgc-reg-m-c-ladder.3789199/",
+      "html_sha256": "824530dc5782eb9899fd9c2ab0628e27196e5360c00839f906ec9c30a7608561",
+      "post_count": 19,
+      "author": "Shao",
+      "author_posts": [
+        {
+          "post_number": 1,
+          "post_id": "11151515",
+          "url": "https://www.smogon.com/forums/threads/mikumiku37-a-self-play-vgc-bot-reached-1-on-the-vgc-reg-m-c-ladder.3789199/post-11151515"
+        },
+        {
+          "post_number": 3,
+          "post_id": "11151602",
+          "url": "https://www.smogon.com/forums/threads/mikumiku37-a-self-play-vgc-bot-reached-1-on-the-vgc-reg-m-c-ladder.3789199/post-11151602"
+        },
+        {
+          "post_number": 19,
+          "post_id": "11157570",
+          "url": "https://www.smogon.com/forums/threads/mikumiku37-a-self-play-vgc-bot-reached-1-on-the-vgc-reg-m-c-ladder.3789199/post-11157570"
+        }
+      ]
+    },
+    {
+      "project": "jaxcalibur",
+      "page": 1,
+      "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/",
+      "html_sha256": "832e72e0a71a737f6d67af552fe9aa7291be7db3fe4ed384b6892cc28b8d0acf",
+      "post_count": 25,
+      "author": "jaxcalibur_author",
+      "author_posts": [
+        {
+          "post_number": 1,
+          "post_id": "11111769",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11111769"
+        },
+        {
+          "post_number": 19,
+          "post_id": "11111955",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11111955"
+        },
+        {
+          "post_number": 20,
+          "post_id": "11111957",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11111957"
+        }
+      ]
+    },
+    {
+      "project": "jaxcalibur",
+      "page": 2,
+      "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/page-2",
+      "html_sha256": "153170ee48b3a1c562da4aa5fe7df9533fe093731f3f78676bb662c5140e74c9",
+      "post_count": 25,
+      "author": "jaxcalibur_author",
+      "author_posts": []
+    },
+    {
+      "project": "jaxcalibur",
+      "page": 3,
+      "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/page-3",
+      "html_sha256": "4e20dda2171c770ebb6b0c85a40d4dbbca3652500c1fabbeabbfe829b4c4457a",
+      "post_count": 25,
+      "author": "jaxcalibur_author",
+      "author_posts": [
+        {
+          "post_number": 54,
+          "post_id": "11115885",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11115885"
+        },
+        {
+          "post_number": 55,
+          "post_id": "11115905",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11115905"
+        },
+        {
+          "post_number": 56,
+          "post_id": "11115909",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11115909"
+        },
+        {
+          "post_number": 69,
+          "post_id": "11118287",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11118287"
+        },
+        {
+          "post_number": 70,
+          "post_id": "11118289",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11118289"
+        },
+        {
+          "post_number": 71,
+          "post_id": "11118290",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11118290"
+        }
+      ]
+    },
+    {
+      "project": "jaxcalibur",
+      "page": 4,
+      "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/page-4",
+      "html_sha256": "f1729b9c372a1e4daa5f8d06c533a9a01cd754fd00667b15fa9b522277743e9b",
+      "post_count": 25,
+      "author": "jaxcalibur_author",
+      "author_posts": [
+        {
+          "post_number": 76,
+          "post_id": "11120001",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11120001"
+        },
+        {
+          "post_number": 93,
+          "post_id": "11129993",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11129993"
+        },
+        {
+          "post_number": 94,
+          "post_id": "11129996",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11129996"
+        },
+        {
+          "post_number": 95,
+          "post_id": "11130024",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11130024"
+        },
+        {
+          "post_number": 98,
+          "post_id": "11150116",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11150116"
+        }
+      ]
+    },
+    {
+      "project": "jaxcalibur",
+      "page": 5,
+      "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/page-5",
+      "html_sha256": "703a11271de9abbeb4278815e6f5686990d507f12c59fcb0667108bad735d2f2",
+      "post_count": 25,
+      "author": "jaxcalibur_author",
+      "author_posts": [
+        {
+          "post_number": 102,
+          "post_id": "11151764",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11151764"
+        },
+        {
+          "post_number": 114,
+          "post_id": "11153881",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11153881"
+        },
+        {
+          "post_number": 117,
+          "post_id": "11153902",
+          "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/post-11153902"
+        }
+      ]
+    },
+    {
+      "project": "jaxcalibur",
+      "page": 6,
+      "url": "https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/page-6",
+      "html_sha256": "067cad9d8c5c105eb04a443ea8e49e0f1c0f986332abfa8fddab1cbabb5662ab",
+      "post_count": 2,
+      "author": "jaxcalibur_author",
+      "author_posts": []
+    },
+    {
+      "project": "nessie",
+      "page": 1,
+      "url": "https://www.smogon.com/forums/threads/nessie123-an-ots-vgc-bot-that-topped-the-reg-m-c-bo3-ladder.3789213/",
+      "html_sha256": "5f30f67c0b44604952b3e4c2e519bc4acc09f178c82f9f4f609b99ed8e910bb5",
+      "post_count": 25,
+      "author": "nessie_dev",
+      "author_posts": [
+        {
+          "post_number": 1,
+          "post_id": "11151819",
+          "url": "https://www.smogon.com/forums/threads/nessie123-an-ots-vgc-bot-that-topped-the-reg-m-c-bo3-ladder.3789213/post-11151819"
+        },
+        {
+          "post_number": 9,
+          "post_id": "11152472",
+          "url": "https://www.smogon.com/forums/threads/nessie123-an-ots-vgc-bot-that-topped-the-reg-m-c-bo3-ladder.3789213/post-11152472"
+        },
+        {
+          "post_number": 17,
+          "post_id": "11153002",
+          "url": "https://www.smogon.com/forums/threads/nessie123-an-ots-vgc-bot-that-topped-the-reg-m-c-bo3-ladder.3789213/post-11153002"
+        },
+        {
+          "post_number": 20,
+          "post_id": "11153015",
+          "url": "https://www.smogon.com/forums/threads/nessie123-an-ots-vgc-bot-that-topped-the-reg-m-c-bo3-ladder.3789213/post-11153015"
+        },
+        {
+          "post_number": 24,
+          "post_id": "11153026",
+          "url": "https://www.smogon.com/forums/threads/nessie123-an-ots-vgc-bot-that-topped-the-reg-m-c-bo3-ladder.3789213/post-11153026"
+        }
+      ]
+    },
+    {
+      "project": "nessie",
+      "page": 2,
+      "url": "https://www.smogon.com/forums/threads/nessie123-an-ots-vgc-bot-that-topped-the-reg-m-c-bo3-ladder.3789213/page-2",
+      "html_sha256": "a5deeb8fa98cf842d8f38412c6ebe4c09e31310de157ad00432dde0c0116d542",
+      "post_count": 25,
+      "author": "nessie_dev",
+      "author_posts": [
+        {
+          "post_number": 34,
+          "post_id": "11153079",
+          "url": "https://www.smogon.com/forums/threads/nessie123-an-ots-vgc-bot-that-topped-the-reg-m-c-bo3-ladder.3789213/post-11153079"
+        }
+      ]
+    },
+    {
+      "project": "nessie",
+      "page": 3,
+      "url": "https://www.smogon.com/forums/threads/nessie123-an-ots-vgc-bot-that-topped-the-reg-m-c-bo3-ladder.3789213/page-3",
+      "html_sha256": "321f2e0670c96865e07edbf45eeb200662c9d3730bf8cf9f7abb0f7e85f833ac",
+      "post_count": 6,
+      "author": "nessie_dev",
+      "author_posts": []
+    }
+  ]
+}

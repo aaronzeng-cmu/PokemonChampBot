@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "language": "ko",
+  "validation": "synthetic-fixtures; live recording pending",
+  "opponent_prefixes": [
+    "상대 ",
+    "상대의 "
+  ],
+  "opponent_suffixes": [],
+  "mega_prefixes": [
+    "메가"
+  ],
+  "list_separator": "(?:와|과) |, ",
+  "popup_owner": "(?P<s>.+?)의",
+  "labels": {
+    "독": "Poisoned",
+    "맹독": "Badly Poisoned",
+    "화상": "Burned",
+    "마비": "Paralyzed",
+    "잠듦": "Asleep",
+    "얼어붙음": "Frozen",
+    "교체": "Switch in",
+    "취소": "Cancel",
+    "뒤로": "Back",
+    "물리": "Physical",
+    "특수": "Special",
+    "변화": "Status"
+  },
+  "fixed": {
+    "효과가 굉장했다": "It's super effective!",
+    "효과가 별로인 듯하다": "It's not very effective...",
+    "급소에 맞았다": "A critical hit!",
+    "그러나 실패했다": "But it failed!",
+    "비가 내리기 시작했다": "It started to rain!",
+    "비가 그쳤다": "The rain stopped.",
+    "햇살이 강해졌다": "The sunlight turned harsh!",
+    "햇살이 원래대로 돌아왔다": "The harsh sunlight faded.",
+    "모래바람이 불기 시작했다": "A sandstorm kicked up!",
+    "모래바람이 가라앉았다": "The sandstorm subsided.",
+    "눈이 내리기 시작했다": "It started to snow!",
+    "눈이 그쳤다": "The snow stopped.",
+    "발밑에 풀이 무성해졌다": "Grass grew to cover the battlefield!",
+    "발밑의 풀이 사라졌다": "The grass disappeared from the battlefield.",
+    "발밑에 전기가 흐르기 시작했다": "An electric current ran across the battlefield!",
+    "발밑의 전기가 사라졌다": "The electricity disappeared from the battlefield.",
+    "발밑에 안개가 자욱해졌다": "Mist swirled around the battlefield!",
+    "발밑의 안개가 사라졌다": "The mist disappeared from the battlefield.",
+    "발밑이 이상해졌다": "The battlefield got weird!",
+    "발밑이 원래대로 돌아왔다": "The weirdness disappeared from the battlefield.",
+    "뒤틀린 공간이 원래대로 돌아왔다": "The twisted dimensions returned to normal!",
+    "승부에서 이겼다": "You won the battle!",
+    "승부에서 졌다": "You lost the battle!",
+    "배틀이 종료되었다": "The battle has ended!",
+    "배틀이 종료되었습니다": "The battle has ended!"
+  },
+  "patterns": [
+    [
+      "(?P<s>.+?)의 (?P<m>.+)",
+      "{s} used {m}!"
+    ],
+    [
+      "(?P<s>.+?)(?:은|는) (?P<m>.+?)(?:을|를) 썼다",
+      "{s} used {m}!"
+    ],
+    [
+      ".+?(?:은|는) (?P<names>.+?)(?:을|를) 내보냈다",
+      "Trainer sent out {names}!"
+    ],
+    [
+      "가랏[!！ ]+(?P<names>.+)",
+      "Go! {names}!"
+    ],
+    [
+      "(?P<s>.+?)[!！, ]+(?:돌아와|돌아오렴)",
+      "{s}, come back!"
+    ],
+    [
+      ".+?(?:은|는) (?P<s>.+?)(?:을|를) (?:볼로 되돌렸다|불러들였다)",
+      "Trainer withdrew {s}!"
+    ],
+    [
+      "(?P<s>.+?)(?:은|는) 쓰러졌다",
+      "{s} fainted!"
+    ],
+    [
+      "(?P<s>.+?)(?:은|는) 몸을 지켰다",
+      "{s} protected itself!"
+    ],
+    [
+      "(?P<s>.+?)(?:은|는) 독에 걸렸다",
+      "{s} was poisoned!"
+    ],
+    [
+      "(?P<s>.+?)(?:은|는) 맹독에 걸렸다",
+      "{s} was badly poisoned!"
+    ],
+    [
+      "(?P<s>.+?)(?:은|는) 화상을 입었다",
+      "{s} was burned!"
+    ],
+    [
+      "(?P<s>.+?)(?:은|는) 마비되었다",
+      "{s} was paralyzed!"
+    ],
+    [
+      "(?P<s>.+?)(?:은|는) 잠들어 버렸다",
+      "{s} fell asleep!"
+    ],
+    [
+      "(?P<s>.+?)(?:은|는) 잠에서 깼다",
+      "{s} woke up!"
+    ],
+    [
+      "(?P<s>.+?)(?:은|는) 얼어붙었다",
+      "{s} was frozen solid!"
+    ],
+    [
+      "(?P<s>.+?)의 얼음이 녹았다",
+      "{s} thawed out!"
+    ],
+    [
+      "(?P<s>.+?)(?:은|는) 혼란에 빠졌다",
+      "{s} became confused!"
+    ],
+    [
+      "(?P<s>.+?)의 혼란이 풀렸다",
+      "{s} snapped out of its confusion!"
+    ],
+    [
+      "(?P<s>.+?)(?:은|는) 독의 데미지를 받고 있다",
+      "{s} is hurt by its poisoning!"
+    ],
+    [
+      "(?P<s>.+?)(?:은|는) 화상의 데미지를 받고 있다",
+      "{s} is hurt by its burn!"
+    ],
+    [
+      "(?P<s>.+?)(?:은|는) 공간을 뒤틀었다",
+      "{s} twisted the dimensions!"
+    ],
+    [
+      "(?P<s>.+?)(?:은|는) (?P<form>.+?)(?:으로|로) 메가진화했다",
+      "{s} Mega Evolved into {form}!"
+    ],
+    [
+      ".+?(?:은|는) 항복했다",
+      "The battle has ended!"
+    ],
+    [
+      ".+?와의 승부에서 (?:이겼다|졌다)",
+      "The battle has ended!"
+    ],
+    [
+      "(?P<s>.+?)의 공격(?:이|가) 올랐다",
+      "{s}'s Attack rose!"
+    ],
+    [
+      "(?P<s>.+?)의 공격(?:이|가) 크게 올랐다",
+      "{s}'s Attack rose sharply!"
+    ],
+    [
+      "(?P<s>.+?)의 공격(?:이|가) 대폭 올랐다",
+      "{s}'s Attack rose drastically!"
+    ],
+    [
+      "(?P<s>.+?)의 공격(?:이|가) 떨어졌다",
+      "{s}'s Attack fell!"
+    ],
+    [
+      "(?P<s>.+?)의 공격(?:이|가) 크게 떨어졌다",
+      "{s}'s Attack fell harshly!"
+    ],
+    [
+      "(?P<s>.+?)의 공격(?:이|가) 대폭 떨어졌다",
+      "{s}'s Attack fell severely!"
+    ],
+    [
+      "(?P<s>.+?)의 방어(?:이|가) 올랐다",
+      "{s}'s Defense rose!"
+    ],
+    [
+      "(?P<s>.+?)의 방어(?:이|가) 크게 올랐다",
+      "{s}'s Defense rose sharply!"
+    ],
+    [
+      "(?P<s>.+?)의 방어(?:이|가) 대폭 올랐다",
+      "{s}'s Defense rose drastically!"
+    ],
+    [
+      "(?P<s>.+?)의 방어(?:이|가) 떨어졌다",
+      "{s}'s Defense fell!"
+    ],
+    [
+      "(?P<s>.+?)의 방어(?:이|가) 크게 떨어졌다",
+      "{s}'s Defense fell harshly!"
+    ],
+    [
+      "(?P<s>.+?)의 방어(?:이|가) 대폭 떨어졌다",
+      "{s}'s Defense fell severely!"
+    ],
+    [
+      "(?P<s>.+?)의 특수공격(?:이|가) 올랐다",
+      "{s}'s Sp. Atk rose!"
+    ],
+    [
+      "(?P<s>.+?)의 특수공격(?:이|가) 크게 올랐다",
+      "{s}'s Sp. Atk rose sharply!"
+    ],
+    [
+      "(?P<s>.+?)의 특수공격(?:이|가) 대폭 올랐다",
+      "{s}'s Sp. Atk rose drastically!"
+    ],
+    [
+      "(?P<s>.+?)의 특수공격(?:이|가) 떨어졌다",
+      "{s}'s Sp. Atk fell!"
+    ],
+    [
+      "(?P<s>.+?)의 특수공격(?:이|가) 크게 떨어졌다",
+      "{s}'s Sp. Atk fell harshly!"
+    ],
+    [
+      "(?P<s>.+?)의 특수공격(?:이|가) 대폭 떨어졌다",
+      "{s}'s Sp. Atk fell severely!"
+    ],
+    [
+      "(?P<s>.+?)의 특수방어(?:이|가) 올랐다",
+      "{s}'s Sp. Def rose!"
+    ],
+    [
+      "(?P<s>.+?)의 특수방어(?:이|가) 크게 올랐다",
+      "{s}'s Sp. Def rose sharply!"
+    ],
+    [
+      "(?P<s>.+?)의 특수방어(?:이|가) 대폭 올랐다",
+      "{s}'s Sp. Def rose drastically!"
+    ],
+    [
+      "(?P<s>.+?)의 특수방어(?:이|가) 떨어졌다",
+      "{s}'s Sp. Def fell!"
+    ],
+    [
+      "(?P<s>.+?)의 특수방어(?:이|가) 크게 떨어졌다",
+      "{s}'s Sp. Def fell harshly!"
+    ],
+    [
+      "(?P<s>.+?)의 특수방어(?:이|가) 대폭 떨어졌다",
+      "{s}'s Sp. Def fell severely!"
+    ],
+    [
+      "(?P<s>.+?)의 스피드(?:이|가) 올랐다",
+      "{s}'s Speed rose!"
+    ],
+    [
+      "(?P<s>.+?)의 스피드(?:이|가) 크게 올랐다",
+      "{s}'s Speed rose sharply!"
+    ],
+    [
+      "(?P<s>.+?)의 스피드(?:이|가) 대폭 올랐다",
+      "{s}'s Speed rose drastically!"
+    ],
+    [
+      "(?P<s>.+?)의 스피드(?:이|가) 떨어졌다",
+      "{s}'s Speed fell!"
+    ],
+    [
+      "(?P<s>.+?)의 스피드(?:이|가) 크게 떨어졌다",
+      "{s}'s Speed fell harshly!"
+    ],
+    [
+      "(?P<s>.+?)의 스피드(?:이|가) 대폭 떨어졌다",
+      "{s}'s Speed fell severely!"
+    ],
+    [
+      "(?P<s>.+?)의 명중률(?:이|가) 올랐다",
+      "{s}'s accuracy rose!"
+    ],
+    [
+      "(?P<s>.+?)의 명중률(?:이|가) 크게 올랐다",
+      "{s}'s accuracy rose sharply!"
+    ],
+    [
+      "(?P<s>.+?)의 명중률(?:이|가) 대폭 올랐다",
+      "{s}'s accuracy rose drastically!"
+    ],
+    [
+      "(?P<s>.+?)의 명중률(?:이|가) 떨어졌다",
+      "{s}'s accuracy fell!"
+    ],
+    [
+      "(?P<s>.+?)의 명중률(?:이|가) 크게 떨어졌다",
+      "{s}'s accuracy fell harshly!"
+    ],
+    [
+      "(?P<s>.+?)의 명중률(?:이|가) 대폭 떨어졌다",
+      "{s}'s accuracy fell severely!"
+    ],
+    [
+      "(?P<s>.+?)의 회피율(?:이|가) 올랐다",
+      "{s}'s evasiveness rose!"
+    ],
+    [
+      "(?P<s>.+?)의 회피율(?:이|가) 크게 올랐다",
+      "{s}'s evasiveness rose sharply!"
+    ],
+    [
+      "(?P<s>.+?)의 회피율(?:이|가) 대폭 올랐다",
+      "{s}'s evasiveness rose drastically!"
+    ],
+    [
+      "(?P<s>.+?)의 회피율(?:이|가) 떨어졌다",
+      "{s}'s evasiveness fell!"
+    ],
+    [
+      "(?P<s>.+?)의 회피율(?:이|가) 크게 떨어졌다",
+      "{s}'s evasiveness fell harshly!"
+    ],
+    [
+      "(?P<s>.+?)의 회피율(?:이|가) 대폭 떨어졌다",
+      "{s}'s evasiveness fell severely!"
+    ],
+    [
+      "우리 편에 순풍이 불기 시작했다",
+      "Tailwind blew from behind your team!"
+    ],
+    [
+      "우리 편의 순풍이 멎었다",
+      "Your team's Tailwind petered out!"
+    ],
+    [
+      "우리 편의 (?P<m>빛의장막)(?:이|가) 사라졌다",
+      "Your team's {m} wore off!"
+    ],
+    [
+      "우리 편(?:은|는) (?P<m>빛의장막)(?:으)?로 강해졌다",
+      "{m} made your team stronger!"
+    ],
+    [
+      "우리 편의 (?P<m>리플렉터)(?:이|가) 사라졌다",
+      "Your team's {m} wore off!"
+    ],
+    [
+      "우리 편(?:은|는) (?P<m>리플렉터)(?:으)?로 강해졌다",
+      "{m} made your team stronger!"
+    ],
+    [
+      "우리 편의 (?P<m>오로라베일)(?:이|가) 사라졌다",
+      "Your team's {m} wore off!"
+    ],
+    [
+      "우리 편(?:은|는) (?P<m>오로라베일)(?:으)?로 강해졌다",
+      "{m} made your team stronger!"
+    ],
+    [
+      "상대 편에 순풍이 불기 시작했다",
+      "Tailwind blew from behind the opposing team!"
+    ],
+    [
+      "상대 편의 순풍이 멎었다",
+      "The opposing team's Tailwind petered out!"
+    ],
+    [
+      "상대 편의 (?P<m>빛의장막)(?:이|가) 사라졌다",
+      "The opposing team's {m} wore off!"
+    ],
+    [
+      "상대 편(?:은|는) (?P<m>빛의장막)(?:으)?로 강해졌다",
+      "{m} made the opposing team stronger!"
+    ],
+    [
+      "상대 편의 (?P<m>리플렉터)(?:이|가) 사라졌다",
+      "The opposing team's {m} wore off!"
+    ],
+    [
+      "상대 편(?:은|는) (?P<m>리플렉터)(?:으)?로 강해졌다",
+      "{m} made the opposing team stronger!"
+    ],
+    [
+      "상대 편의 (?P<m>오로라베일)(?:이|가) 사라졌다",
+      "The opposing team's {m} wore off!"
+    ],
+    [
+      "상대 편(?:은|는) (?P<m>오로라베일)(?:으)?로 강해졌다",
+      "{m} made the opposing team stronger!"
+    ]
+  ],
+  "trainer_redactions": [
+    "^[^!?\\n]{1,80}?(?=(?:은|는) .+?(?:을|를) (?:내보냈다|볼로 되돌렸다|불러들였다))",
+    "^[^!?\\n]{1,80}?(?=(?:은|는) 항복했다|와의 승부에서)"
+  ],
+  "subject_articles": []
+}

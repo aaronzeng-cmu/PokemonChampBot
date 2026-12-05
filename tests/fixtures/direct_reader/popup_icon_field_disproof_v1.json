@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "session": "20260920_201500_e6740439",
+  "build": {
+    "version_name": "1.2.1",
+    "version_code": "3796"
+  },
+  "runtime_field": {
+    "owner": "PKB.Battle.UserInterface.SubAnnounceItem",
+    "name": "PokemonIcon",
+    "field_info_index": 11,
+    "offset": 96,
+    "il2cpp_type_code": 18,
+    "referenced_runtime_type": "UnityEngine.UI.Image"
+  },
+  "similarly_named_metadata_type": {
+    "name": ".PokemonIcon",
+    "fields": ["number", "form", "gender", "shiny", "icon"],
+    "reachable_from_subannounceitem_field": false
+  },
+  "conclusion": {
+    "promotion": false,
+    "popup_form_gender_path": "disproved",
+    "reason": "SubAnnounceItem.PokemonIcon is a render Image reference, not the semantic .PokemonIcon type"
+  }
+}

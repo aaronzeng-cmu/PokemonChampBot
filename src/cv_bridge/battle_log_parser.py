@@ -1139,7 +1139,7 @@ def _parse_flavor(norm: str) -> dict[str, Any] | None:
                 "item": to_id_str(item),
                 "item_name": item,
             }
-    if re.search(r"(?i)\b(forfeit|battle has ended)\b", norm):
+    if re.search(r"(?i)\b(battle has ended|won the battle|lost the battle|forfeited the battle)\b", norm):
         return {"type": "flavor", "kind": "battle_end"}
     return None
 
@@ -1416,7 +1416,7 @@ def _parse_mega(norm: str) -> dict[str, Any] | None:
         # Champions mega-stone activation (often the only line we catch during the
         # animation): "The opposing Raichu's Raichunite Y is reacting to Logoo's Omni Ring!"
         m = re.match(
-            r"(?P<subject>.+?)'s\s+(?P<stone>.+?)\s+(?:is\s+)?reacting\s+to\s+(?:.+?\s+)?\bomni\s*(?:ring|diag\w*)",
+            r"(?P<subject>.+?)['’]s\s+(?P<stone>.+?)\s+(?:is\s+)?reacting\s+to\s+(?:.+?\s+)?\bomni\s*(?:ring|diag\w*)",
             norm,
             re.IGNORECASE,
         )
@@ -1436,6 +1436,12 @@ def _parse_mega(norm: str) -> dict[str, Any] | None:
     if stone:
         event["stone"] = stone
         event["stone_id"] = to_id_str(stone)
+    into = re.search(r"evolved\s+into\s+(?P<form>.+)$", norm, re.IGNORECASE)
+    if into:
+        form = _strip_trailing_punct(into.group("form"))
+        if form:
+            event["form"] = form
+            event["form_id"] = to_id_str(form)
     return event
 
 
@@ -1677,9 +1683,17 @@ def _parse_terrain(norm: str) -> dict[str, Any] | None:
         return {"type": "terrain", "terrain": "psychicterrain"}
     if "electric current ran across the battlefield" in low:
         return {"type": "terrain", "terrain": "electricterrain"}
+    if "grass grew to cover the battlefield" in low:
+        return {"type": "terrain", "terrain": "grassyterrain"}
+    if "mist swirled around the battlefield" in low:
+        return {"type": "terrain", "terrain": "mistyterrain"}
     for fragment, terrain_id in _TERRAIN_RULES:
-        if fragment in low and (
-            "set" in low or "covered" in low or "got weird" in low or "terrain" in low
+        # Static Battle Info labels, move descriptions, and protection text
+        # mention a terrain without starting it. Only a setting announcement
+        # may refresh the turn counter.
+        if re.match(
+            rf"^(?:the )?{re.escape(fragment)} (?:was set|began|started|appeared|spread)(?:\b|!)",
+            low,
         ):
             return {"type": "terrain", "terrain": terrain_id}
     return None
@@ -2319,6 +2333,8 @@ def parse_ability_item_popup(
     # (``Focus Sash 3`` -> ``focussash3``) must not be accepted as a new item:
     # doing so would overwrite the active mon's item and distort later masks.
     if subtype == "item" and re.search(r"\d", name_id):
+        return None
+    if subtype == "item" and (len(name.split()) > 4 or len(name_id) > 28):
         return None
     return {
         "type": "ability_item",

@@ -1,0 +1,58 @@
+[
+  {
+    "tab": "damage",
+    "width": 420,
+    "tab_height": 774,
+    "speed_height": 220,
+    "image": "damage_420.png"
+  },
+  {
+    "tab": "sets",
+    "width": 420,
+    "tab_height": 6234,
+    "speed_height": 220,
+    "image": "sets_420.png"
+  },
+  {
+    "tab": "damage",
+    "width": 480,
+    "tab_height": 774,
+    "speed_height": 220,
+    "image": "damage_480.png"
+  },
+  {
+    "tab": "sets",
+    "width": 480,
+    "tab_height": 6234,
+    "speed_height": 220,
+    "image": "sets_480.png"
+  },
+  {
+    "tab": "damage",
+    "width": 560,
+    "tab_height": 774,
+    "speed_height": 220,
+    "image": "damage_560.png"
+  },
+  {
+    "tab": "sets",
+    "width": 560,
+    "tab_height": 6234,
+    "speed_height": 220,
+    "image": "sets_560.png"
+  },
+  {
+    "tab": "mega",
+    "width": 480,
+    "tab_height": 251,
+    "speed_height": 236,
+    "image": "mega_480.png"
+  },
+  {
+    "tab": "trick_room",
+    "width": 480,
+    "tab_height": 251,
+    "speed_height": 220,
+    "image": "trick_room_480.png"
+  }
+]

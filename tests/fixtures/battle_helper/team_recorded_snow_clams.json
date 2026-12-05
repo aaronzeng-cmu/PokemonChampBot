@@ -1,0 +1,80 @@
+{
+  "name": "Clams Status Capture",
+  "format": "doubles",
+  "pokemon": [
+    {
+      "species": "golisopod",
+      "ability": "emergencyexit",
+      "item": "golisopite",
+      "moves": [
+        "firstimpression",
+        "ironhead",
+        "uturn",
+        "protect"
+      ],
+      "max_hp": 182,
+      "mega": true
+    },
+    {
+      "species": "rillaboom",
+      "ability": "grassysurge",
+      "item": "miracleseed",
+      "moves": [
+        "woodhammer",
+        "grassyglide",
+        "uturn",
+        "fakeout"
+      ],
+      "max_hp": 207
+    },
+    {
+      "species": "kingambit",
+      "ability": "defiant",
+      "item": "lifeorb",
+      "moves": [
+        "kowtowcleave",
+        "suckerpunch",
+        "swordsdance",
+        "protect"
+      ],
+      "max_hp": 207
+    },
+    {
+      "species": "incineroar",
+      "ability": "intimidate",
+      "item": "sitrusberry",
+      "moves": [
+        "flareblitz",
+        "throatchop",
+        "fakeout",
+        "partingshot"
+      ],
+      "max_hp": 200
+    },
+    {
+      "species": "raichu",
+      "ability": "lightningrod",
+      "item": "raichunitey",
+      "moves": [
+        "zapcannon",
+        "focusblast",
+        "fakeout",
+        "protect"
+      ],
+      "max_hp": 160,
+      "mega": true
+    },
+    {
+      "species": "milotic",
+      "ability": "competitive",
+      "item": "leftovers",
+      "moves": [
+        "muddywater",
+        "hypnosis",
+        "coil",
+        "protect"
+      ],
+      "max_hp": 202
+    }
+  ]
+}

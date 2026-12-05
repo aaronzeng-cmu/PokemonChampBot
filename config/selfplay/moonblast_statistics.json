@@ -1,0 +1,88 @@
+{
+  "schema": "moonblast-effect-design-v1",
+  "origin": "Prospective separate project family, not author settings; no pooling of prior games/cells",
+  "seed": 2026101641,
+  "games": 256,
+  "cap": 200,
+  "test_count": 1,
+  "cell": "secondary-spa-10",
+  "minimum_eligible_games": 64,
+  "familywise_alpha": 0.01,
+  "confidence": 0.95,
+  "maximum_interval_width": 0.2,
+  "secondary": {
+    "flamethrower": {
+      "kind": "status",
+      "name": "brn",
+      "chance": 10
+    },
+    "flareblitz": {
+      "kind": "status",
+      "name": "brn",
+      "chance": 10
+    },
+    "scald": {
+      "kind": "status",
+      "name": "brn",
+      "chance": 30
+    },
+    "icebeam": {
+      "kind": "status",
+      "name": "frz",
+      "chance": 10
+    },
+    "zapcannon": {
+      "kind": "status",
+      "name": "par",
+      "chance": 100
+    },
+    "focusblast": {
+      "kind": "boost",
+      "name": "spd",
+      "amount": -1,
+      "chance": 10
+    },
+    "earthpower": {
+      "kind": "boost",
+      "name": "spd",
+      "amount": -1,
+      "chance": 10
+    },
+    "shadowball": {
+      "kind": "boost",
+      "name": "spd",
+      "amount": -1,
+      "chance": 20
+    },
+    "moonblast": {
+      "kind": "boost",
+      "name": "spa",
+      "amount": -1,
+      "chance": 10
+    },
+    "fakeout": {
+      "kind": "flinch",
+      "chance": 100,
+      "scope": "Recorded, but transient volatile application requires a separate mid-step argument; not an applied-effect pass"
+    }
+  },
+  "protect_counters": [
+    3,
+    9,
+    27,
+    81,
+    243,
+    729
+  ],
+  "entry_roles": [
+    "gender",
+    "team-tie",
+    "entry-insertion",
+    "entry-order",
+    "entry-terrain",
+    "entry-update"
+  ],
+  "scope": "One predeclared Moonblast actual-application test; first eligible opportunity per seeded full game; all other applications checked but not additional inferential tests. Separate 0.01 family, no joint guarantee across historical families. Fixed seeds/caps; no state/RNG patches or outcome-selected replacements.",
+  "complete_supported_domain_contract": false,
+  "admission": false
+}

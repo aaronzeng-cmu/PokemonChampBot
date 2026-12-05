@@ -9,6 +9,7 @@ import re
 
 from src.cv_bridge.direct_text import plain_text
 from src.cv_bridge.battle_log_parser import parse_string
+from src.battle_helper.recording_archive import open_recorded_events
 
 
 def parse_direct_event(text: str) -> dict | None:
@@ -23,7 +24,7 @@ def parse_direct_event(text: str) -> dict | None:
 
 def read_journal(directory: Path) -> list[dict]:
     rows = []
-    with (directory / "events.jsonl").open(encoding="utf-8") as stream:
+    with open_recorded_events(directory) as stream:
         for line in stream:
             rows.append(json.loads(line))
     return rows

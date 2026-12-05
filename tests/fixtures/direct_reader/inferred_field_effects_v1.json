@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "promotion": false,
+  "policy_version": "a3-subtitle-field-inference-v2",
+  "note": "Subtitle start/stop plus high-water turn tick-down. History browsing is ignored because only a new high-water turn spends duration. One +3 extension if a duration hits 0 and another turn advances without stop text. Private-tracker apply stays opt-in.",
+  "native_duration_rows": false,
+  "default_spans": {
+    "snowscape": 5,
+    "raindance": 5,
+    "sunnyday": 5,
+    "sandstorm": 5,
+    "hail": 5,
+    "electricterrain": 5,
+    "grassyterrain": 5,
+    "mistyterrain": 5,
+    "psychicterrain": 5,
+    "trick_room": 5,
+    "tailwind": 4,
+    "auroraveil": 5,
+    "lightscreen": 5,
+    "reflect": 5
+  },
+  "item_extension_turns": 3,
+  "history_turn_decrement_default": true,
+  "turn_clock": "high_water_of_history_selected_turn_or_world_game_elapsed_turns",
+  "apply_to_private_tracker_default": false,
+  "state_authority": false
+}

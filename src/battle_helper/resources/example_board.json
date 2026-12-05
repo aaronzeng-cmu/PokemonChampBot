@@ -1,0 +1,43 @@
+{
+  "battle_id": "recorded_20260913_ac4b01d4",
+  "session_id": "20260913_230154_ac4b01d4",
+  "sequence": 73,
+  "turn": 1,
+  "phase": "turn_decision",
+  "source": "reviewed_recording",
+  "us": {
+    "A": {
+      "species": "Milotic",
+      "hp": 202,
+      "max_hp": 202
+    },
+    "B": {
+      "species": "Incineroar",
+      "hp": 200,
+      "max_hp": 200
+    }
+  },
+  "them": {
+    "A": {
+      "species": "Milotic",
+      "hp_percent": 100
+    },
+    "B": {
+      "species": "Ninetales-Alola",
+      "hp_percent": 100,
+      "label": "Ninetales"
+    }
+  },
+  "field": {
+    "weather": {
+      "id": "snowscape",
+      "turns": 5
+    }
+  },
+  "notes": [
+    "frames 000073 / 000130 / 000133 / 000141",
+    "HUD label is Ninetales; Snow Warning plus Dark resist identifies Alola",
+    "Incineroar Throat Chop then displayed 85% on Ninetales"
+  ],
+  "our_team_paste": "Golisopod (F) @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- First Impression\n- Iron Head\n- U-turn\n- Protect\n\nRillaboom (M) @ Miracle Seed\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 25 SpD / 9 Spe\nAdamant Nature\n- Wood Hammer\n- Grassy Glide\n- U-turn\n- Fake Out\n\nKingambit (M) @ Life Orb\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 1 SpD / 1 Spe\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Swords Dance\n- Protect\n\nIncineroar (M) @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 30 HP / 10 Def / 10 SpD / 16 Spe\nCareful Nature\n- Flare Blitz\n- Throat Chop\n- Fake Out\n- Parting Shot\n\nRaichu (F) @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 25 HP / 11 Def / 2 SpA / 28 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nMilotic (F) @ Leftovers\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 32 Def / 2 Spe\nCalm Nature\n- Muddy Water\n- Hypnosis\n- Coil\n- Protect\n"
+}

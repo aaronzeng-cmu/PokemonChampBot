@@ -1,0 +1,47 @@
+{
+  "schema": "finite-integer-law-v1",
+  "origin": "Project analytic primitive argument and isolated boundary fixtures, not author details or applied battle samples",
+  "build_sha256": "62b74f04aaf6538019f7db7af52dee336dad266d33679a93401c14ac1b39f2ce",
+  "inventory": {
+    "counter_max": 729,
+    "bodies": {
+      "random": "random(from, to) {\n    const result = this.rng.next();\n    if (from) from = Math.floor(from);\n    if (to) to = Math.floor(to);\n    if (from === void 0) {\n      return result / 2 ** 32;\n    } else if (!to) {\n      return Math.floor(result * from / 2 ** 32);\n    } else {\n      return Math.floor(result * (to - from) / 2 ** 32) + from;\n    }\n  }",
+      "randomChance": "randomChance(numerator, denominator) {\n    return this.random(denominator) < numerator;\n  }",
+      "stallStart": "onStart() {\n      this.effectState.counter = 3;\n    }",
+      "stallRestart": "onRestart() {\n      if (this.effectState.counter < this.effect.counterMax) {\n        this.effectState.counter *= 3;\n      }\n      this.effectState.duration = 2;\n    }",
+      "stallMove": "onStallMove(pokemon) {\n      const counter = this.effectState.counter || 1;\n      this.debug(`Success chance: ${Math.round(100 / counter)}%`);\n      const success = this.randomChance(1, counter);\n      if (!success) delete pokemon.volatiles[\"stall\"];\n      return success;\n    }",
+      "protectTry": "onPrepareHit(pokemon) {\n      return !!this.queue.willAct() && this.runEvent(\"StallMove\", pokemon);\n    }"
+    },
+    "hashes": {
+      "random": "f0523522236b94abccd4aca0397b1388231a784da5471b26b4ea2fabd2ea026e",
+      "randomChance": "8310b075d9ffb1ccd2271983d11a2f8571276204e6f746cc90dc830b0ea72631",
+      "stallStart": "f802e103c66390498ba5244a8d51c05f143cce4df3963595ff4ff1220fb1e1a3",
+      "stallRestart": "c3674286c83861c208738ac5b3d8c4f988621e7ec511fa5fed19f1fe9be2acd3",
+      "stallMove": "c0ae0b2f4a98dde2281d607976d3376349b73e3bc771ce8a71e79195947eb9d2",
+      "protectTry": "0d8d7298fa9f227dcf1f9444bee5c51ec8f46b5eac780becc175ebb39eb7ee95"
+    }
+  },
+  "widths": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    9,
+    10,
+    16,
+    24,
+    27,
+    81,
+    100,
+    243,
+    729
+  ],
+  "word_bits": 32,
+  "max_width": 729,
+  "theorem": "For integer 0<=w<2^32 and 1<=n<=729, both floor(w*n/2^32) and the native u64 product shifted by 32 return k iff ceil(k*2^32/n)<=w<ceil((k+1)*2^32/n). w*n<2^42<2^53, so the JS product is an exactly representable integer and power-of-two division is exact. Adding an integer offset <=7 remains exact. Disjoint complete bins supply exact finite uniform-word masses. randomChance compares this original result with an integer numerator; conditional stall deletion/restart is tested using the original selected callbacks. This is a source-bound mathematical argument with executable boundaries, not an independently machine-checked proof of source semantics.",
+  "excluded": "No Gen5 IID claim, no full battle or source-state reachability proof, no rare applied-proc coverage/precision replacement. Supplied words and callback fixtures are isolated unit probes outside both closed normal-game facades. All prior stochastic failures remain recorded.",
+  "full_games": 0,
+  "complete_supported_domain_contract": false,
+  "admission": false
+}

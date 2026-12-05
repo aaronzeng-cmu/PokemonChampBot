@@ -1,0 +1,306 @@
+{
+  "package": "0.2.0",
+  "action_version": 1,
+  "train_teams": 1250,
+  "accepted": 1250,
+  "training_corpus_sha256": "cd138dbbe33aa82ef126ee980040a38cb587cd40b84a09007f0d354957676dc8",
+  "reference_commit": "aa6d5f0856d24679be8f5df167d1b528c2dcbd71",
+  "reference_tree_sha256": "055e819524091385b92da0cf82c8a64906fc51b3febabe042cb9df9804947361",
+  "validation_errors": {},
+  "team_indices": [
+    19,
+    645,
+    927,
+    1148,
+    501,
+    75,
+    1067,
+    812,
+    371,
+    982,
+    252,
+    608,
+    926,
+    110,
+    637,
+    88,
+    51,
+    583,
+    1158,
+    362,
+    168,
+    494,
+    566,
+    891,
+    668,
+    495,
+    759,
+    760,
+    548,
+    1210,
+    670,
+    39
+  ],
+  "vector": {
+    "False": {
+      "actor_decisions": 10272,
+      "terminals": 377,
+      "cutoffs": 0,
+      "obs_shape": [
+        32,
+        2,
+        1688
+      ],
+      "mask_shape": [
+        32,
+        2,
+        2569
+      ],
+      "trace_sha256": "b04ce3fa530c227ccf5c1977e198bcbfd1eb409617c7e881104678f318c03427",
+      "seconds_including_hashing": 0.22695180005393922
+    },
+    "True": {
+      "actor_decisions": 10272,
+      "terminals": 377,
+      "cutoffs": 0,
+      "obs_shape": [
+        32,
+        2,
+        1688
+      ],
+      "mask_shape": [
+        32,
+        2,
+        2569
+      ],
+      "trace_sha256": "3ccc55b1809ebb65358b342938fa3371b2e30f8838c44143880fb7563dbc3d57",
+      "seconds_including_hashing": 0.24566200003027916
+    }
+  },
+  "replays": [
+    {
+      "case": 0,
+      "seed": [
+        1246,
+        41294,
+        59331,
+        32104
+      ],
+      "events": 53,
+      "first_difference": null,
+      "effect_lines": 51,
+      "native_result": "|win|p1",
+      "oracle_result": "|win|p1"
+    },
+    {
+      "case": 1,
+      "seed": [
+        62217,
+        58308,
+        4152,
+        10620
+      ],
+      "events": 63,
+      "first_difference": null,
+      "effect_lines": 77,
+      "native_result": "|win|p2",
+      "oracle_result": "|win|p2"
+    },
+    {
+      "case": 2,
+      "seed": [
+        4835,
+        34289,
+        39624,
+        19287
+      ],
+      "events": 49,
+      "first_difference": null,
+      "effect_lines": 57,
+      "native_result": "|win|p2",
+      "oracle_result": "|win|p2"
+    },
+    {
+      "case": 3,
+      "seed": [
+        60415,
+        15012,
+        12504,
+        1876
+      ],
+      "events": 59,
+      "first_difference": null,
+      "effect_lines": 92,
+      "native_result": "|win|p1",
+      "oracle_result": "|win|p1"
+    },
+    {
+      "case": 4,
+      "seed": [
+        3067,
+        55693,
+        38734,
+        20595
+      ],
+      "events": 62,
+      "first_difference": null,
+      "effect_lines": 85,
+      "native_result": "|win|p2",
+      "oracle_result": "|win|p2"
+    },
+    {
+      "case": 5,
+      "seed": [
+        18237,
+        7477,
+        43554,
+        45773
+      ],
+      "events": 88,
+      "first_difference": null,
+      "effect_lines": 111,
+      "native_result": "|win|p1",
+      "oracle_result": "|win|p1"
+    },
+    {
+      "case": 6,
+      "seed": [
+        56414,
+        63665,
+        27804,
+        21241
+      ],
+      "events": 73,
+      "first_difference": null,
+      "effect_lines": 68,
+      "native_result": "|win|p1",
+      "oracle_result": "|win|p1"
+    },
+    {
+      "case": 7,
+      "seed": [
+        44241,
+        4579,
+        26253,
+        41667
+      ],
+      "events": 67,
+      "first_difference": null,
+      "effect_lines": 80,
+      "native_result": "|win|p2",
+      "oracle_result": "|win|p2"
+    },
+    {
+      "case": 8,
+      "seed": [
+        39305,
+        11925,
+        43921,
+        7339
+      ],
+      "events": 56,
+      "first_difference": null,
+      "effect_lines": 63,
+      "native_result": "|win|p1",
+      "oracle_result": "|win|p1"
+    },
+    {
+      "case": 9,
+      "seed": [
+        33344,
+        25496,
+        20814,
+        26161
+      ],
+      "events": 71,
+      "first_difference": null,
+      "effect_lines": 84,
+      "native_result": "|win|p1",
+      "oracle_result": "|win|p1"
+    },
+    {
+      "case": 10,
+      "seed": [
+        51962,
+        25814,
+        60500,
+        21573
+      ],
+      "events": 41,
+      "first_difference": null,
+      "effect_lines": 30,
+      "native_result": "|win|p1",
+      "oracle_result": "|win|p1"
+    },
+    {
+      "case": 11,
+      "seed": [
+        31951,
+        10875,
+        54742,
+        55934
+      ],
+      "events": 65,
+      "first_difference": null,
+      "effect_lines": 101,
+      "native_result": "|win|p2",
+      "oracle_result": "|win|p2"
+    },
+    {
+      "case": 12,
+      "seed": [
+        13076,
+        615,
+        55481,
+        52482
+      ],
+      "events": 58,
+      "first_difference": null,
+      "effect_lines": 62,
+      "native_result": "|win|p1",
+      "oracle_result": "|win|p1"
+    },
+    {
+      "case": 13,
+      "seed": [
+        46942,
+        21748,
+        51381,
+        19338
+      ],
+      "events": 46,
+      "first_difference": null,
+      "effect_lines": 56,
+      "native_result": "|win|p2",
+      "oracle_result": "|win|p2"
+    },
+    {
+      "case": 14,
+      "seed": [
+        35739,
+        377,
+        25782,
+        5935
+      ],
+      "events": 57,
+      "first_difference": null,
+      "effect_lines": 55,
+      "native_result": "|win|p2",
+      "oracle_result": "|win|p2"
+    },
+    {
+      "case": 15,
+      "seed": [
+        196,
+        8377,
+        50571,
+        39058
+      ],
+      "events": 50,
+      "first_difference": null,
+      "effect_lines": 70,
+      "native_result": "|win|p1",
+      "oracle_result": "|win|p1"
+    }
+  ]
+}

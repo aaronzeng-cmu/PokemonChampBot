@@ -1,0 +1,101 @@
+"""Compare native entry actors and complete-game side-local components."""
+from __future__ import annotations
+import argparse
+import json
+from pathlib import Path
+import shutil
+import sys
+import time
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from scripts.audit_selfplay_admission import verify_manifest
+from scripts.check_selfplay_battle import compare_state,difference,projection
+from scripts.check_selfplay_preview import prospective,reset,run_oracle
+from src.doubles.selfplay.boundary import NativeBoundaryPool
+from src.doubles.selfplay.general_observation import project_actor
+from src.doubles.selfplay.provenance import digest,file_hash,write_json
+
+SOURCES=('scripts/check_selfplay_boundary.py','scripts/selfplay_boundary_oracle.js',
+    'scripts/selfplay_general_observation.js','src/doubles/selfplay/general_observation.py',
+    'scripts/check_selfplay_battle.py','scripts/check_selfplay_preview.py')
+
+
+def check(out,build_path,games=64,entry_cases=256,schedule_path=None):
+    out=out.resolve()
+    if out.exists() or not out.is_relative_to(ROOT/'tmp'):raise ValueError('Fresh workspace tmp output required')
+    build=verify_manifest(build_path);out.mkdir(parents=True)
+    schedule=prospective(max(games,entry_cases))
+    schedule={'schema':'native-boundary-schedule-v1','origin':'Prospective project offline defaults, not author settings',
+        'games':[{**r,'cap':r['cap'] if i<games else 0} for i,r in enumerate(schedule['games'])],
+        'complete_game_cases':games,'entry_cases':max(games,entry_cases),'admission':False}
+    if schedule_path:
+        schedule=json.loads(schedule_path.read_text());schedule['admission']=False
+        for row in schedule['games']:row.setdefault('construction_seed',[row['seed'],12,13,14])
+        games=sum(bool(r['cap']) for r in schedule['games'])
+    write_json(out/'schedule.json',schedule)
+    refs=run_oracle(out,build,'scripts/selfplay_boundary_oracle.js',out/'schedule.json',out/'reference.json')
+    counts={'complete_diagnostic_games':0,'entry_actor_sides':0,'preview_actor_sides':0,'boundary_component_sides':0,
+        'projected_boundaries':0,'snapshots':0,'late_actor_rejections':0}
+    errors=[];hashes=[];start=time.perf_counter()
+    with NativeBoundaryPool(build_path,2) as pool:
+        def compare(a,b,where):
+            if d:=difference(a,b):raise ValueError(json.dumps({'where':where,'difference':d}))
+        def components(ref,index=0):
+            for side in range(2):compare(pool.side_components(index,side),ref[side],'side-components')
+        for row,ref in zip(schedule['games'],refs,strict=True):
+            try:
+                reset(pool,row)
+                for side in range(2):
+                    compare(pool.preview_view(0,side),ref['preview']['views'][side],'preview-dto')
+                    compare(pool.preview_actor(0,side).as_json(),ref['preview']['actors'][side],'preview-actor')
+                    counts['preview_actor_sides']+=1
+                state=pool.submit_preview_diagnostic(0,[row['bring'][:4],row['bring'][4:]],0)
+                for patch in row.get('patches',[]):pool.patch_trusted(0,patch)
+                state=pool.state_trusted(0)
+                for side in range(2) if not row.get('patches') else ():
+                    native=pool.preview_actor(0,side).as_json()
+                    compare(pool.preview_view(0,side),ref['initial']['views'][side],'entry-dto')
+                    compare(native,ref['initial']['actors'][side],'independent-js-entry-actor')
+                    compare(native,project_actor(ref['initial']['views'][side],pool.dex).as_json(),'independent-python-entry-actor')
+                    counts['entry_actor_sides']+=1
+                components(ref['initial']['components']);counts['boundary_component_sides']+=2
+                for n,step in enumerate(ref['boundaries']):
+                    snap=pool.snapshot_trusted(0);pool.restore_trusted(1,snap);pool.free_snapshot(snap)
+                    revision=state['core']['roster']['revision'];state=pool.step_diagnostic(0,step['choices'],revision)
+                    clone=pool.step_diagnostic(1,step['choices'],revision)
+                    compare(state,clone,'snapshot-state');compare(pool.history_trusted(0),pool.history_trusted(1),'snapshot-history')
+                    compare(compare_state(projection(state,pool.ids['moves']['struggle']),step['state']),None,'trusted-projection')
+                    components(step['components']);components(step['components'],1)
+                    compare(pool.rewards_diagnostic(0),step['rewards'],'rewards');compare(pool.rewards_diagnostic(1),step['rewards'],'snapshot-rewards')
+                    compare(pool.rewards_diagnostic(0),[0,0],'duplicate-reward')
+                    for side in range(2):
+                        for export in (pool.preview_actor,pool.preview_view):
+                            try:export(0,side)
+                            except ValueError:counts['late_actor_rejections']+=1
+                            else:raise ValueError('Late public actor unexpectedly available')
+                    counts['projected_boundaries']+=1;counts['boundary_component_sides']+=2;counts['snapshots']+=1
+                if row['cap']:
+                    if not ref['complete'] or state['core']['roster']['phase']!=4:raise ValueError('Incomplete diagnostic game')
+                    counts['complete_diagnostic_games']+=1
+                hashes.append(digest({'entry':ref['initial']['views'],'components':pool.side_components(0,0),'state':state,'history':pool.history_trusted(0)}))
+            except ValueError as exc:errors.append({'case':row['id'],'error':str(exc)})
+    seconds=time.perf_counter()-start;write_json(out/'errors.json',errors)
+    for name in SOURCES:
+        target=out/'source'/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,target)
+    payload={'schema':'native-boundary-run-v1','build':{'path':str(build_path.resolve()),'sha256':file_hash(build_path)},
+        **counts,'errors':len(errors),'native_check_seconds':seconds,'native_sequence_sha256':digest(hashes),
+        'native_training_teams_admitted':0,'admission_games':0,'admission_boundaries':0,'strength':'unmeasured',
+        'comparison_scope':'Full native entry DTO/actor versus P2 and independent JS/Python adapters; complete-game own/menu/request/terminal components and diagnostic projection',
+        'artifacts':{p.relative_to(out).as_posix():{'path':str(p),'sha256':file_hash(p)} for p in out.rglob('*') if p.is_file()}}
+    write_json(out/'run-manifest.json',{**payload,'manifest_sha256':digest(payload)});verify_manifest(out/'run-manifest.json')
+    print(json.dumps({k:v for k,v in payload.items() if k!='artifacts'}))
+    if errors:print(json.dumps(errors[:3]))
+    if errors or counts['complete_diagnostic_games']!=games:raise SystemExit(1)
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--build',type=Path,required=True)
+    p.add_argument('--games',type=int,default=64);p.add_argument('--entry-cases',type=int,default=256)
+    p.add_argument('--schedule',type=Path)
+    a=p.parse_args();check(a.out,a.build,a.games,a.entry_cases,a.schedule)

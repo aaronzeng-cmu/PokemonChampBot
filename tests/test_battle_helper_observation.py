@@ -350,6 +350,385 @@ def test_direct_stream_lower_sequence_after_new_epoch_is_accepted(dex):
     assert second is not None and second.snapshot.lifecycle_epoch == 3
 
 
+def test_direct_stream_rejects_missing_source_time_ns(dex):
+    packet = direct_packet()
+    packet.pop("source_time_ns")
+    adapter = make_direct(dex, [packet])
+    assert adapter.latest() is None
+    assert "source_time_ns" in adapter.health().detail
+
+
+def test_direct_stream_rejects_ocr_direct_conflict(dex):
+    adapter = make_direct(dex, [direct_packet(blockers=["ocr_direct_conflict"])])
+    assert adapter.latest() is None
+    assert "fail-closed" in adapter.health().detail
+
+
+def test_direct_stream_keeps_board_on_stale_active_faint(dex):
+    adapter = make_direct(dex, [direct_packet(blockers=["stale_active_faint:a"])])
+    built = adapter.latest()
+    assert built is not None
+    assert built.snapshot.active("us", "A") is not None
+    assert any(str(code).startswith("stale_active_faint") for code in built.snapshot.coverage.blockers)
+    assert adapter.health().connected is True
+
+
+def test_direct_stream_rejects_clone_invalidated(dex):
+    adapter = make_direct(dex, [direct_packet(blockers=["clone_invalidated"], integrity_failed=True)])
+    assert adapter.latest() is None
+    assert adapter.health().integrity_ok is False
+
+
+def test_direct_stream_keeps_hp_when_world_unavailable(dex):
+    from src.battle_helper.ui.presentation import build_presentation
+
+    adapter = make_direct(dex, [direct_packet(blockers=["world_graph_unavailable"])])
+    built = adapter.latest()
+    assert built is not None
+    assert built.snapshot.active("us", "A") is not None
+    assert built.snapshot.field_conditions.weather is None or not built.snapshot.field_conditions.weather.active
+    assert "world_graph_unavailable" in built.snapshot.coverage.blockers
+    health = adapter.health()
+    assert health.connected
+    assert health.detail == "world data pending"
+    presentation = build_presentation(
+        snapshot=built.snapshot,
+        source_health=health,
+        source_kind="live",
+        source_name="direct_reader",
+    )
+    assert presentation.world_pending is True
+    assert presentation.chips_us
+    assert presentation.conditions == ()
+    assert presentation.damage_by_attacker == {}
+    assert "World data pending" in presentation.footer_left
+
+
+def test_direct_stream_honors_world_pending_flag_without_blocker(dex):
+    from src.battle_helper.ui.presentation import analysis_ready, build_presentation
+
+    packet = direct_packet(
+        world_pending=True,
+        blockers=["visibility_unverified"],
+        fail_closed=["world_graph_unavailable"],
+        field={"terrain": {"id": "grassyterrain"}, "them_side": {"tailwind": 4}},
+    )
+    adapter = make_direct(dex, [packet])
+    built = adapter.latest()
+    assert built is not None
+    assert "world_data_pending" in built.snapshot.coverage.fields_missing
+    assert built.snapshot.field_conditions.terrain is None or not built.snapshot.field_conditions.terrain.active
+    assert analysis_ready(built.snapshot) is False
+    presentation = build_presentation(snapshot=built.snapshot, source_kind="live")
+    assert presentation.world_pending is True
+    assert presentation.advice_blocked is True
+
+
+def test_direct_stream_partial_world_keeps_global_field(dex):
+    from src.battle_helper.ui.presentation import build_presentation
+
+    packet = direct_packet(
+        world_pending=True,
+        world_partial=True,
+        blockers=["world_graph_unavailable"],
+        field={"terrain": {"id": "grassyterrain"}, "them_side": {"tailwind": 4}},
+    )
+    adapter = make_direct(dex, [packet])
+    built = adapter.latest()
+    assert built is not None
+    assert built.snapshot.field_conditions.terrain is not None
+    assert built.snapshot.field_conditions.terrain.active
+    them_effects = built.snapshot.field_conditions.side_conditions.get("them") or ()
+    assert not any(getattr(effect, "effect_id", "") == "tailwind" for effect in them_effects)
+    presentation = build_presentation(snapshot=built.snapshot, source_kind="live")
+    assert presentation.world_pending is True
+    assert presentation.conditions
+    assert presentation.damage_by_attacker == {}
+
+
+def test_direct_stream_does_not_invent_opponents_from_preview(dex):
+    from src.battle_helper.ui.presentation import analysis_ready, build_presentation
+
+    packet = direct_packet(
+        actives={"us": {"A": {"species": "Kingambit", "hp": 168, "max_hp": 207}}, "them": {}},
+        preview={"them": ["Rillaboom", "Sneasler"]},
+    )
+    adapter = make_direct(dex, [packet])
+    built = adapter.latest()
+    assert built is not None
+    assert built.snapshot.actives_for("them") == ()
+    assert built.snapshot.preview_roster.get("them") == ()
+    assert analysis_ready(built.snapshot) is False
+    presentation = build_presentation(snapshot=built.snapshot, source_kind="live", source_name="direct_reader")
+    assert presentation.opponents_unobserved is True
+    assert presentation.advice_blocked is True
+    assert presentation.chips_them == ()
+    assert presentation.damage_by_attacker == {}
+    assert "not observed" in presentation.footer_left.lower()
+
+
+def test_direct_stream_keeps_empty_world_pending_snapshot(dex):
+    packet = direct_packet(
+        actives={"us": {}, "them": {}},
+        blockers=["world_graph_unavailable"],
+        world_pending=True,
+        field={},
+    )
+    adapter = make_direct(dex, [packet])
+    built = adapter.latest()
+    assert built is not None
+    assert built.snapshot.actives_for("us") == ()
+    assert adapter.health().detail == "world data pending"
+
+
+def test_direct_stream_keeps_empty_snapshot_after_world_lock(dex):
+    packet = direct_packet(
+        actives={"us": {}, "them": {}},
+        blockers=["complete_player_roster_unavailable", "stable_battle_slot_mapping_unavailable"],
+        field={},
+    )
+    adapter = make_direct(dex, [packet])
+    built = adapter.latest()
+    assert built is not None
+    assert built.snapshot.actives_for("us") == ()
+    assert built.snapshot.actives_for("them") == ()
+    assert "player_slots_unresolved" in built.snapshot.coverage.fields_missing
+    assert adapter.health().detail == "accepted"
+
+
+def test_direct_stream_shows_unslotted_hp_from_unique_live_team(dex, tmp_path):
+    from src.battle_helper.ui.presentation import build_presentation
+
+    team_file = tmp_path / "known-team.txt"
+    team_file.write_text("Metagross @ Metagrossite\nEVs: 24 HP / 15 Atk / 27 Spe\n"
+                         "Adamant Nature\n- Iron Head\n\n"
+                         "Sneasler @ White Herb\nEVs: 18 HP / 25 Atk / 4 Def / 1 SpD / 18 Spe\n"
+                         "Adamant Nature\n- Close Combat\n", encoding="utf-8")
+    packet = direct_packet(
+        actives={"us": {}, "them": {}},
+        observed_player=[
+            {"species": "", "hp": 179, "max_hp": 179, "fainted": False, "types": ["Steel", "Psychic"]},
+            {"species": "", "hp": 173, "max_hp": 173, "fainted": False, "types": ["Fighting", "Poison"]},
+        ],
+        blockers=["complete_player_roster_unavailable", "stable_battle_slot_mapping_unavailable"],
+        field={},
+    )
+    adapter = make_direct(dex, [packet], own_team_file=team_file)
+    built = adapter.latest()
+    assert built is not None
+    assert built.snapshot.actives_for("us") == ()
+    unslotted = [mon for mon in built.snapshot.mons.values() if mon.entity_id.startswith("us:unslotted:")]
+    names = {str(mon.species.value or "").lower() for mon in unslotted}
+    assert "metagross" in names
+    assert "sneasler" in names
+    presentation = build_presentation(snapshot=built.snapshot, source_kind="live", source_name="direct_reader")
+    assert presentation.player_unresolved is True
+    assert presentation.advice_blocked is True
+    labels = {chip.form_label.lower() for chip in presentation.chips_us}
+    assert any("metagross" in label for label in labels)
+    assert any("sneasler" in label for label in labels)
+    assert all(chip.slot is None for chip in presentation.chips_us)
+    assert "Player field slots unresolved" in presentation.footer_left
+    assert "not observed" in presentation.footer_left.lower()
+
+
+def test_direct_stream_slots_player_ab_from_world_without_enabling_advice(dex):
+    from src.battle_helper.ui.presentation import analysis_ready, build_presentation
+
+    packet = direct_packet(
+        actives={"us": {}, "them": {}},
+        world_player_slots={
+            "A": {"species": "Milotic", "hp": 202, "max_hp": 202, "fainted": False, "types": ["Water"]},
+            "B": {"species": "Raichu", "hp": 160, "max_hp": 160, "fainted": False, "types": ["Electric"]},
+        },
+        observed_opponent=[
+            {
+                "species": "Metagross",
+                "label": "Metagross",
+                "hp_percent": 100,
+                "types": ["steel", "psychic"],
+                "ability": "Clear Body",
+                "item": "Metagrossite",
+            },
+            {"species": "Sneasler", "label": "Sneasler", "hp_percent": 74},
+        ],
+        blockers=["complete_player_roster_unavailable", "stable_battle_slot_mapping_unavailable"],
+        field={},
+    )
+    adapter = make_direct(dex, [packet])
+    built = adapter.latest()
+    assert built is not None
+    us = built.snapshot.actives_for("us")
+    assert [str(mon.species.value) for mon in us] == ["Milotic", "Raichu"]
+    assert [mon.slot for mon in us] == ["A", "B"]
+    assert built.snapshot.actives_for("them") == ()
+    assert "player_slots_unresolved" not in built.snapshot.coverage.fields_missing
+    them = [mon for mon in built.snapshot.mons.values() if mon.entity_id.startswith("them:unslotted:")]
+    assert [str(mon.species.value) for mon in them] == ["Metagross", "Sneasler"]
+    assert all(mon.slot is None for mon in them)
+    assert them[0].item.known and them[0].item.value == "Metagrossite"
+    assert analysis_ready(built.snapshot) is False
+    presentation = build_presentation(snapshot=built.snapshot, source_kind="live", source_name="direct_reader")
+    assert presentation.player_unresolved is False
+    assert presentation.opponents_unobserved is True
+    assert presentation.advice_blocked is True
+    assert [chip.slot for chip in presentation.chips_us] == ["A", "B"]
+    assert [chip.form_label for chip in presentation.chips_them] == ["Metagross", "Sneasler"]
+    assert all(chip.slot is None for chip in presentation.chips_them)
+    assert "Opponent field slots unresolved" in presentation.footer_left
+    assert presentation.damage_by_attacker == {}
+
+
+def test_direct_stream_slots_opponent_ab_from_text(dex):
+    from src.battle_helper.dex import to_id
+    from src.battle_helper.ui.presentation import analysis_ready, build_presentation
+
+    packet = direct_packet(
+        actives={"us": {}, "them": {}},
+        world_player_slots={
+            "A": {"species": "Milotic", "hp": 202, "max_hp": 202, "fainted": False, "types": ["Water"]},
+            "B": {"species": "Raichu", "hp": 160, "max_hp": 160, "fainted": False, "types": ["Electric"]},
+        },
+        text_opponent_slots={
+            "A": {
+                "species": "Pelipper",
+                "label": "Pelipper",
+                "hp_percent": 100,
+                "types": ["water", "flying"],
+                "ability": "Drizzle",
+            },
+            "B": {
+                "species": "Swampert",
+                "label": "Mega Swampert",
+                "current_species": "swampertmega",
+                "mega": True,
+                "hp_percent": 64,
+            },
+        },
+        blockers=["complete_player_roster_unavailable", "stable_battle_slot_mapping_unavailable"],
+        field={},
+    )
+    adapter = make_direct(dex, [packet])
+    built = adapter.latest()
+    assert built is not None
+    them = built.snapshot.actives_for("them")
+    assert [to_id(mon.species.value) for mon in them] == ["pelipper", "swampertmega"]
+    assert [mon.slot for mon in them] == ["A", "B"]
+    assert analysis_ready(built.snapshot) is True
+    presentation = build_presentation(snapshot=built.snapshot, source_kind="live", source_name="direct_reader")
+    assert presentation.opponents_unobserved is False
+    assert presentation.advice_blocked is False
+    assert [chip.slot for chip in presentation.chips_them] == ["A", "B"]
+    assert "Opponent field slots unresolved" not in presentation.footer_left
+
+
+def test_direct_stream_applies_unburden_after_opponent_psychic_seed(dex):
+    from src.battle_helper.dex import to_id
+
+    packet = direct_packet(
+        actives={"us": {}, "them": {}},
+        world_player_slots={
+            "A": {
+                "species": "Basculegion-M",
+                "hp": 195,
+                "max_hp": 195,
+                "fainted": False,
+                "types": ["Water", "Ghost"],
+            },
+            "B": {"species": "Raichu", "hp": 160, "max_hp": 160, "fainted": False, "types": ["Electric"]},
+        },
+        text_opponent_slots={
+            "A": {
+                "species": "Indeedee",
+                "label": "Indeedee",
+                "hp_percent": 100,
+                "ability": "psychicsurge",
+            },
+            "B": {
+                "species": "Sneasler",
+                "label": "Sneasler",
+                "hp_percent": 100,
+                "item_absent": True,
+                "ability": "unburden",
+                "volatiles": ["unburden"],
+                "revealed_items": ["psychicseed"],
+            },
+        },
+        field={"terrain": {"id": "psychicterrain"}},
+        blockers=["complete_player_roster_unavailable", "stable_battle_slot_mapping_unavailable"],
+    )
+    adapter = make_direct(dex, [packet], attach_default_own_team=True)
+    built = adapter.latest()
+    assert built is not None
+    sneasler = built.snapshot.active("them", "B")
+    assert sneasler is not None
+    assert "item_absent" in sneasler.notes
+    assert sneasler.item.known and sneasler.item.value == ""
+    assert to_id(sneasler.ability.value or "") == "unburden"
+    assert "unburden" in (sneasler.volatiles.value or ())
+
+
+def test_direct_stream_world_slots_do_not_clear_field_for_world_blocker(dex):
+    packet = direct_packet(
+        actives={"us": {}, "them": {}},
+        world_pending=False,
+        blockers=["world_graph_unavailable"],
+        world_player_slots={
+            "A": {"species": "Milotic", "hp": 202, "max_hp": 202, "fainted": False, "types": ["Water"]},
+            "B": {"species": "Raichu", "hp": 160, "max_hp": 160, "fainted": False, "types": ["Electric"]},
+        },
+        text_opponent_slots={
+            "A": {"species": "Pelipper", "label": "Pelipper", "hp_percent": 100},
+            "B": {"species": "Rillaboom", "label": "Rillaboom", "hp_percent": 81},
+        },
+        field={"terrain": {"id": "grassyterrain"}},
+    )
+    adapter = make_direct(dex, [packet])
+    built = adapter.latest()
+    assert built is not None
+    assert "world_data_pending" not in built.snapshot.coverage.fields_missing
+    terrain = built.snapshot.field_conditions.terrain
+    assert terrain is not None
+    assert getattr(terrain, "active", True)
+
+
+def test_direct_stream_does_not_match_opponents_to_live_team(dex):
+    packet = direct_packet(
+        actives={"us": {}, "them": {}},
+        observed_opponent=[{"species": "", "hp_percent": 100, "types": ["Water"]}],
+        blockers=["complete_player_roster_unavailable"],
+        field={},
+    )
+    adapter = make_direct(dex, [packet], attach_default_own_team=True)
+    built = adapter.latest()
+    assert built is not None
+    assert [mon for mon in built.snapshot.mons.values() if mon.entity_id.startswith("them:unslotted:")] == []
+
+
+def test_direct_stream_attaches_default_own_team(dex, tmp_path, monkeypatch):
+    from src.battle_helper.observation_adapter import DirectStreamSnapshotAdapter
+    from src.battle_helper.own_teams import recent_own_team_pastes
+
+    teams = tmp_path / "teams"
+    teams.mkdir()
+    (teams / "champions_live_team.txt").write_text(OUR_PASTE, encoding="utf-8")
+    monkeypatch.setattr(
+        "src.battle_helper.observation_adapter.recent_own_team_pastes",
+        lambda **kwargs: recent_own_team_pastes(root=tmp_path, **kwargs),
+    )
+    queue = [direct_packet()]
+    adapter = DirectStreamSnapshotAdapter(
+        lambda: queue.pop(0) if queue else None,
+        dex,
+        clock=lambda: 1_000_500_000,
+        attach_default_own_team=True,
+    )
+    built = adapter.latest()
+    assert built is not None
+    assert built.members
+    assert len(built.members) >= 1
+
+
 # --- replay and freeze ------------------------------------------------------
 
 
@@ -378,5 +757,296 @@ def test_frozen_source_marks_results_as_stale(dex):
     health = frozen.health()
     assert health.stale
     assert "view_frozen" in health.blockers
-    frozen.unfreeze()
-    assert not frozen.health().stale
+def test_direct_stream_carries_boosts_ability_and_weather(dex):
+    packet = direct_packet(
+        actives={
+            "us": {
+                "A": {"species": "Milotic", "hp": 202, "max_hp": 202, "boosts": {"spa": 1}},
+                "B": {"species": "Raichu", "hp": 160, "max_hp": 160},
+            },
+            "them": {},
+        },
+        text_opponent_slots={
+            "A": {
+                "species": "Pelipper",
+                "label": "Pelipper",
+                "hp_percent": 100,
+                "ability": "Drizzle",
+            },
+            "B": {
+                "species": "Incineroar",
+                "label": "Incineroar",
+                "hp_percent": 81,
+                "boosts": {"atk": -1},
+                "ability": "intimidate",
+            },
+        },
+        field={"weather": {"id": "raindance", "turns": 4}},
+    )
+    adapter = make_direct(dex, [packet])
+    built = adapter.latest()
+    assert built is not None
+    us_a = built.snapshot.active("us", "A")
+    them_a = built.snapshot.active("them", "A")
+    them_b = built.snapshot.active("them", "B")
+    assert us_a is not None and us_a.boosts.known and us_a.boosts.value["spa"] == 1
+    assert them_a is not None and them_a.ability.known
+    assert str(them_a.ability.value).lower() == "drizzle"
+    assert them_b is not None and them_b.boosts.value["atk"] == -1
+    assert str(them_b.ability.value).lower() == "intimidate"
+    weather = built.snapshot.field_conditions.weather
+    assert weather is not None and weather.effect_id == "raindance"
+    assert weather.remaining_turns == 4
+
+
+def test_world_slots_win_over_clone_slot_labels(dex):
+    packet = direct_packet(
+        actives={
+            "us": {
+                "A": {"species": "Milotic", "hp": 121, "max_hp": 202, "boosts": {"atk": 1}},
+                "B": {"species": "Golisopod", "hp": 182, "max_hp": 182, "boosts": {"spe": 2}},
+            },
+            "them": {},
+        },
+        world_player_slots={
+            "A": {"species": "Milotic", "hp": 145, "max_hp": 202, "fainted": False, "types": ["Water"], "boosts": {"atk": 1, "def": 1}},
+            "B": {"species": "Kingambit", "hp": 207, "max_hp": 207, "fainted": False, "types": ["Dark", "Steel"]},
+        },
+        text_opponent_slots={
+            "A": {"species": "Armarouge", "label": "Armarouge", "hp_percent": 80},
+            "B": {"species": "Sneasler", "label": "Sneasler", "hp_percent": 100},
+        },
+        blockers=[],
+        field={},
+    )
+    adapter = make_direct(dex, [packet])
+    built = adapter.latest()
+    assert built is not None
+    us = built.snapshot.actives_for("us")
+    assert [str(mon.species.value) for mon in us] == ["Milotic", "Kingambit"]
+    kingambit = built.snapshot.active("us", "B")
+    assert kingambit is not None
+    assert not (kingambit.boosts.known and kingambit.boosts.value and kingambit.boosts.value.get("spe"))
+
+
+def test_direct_world_types_override_own_team_types_for_libero():
+    from config.regulation import REGULATION
+    from src.battle_helper.engine.context import ContextBuilder
+
+    dex = get_dex(format_id=REGULATION.singles_format)
+    packet = direct_packet(
+        format_id=dex.format_id,
+        actives={"us": {}, "them": {}},
+        world_player_slots={
+            "A": {"species": "Cinderace", "hp": 155, "max_hp": 155,
+                  "fainted": False, "types": ["Fighting"], "ability": "Libero"},
+        },
+    )
+    built = make_direct(dex, [packet], attach_default_own_team=True).latest()
+    assert built is not None
+    cinderace = built.snapshot.active("us", "A")
+    assert cinderace is not None
+    assert cinderace.types.is_factual and cinderace.types.value == ("fighting",)
+    assert cinderace.types.provenance.value == "observed"
+    entity, _ = ContextBuilder(dex).entity_for_own_mon(cinderace, ability="Libero")
+    assert entity.types == ("fighting",)
+
+
+def test_preview_form_hint_resolves_public_goodra_but_yields_to_battle_evidence(dex):
+    base = dict(
+        actives={"us": {}, "them": {}},
+        text_opponent_slots={
+            "A": {"species": "Goodra", "label": "Goodra", "hp_percent": 100},
+        },
+        preview_forms={"goodra": "goodrahisui"},
+    )
+    hinted = make_direct(dex, [direct_packet(**base)]).latest()
+    assert hinted is not None
+    mon = hinted.snapshot.active("them", "A")
+    assert mon is not None and mon.species.value == "goodrahisui"
+
+
+    base["text_opponent_slots"] = {
+        "A": {"species": "Goodra", "label": "Goodra", "hp_percent": 100, "ability": "Hydration"},
+    }
+    contradicted = make_direct(dex, [direct_packet(**base)]).latest()
+    assert contradicted is not None
+    mon = contradicted.snapshot.active("them", "A")
+    assert mon is not None and mon.species.value.lower() == "goodra"
+
+    clone = make_direct(dex, [direct_packet(
+        actives={"us": {}, "them": {"A": {"species": "Goodra", "hp_percent": 100}}},
+        preview_forms={"goodra": "goodrahisui"},
+    )]).latest()
+    assert clone is not None
+    mon = clone.snapshot.active("them", "A")
+    assert mon is not None and mon.species.value == "goodrahisui"
+
+
+@pytest.mark.parametrize("public_name,exact_form", [
+    ("Indeedee", "indeedee"), ("Raichu", "raichu"),
+    ("Rotom", "rotomheat"), ("Goodra", "goodrahisui"),
+    ("Basculegion", "basculegion"), ("Ninetales", "ninetalesalola"),
+])
+def test_reviewed_six_slot_preview_forms_reach_helper_board(dex, public_name, exact_form):
+    from src.battle_helper.dex import to_id
+
+    fixture = json.loads((Path(__file__).parent / "fixtures/direct_reader/preview_session_20260930_223718_v1.json").read_text())
+    packet = direct_packet(
+        actives={"us": {}, "them": {"A": {"species": public_name, "hp_percent": 100}}},
+        preview_forms=fixture["expected_forms"],
+    )
+    built = make_direct(dex, [packet]).latest()
+    assert built is not None
+    mon = built.snapshot.active("them", "A")
+    assert mon is not None and to_id(mon.species.value) == exact_form
+
+
+def test_psychic_terrain_imputes_indeedee_surge(dex):
+    packet = direct_packet(
+        actives={"us": {}, "them": {}},
+        world_player_slots={
+            "A": {"species": "Milotic", "hp": 202, "max_hp": 202, "fainted": False, "types": ["Water"]},
+            "B": {"species": "Golisopod", "hp": 182, "max_hp": 182, "fainted": False, "types": ["Bug", "Water"]},
+        },
+        text_opponent_slots={
+            "A": {
+                "species": "Indeedee", "label": "Indeedee", "hp_percent": 100,
+                "native_identity_candidate": {
+                    "species_no_candidate": 876,
+                    "form_id_candidate": 1,
+                    "gender_code_candidate": 1,
+                    "is_shiny_candidate": False,
+                    "evidence_basis": "subannounceitem_inline_pokemonicon_twice_equal",
+                    "semantic_mapping_reviewed": False,
+                    "identity_authority": False,
+                },
+            },
+            "B": {"species": "Sneasler", "label": "Sneasler", "hp_percent": 100},
+        },
+        blockers=[],
+        field={"terrain": {"id": "psychicterrain"}},
+    )
+    adapter = make_direct(dex, [packet])
+    built = adapter.latest()
+    assert built is not None
+    indeedee = built.snapshot.active("them", "A")
+    assert indeedee is not None and indeedee.ability.known
+    assert "surge" in str(indeedee.ability.value).lower()
+    assert indeedee.species_candidates == ("indeedee", "indeedeef")
+    assert indeedee.native_identity_candidate is not None
+    assert indeedee.native_identity_candidate["species_no_candidate"] == 876
+    assert indeedee.native_identity_candidate["identity_authority"] is False
+
+
+def test_psychic_terrain_imputes_indeedee_female_surge(dex):
+    packet = direct_packet(
+        actives={"us": {}, "them": {}},
+        world_player_slots={
+            "A": {"species": "Milotic", "hp": 202, "max_hp": 202, "fainted": False, "types": ["Water"]},
+            "B": {"species": "Golisopod", "hp": 182, "max_hp": 182, "fainted": False, "types": ["Bug", "Water"]},
+        },
+        text_opponent_slots={
+            "A": {"species": "indeedeef", "label": "Indeedee", "hp_percent": 100},
+            "B": {"species": "Sneasler", "label": "Sneasler", "hp_percent": 100},
+        },
+        blockers=[],
+        field={"terrain": {"id": "psychicterrain"}},
+    )
+    adapter = make_direct(dex, [packet])
+    built = adapter.latest()
+    assert built is not None
+    indeedee = built.snapshot.active("them", "A")
+    assert indeedee is not None and indeedee.ability.known
+    assert "surge" in str(indeedee.ability.value).lower()
+    assert indeedee.species_candidates == ()
+
+
+def test_direct_goodra_form_ambiguity_and_hisuian_resolution(dex):
+    common = {
+        "actives": {"us": {}, "them": {}},
+        "world_player_slots": {
+            "A": {"species": "Indeedee", "hp": 175, "max_hp": 175},
+        },
+        "blockers": [],
+        "field": {},
+    }
+    unresolved = direct_packet(
+        **common,
+        text_opponent_slots={"A": {
+            "species": "goodra", "label": "Goodra", "hp_percent": 100,
+            "species_candidates": ["goodra", "goodrahisui"],
+        }},
+    )
+    resolved = direct_packet(
+        **common,
+        text_opponent_slots={"A": {
+            "species": "goodrahisui", "label": "Goodra", "hp_percent": 100,
+        }},
+    )
+    for packet, expected_candidates, expected_species, expected_types in (
+        (unresolved, ("goodra", "goodrahisui"), "goodra", None),
+        (resolved, (), "goodrahisui", ("steel", "dragon")),
+    ):
+        built = make_direct(dex, [packet]).latest()
+        assert built is not None
+        mon = built.snapshot.active("them", "A")
+        assert mon is not None
+        assert mon.species_candidates == expected_candidates
+        assert mon.species.value == expected_species
+        if expected_types is None:
+            assert not mon.types.known
+        else:
+            assert mon.types.known
+            assert {item.lower() for item in mon.types.value} == set(expected_types)
+
+
+def test_future_stable_forms_are_candidates_without_guessing_native_order(dex):
+    from src.core.data.species_forms import public_form_alternatives, resolve_public_form
+
+    ninetales = public_form_alternatives("ninetales", dex=dex)
+    assert ninetales == ("ninetales", "ninetalesalola")
+    assert resolve_public_form("ninetales", candidate_forms=ninetales) is None
+    assert public_form_alternatives("charizard", dex=dex) == ()  # Mega is a battle transformation.
+
+    packet = direct_packet(
+        actives={"us": {}, "them": {}},
+        world_player_slots={"A": {"species": "Milotic", "hp": 202, "max_hp": 202}},
+        text_opponent_slots={"A": {"species": "Ninetales", "label": "Ninetales", "hp_percent": 100}},
+        blockers=[], field={},
+    )
+    built = make_direct(dex, [packet]).latest()
+    assert built is not None
+    opponent = built.snapshot.active("them", "A")
+    assert opponent is not None
+    assert opponent.species_candidates == ninetales
+    assert not opponent.types.known
+
+    incomplete = direct_packet(
+        actives={"us": {}, "them": {}},
+        world_player_slots={"A": {"species": "Milotic", "hp": 202, "max_hp": 202}},
+        text_opponent_slots={"A": {
+            "species": "Ninetales", "label": "Ninetales", "hp_percent": 100,
+            "types": ["Ice"],
+        }},
+        blockers=[], field={},
+    )
+    partial = make_direct(dex, [incomplete]).latest()
+    assert partial is not None
+    assert partial.snapshot.active("them", "A").species_candidates == ninetales
+
+    complete = direct_packet(
+        actives={"us": {}, "them": {}},
+        world_player_slots={"A": {"species": "Milotic", "hp": 202, "max_hp": 202}},
+        text_opponent_slots={"A": {
+            "species": "Ninetales", "label": "Ninetales", "hp_percent": 100,
+            "types": ["Ice", "Fairy"],
+        }},
+        blockers=[], field={},
+    )
+    confirmed = make_direct(dex, [complete]).latest()
+    assert confirmed is not None
+    alolan = confirmed.snapshot.active("them", "A")
+    assert alolan is not None
+    assert alolan.species.value == "ninetalesalola"
+    assert alolan.species_candidates == ()

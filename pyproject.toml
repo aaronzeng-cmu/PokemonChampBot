@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pokemon-champ-helper"
+description = "Shared passive battle helper and portable desktop runtime"
+requires-python = ">=3.11,<3.12"
+dynamic = ["version", "dependencies", "optional-dependencies"]
+
+[project.scripts]
+pokemon-champ-helper = "src.battle_helper.portable:main"
+pokemon-champ-helper-standard = "src.battle_helper.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "src.battle_helper.version.__version__"}
+dependencies = {file = ["requirements-helper-core.txt"]}
+optional-dependencies.desktop = {file = ["requirements-ui-runtime.txt", "requirements-reader-runtime.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["config", "src", "src.battle_helper*", "src.cv_bridge*", "src.core*", "src.doubles*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"src.battle_helper" = ["resources/*.json"]
+"src.cv_bridge" = ["*.js", "resources/*.json", "assets/pokemon_icons/*.png"]

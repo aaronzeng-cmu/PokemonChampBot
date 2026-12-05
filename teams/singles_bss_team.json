@@ -1,0 +1,50 @@
+{
+  "name": "Hippowdon Metagross Singles",
+  "format": "singles",
+  "pokemon": [
+    {
+      "species": "hippowdon",
+      "ability": "sandstream",
+      "item": "leftovers",
+      "moves": ["earthquake", "icefang", "yawn", "stealthrock"],
+      "max_hp": 215
+    },
+    {
+      "species": "metagross",
+      "ability": "clearbody",
+      "item": "metagrossite",
+      "moves": ["rockslide", "grassknot", "irondefense", "bodypress"],
+      "max_hp": 161,
+      "mega": true
+    },
+    {
+      "species": "cinderace",
+      "ability": "libero",
+      "item": "lifeorb",
+      "moves": ["pyroball", "lowkick", "shadowball", "zenheadbutt"],
+      "max_hp": 155
+    },
+    {
+      "species": "rillaboom",
+      "ability": "grassysurge",
+      "item": "terrainextender",
+      "moves": ["grassyglide", "drumbeating", "knockoff", "uturn"],
+      "max_hp": 193
+    },
+    {
+      "species": "indeedee",
+      "ability": "psychicsurge",
+      "item": "focussash",
+      "moves": ["expandingforce", "psychicnoise", "mysticalfire", "encore"],
+      "max_hp": 135
+    },
+    {
+      "species": "lucario",
+      "ability": "innerfocus",
+      "item": "lucarionitez",
+      "moves": ["darkpulse", "flashcannon", "vacuumwave", "nastyplot"],
+      "max_hp": 145,
+      "mega": true
+    }
+  ]
+}

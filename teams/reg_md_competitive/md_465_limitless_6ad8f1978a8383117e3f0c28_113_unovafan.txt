@@ -1,0 +1,59 @@
+Heatran @ Heatranite
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Magma Storm
+- Power Gem
+- Flash Cannon
+
+Ninetales-Alola @ Choice Specs
+Ability: Snow Cloak
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- Blizzard
+- Freeze-Dry
+- Moonblast
+- Dazzling Gleam
+
+Greninja @ Focus Sash
+Ability: Torrent
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Dark Pulse
+- Water Shuriken
+- Ice Beam
+
+Sableye @ Grassy Seed
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 2 SpD / 32 Spe
+Jolly Nature
+- Fake Out
+- Quash
+- Encore
+- Will-O-Wisp
+
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Wood Hammer
+- Grassy Glide
+- High Horsepower
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Fake Out
+- Flare Blitz
+- Parting Shot
+- Throat Chop
