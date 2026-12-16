@@ -1,0 +1,86 @@
+{
+  "status": "complete",
+  "cursor": {
+    "rounds": 20480,
+    "games": 5242880,
+    "samples": 84836412,
+    "steps": 526936,
+    "inherited_games": 26214400
+  },
+  "model_sha256": "27b68b14c2c47dce46c0d12d7825e27237bd0a0925a02a488176e53f0b00dc21",
+  "parameters": 1384710,
+  "resume": "runs/md_tranche_v4_5m_r4_seed0/latest/resume.json",
+  "games_per_hour": 434261.99158720876,
+  "peak_gpu_mb": 1179.3720703125,
+  "session_seconds": 1668.0658543300815,
+  "wall_seconds": 1677.702817394049,
+  "config": {
+    "schema": "slot-v2-md-transfer-v3",
+    "seed": 2026120830,
+    "width": 256,
+    "cond_dim": 64,
+    "threads": 16,
+    "device": "cuda",
+    "critic_warmup_rounds": 0,
+    "ppo_rounds": 20480,
+    "games_per_round": 256,
+    "ppo_epochs": 3,
+    "ppo_minibatch": 512,
+    "ppo_lr": 4e-05,
+    "ppo_lr_min": 5e-06,
+    "clip_ratio": 0.2,
+    "value_coef": 0.5,
+    "entropy_coef_start": 0.002,
+    "entropy_coef_end": 0.0005,
+    "target_kl": 0.025,
+    "max_grad_norm": 0.5,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "snapshot_every": 64,
+    "max_snapshots": 32,
+    "checkpoint_every": 128,
+    "eval_checkpoint_every": 1024,
+    "max_wall_seconds": 82800,
+    "wall_safety_margin_seconds": 180,
+    "roster_path": "data/roster_md.json",
+    "imitation_checkpoint": null,
+    "regulation": "MD",
+    "md_team_sample_prob": 0.9,
+    "md_published_sample_prob": 0.7,
+    "md_exact_boost": 2.0,
+    "pinned_anchor_checkpoints": [
+      "data/anchor_w256_10m.pt",
+      "data/anchor_md_v1_5m.pt",
+      "data/anchor_md_v2.pt"
+    ],
+    "transfer_parent": {
+      "checkpoint_path": "/orcd/data/ldlewis/001/users/azeng/MLproject/Personal/PokeBot/slot_v2_md_engaging_v4/data/parent_md.pt",
+      "checkpoint_sha256": "8461fdacd862de3eee55439c295722957b4b487f6c2db873833380a425bc5912",
+      "parent_model_sha256": "7eb69c3dde97fe6166c6c30e7c66a7ed7c65f8d138cc445d9c8598f4410079c8",
+      "inherited_games": 26214400,
+      "inherited_rounds": 20480,
+      "parent_regulation": "MD",
+      "target_regulation": "MD",
+      "optimizer_reused": false,
+      "snapshots_reused": 1,
+      "simulator_version": "0.3.0"
+    },
+    "pinned_anchors_resolved": [
+      {
+        "path": "data/anchor_w256_10m.pt",
+        "sha256": "9b9cd6ae21ad385d4bc05e4790316d4e54f082322d3d524e86acbbe3df4aee99",
+        "model_sha256": "66ee577b125389570841f5845ddf74b8a0908a29312c14cf673f83f495e86a67"
+      },
+      {
+        "path": "data/anchor_md_v1_5m.pt",
+        "sha256": "6c7cd3712480c8a6a3b55ec3b7314e1b0b171c0e6bf50b83f587609924626726",
+        "model_sha256": "e53b3775ac361799d0ab70b58efab73bfb53c30e3587fd070b7863b54310913d"
+      },
+      {
+        "path": "data/anchor_md_v2.pt",
+        "sha256": "40a0a7d39d5d011ee3320a8dc26854fd9c005aa18c6b699555a168cf01505144",
+        "model_sha256": "dca7f21449dcd91d25ceae773049c511cfd6990813ca8a27b529ada6024fdce2"
+      }
+    ]
+  }
+}

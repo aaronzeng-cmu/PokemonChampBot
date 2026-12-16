@@ -1,0 +1,59 @@
+Aegislash @ Leftovers
+Ability: Stance Change
+Level: 50
+EVs: 32 HP / 2 Atk / 32 SpD
+Calm Nature
+- King’s Shield
+- Shadow Ball
+- Iron Head
+- Shadow Sneak
+
+Hippowdon @ Sitrus Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Yawn
+- Earthquake
+- Stealth Rock
+- Slack Off
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 32 HP / 16 Def / 18 Spe
+Timid Nature
+- Moonblast
+- Calm Mind
+- Synthesis
+- Psychic
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 19 HP / 26 SpA / 21 Spe
+Timid Nature
+- Draco Meteor
+- Air Slash
+- Roost
+- Flamethrower
+
+Meowscarada @ Choice Scarf
+Ability: Protean
+Level: 50
+EVs: 7 HP / 32 Atk / 27 Spe
+Jolly Nature
+- Flower Trick
+- Knock Off
+- Triple Axel
+- U-turn
+
+Sneasler @ Focus Sash
+Ability: Poison Touch
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dire Claw
+- Close Combat
+- Toxic Spikes
+- Throat Chop

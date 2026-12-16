@@ -1,0 +1,59 @@
+Gengar @ Choice Scarf
+Ability: cursedbody
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Naive Nature
+- Shadow Ball
+- Sludge Wave
+- Icy Wind
+- Hex
+
+Garchomp @ Sitrus Berry
+Ability: roughskin
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Flamethrower
+- Scale Shot
+
+Rillaboom @ Choice Band
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Drum Beating
+
+Corviknight @ Leftovers
+Ability: pressure
+Level: 50
+EVs: 32 HP / 28 Def / 6 Spe
+Relaxed Nature
+- Roost
+- U-turn
+- Iron Defense
+- Brave Bird
+
+Salamence @ Life Orb
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Jolly Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Draco Meteor
+
+Heatran @ Heatranite
+Ability: flashfire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Magma Storm
+- Flamethrower

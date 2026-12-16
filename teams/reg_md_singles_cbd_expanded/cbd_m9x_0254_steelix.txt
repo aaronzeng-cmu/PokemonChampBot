@@ -1,0 +1,59 @@
+Steelix @ Sitrus Berry
+Ability: sturdy
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Careful Nature
+- Earthquake
+- Body Press
+- Heavy Slam
+- Ice Fang
+
+Dragapult @ Focus Sash
+Ability: infiltrator
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Dragon Darts
+- U-turn
+- Phantom Force
+- Flamethrower
+
+Snorlax @ Leftovers
+Ability: thickfat
+Level: 50
+EVs: 28 HP / 32 Def / 6 SpD
+Careful Nature
+- Earthquake
+- Yawn
+- Ice Punch
+- Protect
+
+Lucario @ Lucarionite
+Ability: innerfocus
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dark Pulse
+- Aura Sphere
+- Flash Cannon
+- Nasty Plot
+
+Heatran @ Assault Vest
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 30 SpA / 5 Spe
+Bold Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Power Gem
+
+Gyarados @ Expert Belt
+Ability: intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Power Whip
+- Earthquake
+- Dragon Dance
+- Ice Fang

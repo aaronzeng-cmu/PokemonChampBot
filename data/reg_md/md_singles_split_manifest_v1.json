@@ -1,0 +1,90 @@
+{
+  "schema": "md-singles-split-manifest-v1",
+  "generated_at_utc": "2026-12-06T20:01:06.242814+00:00",
+  "regulation": "MD",
+  "format_id": "gen9championsbssregmd",
+  "showdown_commit": "fa76963dc18f29769c412915476caec2864aff5a",
+  "pikapro_version": "0.3.0",
+  "provenance_note": "Regulation M-D (Season M-9) launched Dec 2, 2026; published human Top-20 BSS pastes on tox.hatenablog.com currently cover through Season M-7 (Reg M-C) and are labeled carryover_legacy_bss. Season M-9 in-game spreads and teammate graphs from championsbattledata.com are kept in the separately labeled cbd_m9_synthetic cohort until human Season M-9/M-D Top-20 BSS pastes are published.",
+  "fixed_owner_team_reserved": {
+    "path": "teams/singles_bss_team.txt",
+    "family_id": "dcbc8d3dad99bff4befc19c36960cb09d06fb196b5e3b2873154e3dc3b5a9407",
+    "set_sha256": "b33989500f125f389bc21c0e98937595577f68badff73869f30fab49a6147506",
+    "excluded_from_train_dev_final": true
+  },
+  "legacy_checkpoint_exposure_audit": {
+    "legacy_local_pool_families_checked": 13,
+    "sealed_final_legacy_exposed_count": 0,
+    "dev_legacy_exposed_count": 0,
+    "train_legacy_exposed_count": 12
+  },
+  "splits": {
+    "train": {
+      "path": "data/reg_md/md_singles_train_roster_v1.json",
+      "sha256": "101f10faa371ccbb05746654713509e3c6fff29abcbda4610504c0ef498a77f0",
+      "teams": 141,
+      "families": 141,
+      "by_cohort": {
+        "carryover_legacy_bss": 41,
+        "cbd_m9_synthetic": 100
+      }
+    },
+    "dev": {
+      "path": "config/selfplay/md_singles_dev_pool_v1.json",
+      "sha256": "e1e4f13882a4b61db20355e614ba7ecef9ffc32bc085141142900c0de8a049fe",
+      "teams": 24,
+      "families": 24,
+      "by_cohort": {
+        "carryover_legacy_bss": 14,
+        "cbd_m9_synthetic": 10
+      }
+    },
+    "sealed_final": {
+      "path": "config/selfplay/md_singles_final_panel_v1.json",
+      "sha256": "e0f10004859eaf1a99b826af9aca8e90855e7e9eec5313d3e550d90d1b83056b",
+      "teams": 24,
+      "families": 24,
+      "by_cohort": {
+        "carryover_legacy_bss": 14,
+        "cbd_m9_synthetic": 10
+      }
+    }
+  },
+  "disjointness_verified": {
+    "train_vs_dev": true,
+    "train_vs_sealed_final": true,
+    "dev_vs_sealed_final": true,
+    "all_vs_fixed_owner_team": true
+  },
+  "exclusions": {
+    "exact_duplicates_dropped": 12,
+    "rejected_count": 25,
+    "excluded_owner_family_overlap": [],
+    "rejection_reasons_top": [
+      [
+        "Floette does not exist in Gen 9.",
+        18
+      ],
+      [
+        "Archaludon can't learn Mirror Coat.",
+        3
+      ],
+      [
+        "You are limited to 1 of each item by Item Clause.",
+        1
+      ],
+      [
+        "Hatterene has multiple copies of Trick Room.",
+        1
+      ],
+      [
+        "Expected 6 Pokemon, parsed 2",
+        1
+      ],
+      [
+        "Expected 6 Pokemon, parsed 1",
+        1
+      ]
+    ]
+  }
+}

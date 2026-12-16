@@ -1,0 +1,59 @@
+Slowking @ Sitrus Berry
+Ability: regenerator
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Calm Nature
+- Scald
+- Chilly Reception
+- Slack Off
+- Yawn
+
+Garchomp @ Choice Scarf
+Ability: roughskin
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Timid Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Draco Meteor
+
+Raichu @ Light Clay
+Ability: lightningrod
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Grass Knot
+- Encore
+
+Primarina @ Assault Vest
+Ability: torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Flip Turn
+
+Golisopod @ Life Orb
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- U-turn
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Hasty Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Aura Sphere

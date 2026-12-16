@@ -1,0 +1,59 @@
+Meowscarada @ Choice Scarf
+Ability: protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- flower-trick
+- knock-off
+- u-turn
+- triple-axel
+
+Scizor @ Scizorite
+Ability: swarm
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- bullet-punch
+- close-combat
+- knock-off
+- swords-dance
+
+Garchomp @ Garchompite
+Ability: sand-veil
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- outrage
+- rock-slide
+- earthquake
+- poison-jab
+
+Venusaur @ Venusaurite
+Ability: overgrow
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- leech-seed
+- sludge-bomb
+- earth-power
+- synthesis
+
+Milotic @ Sitrus Berry
+Ability: competitive
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- scald
+- ice-beam
+- recover
+- mirror-coat
+
+Hydreigon @ Focus Sash
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- dark-pulse
+- draco-meteor
+- flash-cannon
+- flamethrower

@@ -1,0 +1,59 @@
+Tyranitar @ Tyranitarite
+Ability: sandstream
+Level: 50
+EVs: 32 HP / 2 Atk / 32 SpD
+Careful Nature
+- Knock Off
+- Earthquake
+- Ice Punch
+- Rock Slide
+
+Corviknight @ Sitrus Berry
+Ability: pressure
+Level: 50
+EVs: 32 HP / 32 Def / 2 Spe
+Careful Nature
+- Roost
+- U-turn
+- Iron Defense
+- Iron Head
+
+Meganium @ Focus Sash
+Ability: overgrow
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Weather Ball
+- Solar Beam
+- Dazzling Gleam
+- Substitute
+
+Salamence @ Salamencite
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Roost
+
+Heatran @ Leftovers
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 32 SpA / 3 Spe
+Calm Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Lava Plume
+
+Golisopod @ Life Orb
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Jolly Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Close Combat

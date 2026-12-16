@@ -1,0 +1,59 @@
+Regidrago @ Dragon Fang
+Ability: Dragon's Maw
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dragon Energy
+- Dragon Pulse
+- Earth Power
+- Protect
+
+Flamigo @ Focus Sash
+Ability: Scrappy
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Dual Wingbeat
+- Wide Guard
+- Protect
+
+Gardevoir @ Gardevoirite
+Ability: trace
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Aura Sphere
+- Expanding Force
+- Hyper Voice
+- Protect
+
+Indeedee @ Choice Specs
+Ability: Psychic Surge
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Trick
+- Dazzling Gleam
+- Expanding Force
+- Hyper Voice
+
+Whimsicott @ Occa Berry
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Calm Nature
+- Encore
+- Tailwind
+- Moonblast
+- Fake Tears
+
+Heatran @ Heatranite
+Ability: flash fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Earth Power
+- Flash Cannon
+- Protect

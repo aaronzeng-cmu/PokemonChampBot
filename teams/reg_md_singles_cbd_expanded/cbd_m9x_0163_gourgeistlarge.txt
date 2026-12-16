@@ -1,0 +1,59 @@
+Gourgeist-Large @ Sitrus Berry
+Ability: insomnia
+Level: 50
+EVs: 31 HP / 32 Def / 2 Spe
+Impish Nature
+- Will-O-Wisp
+- Leech Seed
+- Power Whip
+- Shadow Sneak
+
+Dondozo @ Leftovers
+Ability: unaware
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Wave Crash
+- Avalanche
+- Rest
+- Curse
+
+Heatran @ Assault Vest
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 32 SpA / 3 Spe
+Calm Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Lava Plume
+
+Mawile @ Focus Sash
+Ability: intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Jolly Nature
+- Play Rough
+- Sucker Punch
+- Fire Fang
+- Thunder Punch
+
+Latios @ Life Orb
+Ability: levitate
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Ice Beam
+
+Latias @ Latiasite
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Mystical Fire

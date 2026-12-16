@@ -1,0 +1,59 @@
+Medicham @ Medichamite
+Ability: purepower
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Fake Out
+- Bullet Punch
+- Thunder Punch
+
+Slurpuff @ Focus Sash
+Ability: unburden
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Sticky Web
+- Yawn
+- Endeavor
+- Dazzling Gleam
+
+Charizard @ Rocky Helmet
+Ability: blaze
+Level: 50
+EVs: 4 HP / 30 Atk / 32 Spe
+Jolly Nature
+- Solar Beam
+- Flamethrower
+- Flare Blitz
+- Dragon Dance
+
+Garchomp @ Sitrus Berry
+Ability: roughskin
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Scale Shot
+
+Archaludon @ Assault Vest
+Ability: stamina
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Draco Meteor
+- Flash Cannon
+- Thunderbolt
+- Stealth Rock
+
+Primarina @ Leftovers
+Ability: torrent
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Quiet Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Encore

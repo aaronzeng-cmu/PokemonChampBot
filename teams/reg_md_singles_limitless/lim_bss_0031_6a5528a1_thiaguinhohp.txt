@@ -1,0 +1,59 @@
+Pelipper @ Damp Rock
+Ability: Drizzle
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Bold Nature
+- Hurricane
+- Surf
+- Ice Beam
+- U-turn
+
+Scizor @ Life Orb
+Ability: Technician
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Bullet Punch
+- Close Combat
+- Knock Off
+- Swords Dance
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Grass Knot
+- Fake Out
+
+Swampert @ Swampertite
+Ability: Damp
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Wave Crash
+- Earthquake
+- Ice Punch
+- Bulk Up
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Flip Turn
+
+Bellibolt @ Sitrus Berry
+Ability: Electromorphosis
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Bold Nature
+- Parabolic Charge
+- Volt Switch
+- Soak
+- Slack Off

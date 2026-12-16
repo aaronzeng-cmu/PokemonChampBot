@@ -1,0 +1,59 @@
+Scovillain @ Scovillainite
+Ability: moody
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Protect
+- Leech Seed
+- Flamethrower
+- Giga Drain
+
+Basculegion @ Choice Band
+Ability: adaptability
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Agility
+
+Gyarados @ Assault Vest
+Ability: intimidate
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Def
+Jolly Nature
+- Power Whip
+- Earthquake
+- Dragon Dance
+- Avalanche
+
+Meowscarada @ Focus Sash
+Ability: protean
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Triple Axel
+- Flower Trick
+- U-turn
+- Thunder Punch
+
+Dragonite @ Weakness Policy
+Ability: multiscale
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Flamethrower
+
+Gliscor @ Life Orb
+Ability: poisonheal
+Level: 50
+EVs: 29 HP / 5 Def / 32 SpD
+Careful Nature
+- Earthquake
+- Protect
+- Toxic
+- U-turn

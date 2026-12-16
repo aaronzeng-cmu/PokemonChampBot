@@ -1,0 +1,59 @@
+Heatran @ Leftovers
+Ability: Flash Fire
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Magma Storm
+- Earth Power
+- Taunt
+- Protect
+
+Froslass @ Froslassite
+Ability: Cursed Body
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+Milotic @ Sitrus Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Calm Nature
+- Scald
+- Icy Wind
+- Haze
+- Protect
+
+Glimmora @ Glimmoranite
+Ability: Toxic Debris
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Power Gem
+- Sludge Bomb
+- Earth Power
+- Spiky Shield
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Dragon Claw
+- Rock Slide
+- Stomping Tantrum
+- Earthquake
+
+Regieleki @ Magnet
+Ability: Transistor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Thunderbolt
+- Volt Switch
+- Electroweb
+- Protect

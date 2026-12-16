@@ -1,0 +1,53 @@
+Garchomp-Mega-Z @ Garchompite Z
+Ability: Levitate
+Level: 50
+- Draco Meteor
+- Fire Blast
+- Earth Power
+- Substitute
+EVs: 2 HP / 32 SpA / 32 Spe
+
+Corviknight @ Sitrus Berry
+Ability: Pressure
+Level: 50
+EVs: 32 HP
+- Brave Bird
+- U-turn
+- Defog
+- Roost
+
+Umbreon @ Leftovers
+Ability: Inner Focus
+Level: 50
+EVs: 32 HP
+- Foul Play
+- Yawn
+- Protect
+- Wish
+
+Primarina @ Rocky Helmet
+Ability: Torrent
+Level: 50
+EVs: 32 HP
+- Moonblast
+- Sparkling Aria
+- Flip Turn
+- Encore
+
+Lucario-Mega-Z @ Lucarionite Z
+Ability: Aura Guard
+Level: 50
+- Steel Beam
+- Aura Sphere
+- Dark Pulse
+- Nasty Plot
+EVs: 2 HP / 32 SpA / 32 Spe
+
+Baxcalibur @ Focus Sash
+Ability: Thermal Exchange
+Level: 50
+EVs: 1 HP
+- Glaive Rush
+- Earthquake
+- Ice Shard
+- Swords Dance

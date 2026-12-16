@@ -1,0 +1,59 @@
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 32 HP / 11 Def / 23 Spe
+Impish Nature
+- Psychic Fangs
+- Iron Defense
+- Body Press
+- Bullet Punch
+
+Hippowdon (M) @ Sitrus Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 6 Def / 28 SpD
+Careful Nature
+- Earthquake
+- Yawn
+- Whirlwind
+- Stealth Rock
+
+Primarina (M) @ Leftovers
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 Spe
+Modest Nature
+- Sparkling Aria
+- Moonblast
+- Encore
+- Aqua Jet
+
+Meowscarada (M) @ Life Orb
+Ability: Overgrow
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Knock Off
+- Flower Trick
+- Taunt
+- Sucker Punch
+
+Gyarados (F) @ Gyaradosite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Crunch
+- Ice Fang
+- Power Whip
+- Dragon Dance
+
+Kingambit (M) @ Lum Berry
+Ability: Supreme Overlord
+Level: 50
+EVs: 8 HP / 32 Atk / 2 Def / 24 Spe
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance

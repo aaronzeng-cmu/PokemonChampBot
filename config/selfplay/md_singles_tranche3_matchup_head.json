@@ -1,0 +1,16 @@
+{
+  "_comment": "Matchup-aware preview head ablation (Dec 8, 2026): tranche 2's recipe, budget (4096 rounds x 256 = 1,048,576 games), roster v2 and seed, with preview_head 'matchup' (each own member's mean/max pairwise matchup embedding against the opponent's six feeds its lead/reserve scores). Only the preview head differs from config/selfplay/md_singles_tranche2_roster_v2.json, as the pilot arms shared a seed. Evaluated under config/selfplay/md_singles_tranche3_matchup_head_eval_protocol_v1.json.",
+  "seed": 2026120750,
+  "roster_path": "data/reg_md/md_singles_train_roster_v2.json",
+  "preview_head": "matchup",
+  "ppo_rounds": 4096,
+  "games_per_round": 256,
+  "critic_warmup_rounds": 4,
+  "width": 128,
+  "threads": 8,
+  "device": "cuda",
+  "preview_mode": "learned",
+  "carryover_sample_prob": 0.50,
+  "eval_checkpoint_every": 256,
+  "checkpoint_every": 32
+}

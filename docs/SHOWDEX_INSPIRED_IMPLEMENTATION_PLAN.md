@@ -259,7 +259,8 @@ the sandbox succeeded without source changes or mocking the engine.
 
 Runtime confirmed: Python **3.11.15**, Node **v24.13.1**, local
 `pokemon-showdown-sim` engine protocol **1**, and both format dex bundles.
-Dex provenance is commit `aa6d5f0856d24679be8f5df167d1b528c2dcbd71`;
+(Superseded on 2026-12-05: the M-D bundles come from the pinned engine `fa76963`, doubles
+content SHA-256 `3c3f0d82b44f…`, singles `19d51847ea49…`.) M-C dex provenance was commit `aa6d5f0856d24679be8f5df167d1b528c2dcbd71`;
 Doubles dex content SHA-256
 `9b627837bd08e77a94b95dbd4b28291675d939beb623dd1c01f4229fa98bba9f`,
 Singles dex content SHA-256

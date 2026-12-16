@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+import logging
 from pathlib import Path
 import queue
 import random
@@ -33,6 +34,7 @@ from src.doubles.selfplay.native_slot_policy import SlotObservation
 from src.doubles.selfplay.pikapro_env import FORMAT
 
 
+logger = logging.getLogger(__name__)
 SEARCH_BRIDGE_JS = ROOT / 'scripts/selfplay_m5_search_bridge.js'
 STATS = ('hp', 'atk', 'def', 'spa', 'spd', 'spe')
 NATURES = {'adamant': 'atk', 'bold': 'def', 'brave': 'atk', 'calm': 'spd', 'careful': 'spd', 'gentle': 'spd',
@@ -142,6 +144,7 @@ class SearchBridge:
         self._q: queue.Queue = queue.Queue()
         self._err: list[str] = []
         self._lock = threading.Lock()
+        self._rid = 0
         threading.Thread(target=self._read_out, daemon=True).start()
         threading.Thread(target=self._read_err, daemon=True).start()
 
@@ -158,18 +161,27 @@ class SearchBridge:
     def call(self, op: dict, *, timeout: float | None = None):
         wait = self.timeout if timeout is None else max(0.01, float(timeout))
         with self._lock:
-            self.proc.stdin.write(json.dumps({'operations': [op]}, separators=(',', ':')) + '\n')
+            self._rid += 1
+            rid = self._rid
+            self.proc.stdin.write(json.dumps({'rid': rid, 'operations': [op]}, separators=(',', ':')) + '\n')
             self.proc.stdin.flush()
-            try:
-                line = self._q.get(timeout=wait)
-            except queue.Empty:
-                raise TimeoutError(f'SearchBridge op {op.get("op")} exceeded {wait:.3f}s deadline') from None
-            require(line is not None, 'SearchBridge exited: ' + ''.join(self._err[-16:]))
-            payload = json.loads(line)
-            require('error' not in payload, 'SearchBridge error: ' + str(payload.get('error')))
-            res = payload['results'][0]
-            require(res['ok'], 'SearchBridge op failed: ' + str(res.get('error')))
-            return res['result']
+            deadline = time.monotonic() + wait
+            while (remaining := deadline - time.monotonic()) > 0:
+                try:
+                    line = self._q.get(timeout=remaining)
+                except queue.Empty:
+                    break
+                require(line is not None, 'SearchBridge exited: ' + ''.join(self._err[-16:]))
+                payload = json.loads(line)
+                if payload.get('rid') != rid:
+                    logger.warning('Discarding SearchBridge reply with rid %r while waiting for rid %d (%s)',
+                                   payload.get('rid'), rid, op.get('op'))
+                    continue
+                require('error' not in payload, 'SearchBridge error: ' + str(payload.get('error')))
+                res = payload['results'][0]
+                require(res['ok'], 'SearchBridge op failed: ' + str(res.get('error')))
+                return res['result']
+            raise TimeoutError(f'SearchBridge op {op.get("op")} exceeded {wait:.3f}s deadline')
 
     def close(self):
         try:
@@ -310,12 +322,16 @@ class SlotV2MatrixSearcher:
         return int(_index(text, channel.view, self.pk))
 
     def _policy_forward(self, channel, commands: list[str]):
-        obs = self.layout.encode(channel.obs, channel.view)
+        obs = self.layout.encode_channel(channel)
         mask = channel.mask
         indexed = {self._encode_cmd(channel, t): t for t in commands}
         common = np.zeros_like(mask)
         common[list(indexed)] = mask[list(indexed)]
-        require(common.any(), 'Disjoint legal commands in searcher')
+        mask_mismatch = not common.any()
+        if mask_mismatch:
+            # Showdown decides legality: if the channel mask disagrees with every command, rank Showdown's
+            # commands instead of failing the turn (same fallback as qualify_md_search._policy_only_choose).
+            common[list(indexed)] = True
         with torch.inference_mode():
             logs, val = self.model(
                 torch.as_tensor(obs[None, :], device=self.device),
@@ -323,7 +339,7 @@ class SlotV2MatrixSearcher:
             )
             probs = logs[0].exp().cpu().numpy()
             v0 = float(val[0])
-        return probs, v0, indexed
+        return probs, v0, indexed, mask_mismatch
 
     def choose(self, bridge: SearchBridge, gid: str, side: int, channel, base_lines: list[str],
                own_team: str, commands: list[str], phase: str, *, mode: str, seed: int,
@@ -331,7 +347,7 @@ class SlotV2MatrixSearcher:
         """Select a legal command index in `commands`, using Bayesian matrix search on OTS move turns."""
         t0 = time.perf_counter()
         deadline = t0 + self.cfg.deadline_ms / 1000.0
-        probs, v0, indexed = self._policy_forward(channel, commands)
+        probs, v0, indexed, mask_mismatch = self._policy_forward(channel, commands)
         legal_ids = np.flatnonzero(probs > 0)
         order = legal_ids[np.argsort(-probs[legal_ids])]
         top1_id = int(order[0])
@@ -342,7 +358,8 @@ class SlotV2MatrixSearcher:
                 act = int(torch.multinomial(torch.as_tensor(probs, device=self.device), 1, generator=torch_gen))
             else:
                 act = top1_id
-            cmd = channel.choice(act)
+            # channel.choice() only accepts actions inside the channel's own mask.
+            cmd = indexed[act] if mask_mismatch else channel.choice(act)
             require(cmd == indexed[act] and cmd in commands, 'Fallback round-trip failed')
             return {
                 'candidate': commands.index(cmd),
@@ -358,6 +375,8 @@ class SlotV2MatrixSearcher:
                 'ms': (time.perf_counter() - t0) * 1000.0,
             }
 
+        if mask_mismatch:
+            return _fallback('mask_mismatch')
         # Only search simultaneous OTS move turns with >= 2 legal options and sufficient uncertainty.
         if mode != 'ots' or phase != 'move' or len(order) < 2:
             return _fallback('non_move_or_single')
@@ -404,7 +423,7 @@ class SlotV2MatrixSearcher:
             fch.feed('|request|' + json.dumps(fpkt['request'], separators=(',', ':')))
             if not fch.needs_action or fch.error:
                 continue
-            f_obs = self.layout.encode(fch.obs, fch.view)
+            f_obs = self.layout.encode_channel(fch)
             f_mask = fch.mask
             f_idx = {self._encode_cmd(fch, t): t for t in fpkt['commands']}
             f_common = np.zeros_like(f_mask)
@@ -492,7 +511,7 @@ class SlotV2MatrixSearcher:
                     sch.feed('|request|' + json.dumps(cell['request'], separators=(',', ':')))
                 if sch.error:
                     continue
-                so = self.layout.encode(sch.obs, sch.view)
+                so = self.layout.encode_channel(sch)
                 sm = sch.mask.copy()
                 if not sm.any():
                     sm[0] = True

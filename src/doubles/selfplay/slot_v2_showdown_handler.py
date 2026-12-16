@@ -96,7 +96,7 @@ class SlotV2ShowdownHandler:
         require(not session.error and not session.unknown_names,
                 f'ChannelSession error on {room.id}: err={session.error} unknown={session.unknown_names}')
         t0 = time.perf_counter()
-        obs = self.layout.encode(session.obs, session.view)
+        obs = self.layout.encode_channel(session)
         mask = session.mask.copy()
         # Guard forced switches: disallow double-pass when Showdown requires a switch.
         if req.get('forceSwitch'):

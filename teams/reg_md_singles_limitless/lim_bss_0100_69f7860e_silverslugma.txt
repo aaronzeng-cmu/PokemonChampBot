@@ -1,0 +1,59 @@
+Forretress @ Sitrus Berry
+Ability: Sturdy
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Body Press
+- Iron Defense
+- Rapid Spin
+- Stealth Rock
+
+Venusaur @ Venusaurite
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Synthesis
+- Sludge Bomb
+- Earth Power
+- Giga Drain
+
+Bellibolt @ Leftovers
+Ability: Electromorphosis
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Toxic
+- Slack Off
+- Soak
+- Parabolic Charge
+
+Volcarona @ Bright Powder
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 32 Def / 2 Spe
+Bold Nature
+- Fiery Dance
+- Bug Buzz
+- Quiver Dance
+- Giga Drain
+
+Rotom-Wash @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Will-O-Wisp
+- Pain Split
+- Volt Switch
+- Hydro Pump
+
+Gyarados @ Gyaradosite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Waterfall
+- Power Whip
+- Earthquake
+- Ice Fang

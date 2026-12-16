@@ -1,0 +1,161 @@
+|j|‽Emperako
+|j|☆Spottedwoot
+|t:|1781139522
+|gametype|doubles
+|player|p1|Emperako|169|1445
+|player|p2|Spottedwoot|1|1507
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-A
+|rated|
+|rule|Species Clause: Limit one of each Pokémon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Hawlucha, L50, F, shiny|
+|poke|p1|Zoroark-Hisui, L50, F, shiny|
+|poke|p1|Froslass, L50, F, shiny|
+|poke|p1|Dedenne, L50, F, shiny|
+|poke|p1|Snorlax, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Rotom-Wash, L50|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Delphox, L50, M|
+|teampreview|4
+|inactive|Battle timer is ON: inactive players will automatically lose when time's up. (requested by Emperako)
+|
+|t:|1781139552
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Hawlucha|Hawlucha, L50, F, shiny|100/100
+|switch|p1b: Froslass|Froslass, L50, F, shiny|100/100
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1781139568
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F, shiny
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Hawlucha
+|-immune|p1a: Hawlucha
+|move|p1a: Hawlucha|Bitter Malice|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|19/100
+|-unboost|p2a: Delphox|atk|1
+|move|p2a: Delphox|Heat Wave|p1a: Hawlucha|[spread] p1a
+|-activate|p1b: Froslass|move: Protect
+|-damage|p1a: Hawlucha|16/100
+|-status|p1a: Hawlucha|brn
+|replace|p1a: Zoroark|Zoroark-Hisui, L50, F, shiny
+|-end|p1a: Zoroark|Illusion
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Zoroark|10/100 brn|[from] brn
+|upkeep
+|turn|2
+|inactive|Spottedwoot has 30 seconds left.
+|inactive|Emperako has 30 seconds left.
+|inactive|Spottedwoot has 20 seconds left.
+|
+|t:|1781139607
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1a: Zoroark|Bitter Malice|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|78/100
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|move|p2b: Sneasler|Dire Claw|p1b: Froslass
+|-resisted|p1b: Froslass|1
+|-damage|p1b: Froslass|79/100
+|move|p1b: Froslass|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|54/100
+|-damage|p2b: Sneasler|35/100
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Zoroark|3/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1781139621
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Zoroark|Bitter Malice|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Froslass|Blizzard|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|28/100
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Zoroark|0 fnt|[from] brn
+|faint|p1a: Zoroark
+|upkeep
+|
+|t:|1781139628
+|switch|p1a: Hawlucha|Hawlucha, L50, F, shiny|100/100
+|switch|p1b: Dedenne|Dedenne, L50, F, shiny|100/100
+|turn|4
+|
+|t:|1781139646
+|move|p1b: Dedenne|Protect|p1b: Dedenne
+|-singleturn|p1b: Dedenne|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Hawlucha
+|-resisted|p1a: Hawlucha|1
+|-damage|p1a: Hawlucha|62/100
+|move|p2b: Sneasler|Dire Claw|p1a: Hawlucha
+|-damage|p1a: Hawlucha|15/100
+|move|p1a: Hawlucha|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Hawlucha|def|1
+|-unboost|p1a: Hawlucha|spd|1
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1781139662
+|switch|p2a: Delphox|Delphox-Mega, L50, M|19/100
+|turn|5
+|
+|t:|1781139666
+|move|p1a: Hawlucha|Detect|p1a: Hawlucha
+|-singleturn|p1a: Hawlucha|Protect
+|move|p2a: Delphox|Heat Wave|p1b: Dedenne|[spread] p1b
+|-activate|p1a: Hawlucha|move: Protect
+|-crit|p1b: Dedenne
+|-enditem|p1b: Dedenne|Focus Sash
+|-damage|p1b: Dedenne|1/100
+|-status|p1b: Dedenne|brn
+|move|p2b: Sneasler|Dire Claw|p1b: Dedenne
+|-supereffective|p1b: Dedenne|1
+|-damage|p1b: Dedenne|0 fnt
+|faint|p1b: Dedenne
+|
+|-weather|none
+|upkeep
+|turn|6
+|-message|Emperako forfeited.
+|
+|win|Spottedwoot
+|raw|Emperako's rating: 1445 &rarr; <strong>1429</strong><br />(-16 for losing)
+|raw|Spottedwoot's rating: 1507 &rarr; <strong>1523</strong><br />(+16 for winning)
+|l|‽Emperako
+|player|p1|
+|l|☆Spottedwoot
+|player|p2|

@@ -1,0 +1,59 @@
+Liepard @ Leftovers
+Ability: prankster
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Impish Nature
+- Encore
+- Foul Play
+- Copycat
+- Baton Pass
+
+Talonflame @ Sharp Beak
+Ability: flamebody
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Jolly Nature
+- Roost
+- Brave Bird
+- Will-O-Wisp
+- Flamethrower
+
+Greninja-Bond @ Greninjite
+Ability: battlebond
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dark Pulse
+- Ice Beam
+- Sludge Wave
+- Surf
+
+Golisopod @ Assault Vest
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- U-turn
+
+Primarina @ Choice Specs
+Ability: torrent
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Bold Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Energy Ball
+
+Lucario @ Choice Scarf
+Ability: innerfocus
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Timid Nature
+- Dark Pulse
+- Aura Sphere
+- Flash Cannon
+- Steel Beam

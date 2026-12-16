@@ -1,0 +1,5132 @@
+{
+  "schema": "md-singles-dev-pool-v1",
+  "sealed_at_utc": "2026-12-06T20:01:06.207132+00:00",
+  "regulation": "MD",
+  "format_id": "gen9championsbssregmd",
+  "showdown_commit": "fa76963dc18f29769c412915476caec2864aff5a",
+  "pikapro_version": "0.3.0",
+  "split": "dev",
+  "team_count": 24,
+  "unique_families": 24,
+  "by_cohort": {
+    "carryover_legacy_bss": 14,
+    "cbd_m9_synthetic": 10
+  },
+  "by_legacy_exposure": {
+    "unseen_by_legacy_local_pool": 24
+  },
+  "teams": [
+    {
+      "panel_index": 0,
+      "team_id": "bss_0053_tox_9f24504f6b346499",
+      "family_id": "00d5474f97e21dade5ea07719e4a0aeea4d50b2f3de1910b726530206f558ed1",
+      "set_sha256": "bc72dd144e73ad877ddad235449ef24458b84896a4ed17f26a15cc6fa281dbda",
+      "cohort": "carryover_legacy_bss",
+      "source": "tox_bss_ranked",
+      "date": "2026-10-08",
+      "ev_source": "exact_pokepaste",
+      "spread_provenance": "published_exact_6of6",
+      "moves_provenance": "published_pokepaste",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Metagross",
+        "Primarina",
+        "Archaludon",
+        "Gyarados",
+        "Mimikyu",
+        "Hippowdon"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Metagross||Metagrossite|ClearBody|BulletPunch,PsychicFangs,IronDefense,BodyPress|Impish|26,,32,,,8|N|||50|]Primarina||FocusSash|Torrent|Moonblast,SparklingAria,AquaJet,Encore|Modest|2,,,32,,32||||50|]Archaludon||ChoiceScarf|Stamina|Thunderbolt,FlashCannon,DarkPulse,DracoMeteor|Modest|,,1,32,1,32||||50|]Gyarados||Gyaradosite|Intimidate|Waterfall,DragonDance,Earthquake,Taunt|Adamant|19,32,,,,15||||50|]Mimikyu||ScopeLens|Disguise|ShadowClaw,ShadowSneak,PlayRough,SwordsDance|Adamant|29,30,7,,,||||50|]Hippowdon||SitrusBerry|SandStream|Earthquake,StealthRock,Yawn,SlackOff|Careful|32,,2,,32,||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Metagross",
+          "item": "Metagrossite",
+          "ability": "Clear Body",
+          "moves": [
+            "Bullet Punch",
+            "Psychic Fangs",
+            "Iron Defense",
+            "Body Press"
+          ],
+          "nature": "Impish",
+          "evs": {
+            "hp": 26,
+            "atk": 0,
+            "def": 32,
+            "spa": 0,
+            "spd": 0,
+            "spe": 8
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "N",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Primarina",
+          "item": "Focus Sash",
+          "ability": "Torrent",
+          "moves": [
+            "Moonblast",
+            "Sparkling Aria",
+            "Aqua Jet",
+            "Encore"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Archaludon",
+          "item": "Choice Scarf",
+          "ability": "Stamina",
+          "moves": [
+            "Thunderbolt",
+            "Flash Cannon",
+            "Dark Pulse",
+            "Draco Meteor"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 1,
+            "spa": 32,
+            "spd": 1,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Gyarados",
+          "item": "Gyaradosite",
+          "ability": "Intimidate",
+          "moves": [
+            "Waterfall",
+            "Dragon Dance",
+            "Earthquake",
+            "Taunt"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 19,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 15
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Mimikyu",
+          "item": "Scope Lens",
+          "ability": "Disguise",
+          "moves": [
+            "Shadow Claw",
+            "Shadow Sneak",
+            "Play Rough",
+            "Swords Dance"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 29,
+            "atk": 30,
+            "def": 7,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Hippowdon",
+          "item": "Sitrus Berry",
+          "ability": "Sand Stream",
+          "moves": [
+            "Earthquake",
+            "Stealth Rock",
+            "Yawn",
+            "Slack Off"
+          ],
+          "nature": "Careful",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 2,
+            "spa": 0,
+            "spd": 32,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0053_tox_9f24504f6b346499.txt"
+    },
+    {
+      "panel_index": 1,
+      "team_id": "bss_0039_tox_f569babfa20dd099",
+      "family_id": "05b760a97fb24ee3c65160766d67819810a48955d0fc85bf1570220607e71a45",
+      "set_sha256": "50de13eccd2157cfd0be4188731fbf6200ea36a2e03fea76232d42ee433a298e",
+      "cohort": "carryover_legacy_bss",
+      "source": "tox_bss_ranked",
+      "date": "2026-08-06",
+      "ev_source": "exact_pokepaste",
+      "spread_provenance": "published_exact_6of6",
+      "moves_provenance": "published_pokepaste",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Hippowdon",
+        "Gyarados",
+        "Archaludon",
+        "Primarina",
+        "Scizor",
+        "Garchomp"
+      ],
+      "has_md_newcomer": false,
+      "packed_team": "Hippowdon||SitrusBerry|SandStream|Earthquake,StealthRock,Yawn,Whirlwind|Careful|32,,,,30,4|M|||50|]Gyarados||Gyaradosite|Intimidate|PowerWhip,Earthquake,IceFang,DragonDance|Adamant|5,31,,,,30|M|||50|]Archaludon||WhiteHerb|Sturdy|DracoMeteor,FlashCannon,Thunderbolt,RockTomb|Modest|2,,,32,,32|F|||50|]Primarina||FocusSash|Torrent|SparklingAria,Moonblast,Encore,AquaJet|Mild|,2,,32,,32|M|||50|]Scizor||Scizorite|Technician|BulletPunch,CloseCombat,KnockOff,SwordsDance|Adamant|30,32,3,,,1|F|||50|]Garchomp||LumBerry|RoughSkin|ScaleShot,Earthquake,StealthRock,SwordsDance|Jolly|2,32,,,,32|M|||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Hippowdon",
+          "item": "Sitrus Berry",
+          "ability": "Sand Stream",
+          "moves": [
+            "Earthquake",
+            "Stealth Rock",
+            "Yawn",
+            "Whirlwind"
+          ],
+          "nature": "Careful",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 30,
+            "spe": 4
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Gyarados",
+          "item": "Gyaradosite",
+          "ability": "Intimidate",
+          "moves": [
+            "Power Whip",
+            "Earthquake",
+            "Ice Fang",
+            "Dragon Dance"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 5,
+            "atk": 31,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 30
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Archaludon",
+          "item": "White Herb",
+          "ability": "Sturdy",
+          "moves": [
+            "Draco Meteor",
+            "Flash Cannon",
+            "Thunderbolt",
+            "Rock Tomb"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "F",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Primarina",
+          "item": "Focus Sash",
+          "ability": "Torrent",
+          "moves": [
+            "Sparkling Aria",
+            "Moonblast",
+            "Encore",
+            "Aqua Jet"
+          ],
+          "nature": "Mild",
+          "evs": {
+            "hp": 0,
+            "atk": 2,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Scizor",
+          "item": "Scizorite",
+          "ability": "Technician",
+          "moves": [
+            "Bullet Punch",
+            "Close Combat",
+            "Knock Off",
+            "Swords Dance"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 30,
+            "atk": 32,
+            "def": 3,
+            "spa": 0,
+            "spd": 0,
+            "spe": 1
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "F",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Garchomp",
+          "item": "Lum Berry",
+          "ability": "Rough Skin",
+          "moves": [
+            "Scale Shot",
+            "Earthquake",
+            "Stealth Rock",
+            "Swords Dance"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0039_tox_f569babfa20dd099.txt"
+    },
+    {
+      "panel_index": 2,
+      "team_id": "bss_0059_tox_55875cb478352a59",
+      "family_id": "1a17a1a0ba509cabfcd2f27f4493677dba0003161c3432bd18765f7ca69fe6b7",
+      "set_sha256": "e9d3a9148f85e812650099865b9ed32cd14c746a2e9f5e84ae7004533b3ec327",
+      "cohort": "carryover_legacy_bss",
+      "source": "tox_bss_ranked",
+      "date": "2026-11-05",
+      "ev_source": "exact_pokepaste",
+      "spread_provenance": "published_exact_6of6",
+      "moves_provenance": "published_pokepaste",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Hippowdon",
+        "Salamence",
+        "Baxcalibur",
+        "Gholdengo",
+        "Golisopod",
+        "Primarina"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Hippowdon||SitrusBerry|SandStream|Earthquake,StealthRock,Yawn,Whirlwind|Impish|32,,2,,32,||||50|]Salamence||Salamencite|Intimidate|Thrash,Earthquake,DragonDance,Substitute|Adamant|1,32,1,,,32||||50|]Baxcalibur||Baxcalibrite|ThermalExchange|IcicleCrash,IceShard,Earthquake,SwordsDance|Adamant|17,32,,,,17||||50|]Gholdengo||ChoiceScarf|GoodasGold|FlashCannon,ShadowBall,Thunderbolt,Trick|Timid|1,,1,32,,32|N|||50|]Golisopod||Golisopite|EmergencyExit|FirstImpression,IronHead,CloseCombat,Payback|Adamant|31,32,,,3,||||50|]Primarina||Leftovers|Torrent|Moonblast,PsychicNoise,Encore,AquaJet|Modest|32,,6,4,,24||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Hippowdon",
+          "item": "Sitrus Berry",
+          "ability": "Sand Stream",
+          "moves": [
+            "Earthquake",
+            "Stealth Rock",
+            "Yawn",
+            "Whirlwind"
+          ],
+          "nature": "Impish",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 2,
+            "spa": 0,
+            "spd": 32,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Salamence",
+          "item": "Salamencite",
+          "ability": "Intimidate",
+          "moves": [
+            "Thrash",
+            "Earthquake",
+            "Dragon Dance",
+            "Substitute"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 1,
+            "atk": 32,
+            "def": 1,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Baxcalibur",
+          "item": "Baxcalibrite",
+          "ability": "Thermal Exchange",
+          "moves": [
+            "Icicle Crash",
+            "Ice Shard",
+            "Earthquake",
+            "Swords Dance"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 17,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 17
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Gholdengo",
+          "item": "Choice Scarf",
+          "ability": "Good as Gold",
+          "moves": [
+            "Flash Cannon",
+            "Shadow Ball",
+            "Thunderbolt",
+            "Trick"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 1,
+            "atk": 0,
+            "def": 1,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "N",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Golisopod",
+          "item": "Golisopite",
+          "ability": "Emergency Exit",
+          "moves": [
+            "First Impression",
+            "Iron Head",
+            "Close Combat",
+            "Payback"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 31,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 3,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Primarina",
+          "item": "Leftovers",
+          "ability": "Torrent",
+          "moves": [
+            "Moonblast",
+            "Psychic Noise",
+            "Encore",
+            "Aqua Jet"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 6,
+            "spa": 4,
+            "spd": 0,
+            "spe": 24
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0059_tox_55875cb478352a59.txt"
+    },
+    {
+      "panel_index": 3,
+      "team_id": "bss_0064_tox_e0b856da036f8b56",
+      "family_id": "210fb0806c61e71122df0d41ee8b0b734025f30e91319aa63b976745e1c081e2",
+      "set_sha256": "57ee5829f18e80279ea5cc05e22562612b6cb9828740f593991544c94917b69e",
+      "cohort": "carryover_legacy_bss",
+      "source": "tox_bss_ranked",
+      "date": "2026-11-05",
+      "ev_source": "exact_pokepaste",
+      "spread_provenance": "published_exact_6of6",
+      "moves_provenance": "published_pokepaste",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Metagross",
+        "Volcarona",
+        "Archaludon",
+        "Gyarados",
+        "Mimikyu",
+        "Hippowdon"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Metagross||Metagrossite|ClearBody|IcePunch,PsychicFangs,IronDefense,BodyPress|Jolly|18,,20,,,28|N|||50|]Volcarona||FocusSash|FlameBody|FieryDance,BugBuzz,QuiverDance,Psychic|Modest|1,,1,32,,32||||50|]Archaludon||ChoiceScarf|Sturdy|Thunderbolt,FlashCannon,DracoMeteor,DarkPulse|Modest|2,,,32,,32||||50|]Gyarados||Gyaradosite|Intimidate|Waterfall,DragonDance,IceFang,Earthquake|Adamant|17,32,,,,17||||50|]Mimikyu||ScopeLens|Disguise|PlayRough,ShadowClaw,ShadowSneak,SwordsDance|Adamant|29,30,7,,,||||50|]Hippowdon||SitrusBerry|SandStream|Earthquake,Yawn,StealthRock,SlackOff|Careful|32,,2,,32,||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Metagross",
+          "item": "Metagrossite",
+          "ability": "Clear Body",
+          "moves": [
+            "Ice Punch",
+            "Psychic Fangs",
+            "Iron Defense",
+            "Body Press"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 18,
+            "atk": 0,
+            "def": 20,
+            "spa": 0,
+            "spd": 0,
+            "spe": 28
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "N",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Volcarona",
+          "item": "Focus Sash",
+          "ability": "Flame Body",
+          "moves": [
+            "Fiery Dance",
+            "Bug Buzz",
+            "Quiver Dance",
+            "Psychic"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 1,
+            "atk": 0,
+            "def": 1,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Archaludon",
+          "item": "Choice Scarf",
+          "ability": "Sturdy",
+          "moves": [
+            "Thunderbolt",
+            "Flash Cannon",
+            "Draco Meteor",
+            "Dark Pulse"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Gyarados",
+          "item": "Gyaradosite",
+          "ability": "Intimidate",
+          "moves": [
+            "Waterfall",
+            "Dragon Dance",
+            "Ice Fang",
+            "Earthquake"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 17,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 17
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Mimikyu",
+          "item": "Scope Lens",
+          "ability": "Disguise",
+          "moves": [
+            "Play Rough",
+            "Shadow Claw",
+            "Shadow Sneak",
+            "Swords Dance"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 29,
+            "atk": 30,
+            "def": 7,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Hippowdon",
+          "item": "Sitrus Berry",
+          "ability": "Sand Stream",
+          "moves": [
+            "Earthquake",
+            "Yawn",
+            "Stealth Rock",
+            "Slack Off"
+          ],
+          "nature": "Careful",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 2,
+            "spa": 0,
+            "spd": 32,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0064_tox_e0b856da036f8b56.txt"
+    },
+    {
+      "panel_index": 4,
+      "team_id": "bss_0036_tox_872e083818ee73b7",
+      "family_id": "32b0a2cf0af21fc9d9bc1898857b68868c151d218846d327b7025251d7bed8de",
+      "set_sha256": "e6cdcd5a8fdccbb68c1bcc3ce86246c5f0f98bdf394cbbbe1986b547e2702151",
+      "cohort": "carryover_legacy_bss",
+      "source": "tox_bss_ranked",
+      "date": "2026-08-06",
+      "ev_source": "exact_pokepaste",
+      "spread_provenance": "published_exact_6of6",
+      "moves_provenance": "published_pokepaste",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Dragonite",
+        "Meowscarada",
+        "Glimmora",
+        "Scizor",
+        "Samurott-Hisui",
+        "Garchomp"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Dragonite||Dragoninite|Multiscale|Flamethrower,Thunderbolt,DragonPulse,ExtremeSpeed|Timid|1,,1,32,,32|M|||50|]Meowscarada||FocusSash|Overgrow|FlowerTrick,KnockOff,SuckerPunch,TripleAxel|Jolly|,32,2,,,32|M|||50|]Glimmora||ChoiceScarf|ToxicDebris|PowerGem,SludgeWave,DazzlingGleam,EarthPower|Modest|1,,1,32,,32|F|||50|]Scizor||Scizorite|Technician|BulletPunch,KnockOff,Uturn,BrickBreak|Adamant|30,32,1,,2,1|M|||50|]Samurott|SamurottHisui|LumBerry|Sharpness|CeaselessEdge,SuckerPunch,SwordsDance,SacredSword|Adamant|20,32,1,,,13|M|||50|]Garchomp||ExpertBelt|RoughSkin|Earthquake,ScaleShot,FireFang,SwordsDance|Jolly|,32,1,,1,32|F|||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Dragonite",
+          "item": "Dragoninite",
+          "ability": "Multiscale",
+          "moves": [
+            "Flamethrower",
+            "Thunderbolt",
+            "Dragon Pulse",
+            "Extreme Speed"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 1,
+            "atk": 0,
+            "def": 1,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Meowscarada",
+          "item": "Focus Sash",
+          "ability": "Overgrow",
+          "moves": [
+            "Flower Trick",
+            "Knock Off",
+            "Sucker Punch",
+            "Triple Axel"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 32,
+            "def": 2,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Glimmora",
+          "item": "Choice Scarf",
+          "ability": "Toxic Debris",
+          "moves": [
+            "Power Gem",
+            "Sludge Wave",
+            "Dazzling Gleam",
+            "Earth Power"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 1,
+            "atk": 0,
+            "def": 1,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "F",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Scizor",
+          "item": "Scizorite",
+          "ability": "Technician",
+          "moves": [
+            "Bullet Punch",
+            "Knock Off",
+            "U-turn",
+            "Brick Break"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 30,
+            "atk": 32,
+            "def": 1,
+            "spa": 0,
+            "spd": 2,
+            "spe": 1
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Samurott-Hisui",
+          "item": "Lum Berry",
+          "ability": "Sharpness",
+          "moves": [
+            "Ceaseless Edge",
+            "Sucker Punch",
+            "Swords Dance",
+            "Sacred Sword"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 20,
+            "atk": 32,
+            "def": 1,
+            "spa": 0,
+            "spd": 0,
+            "spe": 13
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Garchomp",
+          "item": "Expert Belt",
+          "ability": "Rough Skin",
+          "moves": [
+            "Earthquake",
+            "Scale Shot",
+            "Fire Fang",
+            "Swords Dance"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 32,
+            "def": 1,
+            "spa": 0,
+            "spd": 1,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "F",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0036_tox_872e083818ee73b7.txt"
+    },
+    {
+      "panel_index": 5,
+      "team_id": "bss_0087_cbd_m9_bss_018_primarina",
+      "family_id": "3bb7098f8f3a8d1a62e80a484300a2a2f34ae44a142db7008c4c003c4aa17a29",
+      "set_sha256": "0a11a0e5eba142d51d6206c16b24e66828a0913fae7f4d202d3fe3a74fe3d2bb",
+      "cohort": "cbd_m9_synthetic",
+      "source": "cbd_m9_singles_graph",
+      "date": "2026-12-06",
+      "ev_source": "cbd_m9_in_game_spreads",
+      "spread_provenance": "cbd_m9_in_game_spreads",
+      "moves_provenance": "cbd_m9_top_usage",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Primarina",
+        "Heatran",
+        "Salamence",
+        "Gholdengo",
+        "Garchomp",
+        "Golisopod"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Primarina||Leftovers|Torrent|Moonblast,SparklingAria,AquaJet,CalmMind|Bold|32,,2,32,,||||50|]Heatran||Heatranite|FlashFire|EarthPower,FlashCannon,MagmaStorm,Flamethrower|Modest|2,,,32,,32||||50|]Salamence||Salamencite|Intimidate|Earthquake,DoubleEdge,DragonDance,Roost|Adamant|1,32,1,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|ShadowBall,MakeItRain,Thunderbolt,Trick|Timid|2,,,32,,32|N|||50|]Garchomp||SitrusBerry|RoughSkin|Earthquake,StealthRock,Flamethrower,DracoMeteor|Timid|,32,2,,,32||||50|]Golisopod||AssaultVest|EmergencyExit|SuckerPunch,IronHead,FirstImpression,SwordsDance|Adamant|31,32,,,,3||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Primarina",
+          "item": "Leftovers",
+          "ability": "Torrent",
+          "moves": [
+            "Moonblast",
+            "Sparkling Aria",
+            "Aqua Jet",
+            "Calm Mind"
+          ],
+          "nature": "Bold",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 2,
+            "spa": 32,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Heatran",
+          "item": "Heatranite",
+          "ability": "Flash Fire",
+          "moves": [
+            "Earth Power",
+            "Flash Cannon",
+            "Magma Storm",
+            "Flamethrower"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Salamence",
+          "item": "Salamencite",
+          "ability": "Intimidate",
+          "moves": [
+            "Earthquake",
+            "Double-Edge",
+            "Dragon Dance",
+            "Roost"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 1,
+            "atk": 32,
+            "def": 1,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Gholdengo",
+          "item": "Choice Scarf",
+          "ability": "Good as Gold",
+          "moves": [
+            "Shadow Ball",
+            "Make It Rain",
+            "Thunderbolt",
+            "Trick"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "N",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Garchomp",
+          "item": "Sitrus Berry",
+          "ability": "Rough Skin",
+          "moves": [
+            "Earthquake",
+            "Stealth Rock",
+            "Flamethrower",
+            "Draco Meteor"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 0,
+            "atk": 32,
+            "def": 2,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Golisopod",
+          "item": "Assault Vest",
+          "ability": "Emergency Exit",
+          "moves": [
+            "Sucker Punch",
+            "Iron Head",
+            "First Impression",
+            "Swords Dance"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 31,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 3
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0087_cbd_m9_bss_018_primarina.txt"
+    },
+    {
+      "panel_index": 6,
+      "team_id": "bss_0055_tox_cde57f58dc5c4ece",
+      "family_id": "58b071d3c167ab02a1bf9b68ae35edb89f370a991d4d1c0b3756444fb0ece10d",
+      "set_sha256": "e56b605d7aa5b7cc4f3b47f4504e2fbe1befca1baf74051d2836e6033259334b",
+      "cohort": "carryover_legacy_bss",
+      "source": "tox_bss_ranked",
+      "date": "2026-10-08",
+      "ev_source": "exact_pokepaste",
+      "spread_provenance": "published_exact_6of6",
+      "moves_provenance": "published_pokepaste",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Hippowdon",
+        "Glimmora",
+        "Corviknight",
+        "Primarina",
+        "Indeedee",
+        "Golisopod"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Hippowdon||Leftovers|SandStream|Earthquake,IceFang,Yawn,SlackOff|Impish|32,,12,,22,||||50|]Glimmora||Glimmoranite|ToxicDebris|PowerGem,SludgeWave,EnergyBall,EarthPower|Timid|1,,,32,1,32||||50|]Corviknight||RockyHelmet|MirrorArmor|IronHead,Uturn,Roost,Defog|Impish|32,,5,,29,||||50|]Primarina||ChestoBerry|Torrent|SparklingAria,Moonblast,CalmMind,Rest|Modest|28,,24,,,14||||50|]Indeedee||FocusSash|PsychicSurge|ExpandingForce,PsychicNoise,MysticalFire,Encore|Timid|,,,32,2,32|M|||50|]Golisopod||Golisopite|EmergencyExit|LeechLife,SwordsDance,SuckerPunch,Taunt|Jolly|9,25,1,,1,30||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Hippowdon",
+          "item": "Leftovers",
+          "ability": "Sand Stream",
+          "moves": [
+            "Earthquake",
+            "Ice Fang",
+            "Yawn",
+            "Slack Off"
+          ],
+          "nature": "Impish",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 12,
+            "spa": 0,
+            "spd": 22,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Glimmora",
+          "item": "Glimmoranite",
+          "ability": "Toxic Debris",
+          "moves": [
+            "Power Gem",
+            "Sludge Wave",
+            "Energy Ball",
+            "Earth Power"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 1,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 1,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Corviknight",
+          "item": "Rocky Helmet",
+          "ability": "Mirror Armor",
+          "moves": [
+            "Iron Head",
+            "U-turn",
+            "Roost",
+            "Defog"
+          ],
+          "nature": "Impish",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 5,
+            "spa": 0,
+            "spd": 29,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Primarina",
+          "item": "Chesto Berry",
+          "ability": "Torrent",
+          "moves": [
+            "Sparkling Aria",
+            "Moonblast",
+            "Calm Mind",
+            "Rest"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 28,
+            "atk": 0,
+            "def": 24,
+            "spa": 0,
+            "spd": 0,
+            "spe": 14
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Indeedee",
+          "item": "Focus Sash",
+          "ability": "Psychic Surge",
+          "moves": [
+            "Expanding Force",
+            "Psychic Noise",
+            "Mystical Fire",
+            "Encore"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 2,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Golisopod",
+          "item": "Golisopite",
+          "ability": "Emergency Exit",
+          "moves": [
+            "Leech Life",
+            "Swords Dance",
+            "Sucker Punch",
+            "Taunt"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 9,
+            "atk": 25,
+            "def": 1,
+            "spa": 0,
+            "spd": 1,
+            "spe": 30
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0055_tox_cde57f58dc5c4ece.txt"
+    },
+    {
+      "panel_index": 7,
+      "team_id": "bss_0066_tox_f3b01c7a35f2de0e",
+      "family_id": "645db2e8910cd5544ed5e6cd4e8b7ecc0956c19d31e03b58ca5f621ce19c8b51",
+      "set_sha256": "4f02b8c1f67abfa55702a164e95e7e1216ce5cfbea48d0210822c915ec959dca",
+      "cohort": "carryover_legacy_bss",
+      "source": "tox_bss_ranked",
+      "date": "2026-11-05",
+      "ev_source": "exact_pokepaste",
+      "spread_provenance": "published_exact_6of6",
+      "moves_provenance": "published_pokepaste",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Clefable",
+        "Cinderace",
+        "Greninja",
+        "Venusaur",
+        "Gyarados",
+        "Archaludon"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Clefable||SitrusBerry|Unaware|Moonblast,Flamethrower,StealthRock,Moonlight|Bold|31,,27,,8,||||50|]Cinderace||WideLens|Libero|PyroBall,HighJumpKick,GunkShot,SuckerPunch|Adamant|2,32,,,,32||||50|]Greninja||FocusSash|Torrent|DarkPulse,Surf,Counter,WaterShuriken|Modest|2,,,32,,32||||50|]Venusaur||Venusaurite|Overgrow|SludgeWave,EarthPower,LeechSeed,Synthesis|Calm|32,,23,,10,1||||50|]Gyarados||Gyaradosite|Intimidate|Crunch,Earthquake,DragonDance,Taunt|Adamant|7,32,,,,27||||50|]Archaludon||Leftovers|Stamina|DracoMeteor,FlashCannon,Substitute,ElectroShot|Bold|32,,20,,14,||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Clefable",
+          "item": "Sitrus Berry",
+          "ability": "Unaware",
+          "moves": [
+            "Moonblast",
+            "Flamethrower",
+            "Stealth Rock",
+            "Moonlight"
+          ],
+          "nature": "Bold",
+          "evs": {
+            "hp": 31,
+            "atk": 0,
+            "def": 27,
+            "spa": 0,
+            "spd": 8,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Cinderace",
+          "item": "Wide Lens",
+          "ability": "Libero",
+          "moves": [
+            "Pyro Ball",
+            "High Jump Kick",
+            "Gunk Shot",
+            "Sucker Punch"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Greninja",
+          "item": "Focus Sash",
+          "ability": "Torrent",
+          "moves": [
+            "Dark Pulse",
+            "Surf",
+            "Counter",
+            "Water Shuriken"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Venusaur",
+          "item": "Venusaurite",
+          "ability": "Overgrow",
+          "moves": [
+            "Sludge Wave",
+            "Earth Power",
+            "Leech Seed",
+            "Synthesis"
+          ],
+          "nature": "Calm",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 23,
+            "spa": 0,
+            "spd": 10,
+            "spe": 1
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Gyarados",
+          "item": "Gyaradosite",
+          "ability": "Intimidate",
+          "moves": [
+            "Crunch",
+            "Earthquake",
+            "Dragon Dance",
+            "Taunt"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 7,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 27
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Archaludon",
+          "item": "Leftovers",
+          "ability": "Stamina",
+          "moves": [
+            "Draco Meteor",
+            "Flash Cannon",
+            "Substitute",
+            "Electro Shot"
+          ],
+          "nature": "Bold",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 20,
+            "spa": 0,
+            "spd": 14,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0066_tox_f3b01c7a35f2de0e.txt"
+    },
+    {
+      "panel_index": 8,
+      "team_id": "bss_0069_tox_6413cb22a4f67600",
+      "family_id": "6731f02db14fec8b1deaed7339238f99ed2e437d22518c4558340c90196c33ec",
+      "set_sha256": "b8808822d4688d20f97b01e66064c5bb451a01c81ca4bd55ef402a1d4c7c5c57",
+      "cohort": "carryover_legacy_bss",
+      "source": "tox_bss_ranked",
+      "date": "2026-09-13",
+      "ev_source": "partial_sp_completed",
+      "spread_provenance": "published_partial_4of6",
+      "moves_provenance": "published_pokepaste",
+      "exact_ev_mons": 4,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Garchomp",
+        "Corviknight",
+        "Umbreon",
+        "Primarina",
+        "Lucario",
+        "Baxcalibur"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Garchomp||GarchompiteZ|SandVeil|DracoMeteor,FireBlast,EarthPower,Substitute|Serious|2,,,32,,32||||50|]Corviknight||SitrusBerry|Pressure|BraveBird,Uturn,Defog,Roost|Serious|32,,,,,||||50|]Umbreon||Leftovers|InnerFocus|FoulPlay,Yawn,Protect,Wish|Serious|32,,,,,||||50|]Primarina||RockyHelmet|Torrent|Moonblast,SparklingAria,FlipTurn,Encore|Serious|32,,,,,||||50|]Lucario||LucarioniteZ|Steadfast|SteelBeam,AuraSphere,DarkPulse,NastyPlot|Serious|2,,,32,,32||||50|]Baxcalibur||FocusSash|ThermalExchange|GlaiveRush,Earthquake,IceShard,SwordsDance|Serious|1,,,,,||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Garchomp",
+          "item": "Garchompite Z",
+          "ability": "Sand Veil",
+          "moves": [
+            "Draco Meteor",
+            "Fire Blast",
+            "Earth Power",
+            "Substitute"
+          ],
+          "nature": "Serious",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Corviknight",
+          "item": "Sitrus Berry",
+          "ability": "Pressure",
+          "moves": [
+            "Brave Bird",
+            "U-turn",
+            "Defog",
+            "Roost"
+          ],
+          "nature": "Serious",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Umbreon",
+          "item": "Leftovers",
+          "ability": "Inner Focus",
+          "moves": [
+            "Foul Play",
+            "Yawn",
+            "Protect",
+            "Wish"
+          ],
+          "nature": "Serious",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Primarina",
+          "item": "Rocky Helmet",
+          "ability": "Torrent",
+          "moves": [
+            "Moonblast",
+            "Sparkling Aria",
+            "Flip Turn",
+            "Encore"
+          ],
+          "nature": "Serious",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Lucario",
+          "item": "Lucarionite Z",
+          "ability": "Steadfast",
+          "moves": [
+            "Steel Beam",
+            "Aura Sphere",
+            "Dark Pulse",
+            "Nasty Plot"
+          ],
+          "nature": "Serious",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Baxcalibur",
+          "item": "Focus Sash",
+          "ability": "Thermal Exchange",
+          "moves": [
+            "Glaive Rush",
+            "Earthquake",
+            "Ice Shard",
+            "Swords Dance"
+          ],
+          "nature": "Serious",
+          "evs": {
+            "hp": 1,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0069_tox_6413cb22a4f67600.txt"
+    },
+    {
+      "panel_index": 9,
+      "team_id": "bss_0073_cbd_m9_bss_004_dondozo",
+      "family_id": "716a8a4fb76943980c18917578499b956120d5c96b448207164379d17179cc16",
+      "set_sha256": "d2ff058fe69ccfb373ea2b1344ce0a4aa0487c56c3be4d00ee9168bf44657c9f",
+      "cohort": "cbd_m9_synthetic",
+      "source": "cbd_m9_singles_graph",
+      "date": "2026-12-06",
+      "ev_source": "cbd_m9_in_game_spreads",
+      "spread_provenance": "cbd_m9_in_game_spreads",
+      "moves_provenance": "cbd_m9_top_usage",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Dondozo",
+        "Latios",
+        "Rillaboom",
+        "Garchomp",
+        "Heatran",
+        "Salamence"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Dondozo||Leftovers|Unaware|WaveCrash,Avalanche,Rest,Curse|Impish|32,,32,,2,||||50|]Latios||ChoiceScarf|Levitate|LusterPurge,DracoMeteor,MysticalFire,FlipTurn|Modest|,,2,32,,32|M|||50|]Rillaboom||LifeOrb|GrassySurge|GrassyGlide,Uturn,HighHorsepower,WoodHammer|Careful|32,32,2,,,||||50|]Garchomp||SitrusBerry|RoughSkin|Earthquake,StealthRock,Flamethrower,ScaleShot|Jolly|32,,32,,2,||||50|]Heatran||AirBalloon|FlashFire|EarthPower,FlashCannon,MagmaStorm,StealthRock|Modest|32,,,32,,2||||50|]Salamence||ChoiceSpecs|Intimidate|Earthquake,DoubleEdge,DragonDance,FireBlast|Naive|2,32,,,,32||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Dondozo",
+          "item": "Leftovers",
+          "ability": "Unaware",
+          "moves": [
+            "Wave Crash",
+            "Avalanche",
+            "Rest",
+            "Curse"
+          ],
+          "nature": "Impish",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 32,
+            "spa": 0,
+            "spd": 2,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Latios",
+          "item": "Choice Scarf",
+          "ability": "Levitate",
+          "moves": [
+            "Luster Purge",
+            "Draco Meteor",
+            "Mystical Fire",
+            "Flip Turn"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 2,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Rillaboom",
+          "item": "Life Orb",
+          "ability": "Grassy Surge",
+          "moves": [
+            "Grassy Glide",
+            "U-turn",
+            "High Horsepower",
+            "Wood Hammer"
+          ],
+          "nature": "Careful",
+          "evs": {
+            "hp": 32,
+            "atk": 32,
+            "def": 2,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Garchomp",
+          "item": "Sitrus Berry",
+          "ability": "Rough Skin",
+          "moves": [
+            "Earthquake",
+            "Stealth Rock",
+            "Flamethrower",
+            "Scale Shot"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 32,
+            "spa": 0,
+            "spd": 2,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Heatran",
+          "item": "Air Balloon",
+          "ability": "Flash Fire",
+          "moves": [
+            "Earth Power",
+            "Flash Cannon",
+            "Magma Storm",
+            "Stealth Rock"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 2
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Salamence",
+          "item": "Choice Specs",
+          "ability": "Intimidate",
+          "moves": [
+            "Earthquake",
+            "Double-Edge",
+            "Dragon Dance",
+            "Fire Blast"
+          ],
+          "nature": "Naive",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0073_cbd_m9_bss_004_dondozo.txt"
+    },
+    {
+      "panel_index": 10,
+      "team_id": "bss_0156_cbd_m9_bss_087_lucario",
+      "family_id": "7b26eaa2334170c91ccaff554dc38327d070277d4b8dd347de97033bb7ed1579",
+      "set_sha256": "e5cd82778594e19cf574a4f638102fa21bc806735794d8d119e5e064a574748b",
+      "cohort": "cbd_m9_synthetic",
+      "source": "cbd_m9_singles_graph",
+      "date": "2026-12-06",
+      "ev_source": "cbd_m9_in_game_spreads",
+      "spread_provenance": "cbd_m9_in_game_spreads",
+      "moves_provenance": "cbd_m9_top_usage",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Lucario",
+        "Rillaboom",
+        "Hippowdon",
+        "Salamence",
+        "Garchomp",
+        "Heatran"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Lucario||ChoiceScarf|InnerFocus|DarkPulse,AuraSphere,FlashCannon,VacuumWave|Timid|,,2,32,,32||||50|]Rillaboom||ChoiceBand|GrassySurge|GrassyGlide,Uturn,HighHorsepower,DrumBeating|Adamant|32,32,,,,2||||50|]Hippowdon||Leftovers|SandStream|Earthquake,Yawn,StealthRock,Whirlwind|Careful|32,,32,,2,||||50|]Salamence||LifeOrb|Intimidate|Earthquake,DoubleEdge,DragonDance,DracoMeteor|Jolly|1,32,,,1,32||||50|]Garchomp||SitrusBerry|RoughSkin|Earthquake,StealthRock,Flamethrower,ScaleShot|Jolly|32,,32,,2,||||50|]Heatran||AirBalloon|FlashFire|EarthPower,FlashCannon,MagmaStorm,StealthRock|Modest|32,,,32,,2||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Lucario",
+          "item": "Choice Scarf",
+          "ability": "Inner Focus",
+          "moves": [
+            "Dark Pulse",
+            "Aura Sphere",
+            "Flash Cannon",
+            "Vacuum Wave"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 2,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Rillaboom",
+          "item": "Choice Band",
+          "ability": "Grassy Surge",
+          "moves": [
+            "Grassy Glide",
+            "U-turn",
+            "High Horsepower",
+            "Drum Beating"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 32,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 2
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Hippowdon",
+          "item": "Leftovers",
+          "ability": "Sand Stream",
+          "moves": [
+            "Earthquake",
+            "Yawn",
+            "Stealth Rock",
+            "Whirlwind"
+          ],
+          "nature": "Careful",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 32,
+            "spa": 0,
+            "spd": 2,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Salamence",
+          "item": "Life Orb",
+          "ability": "Intimidate",
+          "moves": [
+            "Earthquake",
+            "Double-Edge",
+            "Dragon Dance",
+            "Draco Meteor"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 1,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 1,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Garchomp",
+          "item": "Sitrus Berry",
+          "ability": "Rough Skin",
+          "moves": [
+            "Earthquake",
+            "Stealth Rock",
+            "Flamethrower",
+            "Scale Shot"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 32,
+            "spa": 0,
+            "spd": 2,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Heatran",
+          "item": "Air Balloon",
+          "ability": "Flash Fire",
+          "moves": [
+            "Earth Power",
+            "Flash Cannon",
+            "Magma Storm",
+            "Stealth Rock"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 2
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0156_cbd_m9_bss_087_lucario.txt"
+    },
+    {
+      "panel_index": 11,
+      "team_id": "bss_0129_cbd_m9_bss_060_dondozo",
+      "family_id": "8cf26a94d3fa86e990e9de42c8bc4296103279096b39866fb9270515d4de3608",
+      "set_sha256": "2f2b8bd03f69d770f9f7443dbf069e451e9b2b47ceb39bd8e7e5ee06f460dc7c",
+      "cohort": "cbd_m9_synthetic",
+      "source": "cbd_m9_singles_graph",
+      "date": "2026-12-06",
+      "ev_source": "cbd_m9_in_game_spreads",
+      "spread_provenance": "cbd_m9_in_game_spreads",
+      "moves_provenance": "cbd_m9_top_usage",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Dondozo",
+        "Heatran",
+        "Primarina",
+        "Golisopod",
+        "Latios",
+        "Hippowdon"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Dondozo||Leftovers|Unaware|WaveCrash,Avalanche,Rest,Curse|Impish|32,,32,,2,||||50|]Heatran||AssaultVest|FlashFire|EarthPower,FlashCannon,MagmaStorm,PowerGem|Calm|31,,,32,,3||||50|]Primarina||ChestoBerry|Torrent|Moonblast,SparklingAria,AquaJet,CalmMind|Bold|32,,2,32,,||||50|]Golisopod||Crabominite|EmergencyExit|SuckerPunch,IronHead,FirstImpression,SwordsDance|Adamant|31,32,,,,3||||50|]Latios||ChoiceSpecs|Levitate|LusterPurge,DracoMeteor,MysticalFire,Thunderbolt|Timid|2,,,32,,32|M|||50|]Hippowdon||RockyHelmet|SandStream|Earthquake,Yawn,StealthRock,Whirlwind|Careful|32,,32,,2,||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Dondozo",
+          "item": "Leftovers",
+          "ability": "Unaware",
+          "moves": [
+            "Wave Crash",
+            "Avalanche",
+            "Rest",
+            "Curse"
+          ],
+          "nature": "Impish",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 32,
+            "spa": 0,
+            "spd": 2,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Heatran",
+          "item": "Assault Vest",
+          "ability": "Flash Fire",
+          "moves": [
+            "Earth Power",
+            "Flash Cannon",
+            "Magma Storm",
+            "Power Gem"
+          ],
+          "nature": "Calm",
+          "evs": {
+            "hp": 31,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 3
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Primarina",
+          "item": "Chesto Berry",
+          "ability": "Torrent",
+          "moves": [
+            "Moonblast",
+            "Sparkling Aria",
+            "Aqua Jet",
+            "Calm Mind"
+          ],
+          "nature": "Bold",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 2,
+            "spa": 32,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Golisopod",
+          "item": "Crabominite",
+          "ability": "Emergency Exit",
+          "moves": [
+            "Sucker Punch",
+            "Iron Head",
+            "First Impression",
+            "Swords Dance"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 31,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 3
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Latios",
+          "item": "Choice Specs",
+          "ability": "Levitate",
+          "moves": [
+            "Luster Purge",
+            "Draco Meteor",
+            "Mystical Fire",
+            "Thunderbolt"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Hippowdon",
+          "item": "Rocky Helmet",
+          "ability": "Sand Stream",
+          "moves": [
+            "Earthquake",
+            "Yawn",
+            "Stealth Rock",
+            "Whirlwind"
+          ],
+          "nature": "Careful",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 32,
+            "spa": 0,
+            "spd": 2,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0129_cbd_m9_bss_060_dondozo.txt"
+    },
+    {
+      "panel_index": 12,
+      "team_id": "bss_0143_cbd_m9_bss_074_primarina",
+      "family_id": "8e0a73b4cf807db4ef79c3ea19bd297617f6ef648bade14f587c93f6cdd9c317",
+      "set_sha256": "31b22a9fb7a5a2523e4bd2a6e243340918c1a086e906a471a1e04d3452123bee",
+      "cohort": "cbd_m9_synthetic",
+      "source": "cbd_m9_singles_graph",
+      "date": "2026-12-06",
+      "ev_source": "cbd_m9_in_game_spreads",
+      "spread_provenance": "cbd_m9_in_game_spreads",
+      "moves_provenance": "cbd_m9_top_usage",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Primarina",
+        "Latios",
+        "Salamence",
+        "Golisopod",
+        "Rillaboom",
+        "Garchomp"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Primarina||Leftovers|Torrent|Moonblast,SparklingAria,AquaJet,CalmMind|Bold|32,,2,32,,||||50|]Latios||LifeOrb|Levitate|LusterPurge,DracoMeteor,MysticalFire,Surf|Timid|,,,32,2,32|M|||50|]Salamence||Salamencite|Intimidate|Earthquake,DoubleEdge,DragonDance,Roost|Adamant|1,32,1,,,32||||50|]Golisopod||ChoiceBand|EmergencyExit|SuckerPunch,IronHead,FirstImpression,LeechLife|Brave|32,32,,,2,||||50|]Rillaboom||MiracleSeed|GrassySurge|GrassyGlide,Uturn,HighHorsepower,WoodHammer|Careful|32,32,2,,,||||50|]Garchomp||SitrusBerry|RoughSkin|Earthquake,StealthRock,Flamethrower,ScaleShot|Jolly|32,,32,,2,||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Primarina",
+          "item": "Leftovers",
+          "ability": "Torrent",
+          "moves": [
+            "Moonblast",
+            "Sparkling Aria",
+            "Aqua Jet",
+            "Calm Mind"
+          ],
+          "nature": "Bold",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 2,
+            "spa": 32,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Latios",
+          "item": "Life Orb",
+          "ability": "Levitate",
+          "moves": [
+            "Luster Purge",
+            "Draco Meteor",
+            "Mystical Fire",
+            "Surf"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 2,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Salamence",
+          "item": "Salamencite",
+          "ability": "Intimidate",
+          "moves": [
+            "Earthquake",
+            "Double-Edge",
+            "Dragon Dance",
+            "Roost"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 1,
+            "atk": 32,
+            "def": 1,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Golisopod",
+          "item": "Choice Band",
+          "ability": "Emergency Exit",
+          "moves": [
+            "Sucker Punch",
+            "Iron Head",
+            "First Impression",
+            "Leech Life"
+          ],
+          "nature": "Brave",
+          "evs": {
+            "hp": 32,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 2,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Rillaboom",
+          "item": "Miracle Seed",
+          "ability": "Grassy Surge",
+          "moves": [
+            "Grassy Glide",
+            "U-turn",
+            "High Horsepower",
+            "Wood Hammer"
+          ],
+          "nature": "Careful",
+          "evs": {
+            "hp": 32,
+            "atk": 32,
+            "def": 2,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Garchomp",
+          "item": "Sitrus Berry",
+          "ability": "Rough Skin",
+          "moves": [
+            "Earthquake",
+            "Stealth Rock",
+            "Flamethrower",
+            "Scale Shot"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 32,
+            "spa": 0,
+            "spd": 2,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0143_cbd_m9_bss_074_primarina.txt"
+    },
+    {
+      "panel_index": 13,
+      "team_id": "bss_0020_tox_4f689d20073fb236",
+      "family_id": "9c85e4b020bd014310d2033eb3fa1b02c9666f07f2a9a2d83a31814c46e7dfa9",
+      "set_sha256": "a868a7e08dbd341b6f4f20728f20676fd15f2a39e878ac3e7019c45599850d5d",
+      "cohort": "carryover_legacy_bss",
+      "source": "tox_bss_ranked",
+      "date": "2026-07-10",
+      "ev_source": "exact_pokepaste",
+      "spread_provenance": "published_exact_6of6",
+      "moves_provenance": "published_pokepaste",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Hippowdon",
+        "Lucario",
+        "Dragonite",
+        "Ninetales-Alola",
+        "Rotom-Wash",
+        "Basculegion"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Hippowdon||SitrusBerry|SandStream|Earthquake,StealthRock,Yawn,Whirlwind|Relaxed|32,,2,,32,||||50|]Lucario||Lucarionite|Steadfast|CloseCombat,MeteorMash,ExtremeSpeed,SwordsDance|Adamant|2,32,,,,32||||50|]Dragonite||LifeOrb|Multiscale|DragonDance,Outrage,Earthquake,ExtremeSpeed|Jolly|1,32,,,1,32||||50|]Ninetales|NinetalesAlola|LightClay|SnowWarning|Blizzard,FreezeDry,AuroraVeil,PainSplit|Timid|11,,10,32,,13||||50|]Rotom|RotomWash|Leftovers|Levitate|HydroPump,VoltSwitch,WillOWisp,LightScreen|Bold|32,,14,,20,|N|||50|]Basculegion||ChoiceScarf|Adaptability|WaveCrash,LastRespects,AquaJet,FlipTurn|Jolly|2,32,,,,32|M|||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Hippowdon",
+          "item": "Sitrus Berry",
+          "ability": "Sand Stream",
+          "moves": [
+            "Earthquake",
+            "Stealth Rock",
+            "Yawn",
+            "Whirlwind"
+          ],
+          "nature": "Relaxed",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 2,
+            "spa": 0,
+            "spd": 32,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Lucario",
+          "item": "Lucarionite",
+          "ability": "Steadfast",
+          "moves": [
+            "Close Combat",
+            "Meteor Mash",
+            "Extreme Speed",
+            "Swords Dance"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Dragonite",
+          "item": "Life Orb",
+          "ability": "Multiscale",
+          "moves": [
+            "Dragon Dance",
+            "Outrage",
+            "Earthquake",
+            "Extreme Speed"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 1,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 1,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Ninetales-Alola",
+          "item": "Light Clay",
+          "ability": "Snow Warning",
+          "moves": [
+            "Blizzard",
+            "Freeze-Dry",
+            "Aurora Veil",
+            "Pain Split"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 11,
+            "atk": 0,
+            "def": 10,
+            "spa": 32,
+            "spd": 0,
+            "spe": 13
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Rotom-Wash",
+          "item": "Leftovers",
+          "ability": "Levitate",
+          "moves": [
+            "Hydro Pump",
+            "Volt Switch",
+            "Will-O-Wisp",
+            "Light Screen"
+          ],
+          "nature": "Bold",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 14,
+            "spa": 0,
+            "spd": 20,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "N",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Basculegion",
+          "item": "Choice Scarf",
+          "ability": "Adaptability",
+          "moves": [
+            "Wave Crash",
+            "Last Respects",
+            "Aqua Jet",
+            "Flip Turn"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0020_tox_4f689d20073fb236.txt"
+    },
+    {
+      "panel_index": 14,
+      "team_id": "bss_0019_tox_117f6cbd9b0997c1",
+      "family_id": "a520edbe50ea76345bb992836e1efe487a8f47fedee31a390db6b02273cb517f",
+      "set_sha256": "0ed03094ed09a06d85aa0692c7ecb55ad99041c11a355d340949b6a20d541657",
+      "cohort": "carryover_legacy_bss",
+      "source": "tox_bss_ranked",
+      "date": "2026-07-10",
+      "ev_source": "exact_pokepaste",
+      "spread_provenance": "published_exact_6of6",
+      "moves_provenance": "published_pokepaste",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Hippowdon",
+        "Lopunny",
+        "Aegislash",
+        "Glimmora",
+        "Starmie",
+        "Meowscarada"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Hippowdon||Leftovers|SandStream|Earthquake,Yawn,SlackOff,Protect|Impish|32,,18,,16,||||50|]Lopunny||Lopunnite|CuteCharm|FakeOut,CloseCombat,TripleAxel,MachPunch|Adamant|1,32,1,,,32||||50|]Aegislash||SpellTag|StanceChange|ShadowBall,ShadowSneak,KingsShield,SacredSword|Quiet|32,2,,32,,||||50|]Glimmora||FocusSash|ToxicDebris|SludgeWave,MudShot,EnergyBall,StealthRock|Timid|1,,1,32,,32||||50|]Starmie||Starminite|Illuminate|FlipTurn,AquaJet,Liquidation,ZenHeadbutt|Adamant|,32,1,,1,32|N|||50|]Meowscarada||ChoiceScarf|Protean|FlowerTrick,TripleAxel,Uturn,FoulPlay|Jolly|,32,2,,,32||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Hippowdon",
+          "item": "Leftovers",
+          "ability": "Sand Stream",
+          "moves": [
+            "Earthquake",
+            "Yawn",
+            "Slack Off",
+            "Protect"
+          ],
+          "nature": "Impish",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 18,
+            "spa": 0,
+            "spd": 16,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Lopunny",
+          "item": "Lopunnite",
+          "ability": "Cute Charm",
+          "moves": [
+            "Fake Out",
+            "Close Combat",
+            "Triple Axel",
+            "Mach Punch"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 1,
+            "atk": 32,
+            "def": 1,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Aegislash",
+          "item": "Spell Tag",
+          "ability": "Stance Change",
+          "moves": [
+            "Shadow Ball",
+            "Shadow Sneak",
+            "King's Shield",
+            "Sacred Sword"
+          ],
+          "nature": "Quiet",
+          "evs": {
+            "hp": 32,
+            "atk": 2,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Glimmora",
+          "item": "Focus Sash",
+          "ability": "Toxic Debris",
+          "moves": [
+            "Sludge Wave",
+            "Mud Shot",
+            "Energy Ball",
+            "Stealth Rock"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 1,
+            "atk": 0,
+            "def": 1,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Starmie",
+          "item": "Starminite",
+          "ability": "Illuminate",
+          "moves": [
+            "Flip Turn",
+            "Aqua Jet",
+            "Liquidation",
+            "Zen Headbutt"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 32,
+            "def": 1,
+            "spa": 0,
+            "spd": 1,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "N",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Meowscarada",
+          "item": "Choice Scarf",
+          "ability": "Protean",
+          "moves": [
+            "Flower Trick",
+            "Triple Axel",
+            "U-turn",
+            "Foul Play"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 32,
+            "def": 2,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0019_tox_117f6cbd9b0997c1.txt"
+    },
+    {
+      "panel_index": 15,
+      "team_id": "bss_0094_cbd_m9_bss_025_hippowdon",
+      "family_id": "b43852b1a2e164d15bd4911e2f2f9ce47bf0c111e24289cec91d0d21fe0824e2",
+      "set_sha256": "34b78861a071b5a0d0fc3a1719884c35ca5e35618c2341f687677bc6cf6aaff0",
+      "cohort": "cbd_m9_synthetic",
+      "source": "cbd_m9_singles_graph",
+      "date": "2026-12-06",
+      "ev_source": "cbd_m9_in_game_spreads",
+      "spread_provenance": "cbd_m9_in_game_spreads",
+      "moves_provenance": "cbd_m9_top_usage",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Hippowdon",
+        "Latios",
+        "Primarina",
+        "Salamence",
+        "Garchomp",
+        "Golisopod"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Hippowdon||Leftovers|SandStream|Earthquake,Yawn,StealthRock,Whirlwind|Careful|32,,32,,2,||||50|]Latios||Latiosite|Levitate|LusterPurge,DracoMeteor,MysticalFire,AuraSphere|Hasty|,,1,32,1,32|M|||50|]Primarina||ChestoBerry|Torrent|Moonblast,SparklingAria,AquaJet,EnergyBall|Modest|32,,18,16,,||||50|]Salamence||Salamencite|Intimidate|Earthquake,DoubleEdge,DragonDance,Roost|Adamant|1,32,1,,,32||||50|]Garchomp||FocusSash|RoughSkin|Earthquake,StealthRock,Flamethrower,EarthPower|Adamant|2,,,32,,32||||50|]Golisopod||ChoiceBand|EmergencyExit|SuckerPunch,IronHead,FirstImpression,CloseCombat|Jolly|32,32,2,,,||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Hippowdon",
+          "item": "Leftovers",
+          "ability": "Sand Stream",
+          "moves": [
+            "Earthquake",
+            "Yawn",
+            "Stealth Rock",
+            "Whirlwind"
+          ],
+          "nature": "Careful",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 32,
+            "spa": 0,
+            "spd": 2,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Latios",
+          "item": "Latiosite",
+          "ability": "Levitate",
+          "moves": [
+            "Luster Purge",
+            "Draco Meteor",
+            "Mystical Fire",
+            "Aura Sphere"
+          ],
+          "nature": "Hasty",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 1,
+            "spa": 32,
+            "spd": 1,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Primarina",
+          "item": "Chesto Berry",
+          "ability": "Torrent",
+          "moves": [
+            "Moonblast",
+            "Sparkling Aria",
+            "Aqua Jet",
+            "Energy Ball"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 18,
+            "spa": 16,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Salamence",
+          "item": "Salamencite",
+          "ability": "Intimidate",
+          "moves": [
+            "Earthquake",
+            "Double-Edge",
+            "Dragon Dance",
+            "Roost"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 1,
+            "atk": 32,
+            "def": 1,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Garchomp",
+          "item": "Focus Sash",
+          "ability": "Rough Skin",
+          "moves": [
+            "Earthquake",
+            "Stealth Rock",
+            "Flamethrower",
+            "Earth Power"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Golisopod",
+          "item": "Choice Band",
+          "ability": "Emergency Exit",
+          "moves": [
+            "Sucker Punch",
+            "Iron Head",
+            "First Impression",
+            "Close Combat"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 32,
+            "atk": 32,
+            "def": 2,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0094_cbd_m9_bss_025_hippowdon.txt"
+    },
+    {
+      "panel_index": 16,
+      "team_id": "bss_0021_tox_5aadc6d6d63c6e8b",
+      "family_id": "be30139d9bb29eacf7a66792bda7ef3039aa0b8b7a6b27cf7b35570c213734aa",
+      "set_sha256": "4c914fdaa05e21d80f11cdc005fbedc18c6fd39845ac2a66382ef6da1799de96",
+      "cohort": "carryover_legacy_bss",
+      "source": "tox_bss_ranked",
+      "date": "2026-07-10",
+      "ev_source": "exact_pokepaste",
+      "spread_provenance": "published_exact_6of6",
+      "moves_provenance": "published_pokepaste",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Delphox",
+        "Garchomp",
+        "Gholdengo",
+        "Mimikyu",
+        "Gyarados",
+        "Sylveon"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Delphox||Delphoxite|Blaze|Flamethrower,Psyshock,DazzlingGleam,Substitute|Modest|19,,1,21,,25||||50|]Garchomp||FocusSash|RoughSkin|Earthquake,ScaleShot,SwordsDance,StealthRock|Jolly|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,Thunderbolt,Trick|Timid|1,,,32,1,32|N|||50|]Mimikyu||LifeOrb|Disguise|PlayRough,DrainPunch,Curse,ShadowSneak|Adamant|9,32,,,,25||||50|]Gyarados||Gyaradosite|Intimidate|Crunch,Earthquake,PowerWhip,DragonDance|Adamant|3,31,,,,32||||50|]Sylveon||Leftovers|Pixilate|HyperVoice,Yawn,Wish,Protect|Bold|32,,32,,,2||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Delphox",
+          "item": "Delphoxite",
+          "ability": "Blaze",
+          "moves": [
+            "Flamethrower",
+            "Psyshock",
+            "Dazzling Gleam",
+            "Substitute"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 19,
+            "atk": 0,
+            "def": 1,
+            "spa": 21,
+            "spd": 0,
+            "spe": 25
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Garchomp",
+          "item": "Focus Sash",
+          "ability": "Rough Skin",
+          "moves": [
+            "Earthquake",
+            "Scale Shot",
+            "Swords Dance",
+            "Stealth Rock"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Gholdengo",
+          "item": "Choice Scarf",
+          "ability": "Good as Gold",
+          "moves": [
+            "Make It Rain",
+            "Shadow Ball",
+            "Thunderbolt",
+            "Trick"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 1,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 1,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "N",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Mimikyu",
+          "item": "Life Orb",
+          "ability": "Disguise",
+          "moves": [
+            "Play Rough",
+            "Drain Punch",
+            "Curse",
+            "Shadow Sneak"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 9,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 25
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Gyarados",
+          "item": "Gyaradosite",
+          "ability": "Intimidate",
+          "moves": [
+            "Crunch",
+            "Earthquake",
+            "Power Whip",
+            "Dragon Dance"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 3,
+            "atk": 31,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Sylveon",
+          "item": "Leftovers",
+          "ability": "Pixilate",
+          "moves": [
+            "Hyper Voice",
+            "Yawn",
+            "Wish",
+            "Protect"
+          ],
+          "nature": "Bold",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 32,
+            "spa": 0,
+            "spd": 0,
+            "spe": 2
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0021_tox_5aadc6d6d63c6e8b.txt"
+    },
+    {
+      "panel_index": 17,
+      "team_id": "bss_0061_tox_a4d282c0847e5ccf",
+      "family_id": "c6237a0460207d11d3a85e019a377aa0a2a3d66ba97e1a49c6b66554c549c15f",
+      "set_sha256": "eb4614672f8bd473a1a16fbfd26fa40611d17e3292eff226f6303413aba36473",
+      "cohort": "carryover_legacy_bss",
+      "source": "tox_bss_ranked",
+      "date": "2026-11-05",
+      "ev_source": "exact_pokepaste",
+      "spread_provenance": "published_exact_6of6",
+      "moves_provenance": "published_pokepaste",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Lucario",
+        "Dragonite",
+        "Gengar",
+        "Vivillon",
+        "Basculegion",
+        "Archaludon"
+      ],
+      "has_md_newcomer": false,
+      "packed_team": "Lucario||LucarioniteZ|Steadfast|VacuumWave,FlashCannon,DarkPulse,NastyPlot|Timid|2,,,32,,32||||50|]Dragonite||LifeOrb|Multiscale|Outrage,ExtremeSpeed,Earthquake,DragonDance|Jolly|1,32,1,,,32||||50|]Gengar||FocusSash|CursedBody|ShadowBall,SludgeWave,IcyWind,Taunt|Timid|2,,,32,,32||||50|]Vivillon||Leftovers|CompoundEyes|Substitute,QuiverDance,SleepPowder,Hurricane|Timid|2,,,32,,32||||50|]Basculegion||SpellTag|Adaptability|LastRespects,WaveCrash,AquaJet,Agility|Adamant|2,32,,,,32|M|||50|]Archaludon||SitrusBerry|Stamina|DragonTail,Roar,Thunderbolt,StealthRock|Bold|32,,11,,22,1||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Lucario",
+          "item": "Lucarionite Z",
+          "ability": "Steadfast",
+          "moves": [
+            "Vacuum Wave",
+            "Flash Cannon",
+            "Dark Pulse",
+            "Nasty Plot"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Dragonite",
+          "item": "Life Orb",
+          "ability": "Multiscale",
+          "moves": [
+            "Outrage",
+            "Extreme Speed",
+            "Earthquake",
+            "Dragon Dance"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 1,
+            "atk": 32,
+            "def": 1,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Gengar",
+          "item": "Focus Sash",
+          "ability": "Cursed Body",
+          "moves": [
+            "Shadow Ball",
+            "Sludge Wave",
+            "Icy Wind",
+            "Taunt"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Vivillon",
+          "item": "Leftovers",
+          "ability": "Compound Eyes",
+          "moves": [
+            "Substitute",
+            "Quiver Dance",
+            "Sleep Powder",
+            "Hurricane"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Basculegion",
+          "item": "Spell Tag",
+          "ability": "Adaptability",
+          "moves": [
+            "Last Respects",
+            "Wave Crash",
+            "Aqua Jet",
+            "Agility"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Archaludon",
+          "item": "Sitrus Berry",
+          "ability": "Stamina",
+          "moves": [
+            "Dragon Tail",
+            "Roar",
+            "Thunderbolt",
+            "Stealth Rock"
+          ],
+          "nature": "Bold",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 11,
+            "spa": 0,
+            "spd": 22,
+            "spe": 1
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0061_tox_a4d282c0847e5ccf.txt"
+    },
+    {
+      "panel_index": 18,
+      "team_id": "bss_0153_cbd_m9_bss_084_annihilape",
+      "family_id": "c920fe4e5bef9207519d6da11a1bec5a11a0c00fb645a64b423d909d5777c5e9",
+      "set_sha256": "6e2d8b66713314e192188e5723bb663a78debba6f17bf03e7fb71dff138b2796",
+      "cohort": "cbd_m9_synthetic",
+      "source": "cbd_m9_singles_graph",
+      "date": "2026-12-06",
+      "ev_source": "cbd_m9_in_game_spreads",
+      "spread_provenance": "cbd_m9_in_game_spreads",
+      "moves_provenance": "cbd_m9_top_usage",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Annihilape",
+        "Latios",
+        "Gyarados",
+        "Heatran",
+        "Golisopod",
+        "Salamence"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Annihilape||Leftovers|Defiant|RageFist,DrainPunch,BulkUp,Taunt|Adamant|32,32,2,,,||||50|]Latios||ChoiceScarf|Levitate|LusterPurge,DracoMeteor,MysticalFire,FlipTurn|Modest|,,2,32,,32|M|||50|]Gyarados||AssaultVest|Intimidate|PowerWhip,Earthquake,DragonDance,IceFang|Impish|31,32,3,,,||||50|]Heatran||Heatranite|FlashFire|EarthPower,FlashCannon,MagmaStorm,Flamethrower|Modest|2,,,32,,32||||50|]Golisopod||Golisopite|EmergencyExit|SuckerPunch,IronHead,FirstImpression,Uturn|Adamant|31,32,,,3,||||50|]Salamence||ChoiceSpecs|Intimidate|Earthquake,DoubleEdge,DragonDance,FireBlast|Naive|2,32,,,,32||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Annihilape",
+          "item": "Leftovers",
+          "ability": "Defiant",
+          "moves": [
+            "Rage Fist",
+            "Drain Punch",
+            "Bulk Up",
+            "Taunt"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 32,
+            "atk": 32,
+            "def": 2,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Latios",
+          "item": "Choice Scarf",
+          "ability": "Levitate",
+          "moves": [
+            "Luster Purge",
+            "Draco Meteor",
+            "Mystical Fire",
+            "Flip Turn"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 2,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Gyarados",
+          "item": "Assault Vest",
+          "ability": "Intimidate",
+          "moves": [
+            "Power Whip",
+            "Earthquake",
+            "Dragon Dance",
+            "Ice Fang"
+          ],
+          "nature": "Impish",
+          "evs": {
+            "hp": 31,
+            "atk": 32,
+            "def": 3,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Heatran",
+          "item": "Heatranite",
+          "ability": "Flash Fire",
+          "moves": [
+            "Earth Power",
+            "Flash Cannon",
+            "Magma Storm",
+            "Flamethrower"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Golisopod",
+          "item": "Golisopite",
+          "ability": "Emergency Exit",
+          "moves": [
+            "Sucker Punch",
+            "Iron Head",
+            "First Impression",
+            "U-turn"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 31,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 3,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Salamence",
+          "item": "Choice Specs",
+          "ability": "Intimidate",
+          "moves": [
+            "Earthquake",
+            "Double-Edge",
+            "Dragon Dance",
+            "Fire Blast"
+          ],
+          "nature": "Naive",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0153_cbd_m9_bss_084_annihilape.txt"
+    },
+    {
+      "panel_index": 19,
+      "team_id": "bss_0040_tox_22b847133065e715",
+      "family_id": "ce293007ce204b736e6b2c6465d115c5e105927b09729cbf5a7fe104b8e84668",
+      "set_sha256": "f32c356677a4cadcdb1b8dde48e6baa7eb3103a19b81b5c8d8606ef09eb6499b",
+      "cohort": "carryover_legacy_bss",
+      "source": "tox_bss_ranked",
+      "date": "2026-09-13",
+      "ev_source": "exact_pokepaste",
+      "spread_provenance": "published_exact_6of6",
+      "moves_provenance": "published_pokepaste",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Hippowdon",
+        "Absol",
+        "Gyarados",
+        "Glimmora",
+        "Lucario",
+        "Archaludon"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Hippowdon||Leftovers|SandStream|Earthquake,Yawn,SlackOff,Whirlwind|Impish|32,,22,,12,||||50|]Absol||AbsoliteZ|Pressure|ShadowClaw,CloseCombat,SuckerPunch,SwordsDance|Jolly|1,32,1,,,32||||50|]Gyarados||RockyHelmet|Intimidate|Waterfall,Earthquake,Avalanche,Taunt|Impish|32,,32,,,2||||50|]Glimmora||FocusSash|ToxicDebris|SludgeBomb,EarthPower,EnergyBall,StealthRock|Modest|1,,1,32,,32||||50|]Lucario||LucarioniteZ|Steadfast|FlashCannon,AuraSphere,DarkPulse,NastyPlot|Timid|2,,,32,,32||||50|]Archaludon||SitrusBerry|Stamina|DracoMeteor,Thunderbolt,DragonTail,StealthRock|Bold|32,,2,,32,||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Hippowdon",
+          "item": "Leftovers",
+          "ability": "Sand Stream",
+          "moves": [
+            "Earthquake",
+            "Yawn",
+            "Slack Off",
+            "Whirlwind"
+          ],
+          "nature": "Impish",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 22,
+            "spa": 0,
+            "spd": 12,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Absol",
+          "item": "Absolite Z",
+          "ability": "Pressure",
+          "moves": [
+            "Shadow Claw",
+            "Close Combat",
+            "Sucker Punch",
+            "Swords Dance"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 1,
+            "atk": 32,
+            "def": 1,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Gyarados",
+          "item": "Rocky Helmet",
+          "ability": "Intimidate",
+          "moves": [
+            "Waterfall",
+            "Earthquake",
+            "Avalanche",
+            "Taunt"
+          ],
+          "nature": "Impish",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 32,
+            "spa": 0,
+            "spd": 0,
+            "spe": 2
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Glimmora",
+          "item": "Focus Sash",
+          "ability": "Toxic Debris",
+          "moves": [
+            "Sludge Bomb",
+            "Earth Power",
+            "Energy Ball",
+            "Stealth Rock"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 1,
+            "atk": 0,
+            "def": 1,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Lucario",
+          "item": "Lucarionite Z",
+          "ability": "Steadfast",
+          "moves": [
+            "Flash Cannon",
+            "Aura Sphere",
+            "Dark Pulse",
+            "Nasty Plot"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Archaludon",
+          "item": "Sitrus Berry",
+          "ability": "Stamina",
+          "moves": [
+            "Draco Meteor",
+            "Thunderbolt",
+            "Dragon Tail",
+            "Stealth Rock"
+          ],
+          "nature": "Bold",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 2,
+            "spa": 0,
+            "spd": 32,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0040_tox_22b847133065e715.txt"
+    },
+    {
+      "panel_index": 20,
+      "team_id": "bss_0104_cbd_m9_bss_035_corviknight",
+      "family_id": "de1df8f308b7bb650f3740d91d4bb7e72d023316427945015fe299dc8eea1aa0",
+      "set_sha256": "07ccb5277f757e555226ede1e436740fc91b22b019e51947e2b9625c55704168",
+      "cohort": "cbd_m9_synthetic",
+      "source": "cbd_m9_singles_graph",
+      "date": "2026-12-06",
+      "ev_source": "cbd_m9_in_game_spreads",
+      "spread_provenance": "cbd_m9_in_game_spreads",
+      "moves_provenance": "cbd_m9_top_usage",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Corviknight",
+        "Heatran",
+        "Rillaboom",
+        "Salamence",
+        "Latias",
+        "Mimikyu"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Corviknight||WeaknessPolicy|Pressure|Roost,Uturn,IronDefense,Taunt|Impish|32,,2,,32,||||50|]Heatran||AirBalloon|FlashFire|EarthPower,FlashCannon,MagmaStorm,StealthRock|Modest|32,,,32,,2||||50|]Rillaboom||AssaultVest|GrassySurge|GrassyGlide,Uturn,HighHorsepower,KnockOff|Jolly|32,32,,,2,||||50|]Salamence||ChoiceScarf|Intimidate|Earthquake,DoubleEdge,DragonDance,DracoMeteor|Jolly|1,32,,,1,32||||50|]Latias||Leftovers|Levitate|MistBall,CalmMind,Recover,Psyshock|Timid|32,,32,,2,|F|||50|]Mimikyu||LifeOrb|Disguise|PlayRough,ShadowSneak,SwordsDance,ShadowClaw|Adamant|1,32,1,,,32||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Corviknight",
+          "item": "Weakness Policy",
+          "ability": "Pressure",
+          "moves": [
+            "Roost",
+            "U-turn",
+            "Iron Defense",
+            "Taunt"
+          ],
+          "nature": "Impish",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 2,
+            "spa": 0,
+            "spd": 32,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Heatran",
+          "item": "Air Balloon",
+          "ability": "Flash Fire",
+          "moves": [
+            "Earth Power",
+            "Flash Cannon",
+            "Magma Storm",
+            "Stealth Rock"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 2
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Rillaboom",
+          "item": "Assault Vest",
+          "ability": "Grassy Surge",
+          "moves": [
+            "Grassy Glide",
+            "U-turn",
+            "High Horsepower",
+            "Knock Off"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 32,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 2,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Salamence",
+          "item": "Choice Scarf",
+          "ability": "Intimidate",
+          "moves": [
+            "Earthquake",
+            "Double-Edge",
+            "Dragon Dance",
+            "Draco Meteor"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 1,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 1,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Latias",
+          "item": "Leftovers",
+          "ability": "Levitate",
+          "moves": [
+            "Mist Ball",
+            "Calm Mind",
+            "Recover",
+            "Psyshock"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 32,
+            "spa": 0,
+            "spd": 2,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "F",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Mimikyu",
+          "item": "Life Orb",
+          "ability": "Disguise",
+          "moves": [
+            "Play Rough",
+            "Shadow Sneak",
+            "Swords Dance",
+            "Shadow Claw"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 1,
+            "atk": 32,
+            "def": 1,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0104_cbd_m9_bss_035_corviknight.txt"
+    },
+    {
+      "panel_index": 21,
+      "team_id": "bss_0028_tox_1f210b6429107d30",
+      "family_id": "efed946a1c5c5854722ab424889de181dccc865bb1dfa97675f7e8207deafd21",
+      "set_sha256": "b8bbc1900c6b5c0bfcd3f107b20038708a9d8756194d2424e707e22b996ab90d",
+      "cohort": "carryover_legacy_bss",
+      "source": "tox_bss_ranked",
+      "date": "2026-08-06",
+      "ev_source": "exact_pokepaste",
+      "spread_provenance": "published_exact_6of6",
+      "moves_provenance": "published_pokepaste",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Gyarados",
+        "Archaludon",
+        "Garchomp",
+        "Mimikyu",
+        "Volcarona",
+        "Clefable"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Gyarados||Gyaradosite|Intimidate|Waterfall,DragonDance,Earthquake,Taunt|Adamant|19,32,,,,15||||50|]Archaludon||ChoiceScarf|Stamina|Thunderbolt,FlashCannon,DragonPulse,DracoMeteor|Modest|,,1,32,1,32||||50|]Garchomp||SitrusBerry|RoughSkin|Earthquake,DragonTail,RockTomb,StealthRock|Jolly|24,,22,,,20||||50|]Mimikyu||ScopeLens|Disguise|PlayRough,ShadowClaw,ShadowSneak,SwordsDance|Adamant|29,30,7,,,||||50|]Volcarona||FocusSash|FlameBody|QuiverDance,BugBuzz,Psychic,FieryDance|Modest|1,,1,32,,32||||50|]Clefable||Clefablite|CuteCharm|Moonblast,MysticalFire,CosmicPower,Moonlight|Bold|32,,32,,2,||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Gyarados",
+          "item": "Gyaradosite",
+          "ability": "Intimidate",
+          "moves": [
+            "Waterfall",
+            "Dragon Dance",
+            "Earthquake",
+            "Taunt"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 19,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 15
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Archaludon",
+          "item": "Choice Scarf",
+          "ability": "Stamina",
+          "moves": [
+            "Thunderbolt",
+            "Flash Cannon",
+            "Dragon Pulse",
+            "Draco Meteor"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 1,
+            "spa": 32,
+            "spd": 1,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Garchomp",
+          "item": "Sitrus Berry",
+          "ability": "Rough Skin",
+          "moves": [
+            "Earthquake",
+            "Dragon Tail",
+            "Rock Tomb",
+            "Stealth Rock"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 24,
+            "atk": 0,
+            "def": 22,
+            "spa": 0,
+            "spd": 0,
+            "spe": 20
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Mimikyu",
+          "item": "Scope Lens",
+          "ability": "Disguise",
+          "moves": [
+            "Play Rough",
+            "Shadow Claw",
+            "Shadow Sneak",
+            "Swords Dance"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 29,
+            "atk": 30,
+            "def": 7,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Volcarona",
+          "item": "Focus Sash",
+          "ability": "Flame Body",
+          "moves": [
+            "Quiver Dance",
+            "Bug Buzz",
+            "Psychic",
+            "Fiery Dance"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 1,
+            "atk": 0,
+            "def": 1,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Clefable",
+          "item": "Clefablite",
+          "ability": "Cute Charm",
+          "moves": [
+            "Moonblast",
+            "Mystical Fire",
+            "Cosmic Power",
+            "Moonlight"
+          ],
+          "nature": "Bold",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 32,
+            "spa": 0,
+            "spd": 2,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0028_tox_1f210b6429107d30.txt"
+    },
+    {
+      "panel_index": 22,
+      "team_id": "bss_0161_cbd_m9_bss_092_chandelure",
+      "family_id": "fec5a31f1e163ffcbc8c92ec2990c5f9c3f98c11d5ecb405a99d6bd17e634507",
+      "set_sha256": "f1649627deb486f4adf64ddd4bdd0789a70663b51caf5163d224f057b38e7ffa",
+      "cohort": "cbd_m9_synthetic",
+      "source": "cbd_m9_singles_graph",
+      "date": "2026-12-06",
+      "ev_source": "cbd_m9_in_game_spreads",
+      "spread_provenance": "cbd_m9_in_game_spreads",
+      "moves_provenance": "cbd_m9_top_usage",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Chandelure",
+        "Corviknight",
+        "Rillaboom",
+        "Garchomp",
+        "Heatran",
+        "Latios"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Chandelure||Chandelurite|FlashFire|ShadowBall,Flamethrower,EnergyBall,Overheat|Modest|2,,,32,,32||||50|]Corviknight||Leftovers|Pressure|Roost,Uturn,IronDefense,BraveBird|Relaxed|32,,28,,,6||||50|]Rillaboom||LifeOrb|GrassySurge|GrassyGlide,Uturn,HighHorsepower,WoodHammer|Careful|32,32,2,,,||||50|]Garchomp||SitrusBerry|RoughSkin|Earthquake,StealthRock,Flamethrower,ScaleShot|Jolly|32,,32,,2,||||50|]Heatran||AirBalloon|FlashFire|EarthPower,FlashCannon,MagmaStorm,StealthRock|Modest|32,,,32,,2||||50|]Latios||ChoiceScarf|Levitate|LusterPurge,DracoMeteor,MysticalFire,FlipTurn|Modest|,,2,32,,32|M|||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Chandelure",
+          "item": "Chandelurite",
+          "ability": "Flash Fire",
+          "moves": [
+            "Shadow Ball",
+            "Flamethrower",
+            "Energy Ball",
+            "Overheat"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 2,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Corviknight",
+          "item": "Leftovers",
+          "ability": "Pressure",
+          "moves": [
+            "Roost",
+            "U-turn",
+            "Iron Defense",
+            "Brave Bird"
+          ],
+          "nature": "Relaxed",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 28,
+            "spa": 0,
+            "spd": 0,
+            "spe": 6
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Rillaboom",
+          "item": "Life Orb",
+          "ability": "Grassy Surge",
+          "moves": [
+            "Grassy Glide",
+            "U-turn",
+            "High Horsepower",
+            "Wood Hammer"
+          ],
+          "nature": "Careful",
+          "evs": {
+            "hp": 32,
+            "atk": 32,
+            "def": 2,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Garchomp",
+          "item": "Sitrus Berry",
+          "ability": "Rough Skin",
+          "moves": [
+            "Earthquake",
+            "Stealth Rock",
+            "Flamethrower",
+            "Scale Shot"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 32,
+            "spa": 0,
+            "spd": 2,
+            "spe": 0
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Heatran",
+          "item": "Air Balloon",
+          "ability": "Flash Fire",
+          "moves": [
+            "Earth Power",
+            "Flash Cannon",
+            "Magma Storm",
+            "Stealth Rock"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 2
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Latios",
+          "item": "Choice Scarf",
+          "ability": "Levitate",
+          "moves": [
+            "Luster Purge",
+            "Draco Meteor",
+            "Mystical Fire",
+            "Flip Turn"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 2,
+            "spa": 32,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "M",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0161_cbd_m9_bss_092_chandelure.txt"
+    },
+    {
+      "panel_index": 23,
+      "team_id": "bss_0132_cbd_m9_bss_063_glimmora",
+      "family_id": "fff642f4a738dc16ef179d05a05e537de8d1991f3003f358d900a03d44efff46",
+      "set_sha256": "ec075dd1d9ad4972bf200fcb6d00b580af2c7138a625886c984a832ce4d46133",
+      "cohort": "cbd_m9_synthetic",
+      "source": "cbd_m9_singles_graph",
+      "date": "2026-12-06",
+      "ev_source": "cbd_m9_in_game_spreads",
+      "spread_provenance": "cbd_m9_in_game_spreads",
+      "moves_provenance": "cbd_m9_top_usage",
+      "exact_ev_mons": 6,
+      "legacy_checkpoint_exposure": "unseen_by_legacy_local_pool",
+      "species": [
+        "Glimmora",
+        "Dragonite",
+        "Primarina",
+        "Lucario",
+        "Golisopod",
+        "Garchomp"
+      ],
+      "has_md_newcomer": true,
+      "packed_team": "Glimmora||ChoiceScarf|ToxicDebris|PowerGem,StealthRock,EarthPower,SludgeBomb|Timid|,,,32,2,32||||50|]Dragonite||WeaknessPolicy|Multiscale|ExtremeSpeed,Earthquake,Flamethrower,FirePunch|Adamant|2,32,,,,32||||50|]Primarina||SitrusBerry|Torrent|Moonblast,SparklingAria,AquaJet,Encore|Quiet|32,,,32,,2||||50|]Lucario||FocusSash|InnerFocus|DarkPulse,AuraSphere,FlashCannon,CloseCombat|Modest|21,,,28,9,8||||50|]Golisopod||AssaultVest|EmergencyExit|SuckerPunch,IronHead,FirstImpression,SwordsDance|Adamant|31,32,,,,3||||50|]Garchomp||GarchompiteZ|RoughSkin|Earthquake,StealthRock,Flamethrower,Outrage|Jolly|2,32,,,,32||||50|",
+      "runtime_team": [
+        {
+          "name": "r0",
+          "species": "Glimmora",
+          "item": "Choice Scarf",
+          "ability": "Toxic Debris",
+          "moves": [
+            "Power Gem",
+            "Stealth Rock",
+            "Earth Power",
+            "Sludge Bomb"
+          ],
+          "nature": "Timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 2,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r1",
+          "species": "Dragonite",
+          "item": "Weakness Policy",
+          "ability": "Multiscale",
+          "moves": [
+            "Extreme Speed",
+            "Earthquake",
+            "Flamethrower",
+            "Fire Punch"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r2",
+          "species": "Primarina",
+          "item": "Sitrus Berry",
+          "ability": "Torrent",
+          "moves": [
+            "Moonblast",
+            "Sparkling Aria",
+            "Aqua Jet",
+            "Encore"
+          ],
+          "nature": "Quiet",
+          "evs": {
+            "hp": 32,
+            "atk": 0,
+            "def": 0,
+            "spa": 32,
+            "spd": 0,
+            "spe": 2
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r3",
+          "species": "Lucario",
+          "item": "Focus Sash",
+          "ability": "Inner Focus",
+          "moves": [
+            "Dark Pulse",
+            "Aura Sphere",
+            "Flash Cannon",
+            "Close Combat"
+          ],
+          "nature": "Modest",
+          "evs": {
+            "hp": 21,
+            "atk": 0,
+            "def": 0,
+            "spa": 28,
+            "spd": 9,
+            "spe": 8
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r4",
+          "species": "Golisopod",
+          "item": "Assault Vest",
+          "ability": "Emergency Exit",
+          "moves": [
+            "Sucker Punch",
+            "Iron Head",
+            "First Impression",
+            "Swords Dance"
+          ],
+          "nature": "Adamant",
+          "evs": {
+            "hp": 31,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 3
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        },
+        {
+          "name": "r5",
+          "species": "Garchomp",
+          "item": "Garchompite Z",
+          "ability": "Rough Skin",
+          "moves": [
+            "Earthquake",
+            "Stealth Rock",
+            "Flamethrower",
+            "Outrage"
+          ],
+          "nature": "Jolly",
+          "evs": {
+            "hp": 2,
+            "atk": 32,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 32
+          },
+          "ivs": {
+            "hp": 31,
+            "atk": 31,
+            "def": 31,
+            "spa": 31,
+            "spd": 31,
+            "spe": 31
+          },
+          "gender": "",
+          "level": 50
+        }
+      ],
+      "file": "teams/reg_md_singles/bss_0132_cbd_m9_bss_063_glimmora.txt"
+    }
+  ]
+}

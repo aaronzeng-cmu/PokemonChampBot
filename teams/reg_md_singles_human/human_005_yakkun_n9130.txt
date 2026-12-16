@@ -1,0 +1,59 @@
+Zangoose @ Toxic Orb
+Ability: Toxic Boost
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Fake Out
+- Facade
+- Knock Off
+- Close Combat
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- First Impression
+- Sucker Punch
+- Close Combat
+- U-turn
+
+Primarina @ Assault Vest
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 22 Def / 12 SpA
+Bold Nature
+- Sparkling Aria
+- Moonblast
+- Aqua Jet
+- Flip Turn
+
+Rillaboom @ Choice Band
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 19 Atk / 15 SpD
+Adamant Nature
+- Grassy Glide
+- High Horsepower
+- U-turn
+- Wood Hammer
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 18 HP / 23 Atk / 25 Spe
+Jolly Nature
+- Stone Edge
+- Knock Off
+- Ice Punch
+- Dragon Dance
+
+Heatran @ Leftovers
+Ability: Flash Fire
+Level: 50
+EVs: 32 HP / 30 SpD / 4 Spe
+Modest Nature
+- Lava Plume
+- Earth Power
+- Flash Cannon
+- Stealth Rock

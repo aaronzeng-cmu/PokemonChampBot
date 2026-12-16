@@ -1,0 +1,59 @@
+Kleavor @ Sitrus Berry
+Ability: Sharpness
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Stone Axe
+- X-Scissor
+- Close Combat
+- Dual Wingbeat
+
+Dragapult @ Choice Scarf
+Ability: Infiltrator
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Dragon Darts
+- Phantom Force
+- Thunderbolt
+- U-turn
+
+Ninetales-Alola @ Focus Sash
+Ability: Snow Warning
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Moonblast
+- Ice Shard
+- Freeze-Dry
+
+Charizard @ Charizardite Y
+Ability: Blaze
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Flamethrower
+- Solar Beam
+- Weather Ball
+- Ancient Power
+
+Venusaur @ Wide Lens
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Modest Nature
+- Sludge Bomb
+- Sleep Powder
+- Leaf Storm
+- Weather Ball
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Sucker Punch
+- Kowtow Cleave
+- Iron Head
+- Low Kick

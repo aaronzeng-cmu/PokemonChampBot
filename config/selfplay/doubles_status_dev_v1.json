@@ -1,0 +1,51 @@
+{
+  "schema": "doubles-status-dev-v1",
+  "seed": 20261210,
+  "repeats": 6,
+  "specialist_roster": "train_roster_v3",
+  "ordinary_roster": "dev_pool_v1",
+  "own_teams": {
+    "primary_switch_team": "config/selfplay/doubles_status_dev_teams/primary_switch_team.txt",
+    "alternate_switch_team": "config/selfplay/doubles_status_dev_teams/alternate_switch_team.txt"
+  },
+  "opponents": [
+    {
+      "group": "encore",
+      "team_id": "md_0081_paste_5a6b70b26e80e82f",
+      "leads": ["Whimsicott", "Regidrago"]
+    },
+    {
+      "group": "encore",
+      "team_id": "md_0168_metavgc_5d132c54780e711e",
+      "leads": ["Sableye", "Charizard"]
+    },
+    {
+      "group": "disable",
+      "team_id": "md_0466_metavgc_d31c43e55c37da14",
+      "leads": ["Gengar", "Whimsicott"]
+    },
+    {
+      "group": "disable",
+      "team_id": "md_0431_metavgc_a66128d9d71b071e",
+      "leads": ["Ninetales-Alola", "Heatran"]
+    },
+    {
+      "group": "perish_trap",
+      "team_id": "md_0146_metavgc_44cadec1712b6405",
+      "leads": ["Gengar", "Sableye"]
+    },
+    {
+      "group": "perish_trap",
+      "team_id": "md_0060_metavgc_d558a5bd97b5307d",
+      "leads": ["Gengar", "Incineroar"]
+    },
+    {
+      "group": "ordinary",
+      "team_id": "md_new_04_latios_mega_hyper"
+    },
+    {
+      "group": "ordinary",
+      "team_id": "md_new_12_tatsugiri_mega_rain"
+    }
+  ]
+}

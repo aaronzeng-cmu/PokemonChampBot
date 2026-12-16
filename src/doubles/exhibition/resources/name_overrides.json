@@ -1,0 +1,14 @@
+{
+  "ja": {
+    "abilities": {"Dragon's Maw": "りゅうのあぎと", "Special Order": "とくじょう"},
+    "species": {"Tatsugiri-Curly-Mega": "メガシャリタツ（そったすがた）"}
+  },
+  "zh-Hans": {
+    "abilities": {"Dragon's Maw": "龙颚", "Special Order": "特级"},
+    "species": {"Flamigo": "缠红鹤", "Tatsugiri-Curly-Mega": "超级米立龙（上弓姿势）"}
+  },
+  "zh-Hant": {
+    "abilities": {"Dragon's Maw": "龍顎", "Special Order": "特級"},
+    "species": {"Tatsugiri-Curly-Mega": "超級米立龍（上弓姿勢）"}
+  }
+}

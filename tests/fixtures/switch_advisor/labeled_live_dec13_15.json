@@ -1,0 +1,3959 @@
+{
+ "schema": "switch-advisor-live-labels-v1",
+ "created_at": "2026-12-16",
+ "labeling_protocol": "Blind Step 5 labels from raw OBS 1080p60 recordings in C:/Users/Aaron/Videos, made on 2026-12-16 before any advisor publication, journal event or Switch Play log of these sessions was read (only session_meta.json of 20261215_200104 was opened, for the team pool and checkpoint). Reader and checkpoints were unchanged after 2026-12-13 02:00, before all three sessions. Decision windows come from a reader-independent 2 Hz template match on the white 'MOVE TIME' label (battle menu, target screen or party screen) and the 'Communicating...' banner, merged across gaps up to 1.6 s; every window, preview and result was then checked on 640x360 frames from the same 2 Hz samples, and gaps without windows were checked on 10 s overview sheets. start/end are video seconds of the first and last 2 Hz sample showing MOVE TIME. Previews were already open when each recording began, so preview starts are estimated from the visible timer. HP is the HUD value at window start; opponent HP is percent. Doubles positions follow the HUD and target screens.",
+ "sessions": [
+  {
+   "session_id": "20261213_223814",
+   "live_log_dir": "logs/switch_live/20261213_223814",
+   "clips": [
+    {
+     "clip": "2026-12-13 22-41-19",
+     "format": "singles",
+     "battle_outcome": "win",
+     "result_s": 370,
+     "own_team": [
+      "salamence",
+      "archaludon",
+      "gholdengo",
+      "golisopod",
+      "primarina",
+      "baxcalibur"
+     ],
+     "own_brought": [
+      "baxcalibur",
+      "salamence",
+      "archaludon"
+     ],
+     "opp_seen": [
+      "staraptor",
+      "houndoom",
+      "inteleon"
+     ],
+     "notes": "Recording starts with preview already open (timer 01:29); preview window began ~1 s before the clip. Result screen: 2-Win Streak, Ultra Ball tier rank 3.",
+     "decisions": [
+      {
+       "id": "c01_d00",
+       "phase": "TEAM_PREVIEW",
+       "start": -1.0,
+       "end": 10.0,
+       "turn": 0
+      },
+      {
+       "id": "c01_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 81.0,
+       "end": 85.0,
+       "own": [
+        "baxcalibur",
+        191,
+        191
+       ],
+       "opp": [
+        "staraptor",
+        100
+       ]
+      },
+      {
+       "id": "c01_d02",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 102.0,
+       "end": 105.5,
+       "own": [
+        "baxcalibur",
+        191,
+        191
+       ],
+       "opp": [
+        "staraptor",
+        100
+       ]
+      },
+      {
+       "id": "c01_d03",
+       "phase": "TURN_DECISION",
+       "turn": 3,
+       "start": 139.5,
+       "end": 147.0,
+       "own": [
+        "baxcalibur",
+        1,
+        191
+       ],
+       "opp": [
+        "staraptor",
+        63
+       ]
+      },
+      {
+       "id": "c01_d04",
+       "phase": "FORCE_SWITCH",
+       "turn": 3,
+       "start": 185.0,
+       "end": 187.0,
+       "own": [
+        "baxcalibur",
+        0,
+        191
+       ],
+       "opp": [
+        "staraptor",
+        37
+       ],
+       "legal_switch": [
+        "salamence",
+        "archaludon"
+       ]
+      },
+      {
+       "id": "c01_d05",
+       "phase": "TURN_DECISION",
+       "turn": 4,
+       "start": 195.0,
+       "end": 197.0,
+       "own": [
+        "salamence",
+        170,
+        170
+       ],
+       "opp": [
+        "staraptor",
+        37
+       ]
+      },
+      {
+       "id": "c01_d06",
+       "phase": "TURN_DECISION",
+       "turn": 5,
+       "start": 237.5,
+       "end": 241.5,
+       "own": [
+        "salamence",
+        150,
+        170
+       ],
+       "opp": [
+        "houndoom",
+        100
+       ]
+      },
+      {
+       "id": "c01_d07",
+       "phase": "TURN_DECISION",
+       "turn": 6,
+       "start": 264.0,
+       "end": 266.5,
+       "own": [
+        "salamence",
+        88,
+        170
+       ],
+       "opp": [
+        "houndoom",
+        22
+       ]
+      },
+      {
+       "id": "c01_d08",
+       "phase": "TURN_DECISION",
+       "turn": 7,
+       "start": 283.5,
+       "end": 287.5,
+       "own": [
+        "salamence",
+        88,
+        170
+       ],
+       "opp": [
+        "houndoom",
+        1
+       ]
+      },
+      {
+       "id": "c01_d09",
+       "phase": "TURN_DECISION",
+       "turn": 8,
+       "start": 307.5,
+       "end": 310.0,
+       "own": [
+        "salamence",
+        88,
+        170
+       ],
+       "opp": [
+        "inteleon",
+        100
+       ]
+      },
+      {
+       "id": "c01_d10",
+       "phase": "FORCE_SWITCH",
+       "turn": 8,
+       "start": 324.5,
+       "end": 326.0,
+       "own": [
+        "salamence",
+        0,
+        170
+       ],
+       "opp": [
+        "inteleon",
+        100
+       ],
+       "legal_switch": [
+        "archaludon"
+       ]
+      },
+      {
+       "id": "c01_d11",
+       "phase": "TURN_DECISION",
+       "turn": 9,
+       "start": 331.5,
+       "end": 334.0,
+       "own": [
+        "archaludon",
+        197,
+        197
+       ],
+       "opp": [
+        "inteleon",
+        100
+       ]
+      },
+      {
+       "id": "c01_d12",
+       "phase": "TURN_DECISION",
+       "turn": 10,
+       "start": 358.0,
+       "end": 359.5,
+       "own": [
+        "archaludon",
+        132,
+        197
+       ],
+       "opp": [
+        "inteleon",
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "clip": "2026-12-13 22-47-57",
+     "format": "singles",
+     "battle_outcome": "win",
+     "result_s": 450,
+     "own_team": [
+      "salamence",
+      "archaludon",
+      "gholdengo",
+      "golisopod",
+      "primarina",
+      "baxcalibur"
+     ],
+     "own_brought": [
+      "baxcalibur",
+      "gholdengo",
+      "salamence"
+     ],
+     "opp_seen": [
+      "milotic",
+      "cobalion",
+      "garchomp"
+     ],
+     "notes": "Preview open at clip start (timer 01:28). T7 was a voluntary switch to Gholdengo through the party screen.",
+     "decisions": [
+      {
+       "id": "c02_d00",
+       "phase": "TEAM_PREVIEW",
+       "turn": 0,
+       "start": -2.0,
+       "end": 12.0
+      },
+      {
+       "id": "c02_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 107.0,
+       "end": 113.5,
+       "own": [
+        "baxcalibur",
+        191,
+        191
+       ],
+       "opp": [
+        "milotic",
+        100
+       ]
+      },
+      {
+       "id": "c02_d02",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 131.0,
+       "end": 136.5,
+       "own": [
+        "baxcalibur",
+        151,
+        191
+       ],
+       "opp": [
+        "milotic",
+        60
+       ]
+      },
+      {
+       "id": "c02_d03",
+       "phase": "TURN_DECISION",
+       "turn": 3,
+       "start": 150.5,
+       "end": 155.0,
+       "own": [
+        "baxcalibur",
+        151,
+        191
+       ],
+       "opp": [
+        "milotic",
+        81
+       ]
+      },
+      {
+       "id": "c02_d04",
+       "phase": "TURN_DECISION",
+       "turn": 4,
+       "start": 173.0,
+       "end": 178.0,
+       "own": [
+        "baxcalibur",
+        61,
+        191
+       ],
+       "opp": [
+        "milotic",
+        2
+       ]
+      },
+      {
+       "id": "c02_d05",
+       "phase": "TURN_DECISION",
+       "turn": 5,
+       "start": 201.0,
+       "end": 204.0,
+       "own": [
+        "baxcalibur",
+        61,
+        191
+       ],
+       "opp": [
+        "cobalion",
+        96
+       ]
+      },
+      {
+       "id": "c02_d06",
+       "phase": "TURN_DECISION",
+       "turn": 6,
+       "start": 224.5,
+       "end": 228.0,
+       "own": [
+        "baxcalibur",
+        61,
+        191
+       ],
+       "opp": [
+        "cobalion",
+        74
+       ]
+      },
+      {
+       "id": "c02_d07",
+       "phase": "TURN_DECISION",
+       "turn": 7,
+       "start": 246.5,
+       "end": 251.0,
+       "own": [
+        "baxcalibur",
+        61,
+        191
+       ],
+       "opp": [
+        "cobalion",
+        61
+       ],
+       "player_action": "voluntary switch to gholdengo"
+      },
+      {
+       "id": "c02_d08",
+       "phase": "TURN_DECISION",
+       "turn": 8,
+       "start": 273.5,
+       "end": 276.0,
+       "own": [
+        "gholdengo",
+        194,
+        194
+       ],
+       "opp": [
+        "cobalion",
+        66
+       ]
+      },
+      {
+       "id": "c02_d09",
+       "phase": "TURN_DECISION",
+       "turn": 9,
+       "start": 296.0,
+       "end": 298.0,
+       "own": [
+        "gholdengo",
+        168,
+        194
+       ],
+       "opp": [
+        "cobalion",
+        17
+       ]
+      },
+      {
+       "id": "c02_d10",
+       "phase": "TURN_DECISION",
+       "turn": 10,
+       "start": 323.0,
+       "end": 326.0,
+       "own": [
+        "gholdengo",
+        168,
+        194
+       ],
+       "opp": [
+        "garchomp",
+        100
+       ]
+      },
+      {
+       "id": "c02_d11",
+       "phase": "FORCE_SWITCH",
+       "turn": 10,
+       "start": 338.5,
+       "end": 341.0,
+       "own": [
+        "gholdengo",
+        0,
+        194
+       ],
+       "opp": [
+        "garchomp",
+        100
+       ],
+       "legal_switch": [
+        "baxcalibur",
+        "salamence"
+       ]
+      },
+      {
+       "id": "c02_d12",
+       "phase": "TURN_DECISION",
+       "turn": 11,
+       "start": 349.0,
+       "end": 351.0,
+       "own": [
+        "salamence",
+        170,
+        170
+       ],
+       "opp": [
+        "garchomp",
+        100
+       ]
+      },
+      {
+       "id": "c02_d13",
+       "phase": "TURN_DECISION",
+       "turn": 12,
+       "start": 393.0,
+       "end": 394.5,
+       "own": [
+        "salamence",
+        170,
+        170
+       ],
+       "opp": [
+        "garchomp",
+        100
+       ]
+      },
+      {
+       "id": "c02_d14",
+       "phase": "FORCE_SWITCH",
+       "turn": 12,
+       "start": 422.0,
+       "end": 424.0,
+       "own": [
+        "salamence",
+        0,
+        170
+       ],
+       "opp": [
+        "garchomp",
+        34
+       ],
+       "legal_switch": [
+        "baxcalibur"
+       ]
+      },
+      {
+       "id": "c02_d15",
+       "phase": "TURN_DECISION",
+       "turn": 13,
+       "start": 430.0,
+       "end": 431.5,
+       "own": [
+        "baxcalibur",
+        61,
+        191
+       ],
+       "opp": [
+        "garchomp",
+        34
+       ]
+      }
+     ]
+    },
+    {
+     "clip": "2026-12-13 22-55-56",
+     "format": "singles",
+     "battle_outcome": "win",
+     "vp": 300,
+     "result_s": 300,
+     "own_team": [
+      "salamence",
+      "archaludon",
+      "gholdengo",
+      "golisopod",
+      "primarina",
+      "baxcalibur"
+     ],
+     "own_brought": [
+      "gholdengo",
+      "primarina",
+      "salamence"
+     ],
+     "opp_seen": [
+      "vaporeon",
+      "tatsugiri"
+     ],
+     "notes": "Preview open at clip start (timer 01:28). Result 4-Win Streak, 300 VP, Ultra Ball rank 2.",
+     "decisions": [
+      {
+       "id": "c03_d00",
+       "phase": "TEAM_PREVIEW",
+       "turn": 0,
+       "start": -2.0,
+       "end": 36.0
+      },
+      {
+       "id": "c03_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 78.0,
+       "end": 105.5,
+       "own": [
+        "gholdengo",
+        194,
+        194
+       ],
+       "opp": [
+        "vaporeon",
+        100
+       ]
+      },
+      {
+       "id": "c03_d02",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 123.5,
+       "end": 129.0,
+       "own": [
+        "gholdengo",
+        194,
+        194
+       ],
+       "opp": [
+        "vaporeon",
+        100
+       ]
+      },
+      {
+       "id": "c03_d03",
+       "phase": "TURN_DECISION",
+       "turn": 3,
+       "start": 152.0,
+       "end": 157.0,
+       "own": [
+        "gholdengo",
+        194,
+        194
+       ],
+       "opp": [
+        "tatsugiri",
+        100
+       ]
+      },
+      {
+       "id": "c03_d04",
+       "phase": "TURN_DECISION",
+       "turn": 4,
+       "start": 187.5,
+       "end": 196.5,
+       "own": [
+        "gholdengo",
+        17,
+        194
+       ],
+       "opp": [
+        "tatsugiri",
+        37
+       ]
+      },
+      {
+       "id": "c03_d05",
+       "phase": "FORCE_SWITCH",
+       "turn": 4,
+       "start": 208.0,
+       "end": 210.5,
+       "own": [
+        "gholdengo",
+        0,
+        194
+       ],
+       "opp": [
+        "tatsugiri",
+        37
+       ],
+       "legal_switch": [
+        "primarina",
+        "salamence"
+       ]
+      },
+      {
+       "id": "c03_d06",
+       "phase": "TURN_DECISION",
+       "turn": 5,
+       "start": 216.0,
+       "end": 217.5,
+       "own": [
+        "primarina",
+        187,
+        187
+       ],
+       "opp": [
+        "tatsugiri",
+        37
+       ]
+      },
+      {
+       "id": "c03_d07",
+       "phase": "TURN_DECISION",
+       "turn": 6,
+       "start": 238.5,
+       "end": 240.0,
+       "own": [
+        "primarina",
+        187,
+        187
+       ],
+       "opp": [
+        "vaporeon",
+        35
+       ]
+      },
+      {
+       "id": "c03_d08",
+       "phase": "TURN_DECISION",
+       "turn": 7,
+       "start": 262.5,
+       "end": 266.5,
+       "own": [
+        "primarina",
+        187,
+        187
+       ],
+       "opp": [
+        "vaporeon",
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "clip": "2026-12-13 23-01-22",
+     "format": "singles",
+     "battle_outcome": "win",
+     "result_s": 300,
+     "own_team": [
+      "salamence",
+      "archaludon",
+      "gholdengo",
+      "golisopod",
+      "primarina",
+      "baxcalibur"
+     ],
+     "own_brought": [
+      "baxcalibur",
+      "salamence",
+      "primarina"
+     ],
+     "opp_seen": [
+      "sylveon",
+      "tsareena",
+      "charizard"
+     ],
+     "notes": "Preview open at clip start (timer 01:28). T1 window 70-90 ended without a Communicating banner in the 2 Hz samples.",
+     "decisions": [
+      {
+       "id": "c04_d00",
+       "phase": "TEAM_PREVIEW",
+       "turn": 0,
+       "start": -2.0,
+       "end": 38.0
+      },
+      {
+       "id": "c04_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 70.0,
+       "end": 90.0,
+       "own": [
+        "baxcalibur",
+        191,
+        191
+       ],
+       "opp": [
+        "sylveon",
+        100
+       ]
+      },
+      {
+       "id": "c04_d02",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 111.0,
+       "end": 121.5,
+       "own": [
+        "baxcalibur",
+        29,
+        191
+       ],
+       "opp": [
+        "sylveon",
+        65
+       ]
+      },
+      {
+       "id": "c04_d03",
+       "phase": "FORCE_SWITCH",
+       "turn": 2,
+       "start": 145.5,
+       "end": 147.5,
+       "own": [
+        "baxcalibur",
+        0,
+        191
+       ],
+       "opp": [
+        "sylveon",
+        28
+       ],
+       "legal_switch": [
+        "salamence",
+        "primarina"
+       ]
+      },
+      {
+       "id": "c04_d04",
+       "phase": "TURN_DECISION",
+       "turn": 3,
+       "start": 155.5,
+       "end": 158.0,
+       "own": [
+        "salamence",
+        170,
+        170
+       ],
+       "opp": [
+        "sylveon",
+        28
+       ]
+      },
+      {
+       "id": "c04_d05",
+       "phase": "TURN_DECISION",
+       "turn": 4,
+       "start": 194.0,
+       "end": 196.0,
+       "own": [
+        "salamence",
+        170,
+        170
+       ],
+       "opp": [
+        "sylveon",
+        34
+       ]
+      },
+      {
+       "id": "c04_d06",
+       "phase": "TURN_DECISION",
+       "turn": 5,
+       "start": 237.0,
+       "end": 238.5,
+       "own": [
+        "salamence",
+        148,
+        170
+       ],
+       "opp": [
+        "tsareena",
+        100
+       ]
+      },
+      {
+       "id": "c04_d07",
+       "phase": "TURN_DECISION",
+       "turn": 6,
+       "start": 262.0,
+       "end": 265.0,
+       "own": [
+        "salamence",
+        89,
+        170
+       ],
+       "opp": [
+        "charizard",
+        100
+       ]
+      }
+     ]
+    },
+    {
+     "clip": "2026-12-13 23-06-44",
+     "format": "singles",
+     "battle_outcome": "win",
+     "vp": 300,
+     "result_s": 480,
+     "own_team": [
+      "salamence",
+      "archaludon",
+      "gholdengo",
+      "golisopod",
+      "primarina",
+      "baxcalibur"
+     ],
+     "own_brought": [
+      "primarina",
+      "salamence",
+      "archaludon"
+     ],
+     "opp_seen": [
+      "empoleon",
+      "garchomp"
+     ],
+     "notes": "Stealth Rock on our side from T2. Flip Turn pivot replacement at 237.5. T9 voluntary switch Archaludon->Salamence. 6-Win Streak, 300 VP, Ultra Ball rank 1.",
+     "decisions": [
+      {
+       "id": "c05_d00",
+       "phase": "TEAM_PREVIEW",
+       "turn": 0,
+       "start": -1.0,
+       "end": 26.0
+      },
+      {
+       "id": "c05_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 79.5,
+       "end": 89.5,
+       "own": [
+        "primarina",
+        187,
+        187
+       ],
+       "opp": [
+        "empoleon",
+        100
+       ]
+      },
+      {
+       "id": "c05_d02",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 109.5,
+       "end": 115.5,
+       "own": [
+        "primarina",
+        187,
+        187
+       ],
+       "opp": [
+        "empoleon",
+        83
+       ]
+      },
+      {
+       "id": "c05_d03",
+       "phase": "TURN_DECISION",
+       "turn": 3,
+       "start": 133.0,
+       "end": 135.0,
+       "own": [
+        "primarina",
+        187,
+        187
+       ],
+       "opp": [
+        "empoleon",
+        64
+       ]
+      },
+      {
+       "id": "c05_d04",
+       "phase": "TURN_DECISION",
+       "turn": 4,
+       "start": 153.0,
+       "end": 154.5,
+       "own": [
+        "primarina",
+        187,
+        187
+       ],
+       "opp": [
+        "empoleon",
+        46
+       ]
+      },
+      {
+       "id": "c05_d05",
+       "phase": "TURN_DECISION",
+       "turn": 5,
+       "start": 166.0,
+       "end": 167.0,
+       "own": [
+        "primarina",
+        115,
+        187
+       ],
+       "opp": [
+        "empoleon",
+        46
+       ]
+      },
+      {
+       "id": "c05_d06",
+       "phase": "TURN_DECISION",
+       "turn": 6,
+       "start": 188.0,
+       "end": 190.0,
+       "own": [
+        "primarina",
+        66,
+        187
+       ],
+       "opp": [
+        "empoleon",
+        27
+       ]
+      },
+      {
+       "id": "c05_d07",
+       "phase": "TURN_DECISION",
+       "turn": 7,
+       "start": 207.0,
+       "end": 227.0,
+       "own": [
+        "primarina",
+        66,
+        187
+       ],
+       "opp": [
+        "empoleon",
+        8
+       ]
+      },
+      {
+       "id": "c05_d08",
+       "phase": "FORCE_SWITCH",
+       "reason": "pivot_flip_turn",
+       "turn": 7,
+       "start": 237.5,
+       "end": 244.5,
+       "own": [
+        "primarina",
+        66,
+        187
+       ],
+       "opp": [
+        "empoleon",
+        2
+       ],
+       "legal_switch": [
+        "salamence",
+        "archaludon"
+       ]
+      },
+      {
+       "id": "c05_d09",
+       "phase": "TURN_DECISION",
+       "turn": 8,
+       "start": 281.5,
+       "end": 283.5,
+       "own": [
+        "archaludon",
+        174,
+        197
+       ],
+       "opp": [
+        "garchomp",
+        100
+       ]
+      },
+      {
+       "id": "c05_d10",
+       "phase": "TURN_DECISION",
+       "turn": 9,
+       "start": 308.0,
+       "end": 320.5,
+       "own": [
+        "archaludon",
+        143,
+        197
+       ],
+       "opp": [
+        "garchomp",
+        100
+       ],
+       "player_action": "voluntary switch to salamence"
+      },
+      {
+       "id": "c05_d11",
+       "phase": "TURN_DECISION",
+       "turn": 10,
+       "start": 337.5,
+       "end": 340.5,
+       "own": [
+        "salamence",
+        128,
+        170
+       ],
+       "opp": [
+        "garchomp",
+        100
+       ]
+      },
+      {
+       "id": "c05_d12",
+       "phase": "TURN_DECISION",
+       "turn": 11,
+       "start": 390.5,
+       "end": 395.0,
+       "own": [
+        "salamence",
+        128,
+        170
+       ],
+       "opp": [
+        "garchomp",
+        94
+       ]
+      },
+      {
+       "id": "c05_d13",
+       "phase": "FORCE_SWITCH",
+       "turn": 11,
+       "start": 409.0,
+       "end": 412.5,
+       "own": [
+        "salamence",
+        0,
+        170
+       ],
+       "opp": [
+        "garchomp",
+        94
+       ],
+       "legal_switch": [
+        "archaludon",
+        "primarina"
+       ]
+      },
+      {
+       "id": "c05_d14",
+       "phase": "TURN_DECISION",
+       "turn": 12,
+       "start": 419.5,
+       "end": 429.0,
+       "own": [
+        "archaludon",
+        131,
+        197
+       ],
+       "opp": [
+        "garchomp",
+        94
+       ]
+      }
+     ]
+    },
+    {
+     "clip": "2026-12-13 23-15-14",
+     "format": "singles",
+     "battle_outcome": "loss",
+     "result_s": 390,
+     "own_team": [
+      "salamence",
+      "archaludon",
+      "gholdengo",
+      "golisopod",
+      "primarina",
+      "baxcalibur"
+     ],
+     "own_brought": [
+      "golisopod",
+      "salamence",
+      "archaludon"
+     ],
+     "opp_seen": [
+      "banette",
+      "pawmot",
+      "basculegion"
+     ],
+     "notes": "U-turn pivot replacement at 93.5. T6 and T7 voluntary switches (Golisopod->Archaludon->Golisopod).",
+     "decisions": [
+      {
+       "id": "c06_d00",
+       "phase": "TEAM_PREVIEW",
+       "turn": 0,
+       "start": -2.0,
+       "end": 26.0
+      },
+      {
+       "id": "c06_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 47.0,
+       "end": 51.0,
+       "own": [
+        "golisopod",
+        182,
+        182
+       ],
+       "opp": [
+        "banette",
+        100
+       ]
+      },
+      {
+       "id": "c06_d02",
+       "phase": "FORCE_SWITCH",
+       "reason": "pivot_u_turn",
+       "turn": 1,
+       "start": 93.5,
+       "end": 95.5,
+       "own": [
+        "golisopod",
+        95,
+        182
+       ],
+       "opp": [
+        "banette",
+        59
+       ],
+       "legal_switch": [
+        "salamence",
+        "archaludon"
+       ]
+      },
+      {
+       "id": "c06_d03",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 103.0,
+       "end": 109.0,
+       "own": [
+        "salamence",
+        170,
+        170
+       ],
+       "opp": [
+        "banette",
+        59
+       ]
+      },
+      {
+       "id": "c06_d04",
+       "phase": "TURN_DECISION",
+       "turn": 3,
+       "start": 122.5,
+       "end": 133.5,
+       "own": [
+        "salamence",
+        170,
+        170
+       ],
+       "opp": [
+        "banette",
+        18
+       ]
+      },
+      {
+       "id": "c06_d05",
+       "phase": "FORCE_SWITCH",
+       "turn": 3,
+       "start": 149.5,
+       "end": 151.5,
+       "own": [
+        "salamence",
+        0,
+        170
+       ],
+       "opp": [
+        "banette",
+        0
+       ],
+       "legal_switch": [
+        "golisopod",
+        "archaludon"
+       ]
+      },
+      {
+       "id": "c06_d06",
+       "phase": "TURN_DECISION",
+       "turn": 4,
+       "start": 162.5,
+       "end": 167.5,
+       "own": [
+        "golisopod",
+        95,
+        182
+       ],
+       "opp": [
+        "pawmot",
+        100
+       ]
+      },
+      {
+       "id": "c06_d07",
+       "phase": "TURN_DECISION",
+       "turn": 5,
+       "start": 188.0,
+       "end": 191.5,
+       "own": [
+        "golisopod",
+        95,
+        182
+       ],
+       "opp": [
+        "pawmot",
+        31
+       ]
+      },
+      {
+       "id": "c06_d08",
+       "phase": "TURN_DECISION",
+       "turn": 6,
+       "start": 254.0,
+       "end": 257.0,
+       "own": [
+        "golisopod",
+        35,
+        182
+       ],
+       "opp": [
+        "banette",
+        49
+       ],
+       "player_action": "voluntary switch to archaludon"
+      },
+      {
+       "id": "c06_d09",
+       "phase": "TURN_DECISION",
+       "turn": 7,
+       "start": 278.5,
+       "end": 314.5,
+       "own": [
+        "archaludon",
+        109,
+        197
+       ],
+       "opp": [
+        "banette",
+        49
+       ],
+       "player_action": "voluntary switch to golisopod"
+      },
+      {
+       "id": "c06_d10",
+       "phase": "TURN_DECISION",
+       "turn": 8,
+       "start": 330.0,
+       "end": 337.5,
+       "own": [
+        "golisopod",
+        35,
+        182
+       ],
+       "opp": [
+        "banette",
+        49
+       ]
+      },
+      {
+       "id": "c06_d11",
+       "phase": "FORCE_SWITCH",
+       "turn": 8,
+       "start": 354.5,
+       "end": 356.5,
+       "own": [
+        "golisopod",
+        0,
+        182
+       ],
+       "opp": [
+        "banette",
+        0
+       ],
+       "legal_switch": [
+        "archaludon"
+       ]
+      },
+      {
+       "id": "c06_d12",
+       "phase": "TURN_DECISION",
+       "turn": 9,
+       "start": 367.0,
+       "end": 372.5,
+       "own": [
+        "archaludon",
+        109,
+        197
+       ],
+       "opp": [
+        "basculegion",
+        100
+       ]
+      }
+     ]
+    },
+    {
+     "clip": "2026-12-13 23-22-07",
+     "format": "singles",
+     "battle_outcome": "win",
+     "vp": 316,
+     "result_s": 480,
+     "own_team": [
+      "salamence",
+      "archaludon",
+      "gholdengo",
+      "golisopod",
+      "primarina",
+      "baxcalibur"
+     ],
+     "own_brought": [
+      "primarina",
+      "salamence",
+      "gholdengo"
+     ],
+     "opp_seen": [
+      "meowscarada",
+      "golisopod",
+      "heatran"
+     ],
+     "notes": "Voluntary switches at T1 (Primarina->Gholdengo), T3 (Gholdengo->Primarina), T6 (Primarina->Salamence). 316 VP, Ultra Ball rank 1.",
+     "decisions": [
+      {
+       "id": "c07_d00",
+       "phase": "TEAM_PREVIEW",
+       "turn": 0,
+       "start": -2.0,
+       "end": 27.0
+      },
+      {
+       "id": "c07_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 55.5,
+       "end": 60.0,
+       "own": [
+        "primarina",
+        187,
+        187
+       ],
+       "opp": [
+        "meowscarada",
+        100
+       ],
+       "player_action": "voluntary switch to gholdengo"
+      },
+      {
+       "id": "c07_d02",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 115.5,
+       "end": 118.5,
+       "own": [
+        "gholdengo",
+        130,
+        194
+       ],
+       "opp": [
+        "meowscarada",
+        100
+       ]
+      },
+      {
+       "id": "c07_d03",
+       "phase": "TURN_DECISION",
+       "turn": 3,
+       "start": 144.5,
+       "end": 149.0,
+       "own": [
+        "gholdengo",
+        130,
+        194
+       ],
+       "opp": [
+        "golisopod",
+        56
+       ],
+       "player_action": "voluntary switch to primarina"
+      },
+      {
+       "id": "c07_d04",
+       "phase": "TURN_DECISION",
+       "turn": 4,
+       "start": 173.5,
+       "end": 178.0,
+       "own": [
+        "primarina",
+        187,
+        187
+       ],
+       "opp": [
+        "golisopod",
+        56
+       ]
+      },
+      {
+       "id": "c07_d05",
+       "phase": "TURN_DECISION",
+       "turn": 5,
+       "start": 198.5,
+       "end": 210.5,
+       "own": [
+        "primarina",
+        127,
+        187
+       ],
+       "opp": [
+        "golisopod",
+        2
+       ]
+      },
+      {
+       "id": "c07_d06",
+       "phase": "TURN_DECISION",
+       "turn": 6,
+       "start": 225.5,
+       "end": 229.0,
+       "own": [
+        "primarina",
+        127,
+        187
+       ],
+       "opp": [
+        "meowscarada",
+        92
+       ],
+       "player_action": "voluntary switch to salamence"
+      },
+      {
+       "id": "c07_d07",
+       "phase": "TURN_DECISION",
+       "turn": 7,
+       "start": 254.5,
+       "end": 257.5,
+       "own": [
+        "salamence",
+        106,
+        170
+       ],
+       "opp": [
+        "meowscarada",
+        92
+       ]
+      },
+      {
+       "id": "c07_d08",
+       "phase": "TURN_DECISION",
+       "turn": 8,
+       "start": 316.5,
+       "end": 320.0,
+       "own": [
+        "salamence",
+        86,
+        170
+       ],
+       "opp": [
+        "heatran",
+        69
+       ]
+      },
+      {
+       "id": "c07_d09",
+       "phase": "TURN_DECISION",
+       "turn": 9,
+       "start": 338.5,
+       "end": 342.0,
+       "own": [
+        "salamence",
+        86,
+        170
+       ],
+       "opp": [
+        "meowscarada",
+        92
+       ]
+      },
+      {
+       "id": "c07_d10",
+       "phase": "FORCE_SWITCH",
+       "turn": 9,
+       "start": 357.5,
+       "end": 360.0,
+       "own": [
+        "salamence",
+        0,
+        170
+       ],
+       "opp": [
+        "meowscarada",
+        92
+       ],
+       "legal_switch": [
+        "primarina",
+        "gholdengo"
+       ]
+      },
+      {
+       "id": "c07_d11",
+       "phase": "TURN_DECISION",
+       "turn": 10,
+       "start": 364.5,
+       "end": 386.5,
+       "own": [
+        "gholdengo",
+        130,
+        194
+       ],
+       "opp": [
+        "meowscarada",
+        92
+       ]
+      },
+      {
+       "id": "c07_d12",
+       "phase": "TURN_DECISION",
+       "turn": 11,
+       "start": 411.0,
+       "end": 413.5,
+       "own": [
+        "gholdengo",
+        130,
+        194
+       ],
+       "opp": [
+        "meowscarada",
+        92
+       ]
+      },
+      {
+       "id": "c07_d13",
+       "phase": "FORCE_SWITCH",
+       "turn": 11,
+       "start": 428.0,
+       "end": 429.5,
+       "own": [
+        "gholdengo",
+        0,
+        194
+       ],
+       "opp": [
+        "meowscarada",
+        92
+       ],
+       "legal_switch": [
+        "primarina"
+       ]
+      },
+      {
+       "id": "c07_d14",
+       "phase": "TURN_DECISION",
+       "turn": 12,
+       "start": 435.0,
+       "end": 437.0,
+       "own": [
+        "primarina",
+        127,
+        187
+       ],
+       "opp": [
+        "meowscarada",
+        92
+       ]
+      }
+     ]
+    },
+    {
+     "clip": "2026-12-13 23-30-41",
+     "format": "singles",
+     "battle_outcome": "win",
+     "result_s": 520,
+     "own_team": [
+      "salamence",
+      "archaludon",
+      "gholdengo",
+      "golisopod",
+      "primarina",
+      "baxcalibur"
+     ],
+     "own_brought": [
+      "baxcalibur",
+      "salamence",
+      "archaludon"
+     ],
+     "opp_seen": [
+      "metagross",
+      "hydreigon",
+      "mimikyu"
+     ],
+     "notes": "T2 voluntary switch Baxcalibur->Archaludon. Archaludon held at 15/197 through T5-T10.",
+     "decisions": [
+      {
+       "id": "c08_d00",
+       "phase": "TEAM_PREVIEW",
+       "turn": 0,
+       "start": -2.0,
+       "end": 28.0
+      },
+      {
+       "id": "c08_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 109.5,
+       "end": 114.0,
+       "own": [
+        "baxcalibur",
+        191,
+        191
+       ],
+       "opp": [
+        "metagross",
+        100
+       ]
+      },
+      {
+       "id": "c08_d02",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 161.0,
+       "end": 166.0,
+       "own": [
+        "baxcalibur",
+        52,
+        191
+       ],
+       "opp": [
+        "metagross",
+        36
+       ],
+       "player_action": "voluntary switch to archaludon"
+      },
+      {
+       "id": "c08_d03",
+       "phase": "TURN_DECISION",
+       "turn": 3,
+       "start": 184.0,
+       "end": 188.5,
+       "own": [
+        "archaludon",
+        176,
+        197
+       ],
+       "opp": [
+        "metagross",
+        36
+       ]
+      },
+      {
+       "id": "c08_d04",
+       "phase": "TURN_DECISION",
+       "turn": 4,
+       "start": 209.5,
+       "end": 211.5,
+       "own": [
+        "archaludon",
+        67,
+        197
+       ],
+       "opp": [
+        "metagross",
+        9
+       ]
+      },
+      {
+       "id": "c08_d05",
+       "phase": "TURN_DECISION",
+       "turn": 5,
+       "start": 238.0,
+       "end": 241.0,
+       "own": [
+        "archaludon",
+        15,
+        197
+       ],
+       "opp": [
+        "hydreigon",
+        100
+       ]
+      },
+      {
+       "id": "c08_d06",
+       "phase": "TURN_DECISION",
+       "turn": 6,
+       "start": 269.0,
+       "end": 271.0,
+       "own": [
+        "archaludon",
+        15,
+        197
+       ],
+       "opp": [
+        "hydreigon",
+        81
+       ]
+      },
+      {
+       "id": "c08_d07",
+       "phase": "TURN_DECISION",
+       "turn": 7,
+       "start": 298.0,
+       "end": 300.0,
+       "own": [
+        "archaludon",
+        15,
+        197
+       ],
+       "opp": [
+        "hydreigon",
+        62
+       ]
+      },
+      {
+       "id": "c08_d08",
+       "phase": "TURN_DECISION",
+       "turn": 8,
+       "start": 327.0,
+       "end": 361.0,
+       "own": [
+        "archaludon",
+        15,
+        197
+       ],
+       "opp": [
+        "hydreigon",
+        44
+       ]
+      },
+      {
+       "id": "c08_d09",
+       "phase": "TURN_DECISION",
+       "turn": 9,
+       "start": 386.0,
+       "end": 388.0,
+       "own": [
+        "archaludon",
+        15,
+        197
+       ],
+       "opp": [
+        "hydreigon",
+        25
+       ]
+      },
+      {
+       "id": "c08_d10",
+       "phase": "TURN_DECISION",
+       "turn": 10,
+       "start": 413.5,
+       "end": 419.0,
+       "own": [
+        "archaludon",
+        15,
+        197
+       ],
+       "opp": [
+        "hydreigon",
+        6
+       ]
+      },
+      {
+       "id": "c08_d11",
+       "phase": "FORCE_SWITCH",
+       "turn": 10,
+       "start": 435.0,
+       "end": 437.0,
+       "own": [
+        "archaludon",
+        0,
+        197
+       ],
+       "opp": [
+        "hydreigon",
+        12
+       ],
+       "legal_switch": [
+        "salamence",
+        "baxcalibur"
+       ]
+      },
+      {
+       "id": "c08_d12",
+       "phase": "TURN_DECISION",
+       "turn": 11,
+       "start": 442.5,
+       "end": 445.0,
+       "own": [
+        "baxcalibur",
+        52,
+        191
+       ],
+       "opp": [
+        "hydreigon",
+        12
+       ]
+      },
+      {
+       "id": "c08_d13",
+       "phase": "TURN_DECISION",
+       "turn": 12,
+       "start": 473.0,
+       "end": 476.0,
+       "own": [
+        "baxcalibur",
+        52,
+        191
+       ],
+       "opp": [
+        "mimikyu",
+        87
+       ]
+      },
+      {
+       "id": "c08_d14",
+       "phase": "FORCE_SWITCH",
+       "turn": 12,
+       "start": 491.5,
+       "end": 493.5,
+       "own": [
+        "baxcalibur",
+        0,
+        191
+       ],
+       "opp": [
+        "mimikyu",
+        78
+       ],
+       "legal_switch": [
+        "salamence"
+       ]
+      },
+      {
+       "id": "c08_d15",
+       "phase": "TURN_DECISION",
+       "turn": 13,
+       "start": 502.0,
+       "end": 508.0,
+       "own": [
+        "salamence",
+        170,
+        170
+       ],
+       "opp": [
+        "mimikyu",
+        78
+       ]
+      }
+     ]
+    },
+    {
+     "clip": "2026-12-13 23-39-49",
+     "format": "singles",
+     "battle_outcome": "win",
+     "result_s": 237,
+     "own_team": [
+      "salamence",
+      "archaludon",
+      "gholdengo",
+      "golisopod",
+      "primarina",
+      "baxcalibur"
+     ],
+     "own_brought": [
+      "baxcalibur",
+      "salamence",
+      "gholdengo"
+     ],
+     "opp_seen": [
+      "archaludon",
+      "sirfetchd",
+      "porygonz"
+     ],
+     "notes": "Opponent forfeited at 232.5 after Mega Salamence KO'd Porygon-Z on T3. 2 Hz strip 198-238 checked: no further decision window.",
+     "decisions": [
+      {
+       "id": "c09_d00",
+       "phase": "TEAM_PREVIEW",
+       "turn": 0,
+       "start": -2.0,
+       "end": 38.0
+      },
+      {
+       "id": "c09_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 98.0,
+       "end": 108.5,
+       "own": [
+        "baxcalibur",
+        191,
+        191
+       ],
+       "opp": [
+        "archaludon",
+        100
+       ]
+      },
+      {
+       "id": "c09_d02",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 159.5,
+       "end": 163.5,
+       "own": [
+        "baxcalibur",
+        1,
+        191
+       ],
+       "opp": [
+        "sirfetchd",
+        100
+       ]
+      },
+      {
+       "id": "c09_d03",
+       "phase": "FORCE_SWITCH",
+       "turn": 2,
+       "start": 174.0,
+       "end": 184.0,
+       "own": [
+        "baxcalibur",
+        0,
+        191
+       ],
+       "opp": [
+        "sirfetchd",
+        100
+       ],
+       "legal_switch": [
+        "salamence",
+        "gholdengo"
+       ]
+      },
+      {
+       "id": "c09_d04",
+       "phase": "TURN_DECISION",
+       "turn": 3,
+       "start": 194.0,
+       "end": 196.5,
+       "own": [
+        "salamence",
+        170,
+        170
+       ],
+       "opp": [
+        "sirfetchd",
+        100
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "session_id": "20261214_215001",
+   "live_log_dir": "logs/switch_live/20261214_215001",
+   "clips": [
+    {
+     "clip": "2026-12-14 21-51-18",
+     "format": "doubles",
+     "battle_outcome": "win",
+     "vp": 30,
+     "result_s": 290,
+     "own_team": [
+      "registeel",
+      "incineroar",
+      "rillaboom",
+      "raichu",
+      "floette",
+      "basculegion"
+     ],
+     "own_brought": [
+      "basculegion",
+      "registeel",
+      "rillaboom",
+      "incineroar"
+     ],
+     "opp_seen": [
+      "sneasler",
+      "incineroar",
+      "rillaboom",
+      "tyranitar"
+     ],
+     "notes": "Opponent forfeited at 286 ('You defeated Corbin!'). Master Ball tier rank 3: a win paid only 30 VP, so the +300 VP win rule does not hold at Master Ball tier. T4 ally A Rillaboom voluntarily switched to Incineroar.",
+     "decisions": [
+      {
+       "id": "c10_d00",
+       "phase": "TEAM_PREVIEW",
+       "turn": 0,
+       "start": -2.0,
+       "end": 30.0
+      },
+      {
+       "id": "c10_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 60.0,
+       "end": 73.0,
+       "ally_a": [
+        "basculegion",
+        195,
+        195
+       ],
+       "ally_b": [
+        "registeel",
+        187,
+        187
+       ],
+       "opp_a": [
+        "sneasler",
+        100
+       ],
+       "opp_b": [
+        "incineroar",
+        100
+       ],
+       "field": {}
+      },
+      {
+       "id": "c10_d02",
+       "phase": "FORCE_SWITCH",
+       "turn": 1,
+       "start": 104.0,
+       "end": 108.0,
+       "ally_a": [
+        "basculegion",
+        0,
+        195
+       ],
+       "ally_b": [
+        "registeel",
+        187,
+        187
+       ],
+       "opp_a": [
+        "sneasler",
+        9
+       ],
+       "opp_b": [
+        "incineroar",
+        100
+       ],
+       "acting": [
+        "ally_a"
+       ],
+       "legal_switch": [
+        "rillaboom",
+        "incineroar"
+       ]
+      },
+      {
+       "id": "c10_d03",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 116.5,
+       "end": 123.5,
+       "ally_a": [
+        "rillaboom",
+        207,
+        207
+       ],
+       "ally_b": [
+        "registeel",
+        187,
+        187
+       ],
+       "opp_a": [
+        "sneasler",
+        9
+       ],
+       "opp_b": [
+        "incineroar",
+        100
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c10_d04",
+       "phase": "TURN_DECISION",
+       "turn": 3,
+       "start": 149.0,
+       "end": 157.0,
+       "ally_a": [
+        "rillaboom",
+        207,
+        207
+       ],
+       "ally_b": [
+        "registeel",
+        187,
+        187
+       ],
+       "opp_a": [
+        "sneasler",
+        15
+       ],
+       "opp_b": [
+        "incineroar",
+        93
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c10_d05",
+       "phase": "TURN_DECISION",
+       "turn": 4,
+       "start": 213.0,
+       "end": 220.5,
+       "ally_a": [
+        "rillaboom",
+        207,
+        207
+       ],
+       "ally_b": [
+        "registeel",
+        123,
+        187
+       ],
+       "opp_a": [
+        "rillaboom",
+        90
+       ],
+       "opp_b": [
+        "tyranitar",
+        100
+       ],
+       "field": {
+        "weather": "Sandstorm",
+        "terrain": "Grassy Terrain"
+       },
+       "player_action": "ally_a voluntary switch to incineroar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "session_id": "20261215_200104",
+   "live_log_dir": "logs/switch_live/20261215_200104",
+   "clips": [
+    {
+     "clip": "2026-12-15 20-03-13",
+     "format": "doubles",
+     "battle_outcome": "loss",
+     "result_s": 644,
+     "own_team": [
+      "registeel",
+      "incineroar",
+      "rillaboom",
+      "raichu",
+      "floette",
+      "basculegion"
+     ],
+     "own_brought": [
+      "registeel",
+      "floette",
+      "rillaboom",
+      "incineroar"
+     ],
+     "opp_seen": [
+      "swampert",
+      "pelipper",
+      "incineroar",
+      "archaludon"
+     ],
+     "notes": "T3 ally B Rillaboom switched to Incineroar; T5 ally B Incineroar switched back to Rillaboom. T10 has ally A vacant with ally B Rillaboom alive and opp A vacant (Swampert fainted). Lost when Archaludon (11%) moved before Rillaboom (20/207).",
+     "decisions": [
+      {
+       "id": "c11_d00",
+       "phase": "TEAM_PREVIEW",
+       "turn": 0,
+       "start": -2.0,
+       "end": 30.0
+      },
+      {
+       "id": "c11_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 67.5,
+       "end": 78.5,
+       "ally_a": [
+        "registeel",
+        187,
+        187
+       ],
+       "ally_b": [
+        "floette",
+        151,
+        151
+       ],
+       "opp_a": [
+        "swampert",
+        100
+       ],
+       "opp_b": [
+        "pelipper",
+        100
+       ],
+       "field": {
+        "weather": "Rain"
+       }
+      },
+      {
+       "id": "c11_d02",
+       "phase": "FORCE_SWITCH",
+       "turn": 1,
+       "start": 138.5,
+       "end": 141.5,
+       "ally_a": [
+        "registeel",
+        132,
+        187
+       ],
+       "ally_b": [
+        "floette",
+        0,
+        151
+       ],
+       "opp_a": [
+        "swampert",
+        71
+       ],
+       "opp_b": [
+        "pelipper",
+        100
+       ],
+       "acting": [
+        "ally_b"
+       ],
+       "legal_switch": [
+        "rillaboom",
+        "incineroar"
+       ],
+       "field": {
+        "weather": "Rain"
+       }
+      },
+      {
+       "id": "c11_d03",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 150.0,
+       "end": 157.0,
+       "ally_a": [
+        "registeel",
+        132,
+        187
+       ],
+       "ally_b": [
+        "rillaboom",
+        207,
+        207
+       ],
+       "opp_a": [
+        "swampert",
+        71
+       ],
+       "opp_b": [
+        "pelipper",
+        100
+       ],
+       "field": {
+        "weather": "Rain",
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c11_d04",
+       "phase": "TURN_DECISION",
+       "turn": 3,
+       "start": 195.5,
+       "end": 202.5,
+       "ally_a": [
+        "registeel",
+        154,
+        187
+       ],
+       "ally_b": [
+        "rillaboom",
+        207,
+        207
+       ],
+       "opp_a": [
+        "incineroar",
+        100
+       ],
+       "opp_b": [
+        "pelipper",
+        86
+       ],
+       "field": {
+        "weather": "Rain",
+        "terrain": "Grassy Terrain"
+       },
+       "player_action": "ally_b voluntary switch to incineroar"
+      },
+      {
+       "id": "c11_d05",
+       "phase": "TURN_DECISION",
+       "turn": 4,
+       "start": 256.5,
+       "end": 265.5,
+       "ally_a": [
+        "registeel",
+        109,
+        187
+       ],
+       "ally_b": [
+        "incineroar",
+        200,
+        202
+       ],
+       "opp_a": [
+        "swampert",
+        71
+       ],
+       "opp_b": [
+        "pelipper",
+        86
+       ],
+       "field": {
+        "weather": "Rain",
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c11_d06",
+       "phase": "TURN_DECISION",
+       "turn": 5,
+       "start": 318.0,
+       "end": 325.0,
+       "ally_a": [
+        "registeel",
+        81,
+        187
+       ],
+       "ally_b": [
+        "incineroar",
+        202,
+        202
+       ],
+       "opp_a": [
+        "swampert",
+        77
+       ],
+       "opp_b": [
+        "pelipper",
+        22
+       ],
+       "field": {
+        "weather": "Rain",
+        "terrain": "Grassy Terrain"
+       },
+       "player_action": "ally_b voluntary switch to rillaboom"
+      },
+      {
+       "id": "c11_d07",
+       "phase": "TURN_DECISION",
+       "turn": 6,
+       "start": 362.0,
+       "end": 372.5,
+       "ally_a": [
+        "registeel",
+        103,
+        187
+       ],
+       "ally_b": [
+        "rillaboom",
+        207,
+        207
+       ],
+       "opp_a": [
+        "swampert",
+        82
+       ],
+       "opp_b": [
+        "pelipper",
+        22
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c11_d08",
+       "phase": "TURN_DECISION",
+       "turn": 7,
+       "start": 441.5,
+       "end": 470.5,
+       "ally_a": [
+        "registeel",
+        69,
+        187
+       ],
+       "ally_b": [
+        "rillaboom",
+        207,
+        207
+       ],
+       "opp_a": [
+        "swampert",
+        88
+       ],
+       "opp_b": [
+        "archaludon",
+        12
+       ],
+       "field": {}
+      },
+      {
+       "id": "c11_d09",
+       "phase": "FORCE_SWITCH",
+       "turn": 7,
+       "start": 514.0,
+       "end": 516.5,
+       "ally_a": [
+        "registeel",
+        0,
+        187
+       ],
+       "ally_b": [
+        "rillaboom",
+        197,
+        207
+       ],
+       "opp_a": [
+        "swampert",
+        88
+       ],
+       "opp_b": [
+        "archaludon",
+        12
+       ],
+       "acting": [
+        "ally_a"
+       ],
+       "legal_switch": [
+        "incineroar"
+       ],
+       "field": {
+        "weather": "Rain"
+       }
+      },
+      {
+       "id": "c11_d10",
+       "phase": "TURN_DECISION",
+       "turn": 8,
+       "start": 532.5,
+       "end": 542.0,
+       "ally_a": [
+        "incineroar",
+        202,
+        202
+       ],
+       "ally_b": [
+        "rillaboom",
+        197,
+        207
+       ],
+       "opp_a": [
+        "swampert",
+        88
+       ],
+       "opp_b": [
+        "archaludon",
+        12
+       ],
+       "field": {
+        "weather": "Rain"
+       }
+      },
+      {
+       "id": "c11_d11",
+       "phase": "TURN_DECISION",
+       "turn": 9,
+       "start": 568.5,
+       "end": 575.5,
+       "ally_a": [
+        "incineroar",
+        202,
+        202
+       ],
+       "ally_b": [
+        "rillaboom",
+        197,
+        207
+       ],
+       "opp_a": [
+        "swampert",
+        88
+       ],
+       "opp_b": [
+        "archaludon",
+        11
+       ],
+       "field": {
+        "weather": "Rain"
+       }
+      },
+      {
+       "id": "c11_d12",
+       "phase": "TURN_DECISION",
+       "turn": 10,
+       "start": 619.0,
+       "end": 623.5,
+       "ally_a": [
+        "vacant"
+       ],
+       "ally_b": [
+        "rillaboom",
+        20,
+        207
+       ],
+       "opp_a": [
+        "vacant"
+       ],
+       "opp_b": [
+        "archaludon",
+        11
+       ],
+       "acting": [
+        "ally_b"
+       ],
+       "field": {
+        "weather": "Rain"
+       }
+      }
+     ]
+    },
+    {
+     "clip": "2026-12-15 20-14-18",
+     "format": "doubles",
+     "battle_outcome": "win",
+     "result_s": 536,
+     "own_team": [
+      "registeel",
+      "incineroar",
+      "rillaboom",
+      "raichu",
+      "floette",
+      "basculegion"
+     ],
+     "own_brought": [
+      "basculegion",
+      "floette",
+      "incineroar",
+      "rillaboom"
+     ],
+     "opp_seen": [
+      "basculegion",
+      "metagross",
+      "sneasler",
+      "regidrago"
+     ],
+     "notes": "Voluntary switches: T1 A Basculegion->Incineroar, T2 B Floette->Rillaboom, T3 A Incineroar->Basculegion, T6 a switch to Incineroar. 316-448 s had long Communicating waits while the opponent replaced two fainted Pokemon; no player decision. T6 opp A vacant (only Metagross).",
+     "decisions": [
+      {
+       "id": "c12_d00",
+       "phase": "TEAM_PREVIEW",
+       "turn": 0,
+       "start": -3.0,
+       "end": 30.0
+      },
+      {
+       "id": "c12_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 54.0,
+       "end": 65.5,
+       "ally_a": [
+        "basculegion",
+        195,
+        195
+       ],
+       "ally_b": [
+        "floette",
+        151,
+        151
+       ],
+       "opp_a": [
+        "basculegion",
+        100
+       ],
+       "opp_b": [
+        "metagross",
+        100
+       ],
+       "field": {},
+       "player_action": "ally_a voluntary switch to incineroar"
+      },
+      {
+       "id": "c12_d02",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 117.5,
+       "end": 125.0,
+       "ally_a": [
+        "incineroar",
+        202,
+        202
+       ],
+       "ally_b": [
+        "floette",
+        151,
+        151
+       ],
+       "opp_a": [
+        "basculegion",
+        100
+       ],
+       "opp_b": [
+        "metagross",
+        100
+       ],
+       "field": {},
+       "player_action": "ally_b voluntary switch to rillaboom"
+      },
+      {
+       "id": "c12_d03",
+       "phase": "TURN_DECISION",
+       "turn": 3,
+       "start": 192.0,
+       "end": 202.5,
+       "ally_a": [
+        "incineroar",
+        144,
+        202
+       ],
+       "ally_b": [
+        "rillaboom",
+        159,
+        207
+       ],
+       "opp_a": [
+        "sneasler",
+        100
+       ],
+       "opp_b": [
+        "metagross",
+        46
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       },
+       "player_action": "ally_a voluntary switch to basculegion"
+      },
+      {
+       "id": "c12_d04",
+       "phase": "TURN_DECISION",
+       "turn": 4,
+       "start": 240.0,
+       "end": 247.5,
+       "ally_a": [
+        "basculegion",
+        195,
+        195
+       ],
+       "ally_b": [
+        "rillaboom",
+        171,
+        207
+       ],
+       "opp_a": [
+        "sneasler",
+        100
+       ],
+       "opp_b": [
+        "basculegion",
+        100
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c12_d05",
+       "phase": "FORCE_SWITCH",
+       "turn": 4,
+       "start": 287.0,
+       "end": 293.0,
+       "ally_a": [
+        "basculegion",
+        0,
+        195
+       ],
+       "ally_b": [
+        "rillaboom",
+        183,
+        207
+       ],
+       "opp_a": [
+        "sneasler",
+        0
+       ],
+       "opp_b": [
+        "basculegion",
+        25
+       ],
+       "acting": [
+        "ally_a"
+       ],
+       "legal_switch": [
+        "incineroar",
+        "floette"
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c12_d06",
+       "phase": "TURN_DECISION",
+       "turn": 5,
+       "start": 306.5,
+       "end": 315.5,
+       "ally_a": [
+        "floette",
+        151,
+        151
+       ],
+       "ally_b": [
+        "rillaboom",
+        183,
+        207
+       ],
+       "opp_a": [
+        "regidrago",
+        100
+       ],
+       "opp_b": [
+        "basculegion",
+        25
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c12_d07",
+       "phase": "TURN_DECISION",
+       "turn": 6,
+       "start": 448.0,
+       "end": 455.0,
+       "ally_a": [
+        "floette",
+        151,
+        151
+       ],
+       "ally_b": [
+        "rillaboom",
+        195,
+        207
+       ],
+       "opp_a": [
+        "vacant"
+       ],
+       "opp_b": [
+        "metagross",
+        46
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       },
+       "player_action": "voluntary switch to incineroar"
+      }
+     ]
+    },
+    {
+     "clip": "2026-12-15 20-23-36",
+     "format": "doubles",
+     "battle_outcome": "loss",
+     "vp": 94,
+     "result_s": 516,
+     "own_team": [
+      "registeel",
+      "incineroar",
+      "rillaboom",
+      "raichu",
+      "floette",
+      "basculegion"
+     ],
+     "own_brought": [
+      "basculegion",
+      "registeel",
+      "incineroar",
+      "rillaboom"
+     ],
+     "opp_seen": [
+      "regieleki",
+      "sneasler",
+      "rillaboom",
+      "garchomp"
+     ],
+     "notes": "'You lost to Salbus!' yet 94 VP at Master Ball tier. Voluntary switches T1 A Basculegion->Incineroar, T2 A Incineroar->Rillaboom, T5 A Rillaboom->Basculegion. T6 ally A Basculegion switched to Rillaboom, then ally B Incineroar used Parting Shot ('Incineroar went back', 344 s) and Basculegion re-entered in slot B at 346.5-350.",
+     "decisions": [
+      {
+       "id": "c13_d00",
+       "phase": "TEAM_PREVIEW",
+       "turn": 0,
+       "start": -2.0,
+       "end": 30.0
+      },
+      {
+       "id": "c13_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 56.0,
+       "end": 63.0,
+       "ally_a": [
+        "basculegion",
+        195,
+        195
+       ],
+       "ally_b": [
+        "registeel",
+        187,
+        187
+       ],
+       "opp_a": [
+        "regieleki",
+        100
+       ],
+       "opp_b": [
+        "sneasler",
+        100
+       ],
+       "field": {},
+       "player_action": "ally_a voluntary switch to incineroar"
+      },
+      {
+       "id": "c13_d02",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 116.0,
+       "end": 124.0,
+       "ally_a": [
+        "incineroar",
+        149,
+        202
+       ],
+       "ally_b": [
+        "registeel",
+        22,
+        187
+       ],
+       "opp_a": [
+        "regieleki",
+        100
+       ],
+       "opp_b": [
+        "sneasler",
+        100
+       ],
+       "field": {},
+       "player_action": "ally_a voluntary switch to rillaboom"
+      },
+      {
+       "id": "c13_d03",
+       "phase": "TURN_DECISION",
+       "turn": 3,
+       "start": 165.0,
+       "end": 176.5,
+       "ally_a": [
+        "rillaboom",
+        207,
+        207
+       ],
+       "ally_b": [
+        "registeel",
+        44,
+        187
+       ],
+       "opp_a": [
+        "regieleki",
+        100
+       ],
+       "opp_b": [
+        "sneasler",
+        100
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c13_d04",
+       "phase": "FORCE_SWITCH",
+       "turn": 3,
+       "start": 200.0,
+       "end": 203.0,
+       "ally_a": [
+        "rillaboom",
+        207,
+        207
+       ],
+       "ally_b": [
+        "registeel",
+        0,
+        187
+       ],
+       "opp_a": [
+        "regieleki",
+        86
+       ],
+       "opp_b": [
+        "sneasler",
+        100
+       ],
+       "acting": [
+        "ally_b"
+       ],
+       "legal_switch": [
+        "basculegion",
+        "incineroar"
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c13_d05",
+       "phase": "TURN_DECISION",
+       "turn": 4,
+       "start": 208.5,
+       "end": 216.0,
+       "ally_a": [
+        "rillaboom",
+        207,
+        207
+       ],
+       "ally_b": [
+        "basculegion",
+        195,
+        195
+       ],
+       "opp_a": [
+        "regieleki",
+        86
+       ],
+       "opp_b": [
+        "sneasler",
+        100
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       },
+       "player_action": "ally_b voluntary switch to incineroar (inferred)"
+      },
+      {
+       "id": "c13_d06",
+       "phase": "TURN_DECISION",
+       "turn": 5,
+       "start": 258.5,
+       "end": 268.5,
+       "ally_a": [
+        "rillaboom",
+        111,
+        207
+       ],
+       "ally_b": [
+        "incineroar",
+        161,
+        202
+       ],
+       "opp_a": [
+        "rillaboom",
+        89
+       ],
+       "opp_b": [
+        "sneasler",
+        100
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       },
+       "player_action": "ally_a voluntary switch to basculegion"
+      },
+      {
+       "id": "c13_d07",
+       "phase": "TURN_DECISION",
+       "turn": 6,
+       "start": 301.0,
+       "end": 309.0,
+       "ally_a": [
+        "basculegion",
+        171,
+        195
+       ],
+       "ally_b": [
+        "incineroar",
+        153,
+        202
+       ],
+       "opp_a": [
+        "rillaboom",
+        95
+       ],
+       "opp_b": [
+        "sneasler",
+        100
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       },
+       "player_action": "ally_a voluntary switch to rillaboom"
+      },
+      {
+       "id": "c13_d08",
+       "phase": "FORCE_SWITCH",
+       "reason": "pivot_parting_shot",
+       "turn": 6,
+       "start": 346.5,
+       "end": 350.0,
+       "ally_a": [
+        "rillaboom",
+        59,
+        207
+       ],
+       "ally_b": [
+        "incineroar",
+        153,
+        202
+       ],
+       "opp_a": [
+        "rillaboom",
+        87
+       ],
+       "opp_b": [
+        "garchomp",
+        100
+       ],
+       "acting": [
+        "ally_b"
+       ],
+       "legal_switch": [
+        "basculegion"
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       },
+       "notes": "Corrected after scoring: Rillaboom was already in slot A at 336 s (card 59/207 after the opposing Wood Hammer), so the Parting Shot replacement could only bring back Basculegion."
+      },
+      {
+       "id": "c13_d09",
+       "phase": "TURN_DECISION",
+       "turn": 7,
+       "start": 369.0,
+       "end": 376.5,
+       "ally_a": [
+        "rillaboom",
+        71,
+        207
+       ],
+       "ally_b": [
+        "basculegion",
+        183,
+        195
+       ],
+       "opp_a": [
+        "rillaboom",
+        93
+       ],
+       "opp_b": [
+        "garchomp",
+        100
+       ],
+       "field": {}
+      },
+      {
+       "id": "c13_d10",
+       "phase": "FORCE_SWITCH",
+       "turn": 7,
+       "start": 403.5,
+       "end": 406.0,
+       "ally_a": [
+        "rillaboom",
+        0,
+        207
+       ],
+       "ally_b": [
+        "basculegion",
+        183,
+        195
+       ],
+       "opp_a": [
+        "rillaboom",
+        21
+       ],
+       "opp_b": [
+        "garchomp",
+        90
+       ],
+       "acting": [
+        "ally_a"
+       ],
+       "legal_switch": [
+        "incineroar"
+       ]
+      },
+      {
+       "id": "c13_d11",
+       "phase": "TURN_DECISION",
+       "turn": 8,
+       "start": 415.0,
+       "end": 421.0,
+       "ally_a": [
+        "incineroar",
+        153,
+        202
+       ],
+       "ally_b": [
+        "basculegion",
+        183,
+        195
+       ],
+       "opp_a": [
+        "rillaboom",
+        21
+       ],
+       "opp_b": [
+        "garchomp",
+        90
+       ],
+       "field": {}
+      },
+      {
+       "id": "c13_d12",
+       "phase": "TURN_DECISION",
+       "turn": 9,
+       "start": 475.0,
+       "end": 480.5,
+       "ally_a": [
+        "incineroar",
+        33,
+        202
+       ],
+       "ally_b": [
+        "basculegion",
+        183,
+        195
+       ],
+       "opp_a": [
+        "rillaboom",
+        21
+       ],
+       "opp_b": [
+        "garchomp",
+        80
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      }
+     ]
+    },
+    {
+     "clip": "2026-12-15 20-33-09",
+     "format": "doubles",
+     "battle_outcome": "win",
+     "vp": 300,
+     "result_s": 187,
+     "own_team": [
+      "registeel",
+      "incineroar",
+      "rillaboom",
+      "raichu",
+      "floette",
+      "basculegion"
+     ],
+     "own_brought": [
+      "basculegion",
+      "registeel",
+      "incineroar",
+      "floette"
+     ],
+     "opp_seen": [
+      "farigiraf",
+      "toxtricity",
+      "camerupt"
+     ],
+     "notes": "Opponent forfeited at 183 after Mega Camerupt fell and Basculegion fainted to recoil; no replacement decision was offered. Ranked menu VP 793,793 -> 794,187 across this and the previous battle (94 + 300).",
+     "decisions": [
+      {
+       "id": "c14_d00",
+       "phase": "TEAM_PREVIEW",
+       "turn": 0,
+       "start": -2.0,
+       "end": 30.0
+      },
+      {
+       "id": "c14_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 57.0,
+       "end": 65.5,
+       "ally_a": [
+        "basculegion",
+        195,
+        195
+       ],
+       "ally_b": [
+        "registeel",
+        187,
+        187
+       ],
+       "opp_a": [
+        "farigiraf",
+        100
+       ],
+       "opp_b": [
+        "toxtricity",
+        100
+       ],
+       "field": {}
+      },
+      {
+       "id": "c14_d02",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 110.0,
+       "end": 117.5,
+       "ally_a": [
+        "basculegion",
+        141,
+        195
+       ],
+       "ally_b": [
+        "registeel",
+        187,
+        187
+       ],
+       "opp_a": [
+        "farigiraf",
+        100
+       ],
+       "opp_b": [
+        "camerupt",
+        100
+       ],
+       "field": {
+        "trick_room": true
+       }
+      }
+     ]
+    },
+    {
+     "clip": "2026-12-15 20-36-42",
+     "format": "doubles",
+     "battle_outcome": "loss",
+     "result_s": 490,
+     "own_team": [
+      "registeel",
+      "incineroar",
+      "rillaboom",
+      "raichu",
+      "floette",
+      "basculegion"
+     ],
+     "own_brought": [
+      "registeel",
+      "floette",
+      "basculegion",
+      "rillaboom"
+     ],
+     "opp_seen": [
+      "garchomp",
+      "annihilape",
+      "sylveon",
+      "regieleki"
+     ],
+     "notes": "Lost after T6; Registeel and Basculegion remained at the last decision.",
+     "decisions": [
+      {
+       "id": "c15_d00",
+       "phase": "TEAM_PREVIEW",
+       "turn": 0,
+       "start": -2.0,
+       "end": 30.0
+      },
+      {
+       "id": "c15_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 106.0,
+       "end": 115.0,
+       "ally_a": [
+        "registeel",
+        187,
+        187
+       ],
+       "ally_b": [
+        "floette",
+        151,
+        151
+       ],
+       "opp_a": [
+        "garchomp",
+        100
+       ],
+       "opp_b": [
+        "annihilape",
+        100
+       ],
+       "field": {}
+      },
+      {
+       "id": "c15_d02",
+       "phase": "FORCE_SWITCH",
+       "turn": 1,
+       "start": 171.5,
+       "end": 174.5,
+       "ally_a": [
+        "registeel",
+        58,
+        187
+       ],
+       "ally_b": [
+        "floette",
+        0,
+        151
+       ],
+       "opp_a": [
+        "garchomp",
+        90
+       ],
+       "opp_b": [
+        "annihilape",
+        100
+       ],
+       "acting": [
+        "ally_b"
+       ],
+       "legal_switch": [
+        "basculegion",
+        "rillaboom"
+       ]
+      },
+      {
+       "id": "c15_d03",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 184.0,
+       "end": 200.0,
+       "ally_a": [
+        "registeel",
+        58,
+        187
+       ],
+       "ally_b": [
+        "rillaboom",
+        207,
+        207
+       ],
+       "opp_a": [
+        "garchomp",
+        90
+       ],
+       "opp_b": [
+        "annihilape",
+        100
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c15_d04",
+       "phase": "TURN_DECISION",
+       "turn": 3,
+       "start": 244.0,
+       "end": 276.0,
+       "ally_a": [
+        "registeel",
+        80,
+        187
+       ],
+       "ally_b": [
+        "rillaboom",
+        167,
+        207
+       ],
+       "opp_a": [
+        "garchomp",
+        96
+       ],
+       "opp_b": [
+        "annihilape",
+        20
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c15_d05",
+       "phase": "TURN_DECISION",
+       "turn": 4,
+       "start": 318.5,
+       "end": 326.5,
+       "ally_a": [
+        "registeel",
+        102,
+        187
+       ],
+       "ally_b": [
+        "rillaboom",
+        179,
+        207
+       ],
+       "opp_a": [
+        "garchomp",
+        100
+       ],
+       "opp_b": [
+        "sylveon",
+        100
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c15_d06",
+       "phase": "TURN_DECISION",
+       "turn": 5,
+       "start": 382.0,
+       "end": 388.5,
+       "ally_a": [
+        "registeel",
+        28,
+        187
+       ],
+       "ally_b": [
+        "rillaboom",
+        125,
+        207
+       ],
+       "opp_a": [
+        "garchomp",
+        48
+       ],
+       "opp_b": [
+        "regieleki",
+        100
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c15_d07",
+       "phase": "FORCE_SWITCH",
+       "turn": 5,
+       "start": 433.0,
+       "end": 435.5,
+       "ally_a": [
+        "registeel",
+        50,
+        187
+       ],
+       "ally_b": [
+        "rillaboom",
+        0,
+        207
+       ],
+       "opp_a": [
+        "garchomp",
+        44
+       ],
+       "opp_b": [
+        "regieleki",
+        100
+       ],
+       "acting": [
+        "ally_b"
+       ],
+       "legal_switch": [
+        "basculegion"
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c15_d08",
+       "phase": "TURN_DECISION",
+       "turn": 6,
+       "start": 441.5,
+       "end": 449.5,
+       "ally_a": [
+        "registeel",
+        50,
+        187
+       ],
+       "ally_b": [
+        "basculegion",
+        195,
+        195
+       ],
+       "opp_a": [
+        "garchomp",
+        44
+       ],
+       "opp_b": [
+        "regieleki",
+        100
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      }
+     ]
+    },
+    {
+     "clip": "2026-12-15 20-45-10",
+     "format": "doubles",
+     "battle_outcome": "loss",
+     "result_s": 780,
+     "own_team": [
+      "registeel",
+      "incineroar",
+      "rillaboom",
+      "raichu",
+      "floette",
+      "basculegion"
+     ],
+     "own_brought": [
+      "basculegion",
+      "raichu",
+      "rillaboom",
+      "incineroar"
+     ],
+     "opp_seen": [
+      "floette",
+      "whimsicott",
+      "rillaboom",
+      "sneasler"
+     ],
+     "notes": "Many voluntary switches (T2 both slots, T3 B, T4 A, T7 B, T9 A Rillaboom->Raichu). T9 ended with Raichu (A) and Incineroar (B) fainting, giving a double replacement at 636.5-643 with exactly Rillaboom and Basculegion left. T11 has ally B vacant with A Basculegion alive and no bench.",
+     "decisions": [
+      {
+       "id": "c16_d00",
+       "phase": "TEAM_PREVIEW",
+       "turn": 0,
+       "start": -3.0,
+       "end": 30.0
+      },
+      {
+       "id": "c16_d01",
+       "phase": "TURN_DECISION",
+       "turn": 1,
+       "start": 70.5,
+       "end": 112.0,
+       "ally_a": [
+        "basculegion",
+        195,
+        195
+       ],
+       "ally_b": [
+        "raichu",
+        167,
+        167
+       ],
+       "opp_a": [
+        "floette",
+        100
+       ],
+       "opp_b": [
+        "whimsicott",
+        100
+       ],
+       "field": {}
+      },
+      {
+       "id": "c16_d02",
+       "phase": "TURN_DECISION",
+       "turn": 2,
+       "start": 151.5,
+       "end": 159.5,
+       "ally_a": [
+        "basculegion",
+        182,
+        195
+       ],
+       "ally_b": [
+        "raichu",
+        167,
+        167
+       ],
+       "opp_a": [
+        "rillaboom",
+        67
+       ],
+       "opp_b": [
+        "whimsicott",
+        100
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       },
+       "player_action": "both slots switched (A->incineroar, B->rillaboom)"
+      },
+      {
+       "id": "c16_d03",
+       "phase": "TURN_DECISION",
+       "turn": 3,
+       "start": 214.0,
+       "end": 227.0,
+       "ally_a": [
+        "incineroar",
+        202,
+        202
+       ],
+       "ally_b": [
+        "rillaboom",
+        207,
+        207
+       ],
+       "opp_a": [
+        "floette",
+        100
+       ],
+       "opp_b": [
+        "whimsicott",
+        100
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       },
+       "player_action": "ally_b switch to raichu"
+      },
+      {
+       "id": "c16_d04",
+       "phase": "TURN_DECISION",
+       "turn": 4,
+       "start": 259.0,
+       "end": 271.5,
+       "ally_a": [
+        "incineroar",
+        202,
+        202
+       ],
+       "ally_b": [
+        "raichu",
+        167,
+        167
+       ],
+       "opp_a": [
+        "floette",
+        100
+       ],
+       "opp_b": [
+        "sneasler",
+        100
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       },
+       "player_action": "ally_a switch to rillaboom"
+      },
+      {
+       "id": "c16_d05",
+       "phase": "TURN_DECISION",
+       "turn": 5,
+       "start": 337.0,
+       "end": 348.0,
+       "ally_a": [
+        "rillaboom",
+        207,
+        207
+       ],
+       "ally_b": [
+        "raichu",
+        167,
+        167
+       ],
+       "opp_a": [
+        "floette",
+        100
+       ],
+       "opp_b": [
+        "sneasler",
+        100
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c16_d06",
+       "phase": "TURN_DECISION",
+       "turn": 6,
+       "start": 385.0,
+       "end": 391.5,
+       "ally_a": [
+        "rillaboom",
+        207,
+        207
+       ],
+       "ally_b": [
+        "raichu",
+        167,
+        167
+       ],
+       "opp_a": [
+        "floette",
+        100
+       ],
+       "opp_b": [
+        "whimsicott",
+        100
+       ],
+       "field": {}
+      },
+      {
+       "id": "c16_d07",
+       "phase": "TURN_DECISION",
+       "turn": 7,
+       "start": 442.5,
+       "end": 462.5,
+       "ally_a": [
+        "rillaboom",
+        76,
+        207
+       ],
+       "ally_b": [
+        "raichu",
+        22,
+        167
+       ],
+       "opp_a": [
+        "floette",
+        9
+       ],
+       "opp_b": [
+        "whimsicott",
+        100
+       ],
+       "field": {},
+       "player_action": "ally_b switch to incineroar"
+      },
+      {
+       "id": "c16_d08",
+       "phase": "TURN_DECISION",
+       "turn": 8,
+       "start": 499.0,
+       "end": 510.0,
+       "ally_a": [
+        "rillaboom",
+        76,
+        207
+       ],
+       "ally_b": [
+        "incineroar",
+        130,
+        202
+       ],
+       "opp_a": [
+        "floette",
+        9
+       ],
+       "opp_b": [
+        "whimsicott",
+        100
+       ],
+       "field": {}
+      },
+      {
+       "id": "c16_d09",
+       "phase": "TURN_DECISION",
+       "turn": 9,
+       "start": 581.0,
+       "end": 589.0,
+       "ally_a": [
+        "rillaboom",
+        25,
+        207
+       ],
+       "ally_b": [
+        "incineroar",
+        130,
+        202
+       ],
+       "opp_a": [
+        "rillaboom",
+        67
+       ],
+       "opp_b": [
+        "whimsicott",
+        80
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       },
+       "player_action": "ally_a switch to raichu"
+      },
+      {
+       "id": "c16_d10",
+       "phase": "FORCE_SWITCH",
+       "turn": 9,
+       "start": 636.5,
+       "end": 643.0,
+       "ally_a": [
+        "raichu",
+        0,
+        167
+       ],
+       "ally_b": [
+        "incineroar",
+        0,
+        202
+       ],
+       "opp_a": [
+        "rillaboom",
+        64
+       ],
+       "opp_b": [
+        "whimsicott",
+        86
+       ],
+       "acting": [
+        "ally_a",
+        "ally_b"
+       ],
+       "legal_switch": [
+        "rillaboom",
+        "basculegion"
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c16_d11",
+       "phase": "TURN_DECISION",
+       "turn": 10,
+       "start": 653.5,
+       "end": 661.0,
+       "ally_a": [
+        "basculegion",
+        182,
+        195
+       ],
+       "ally_b": [
+        "rillaboom",
+        25,
+        207
+       ],
+       "opp_a": [
+        "rillaboom",
+        64
+       ],
+       "opp_b": [
+        "whimsicott",
+        86
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      },
+      {
+       "id": "c16_d12",
+       "phase": "TURN_DECISION",
+       "turn": 11,
+       "start": 746.0,
+       "end": 749.5,
+       "ally_a": [
+        "basculegion",
+        194,
+        195
+       ],
+       "ally_b": [
+        "vacant"
+       ],
+       "opp_a": [
+        "rillaboom",
+        64
+       ],
+       "opp_b": [
+        "whimsicott",
+        91
+       ],
+       "acting": [
+        "ally_a"
+       ],
+       "field": {
+        "terrain": "Grassy Terrain"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "utc_offset_hours": -5,
+ "label_corrections": [
+  {
+   "id": "c13_d08",
+   "date": "2026-12-16",
+   "after_scoring": true,
+   "change": "legal_switch rillaboom -> basculegion; ally_a basculegion -> rillaboom 59/207; c13_d07 player_action ally_a switch to rillaboom",
+   "evidence": "2026-12-15 20-23-36.mkv at 336 s shows the left ally card Rillaboom 59/207 before 'Incineroar went back' at 344 s."
+  }
+ ]
+}

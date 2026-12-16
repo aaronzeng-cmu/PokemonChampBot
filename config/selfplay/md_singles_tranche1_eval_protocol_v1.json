@@ -1,0 +1,88 @@
+{
+  "schema": "singles-pilot-eval-protocol-v1",
+  "frozen_at_utc": "2026-12-07T17:48:00+00:00",
+  "frozen_before_results": "Written while the 1,048,576-game tranche (seed 2026120730) was at round ~210 of 4096 and before any milestone, monitor or Showdown result for it existed. Same runner, seeds, scoring and gates G1/G2/G4 as the pilot protocol; adds G5 (scaling vs the evaluated pilot) and a prospective human M-D panel. The legacy owner's team (teams/singles_bss_team.txt, not an M-D team) is dropped at the user's direction.",
+  "regulation": "M-D",
+  "singles_format": "gen9championsbssregmd",
+  "reference": "pinned Showdown fa76963 (vendor/showdown-engine) local server, --no-security",
+  "dev_pool": {
+    "path": "config/selfplay/md_singles_dev_pool_v1.json",
+    "sha256": "e1e4f13882a4b61db20355e614ba7ecef9ffc32bc085141142900c0de8a049fe",
+    "families": 24
+  },
+  "pools": {
+    "human_md": {
+      "path": "config/selfplay/md_singles_human_panel_v1.json",
+      "sha256": "3ff8934771f61bd59bd070e791f777fd7be76ec0e70dc9e13c1bb1cbe05facfe",
+      "families": 10,
+      "blocks": 4,
+      "note": "10 player-posted Season M-9 (Reg M-D) Singles teams from the yakkun.com party board, fetched Dec 7 by scripts/fetch_md_singles_human_panel.py after training started; none shares a species family with the v1 train or dev split. Evaluation only (source sets ai-train=no). 45 pairings x 2 legs x 4 blocks; block b uses base seed 20261207 + b for team-order shuffles and game_index runs 0..359."
+    }
+  },
+  "sealed_final_panel": "config/selfplay/md_singles_final_panel_v1.json stays sealed; never read by this protocol.",
+  "incumbent": "max_damage (SinglesMaxDamagePlayer, selected by docs/evidence/singles-baseline-round-robin-v1.json)",
+  "independent_opponent": "pikapro.showdown built-in simple_heuristics (independent implementation from poke_env MaxDamage)",
+  "decision_kind": "tranche",
+  "primary_candidate": "tranche1",
+  "scaling_baseline": "pilot_learned",
+  "candidates": {
+    "tranche1": {
+      "checkpoint": "build/singles_tranche1_1m_learned_seed0/final.pt",
+      "preview_mode": "learned"
+    },
+    "pilot_learned": {
+      "checkpoint": "build/singles_pilot_65k_learned_preview_seed0/final.pt",
+      "checkpoint_sha256": "dc755ce46aabd266ce49651758258d3d04f224ccacd8cbf46893c07b2578f12b",
+      "preview_mode": "learned"
+    }
+  },
+  "training_budget": {
+    "config": "config/selfplay/md_singles_tranche1_1m.json",
+    "config_sha256": "c989b8a8947203ac229026ddfc3e5570d77f81e75f8e3f12877255d2373bb2b7",
+    "roster_sha256": "101f10faa371ccbb05746654713509e3c6fff29abcbda4610504c0ef498a77f0",
+    "games": 1048576,
+    "rounds": 4096,
+    "games_per_round": 256,
+    "width": 128,
+    "seed": 2026120730,
+    "note": "Pilot learned-preview recipe at 16x budget, from scratch; LR cosine and entropy decay stretched over 4096 rounds."
+  },
+  "schedule": {
+    "dev_pairings": "all 276 unordered pairs of the 24 dev families, sorted by panel_index (i < j), 2 legs, 552 games; identical to the pilot protocol",
+    "human_md_pairings": "all 45 unordered pairs of the 10 human panel families, 2 legs, 4 blocks = 360 games",
+    "legs": "leg 0 player A pilots team i and B pilots team j; leg 1 swapped; A is the challenger (Showdown p1) in both legs",
+    "team_order_shuffle": "numpy default_rng([base_seed, pair_idx, leg, team_panel_index]) with base_seed 20261207 (+ block for the human panel); identical across matchups so schedules are matched",
+    "policy_sampling": "native candidates sample from their own masked distribution (temperature 1) with a torch CPU generator seeded 20261207 * 1000 + 2 * game_index + seat",
+    "builtin_seeds": "simple_heuristics SessionHandler seed = 20261207 + game_index; MaxDamage random team preview seeded with random.seed(20261207 + game_index)",
+    "battle_prng": "Showdown server chooses each battle's PRNG seed; not controllable over the server protocol"
+  },
+  "matchups": [
+    {"id": "tranche1_vs_max_damage", "a": "tranche1", "b": "max_damage", "games": 552},
+    {"id": "tranche1_vs_simple_heuristics", "a": "tranche1", "b": "simple_heuristics", "games": 552},
+    {"id": "max_damage_vs_simple_heuristics", "a": "max_damage", "b": "simple_heuristics", "games": 552},
+    {"id": "tranche1_vs_pilot_learned", "a": "tranche1", "b": "pilot_learned", "games": 552},
+    {"id": "tranche1_vs_max_damage__human_md", "a": "tranche1", "b": "max_damage", "games": 360, "pool": "human_md"},
+    {"id": "pilot_learned_vs_max_damage__human_md", "a": "pilot_learned", "b": "max_damage", "games": 360, "pool": "human_md"},
+    {"id": "tranche1_vs_pilot_learned__human_md", "a": "tranche1", "b": "pilot_learned", "games": 360, "pool": "human_md"}
+  ],
+  "scoring": {
+    "score": "win = 1, draw = 0.5, loss = 0; a technical failure counts as a loss for the side that had it and is reported separately",
+    "primary_interval": "family product-weight bootstrap (4000 reps, seed 20261207) over the pool's families",
+    "also_reported": ["Wilson 95% on games", "pairing-cluster bootstrap 95%", "preview selections", "turn counts"]
+  },
+  "decision_rules": {
+    "G1_head_to_head": "tranche1 vs max_damage over the 552 dev games: family-bootstrap 95% lower bound > 0.50",
+    "G2_independent_non_inferiority": "paired difference (tranche1 vs simple_heuristics) - (max_damage vs simple_heuristics) on the matched dev schedule: family-bootstrap 95% lower bound > -0.05",
+    "G4_technical": "0 technical failures across all tranche1 games",
+    "G5_scaling_vs_pilot": "tranche1 vs pilot_learned over the 552 dev games: family-bootstrap 95% lower bound > 0.50",
+    "human_md_panel": "descriptive (10 families): tranche1 and pilot_learned vs max_damage, and tranche1 vs pilot_learned; reported with Wilson and family intervals, no gate",
+    "verdict": {
+      "ADVANCE": "G1, G2, G4 and G5 pass: tranche1 becomes the Singles development candidate; next, a second-seed replication of the tranche before sizing further compute",
+      "HOLD": "G1, G2, G4 pass but G5 does not: 16x compute did not measurably beat the pilot; diagnose (preview collapse, entropy schedule, league) before buying more compute",
+      "DIAGNOSE": "G1, G2 or G4 fails"
+    }
+  },
+  "parent_protocol": {
+    "path": "config/selfplay/md_singles_pilot_eval_protocol_v1.json"
+  }
+}

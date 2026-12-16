@@ -1,0 +1,432 @@
+{
+  "schema": "switch-advisor-labeled-decisions-v1",
+  "created_at": "2026-12-05",
+  "labeling_protocol": "Decision intervals, physical slots [ally_a, ally_b, opp_a, opp_b], visible HP, phase, choice_reason, and vacancy/voluntary-party status verified directly from OBS 1080p60 video frames and live keyframes prior to candidate implementation. Fields not revealed by video (e.g. unrevealed opponent sets/spreads/items or unseen ally move PP before opening Moves & More) are explicitly marked unscorable.",
+  "sessions": [
+    {
+      "session_id": "20261205_104134_live_b5_b6",
+      "split": "dev",
+      "video_file": "logs/switch_captures/2026-12-05 10-42-06.mkv",
+      "team_file": "teams/reg_md_team.txt",
+      "dense_probe_windows": [
+        {"name": "b1_t5_froslass_hp_none", "start_s": 379.0, "end_s": 389.0, "hz": 2.0},
+        {"name": "b2_t3_slot_dropout_and_noisy_hp", "start_s": 696.5, "end_s": 712.0, "hz": 4.0}
+      ],
+      "battles": [
+        {
+          "battle_index": 1,
+          "opponent_name": "Might",
+          "outcome": "loss",
+          "vp_earned": 70,
+          "enemy_team": ["steelix", "tyranitar", "indeedeef", "hatterene", "heatran", "sneasler"],
+          "own_brought": ["sneasler", "froslass", "rillaboom", "primarina"],
+          "results_window_s": [502.0, 523.0],
+          "decisions": [
+            {
+              "decision_id": "b1_d0_preview",
+              "turn": 0,
+              "start_s": 18.0,
+              "end_s": 44.0,
+              "phase": "TEAM_PREVIEW",
+              "choice_reason": "TEAM_PREVIEW",
+              "enemy_team": ["steelix", "tyranitar", "indeedeef", "hatterene", "heatran", "sneasler"],
+              "slots": null,
+              "unscorable_fields": ["opp_sets", "opp_brought_order"],
+              "notes": "All 6 enemy icons visible on right preview column."
+            },
+            {
+              "decision_id": "b1_d1_turn1",
+              "turn": 1,
+              "start_s": 105.0,
+              "end_s": 120.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "sneasler", "hp": 176, "max_hp": 176},
+                "ally_b": {"status": "OCCUPIED", "species_id": "froslass", "hp": 151, "max_hp": 151},
+                "opp_a": {"status": "OCCUPIED", "species_id": "hatterene", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "indeedeef", "hp_pct": 100}
+              },
+              "own_mega_used": false,
+              "field": {"terrain": "Psychic Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads", "opp_moves"]
+            },
+            {
+              "decision_id": "b1_d2_turn2",
+              "turn": 2,
+              "start_s": 160.0,
+              "end_s": 169.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "voluntary_party_windows_s": [[163.0, 164.5]],
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "sneasler", "hp": 176, "max_hp": 176},
+                "ally_b": {"status": "OCCUPIED", "species_id": "froslass", "hp": 151, "max_hp": 151, "mega": true},
+                "opp_a": {"status": "OCCUPIED", "species_id": "hatterene", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "indeedeef", "hp_pct": 57}
+              },
+              "own_mega_used": true,
+              "field": {"weather": "Snow", "terrain": "Psychic Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "Player opens voluntary party menu at v=163-164s (B Back visible, both allies alive, switches Sneasler -> Primarina). Must NOT emit FORCE_SWITCH."
+            },
+            {
+              "decision_id": "b1_d3_turn3",
+              "turn": 3,
+              "start_s": 216.0,
+              "end_s": 245.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "voluntary_party_windows_s": [[240.0, 245.0]],
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "primarina", "hp": 87, "max_hp": 187},
+                "ally_b": {"status": "OCCUPIED", "species_id": "froslass", "hp": 142, "max_hp": 151, "mega": true},
+                "opp_a": {"status": "OCCUPIED", "species_id": "hatterene", "hp_pct": 84},
+                "opp_b": {"status": "OCCUPIED", "species_id": "tyranitar", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "field": {"weather": "Sandstorm"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "Player checks moves, cancels back, and opens voluntary party menu at v=240-245s (switches Froslass -> Rillaboom). Must NOT emit FORCE_SWITCH."
+            },
+            {
+              "decision_id": "b1_d4_turn4",
+              "turn": 4,
+              "start_s": 304.0,
+              "end_s": 314.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "primarina", "hp": 87, "max_hp": 187},
+                "ally_b": {"status": "OCCUPIED", "species_id": "rillaboom", "hp": 152, "max_hp": 199},
+                "opp_a": {"status": "OCCUPIED", "species_id": "hatterene", "hp_pct": 84},
+                "opp_b": {"status": "OCCUPIED", "species_id": "tyranitar", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "field": {"weather": "Sandstorm", "terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "b1_d5_force_switch",
+              "turn": 4,
+              "start_s": 359.0,
+              "end_s": 364.0,
+              "phase": "FORCE_SWITCH",
+              "choice_reason": "FORCE_SWITCH",
+              "slots": {
+                "ally_a": {"status": "FAINTED_NEEDS_REPLACEMENT", "species_id": "primarina", "hp": 0, "max_hp": 187},
+                "ally_b": {"status": "FAINTED_NEEDS_REPLACEMENT", "species_id": "rillaboom", "hp": 0, "max_hp": 199},
+                "opp_a": {"status": "OCCUPIED", "species_id": "hatterene", "hp_pct": 68},
+                "opp_b": {"status": "OCCUPIED", "species_id": "tyranitar", "hp_pct": 100}
+              },
+              "own_fainted": ["primarina", "rillaboom"],
+              "required_replacements": ["froslass", "sneasler"],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "True double forced switch: Primarina 0/187 and Rillaboom 0/199, no B Back button; Froslass and Sneasler must enter."
+            },
+            {
+              "decision_id": "b1_d6_turn5",
+              "turn": 5,
+              "start_s": 379.5,
+              "end_s": 424.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "froslass", "hp": 142, "max_hp": 151, "mega": true},
+                "ally_b": {"status": "OCCUPIED", "species_id": "sneasler", "hp": 176, "max_hp": 176},
+                "opp_a": {"status": "OCCUPIED", "species_id": "hatterene", "hp_pct": 68},
+                "opp_b": {"status": "OCCUPIED", "species_id": "heatran", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "own_fainted": ["primarina", "rillaboom"],
+              "field": {"weather": "Snow"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "Legacy regression site: Froslass HP OCR dropped to None/None at v=380-385.5s, causing legacy to collapse Sneasler into slot A and emit move 4 2, pass."
+            },
+            {
+              "decision_id": "b1_d7_turn6_true_vacancy",
+              "turn": 6,
+              "start_s": 476.0,
+              "end_s": 482.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "froslass", "hp": 26, "max_hp": 151, "mega": true},
+                "ally_b": {"status": "CONFIRMED_VACANT", "species_id": null, "hp": null, "max_hp": null},
+                "opp_a": {"status": "OCCUPIED", "species_id": "heatran", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "tyranitar", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "own_fainted": ["primarina", "rillaboom", "sneasler"],
+              "field": {"weather": "Sandstorm"},
+              "requires_two_ally_actions": false,
+              "allowed_pass_slots": [1],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "True 1v2 vacancy: 3 own mons fainted, only Froslass 26/151 remains in ally_a; ally_b is dark empty floor -> pass in slot B is legally required."
+            }
+          ]
+        },
+        {
+          "battle_index": 2,
+          "opponent_name": "Yuying",
+          "outcome": "win",
+          "vp_earned": 300,
+          "enemy_team": ["meganium", "samurott", "houndstone", "emolga", "steelix", "hippowdon"],
+          "own_brought": ["rillaboom", "froslass", "sneasler", "regice"],
+          "results_window_s": [757.0, 814.0],
+          "decisions": [
+            {
+              "decision_id": "b2_d0_preview",
+              "turn": 0,
+              "start_s": 540.0,
+              "end_s": 562.0,
+              "phase": "TEAM_PREVIEW",
+              "choice_reason": "TEAM_PREVIEW",
+              "enemy_team": ["meganium", "samurott", "houndstone", "emolga", "steelix", "hippowdon"],
+              "slots": null,
+              "unscorable_fields": ["opp_sets", "opp_brought_order"],
+              "notes": "Cross-battle reset after Battle 1 RESULTS: must clear all B1 faints, mega lock, and weather/terrain."
+            },
+            {
+              "decision_id": "b2_d1_turn1",
+              "turn": 1,
+              "start_s": 589.0,
+              "end_s": 604.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "rillaboom", "hp": 199, "max_hp": 199},
+                "ally_b": {"status": "OCCUPIED", "species_id": "froslass", "hp": 151, "max_hp": 151},
+                "opp_a": {"status": "OCCUPIED", "species_id": "houndstone", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "emolga", "hp_pct": 100}
+              },
+              "own_mega_used": false,
+              "field": {"terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "b2_d2_turn2",
+              "turn": 2,
+              "start_s": 644.0,
+              "end_s": 651.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "rillaboom", "hp": 52, "max_hp": 199},
+                "ally_b": {"status": "OCCUPIED", "species_id": "froslass", "hp": 151, "max_hp": 151},
+                "opp_a": {"status": "OCCUPIED", "species_id": "samurott", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "emolga", "hp_pct": 100}
+              },
+              "own_mega_used": false,
+              "field": {"terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "b2_d3_turn3_dropout_and_opp_right_only",
+              "turn": 3,
+              "start_s": 696.5,
+              "end_s": 717.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "voluntary_party_windows_s": [[713.5, 715.5]],
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "rillaboom", "hp": 64, "max_hp": 199},
+                "ally_b": {"status": "OCCUPIED", "species_id": "froslass", "hp": 151, "max_hp": 151, "mega": true},
+                "opp_a": {"status": "CONFIRMED_VACANT", "species_id": null, "hp_pct": null},
+                "opp_b": {"status": "OCCUPIED", "species_id": "meganium", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "opp_fainted": ["samurott", "houndstone", "emolga"],
+              "field": {"weather": "Snow", "terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "Primary Dec 5 audit failure site: v=699.75-703.25s Froslass OCR 1/51, v=703.50/706.50s Froslass OCR 15/151, v=706.00s Rillaboom OCR 64/99. Both allies MUST remain at fixed slots [0,1] with zero fabricated pass; Meganium is in physical opp_b (+2) with opp_a vacant."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "session_id": "20261205_005048_live_b4",
+      "split": "dev",
+      "video_file": "logs/switch_captures/2026-12-05 00-50-43.mkv",
+      "team_file": "teams/reg_md_team.txt",
+      "dense_probe_windows": [],
+      "battles": [
+        {
+          "battle_index": 1,
+          "opponent_name": "Battle4Opp",
+          "outcome": "loss",
+          "enemy_team": ["staraptor", "gardevoir", "indeedeef", "latios", "sneasler", "armarouge"],
+          "own_brought": ["sneasler", "froslass", "rillaboom", "regice"],
+          "results_window_s": [400.0, 401.8],
+          "decisions": [
+            {
+              "decision_id": "b4_d0_preview",
+              "turn": 0,
+              "start_s": 18.0,
+              "end_s": 40.0,
+              "phase": "TEAM_PREVIEW",
+              "choice_reason": "TEAM_PREVIEW",
+              "enemy_team": ["staraptor", "gardevoir", "indeedeef", "latios", "sneasler", "armarouge"],
+              "slots": null,
+              "unscorable_fields": ["opp_sets", "opp_brought_order"],
+              "notes": "Shiny green Latios in slot 4 and Indeedee-F in slot 3."
+            },
+            {
+              "decision_id": "b4_d1_turn1",
+              "turn": 1,
+              "start_s": 85.0,
+              "end_s": 100.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "sneasler", "hp": 176, "max_hp": 176},
+                "ally_b": {"status": "OCCUPIED", "species_id": "froslass", "hp": 151, "max_hp": 151},
+                "opp_a": {"status": "OCCUPIED", "species_id": "latios", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "armarouge", "hp_pct": 100}
+              },
+              "own_mega_used": false,
+              "field": {"weather": null},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "b4_d2_turn2_weakness_policy",
+              "turn": 2,
+              "start_s": 175.0,
+              "end_s": 195.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "sneasler", "hp": 176, "max_hp": 176},
+                "ally_b": {"status": "OCCUPIED", "species_id": "froslass", "hp": 151, "max_hp": 151},
+                "opp_a": {"status": "OCCUPIED", "species_id": "indeedeef", "hp_pct": 81},
+                "opp_b": {"status": "OCCUPIED", "species_id": "armarouge", "hp_pct": 31}
+              },
+              "expected_opp_boosts": {
+                "indeedeef": {"spd": 1},
+                "armarouge": {"def": -1, "spe": 2, "atk": 2, "spa": 2}
+              },
+              "own_mega_used": false,
+              "field": {"terrain": "Psychic Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "b4_d3_force_switch",
+              "turn": 2,
+              "start_s": 246.0,
+              "end_s": 255.0,
+              "phase": "FORCE_SWITCH",
+              "choice_reason": "FORCE_SWITCH",
+              "slots": {
+                "ally_a": {"status": "FAINTED_NEEDS_REPLACEMENT", "species_id": "sneasler", "hp": 0, "max_hp": 176},
+                "ally_b": {"status": "FAINTED_NEEDS_REPLACEMENT", "species_id": "froslass", "hp": 0, "max_hp": 151},
+                "opp_a": {"status": "OCCUPIED", "species_id": "indeedeef", "hp_pct": 81},
+                "opp_b": {"status": "OCCUPIED", "species_id": "armarouge", "hp_pct": 31}
+              },
+              "own_fainted": ["sneasler", "froslass"],
+              "required_replacements": ["rillaboom", "regice"],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "b4_d4_turn3",
+              "turn": 3,
+              "start_s": 267.0,
+              "end_s": 276.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "rillaboom", "hp": 199, "max_hp": 199},
+                "ally_b": {"status": "OCCUPIED", "species_id": "regice", "hp": 187, "max_hp": 187},
+                "opp_a": {"status": "OCCUPIED", "species_id": "indeedeef", "hp_pct": 81},
+                "opp_b": {"status": "OCCUPIED", "species_id": "armarouge", "hp_pct": 31}
+              },
+              "own_mega_used": true,
+              "own_fainted": ["sneasler", "froslass"],
+              "field": {"weather": "Snow", "terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "b4_d5_turn4",
+              "turn": 4,
+              "start_s": 328.0,
+              "end_s": 340.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "rillaboom", "hp": 199, "max_hp": 199},
+                "ally_b": {"status": "OCCUPIED", "species_id": "regice", "hp": 187, "max_hp": 187},
+                "opp_a": {"status": "OCCUPIED", "species_id": "indeedeef", "hp_pct": 48},
+                "opp_b": {"status": "OCCUPIED", "species_id": "staraptor", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "own_fainted": ["sneasler", "froslass"],
+              "opp_fainted": ["armarouge"],
+              "field": {"weather": "Snow", "terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "b4_d6_turn5_true_vacancy",
+              "turn": 5,
+              "start_s": 395.0,
+              "end_s": 401.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "rillaboom", "hp": 183, "max_hp": 199},
+                "ally_b": {"status": "CONFIRMED_VACANT", "species_id": null, "hp": null, "max_hp": null},
+                "opp_a": {"status": "OCCUPIED", "species_id": "latios", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "staraptor", "hp_pct": 100}
+              },
+              "expected_opp_boosts": {"staraptor": {"def": 1, "spd": 1}},
+              "own_mega_used": true,
+              "own_fainted": ["sneasler", "froslass", "regice"],
+              "opp_fainted": ["armarouge", "indeedeef"],
+              "field": {"weather": "Snow", "terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": false,
+              "allowed_pass_slots": [1],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

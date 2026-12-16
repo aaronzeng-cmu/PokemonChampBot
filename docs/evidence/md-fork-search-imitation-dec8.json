@@ -1,0 +1,95 @@
+{
+  "schema": "md-fork-search-imitation-v1",
+  "date": "2026-12-08",
+  "teacher": {
+    "checkpoint": "cluster_artifacts/md_tranche_v3_5m_spread_prio_seed0/final.pt",
+    "model_sha256_prefix": "7eb69c3dde97"
+  },
+  "search": {
+    "code": "src/doubles/selfplay/fork_search.py (ForkSearcher)",
+    "config": {
+      "top_k_row": 6,
+      "top_k_col": 3,
+      "chance_draws": 2,
+      "worst_case_weight": 0.4
+    },
+    "information": "forks the true pikapro battle: knows the opponent's exact HP and stat points; opponent replies from the opponent's own view",
+    "latency_ms_p50": 45,
+    "strength_pikapro_ots_roster_v4_published_mirrored": {
+      "vs_greedy_v3": {
+        "wins": 19,
+        "games": 20,
+        "note": "exploits a deterministic opponent the search models exactly"
+      },
+      "vs_sampled_v3": {
+        "wins": 103,
+        "games": 120,
+        "win_rate": 0.8583,
+        "ci95": 0.062
+      },
+      "vs_sampled_v2_wrong_opponent_model": {
+        "wins": 91,
+        "games": 120,
+        "win_rate": 0.7583,
+        "ci95": 0.077
+      }
+    },
+    "self_consistency_top1": {
+      "chance_draws_2": {
+        "agree": 346,
+        "n": 459
+      },
+      "chance_draws_8": {
+        "agree": 373,
+        "n": 447
+      }
+    },
+    "search_top1_equals_v3_top1": {
+      "chance_draws_2": 0.388,
+      "chance_draws_8": 0.338
+    }
+  },
+  "data": {
+    "script": "scripts/fork_search_datagen.py",
+    "run": "build/search_targets/v3_run1",
+    "records": 244962,
+    "searched": 178247,
+    "note": "24,000-game run; 4 of 12 workers crashed on a hidden-Disable rejection before the fix (now handled), so ~half the games were kept"
+  },
+  "students": {
+    "E1_finetune_v3_all_records_lr5e-5_3ep": {
+      "val_top1_vs_target": [
+        0.5236,
+        0.5193
+      ],
+      "h2h_vs_v3_greedy": {
+        "games": 600,
+        "win_rate": 0.505,
+        "ci95": 0.04
+      },
+      "h2h_vs_v3_sampled": {
+        "games": 600,
+        "win_rate": 0.3467,
+        "ci95": 0.038
+      }
+    },
+    "E1b_finetune_v3_searched_only_lr3e-4_8ep": {
+      "val_top1_vs_target": [
+        0.3406,
+        0.3736
+      ],
+      "h2h_vs_v3_greedy": {
+        "games": 600,
+        "win_rate": 0.5033,
+        "ci95": 0.04
+      }
+    },
+    "h2h_harness": "scripts/eval_pikapro_h2h.py, panel v1 teams, half open sheets, mirrored seats"
+  },
+  "reference_h2h_v3_vs_v2_sampled_pikapro": {
+    "games": 200,
+    "win_rate": 0.495,
+    "ci95": 0.069
+  },
+  "conclusion": "The perfect-information fork search is a strong player but imitating it does not transfer: students match only ~37% of its choices on held-out positions (the search agrees with itself 75-83%) and tie v3. Its edge comes from information the student cannot see. The fair Showdown OTS search (sampled worlds) gained only +4 pp over greedy v3, so search imitation is not a promising lever with current tools."
+}

@@ -1,0 +1,59 @@
+Hippowdon @ Leftovers
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Earthquake
+- Ice Fang
+- Slack Off
+- Yawn
+
+Garchomp @ Sitrus Berry
+Ability: Rough Skin
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Earthquake
+- Dragon Tail
+- Spikes
+- Stealth Rock
+
+Corviknight @ Rocky Helmet
+Ability: Mirror Armor
+Level: 50
+EVs: 32 HP / 30 Def / 4 SpD
+Relaxed Nature
+- Brave Bird
+- U-turn
+- Taunt
+- Roost
+
+Raichu @ Raichunite Y
+Ability: static
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Zap Cannon
+- Fake Out
+- Substitute
+- Focus Blast
+
+Indeedee (M) @ Choice Scarf
+Ability: Psychic Surge
+Level: 50
+EVs: 8 HP / 7 Def / 25 SpA / 26 Spe
+Timid Nature
+- Expanding Force
+- Mystical Fire
+- Encore
+- Trick
+
+Starmie @ Starminite
+Ability: illuminate
+Level: 50
+EVs: 6 HP / 30 Atk / 30 Spe
+Adamant Nature
+- Liquidation
+- Ice Spinner
+- Flip Turn
+- Aqua Jet

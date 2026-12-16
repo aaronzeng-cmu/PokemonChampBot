@@ -1,0 +1,59 @@
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Solar Beam
+- Heat Wave
+- Scorching Sands
+- Dragon Dance
+
+Whimsicott @ Focus Sash
+Ability: Chlorophyll
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Moonblast
+- Trick Room
+- Tailwind
+- Solar Beam
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Draco Meteor
+- Tailwind
+- Blizzard
+- Dragon Claw
+
+Venusaur @ Miracle Seed
+Ability: Overgrow
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Sludge Wave
+- Giga Drain
+- Leech Seed
+- Sleep Powder
+
+Volcarona @ Bright Powder
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 32 Def / 2 Spe
+Bold Nature
+- Fiery Dance
+- Overheat
+- Sunny Day
+- Solar Beam
+
+Quaquaval @ Quick Claw
+Ability: Moxie
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Aqua Cutter
+- Air Slash
+- Aqua Step
+- Triple Axel

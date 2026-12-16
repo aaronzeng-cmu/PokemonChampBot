@@ -1,0 +1,59 @@
+Lopunny @ Lopunnite
+Ability: Limber
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Mach Punch
+- Close Combat
+- Triple Axel
+- Swords Dance
+
+Aegislash @ Mental Herb
+Ability: Stance Change
+Level: 50
+EVs: 32 HP / 32 Atk / 1 Def / 1 SpD
+Adamant Nature
+- Poltergeist
+- Shadow Sneak
+- Swords Dance
+- King's Shield
+
+Volcarona @ Focus Sash
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 32 Def / 2 Spe
+Bold Nature
+- Fiery Dance
+- Bug Buzz
+- Giga Drain
+- Quiver Dance
+
+Rotom-Mow @ Sitrus Berry
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Leaf Storm
+- Volt Switch
+- Thunderbolt
+- Nasty Plot
+
+Garchomp @ Yache Berry
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Scale Shot
+- Earthquake
+- Stealth Rock
+- Swords Dance
+
+Primarina @ Leftovers
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Moonblast
+- Encore
+- Calm Mind
+- Sparkling Aria

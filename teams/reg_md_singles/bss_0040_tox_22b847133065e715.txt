@@ -1,0 +1,59 @@
+Hippowdon @ Leftovers
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 22 Def / 12 SpD
+Impish Nature
+- Earthquake
+- Yawn
+- Slack Off
+- Whirlwind
+
+Absol-Mega-Z @ Absolite Z
+Ability: Sharpness
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Jolly Nature
+- Shadow Claw
+- Close Combat
+- Sucker Punch
+- Swords Dance
+
+Gyarados @ Rocky Helmet
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 Def / 2 Spe
+Impish Nature
+- Waterfall
+- Earthquake
+- Avalanche
+- Taunt
+
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Sludge Bomb
+- Earth Power
+- Energy Ball
+- Stealth Rock
+
+Lucario-Mega-Z @ Lucarionite Z
+Ability: Aura Guard
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Flash Cannon
+- Aura Sphere
+- Dark Pulse
+- Nasty Plot
+
+Archaludon @ Sitrus Berry
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Bold Nature
+- Draco Meteor
+- Thunderbolt
+- Dragon Tail
+- Stealth Rock

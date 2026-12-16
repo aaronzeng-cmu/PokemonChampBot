@@ -1,0 +1,610 @@
+{
+  "schema": "doubles-status-dev-result-v1",
+  "format": "gen9championsvgc2026regmd",
+  "engine_commit": "fa76963dc18f29769c412915476caec2864aff5a",
+  "engine_dist_sha256": "9f45e9b8f8574c00ceef424ccd84298ce09aab9f17854839767612d38307f4e6",
+  "panel_sha256": "657e223d26d08077642a9c3ca8099438508f0db4bfea46f251fe4d9a8376d3df",
+  "repeats": 6,
+  "model_sha256": "7eb69c3dde97fe6166c6c30e7c66a7ed7c65f8d138cc445d9c8598f4410079c8",
+  "checkpoint_sha256": "8461fdacd862de3eee55439c295722957b4b487f6c2db873833380a425bc5912",
+  "sampling": "release_multinomial_cpu",
+  "source_sha256": {
+    "data/reg_md/md_train_roster_v3.json": "95d6c15713f22a0bef3531b4319bb4fc89f6063eff1035b623ed54cd58507fc6",
+    "data/reg_md/md_dev_pool_v1.json": "1f28ac21fbed411703d5a946e77b47fe375bbca933997ab9c71858758b081a79",
+    "config/selfplay/doubles_status_dev_teams/primary_switch_team.txt": "60b06eda4a23a98a83ba4250622e75fb7ff2975affeea0072d41169f432f2864",
+    "config/selfplay/doubles_status_dev_teams/alternate_switch_team.txt": "f1305b6eb00691d0226f55e6e0792952ee7432219b0973599a71f3db44b78a0d"
+  },
+  "seeds": [
+    [
+      [
+        28030,
+        1140,
+        3279,
+        10194
+      ],
+      1416793372
+    ],
+    [
+      [
+        59439,
+        6507,
+        48375,
+        47438
+      ],
+      418358860
+    ],
+    [
+      [
+        13495,
+        6143,
+        60329,
+        40492
+      ],
+      1890064425
+    ],
+    [
+      [
+        10938,
+        11313,
+        61164,
+        46521
+      ],
+      240631794
+    ],
+    [
+      [
+        1570,
+        5789,
+        58052,
+        9743
+      ],
+      1792548267
+    ],
+    [
+      [
+        5794,
+        34377,
+        41727,
+        8888
+      ],
+      467674656
+    ]
+  ],
+  "total": {
+    "scheduled": 384,
+    "wins": 345,
+    "losses": 39,
+    "draws": 0,
+    "score": 0.8984375,
+    "technical_failures": 0,
+    "engine_rejections": 0,
+    "status": {
+      "disable_locks": 93,
+      "disable_move_locks": 93,
+      "encore_locks": 52,
+      "encored_failed_moves": 26,
+      "forced_losses_at_count_one": 0,
+      "lock_cant_actions": 29,
+      "lock_struggle_actions": 14,
+      "lock_turns_lost": 69,
+      "perish_ko_legal_switch_at_one": 46,
+      "perish_ko_no_switch_with_bench": 38,
+      "perish_ko_uncertain_switch": 24,
+      "perish_kos": 108,
+      "perish_slot_turns": 450,
+      "perish_trapped_slot_turns": 160
+    }
+  },
+  "by_group": {
+    "disable": {
+      "scheduled": 96,
+      "wins": 89,
+      "losses": 7,
+      "draws": 0,
+      "score": 0.9270833333333334,
+      "technical_failures": 0,
+      "engine_rejections": 0,
+      "status": {
+        "disable_locks": 93,
+        "disable_move_locks": 93,
+        "forced_losses_at_count_one": 0,
+        "lock_cant_actions": 29,
+        "lock_struggle_actions": 10,
+        "lock_turns_lost": 39,
+        "perish_kos": 0
+      }
+    },
+    "encore": {
+      "scheduled": 96,
+      "wins": 70,
+      "losses": 26,
+      "draws": 0,
+      "score": 0.7291666666666666,
+      "technical_failures": 0,
+      "engine_rejections": 0,
+      "status": {
+        "encore_locks": 52,
+        "encored_failed_moves": 26,
+        "forced_losses_at_count_one": 0,
+        "lock_struggle_actions": 4,
+        "lock_turns_lost": 30,
+        "perish_kos": 0
+      }
+    },
+    "ordinary": {
+      "scheduled": 96,
+      "wins": 94,
+      "losses": 2,
+      "draws": 0,
+      "score": 0.9791666666666666,
+      "technical_failures": 0,
+      "engine_rejections": 0,
+      "status": {
+        "forced_losses_at_count_one": 0,
+        "lock_turns_lost": 0,
+        "perish_kos": 0
+      }
+    },
+    "perish_trap": {
+      "scheduled": 96,
+      "wins": 92,
+      "losses": 4,
+      "draws": 0,
+      "score": 0.9583333333333334,
+      "technical_failures": 0,
+      "engine_rejections": 0,
+      "status": {
+        "forced_losses_at_count_one": 0,
+        "lock_turns_lost": 0,
+        "perish_ko_legal_switch_at_one": 46,
+        "perish_ko_no_switch_with_bench": 38,
+        "perish_ko_uncertain_switch": 24,
+        "perish_kos": 108,
+        "perish_slot_turns": 450,
+        "perish_trapped_slot_turns": 160
+      }
+    }
+  },
+  "by_group_and_sheet": {
+    "disable": {
+      "cts": {
+        "scheduled": 48,
+        "wins": 43,
+        "losses": 5,
+        "draws": 0,
+        "score": 0.8958333333333334,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "disable_locks": 49,
+          "disable_move_locks": 49,
+          "forced_losses_at_count_one": 0,
+          "lock_cant_actions": 17,
+          "lock_struggle_actions": 6,
+          "lock_turns_lost": 23,
+          "perish_kos": 0
+        }
+      },
+      "ots": {
+        "scheduled": 48,
+        "wins": 46,
+        "losses": 2,
+        "draws": 0,
+        "score": 0.9583333333333334,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "disable_locks": 44,
+          "disable_move_locks": 44,
+          "forced_losses_at_count_one": 0,
+          "lock_cant_actions": 12,
+          "lock_struggle_actions": 4,
+          "lock_turns_lost": 16,
+          "perish_kos": 0
+        }
+      }
+    },
+    "encore": {
+      "cts": {
+        "scheduled": 48,
+        "wins": 36,
+        "losses": 12,
+        "draws": 0,
+        "score": 0.75,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "encore_locks": 22,
+          "encored_failed_moves": 10,
+          "forced_losses_at_count_one": 0,
+          "lock_turns_lost": 10,
+          "perish_kos": 0
+        }
+      },
+      "ots": {
+        "scheduled": 48,
+        "wins": 34,
+        "losses": 14,
+        "draws": 0,
+        "score": 0.7083333333333334,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "encore_locks": 30,
+          "encored_failed_moves": 16,
+          "forced_losses_at_count_one": 0,
+          "lock_struggle_actions": 4,
+          "lock_turns_lost": 20,
+          "perish_kos": 0
+        }
+      }
+    },
+    "ordinary": {
+      "cts": {
+        "scheduled": 48,
+        "wins": 46,
+        "losses": 2,
+        "draws": 0,
+        "score": 0.9583333333333334,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "forced_losses_at_count_one": 0,
+          "lock_turns_lost": 0,
+          "perish_kos": 0
+        }
+      },
+      "ots": {
+        "scheduled": 48,
+        "wins": 48,
+        "losses": 0,
+        "draws": 0,
+        "score": 1.0,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "forced_losses_at_count_one": 0,
+          "lock_turns_lost": 0,
+          "perish_kos": 0
+        }
+      }
+    },
+    "perish_trap": {
+      "cts": {
+        "scheduled": 48,
+        "wins": 44,
+        "losses": 4,
+        "draws": 0,
+        "score": 0.9166666666666666,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "forced_losses_at_count_one": 0,
+          "lock_turns_lost": 0,
+          "perish_ko_legal_switch_at_one": 18,
+          "perish_ko_no_switch_with_bench": 26,
+          "perish_ko_uncertain_switch": 14,
+          "perish_kos": 58,
+          "perish_slot_turns": 230,
+          "perish_trapped_slot_turns": 94
+        }
+      },
+      "ots": {
+        "scheduled": 48,
+        "wins": 48,
+        "losses": 0,
+        "draws": 0,
+        "score": 1.0,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "forced_losses_at_count_one": 0,
+          "lock_turns_lost": 0,
+          "perish_ko_legal_switch_at_one": 28,
+          "perish_ko_no_switch_with_bench": 12,
+          "perish_ko_uncertain_switch": 10,
+          "perish_kos": 50,
+          "perish_slot_turns": 220,
+          "perish_trapped_slot_turns": 66
+        }
+      }
+    }
+  },
+  "by_group_and_own_team": {
+    "disable": {
+      "primary_switch_team": {
+        "scheduled": 48,
+        "wins": 41,
+        "losses": 7,
+        "draws": 0,
+        "score": 0.8541666666666666,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "disable_locks": 67,
+          "disable_move_locks": 67,
+          "forced_losses_at_count_one": 0,
+          "lock_cant_actions": 19,
+          "lock_struggle_actions": 10,
+          "lock_turns_lost": 29,
+          "perish_kos": 0
+        }
+      },
+      "alternate_switch_team": {
+        "scheduled": 48,
+        "wins": 48,
+        "losses": 0,
+        "draws": 0,
+        "score": 1.0,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "disable_locks": 26,
+          "disable_move_locks": 26,
+          "forced_losses_at_count_one": 0,
+          "lock_cant_actions": 10,
+          "lock_turns_lost": 10,
+          "perish_kos": 0
+        }
+      }
+    },
+    "encore": {
+      "primary_switch_team": {
+        "scheduled": 48,
+        "wins": 34,
+        "losses": 14,
+        "draws": 0,
+        "score": 0.7083333333333334,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "encore_locks": 12,
+          "encored_failed_moves": 10,
+          "forced_losses_at_count_one": 0,
+          "lock_turns_lost": 10,
+          "perish_kos": 0
+        }
+      },
+      "alternate_switch_team": {
+        "scheduled": 48,
+        "wins": 36,
+        "losses": 12,
+        "draws": 0,
+        "score": 0.75,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "encore_locks": 40,
+          "encored_failed_moves": 16,
+          "forced_losses_at_count_one": 0,
+          "lock_struggle_actions": 4,
+          "lock_turns_lost": 20,
+          "perish_kos": 0
+        }
+      }
+    },
+    "ordinary": {
+      "primary_switch_team": {
+        "scheduled": 48,
+        "wins": 46,
+        "losses": 2,
+        "draws": 0,
+        "score": 0.9583333333333334,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "forced_losses_at_count_one": 0,
+          "lock_turns_lost": 0,
+          "perish_kos": 0
+        }
+      },
+      "alternate_switch_team": {
+        "scheduled": 48,
+        "wins": 48,
+        "losses": 0,
+        "draws": 0,
+        "score": 1.0,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "forced_losses_at_count_one": 0,
+          "lock_turns_lost": 0,
+          "perish_kos": 0
+        }
+      }
+    },
+    "perish_trap": {
+      "primary_switch_team": {
+        "scheduled": 48,
+        "wins": 46,
+        "losses": 2,
+        "draws": 0,
+        "score": 0.9583333333333334,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "forced_losses_at_count_one": 0,
+          "lock_turns_lost": 0,
+          "perish_ko_legal_switch_at_one": 34,
+          "perish_ko_no_switch_with_bench": 2,
+          "perish_ko_uncertain_switch": 2,
+          "perish_kos": 38,
+          "perish_slot_turns": 164,
+          "perish_trapped_slot_turns": 38
+        }
+      },
+      "alternate_switch_team": {
+        "scheduled": 48,
+        "wins": 46,
+        "losses": 2,
+        "draws": 0,
+        "score": 0.9583333333333334,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "forced_losses_at_count_one": 0,
+          "lock_turns_lost": 0,
+          "perish_ko_legal_switch_at_one": 12,
+          "perish_ko_no_switch_with_bench": 36,
+          "perish_ko_uncertain_switch": 22,
+          "perish_kos": 70,
+          "perish_slot_turns": 286,
+          "perish_trapped_slot_turns": 122
+        }
+      }
+    }
+  },
+  "by_opponent": {
+    "md_0081_paste_5a6b70b26e80e82f": {
+      "group": "encore",
+      "family_id": "1d27c3246ea3be98977a47975da4d8a317b6ce16d7d72e29107bba87f9ca0970",
+      "scheduled": 48,
+      "wins": 44,
+      "losses": 4,
+      "draws": 0,
+      "score": 0.9166666666666666,
+      "technical_failures": 0,
+      "engine_rejections": 0,
+      "status": {
+        "encore_locks": 20,
+        "encored_failed_moves": 16,
+        "forced_losses_at_count_one": 0,
+        "lock_struggle_actions": 2,
+        "lock_turns_lost": 18,
+        "perish_kos": 0
+      }
+    },
+    "md_0168_metavgc_5d132c54780e711e": {
+      "group": "encore",
+      "family_id": "5ef5c9738a5fe2e6daa2606d042d1229de9c9d34348f7da76ee8ba9be4526c7b",
+      "scheduled": 48,
+      "wins": 26,
+      "losses": 22,
+      "draws": 0,
+      "score": 0.5416666666666666,
+      "technical_failures": 0,
+      "engine_rejections": 0,
+      "status": {
+        "encore_locks": 32,
+        "encored_failed_moves": 10,
+        "forced_losses_at_count_one": 0,
+        "lock_struggle_actions": 2,
+        "lock_turns_lost": 12,
+        "perish_kos": 0
+      }
+    },
+    "md_0466_metavgc_d31c43e55c37da14": {
+      "group": "disable",
+      "family_id": "75335c2f9f15e6dd1db10df42c8e19e0c4cd23dd5853c8fb31e8d848eedc4c06",
+      "scheduled": 48,
+      "wins": 42,
+      "losses": 6,
+      "draws": 0,
+      "score": 0.875,
+      "technical_failures": 0,
+      "engine_rejections": 0,
+      "status": {
+        "disable_locks": 50,
+        "disable_move_locks": 50,
+        "forced_losses_at_count_one": 0,
+        "lock_cant_actions": 24,
+        "lock_struggle_actions": 10,
+        "lock_turns_lost": 34,
+        "perish_kos": 0
+      }
+    },
+    "md_0431_metavgc_a66128d9d71b071e": {
+      "group": "disable",
+      "family_id": "55acb83cf0e240addbe2f2f884465acf2bb6026b0ed958133fda4c53f91f2806",
+      "scheduled": 48,
+      "wins": 47,
+      "losses": 1,
+      "draws": 0,
+      "score": 0.9791666666666666,
+      "technical_failures": 0,
+      "engine_rejections": 0,
+      "status": {
+        "disable_locks": 43,
+        "disable_move_locks": 43,
+        "forced_losses_at_count_one": 0,
+        "lock_cant_actions": 5,
+        "lock_turns_lost": 5,
+        "perish_kos": 0
+      }
+    },
+    "md_0146_metavgc_44cadec1712b6405": {
+      "group": "perish_trap",
+      "family_id": "58ed71282c46537b20023747dd0e21f24f033d80871056afc023a0cf84fdf9ca",
+      "scheduled": 48,
+      "wins": 44,
+      "losses": 4,
+      "draws": 0,
+      "score": 0.9166666666666666,
+      "technical_failures": 0,
+      "engine_rejections": 0,
+      "status": {
+        "forced_losses_at_count_one": 0,
+        "lock_turns_lost": 0,
+        "perish_ko_legal_switch_at_one": 36,
+        "perish_ko_no_switch_with_bench": 24,
+        "perish_ko_uncertain_switch": 24,
+        "perish_kos": 84,
+        "perish_slot_turns": 286,
+        "perish_trapped_slot_turns": 108
+      }
+    },
+    "md_0060_metavgc_d558a5bd97b5307d": {
+      "group": "perish_trap",
+      "family_id": "acc9117e1194184ba8fe3af346301cb2d3665f49002735096f0ec95424757935",
+      "scheduled": 48,
+      "wins": 48,
+      "losses": 0,
+      "draws": 0,
+      "score": 1.0,
+      "technical_failures": 0,
+      "engine_rejections": 0,
+      "status": {
+        "forced_losses_at_count_one": 0,
+        "lock_turns_lost": 0,
+        "perish_ko_legal_switch_at_one": 10,
+        "perish_ko_no_switch_with_bench": 14,
+        "perish_kos": 24,
+        "perish_slot_turns": 164,
+        "perish_trapped_slot_turns": 52
+      }
+    },
+    "md_new_04_latios_mega_hyper": {
+      "group": "ordinary",
+      "family_id": "b18abe0b5d043f679d4ec8702e786b11eb3ae4ad2bc0eeb7273fdfedab05a51e",
+      "scheduled": 48,
+      "wins": 48,
+      "losses": 0,
+      "draws": 0,
+      "score": 1.0,
+      "technical_failures": 0,
+      "engine_rejections": 0,
+      "status": {
+        "forced_losses_at_count_one": 0,
+        "lock_turns_lost": 0,
+        "perish_kos": 0
+      }
+    },
+    "md_new_12_tatsugiri_mega_rain": {
+      "group": "ordinary",
+      "family_id": "84dabc9826456f5899a2558b63d510a96a289279a662d98c9b03043cd897e206",
+      "scheduled": 48,
+      "wins": 46,
+      "losses": 2,
+      "draws": 0,
+      "score": 0.9583333333333334,
+      "technical_failures": 0,
+      "engine_rejections": 0,
+      "status": {
+        "forced_losses_at_count_one": 0,
+        "lock_turns_lost": 0,
+        "perish_kos": 0
+      }
+    }
+  },
+  "specialists_without_observed_exposure": []
+}

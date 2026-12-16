@@ -1,0 +1,59 @@
+Chimecho @ Chimechite
+Ability: levitate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Recover
+- Psychic Noise
+- Calm Mind
+- Cosmic Power
+
+Tyranitar @ Tyranitarite
+Ability: sandstream
+Level: 50
+EVs: 32 HP / 2 Atk / 32 SpD
+Careful Nature
+- Knock Off
+- Earthquake
+- Ice Punch
+- Rock Slide
+
+Gliscor @ Life Orb
+Ability: poisonheal
+Level: 50
+EVs: 29 HP / 15 Def / 22 SpD
+Jolly Nature
+- Earthquake
+- Protect
+- Toxic
+- Stealth Rock
+
+Garchomp @ Sitrus Berry
+Ability: roughskin
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Scale Shot
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Magma Storm
+
+Emboar @ Assault Vest
+Ability: reckless
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Flare Blitz
+- Sucker Punch
+- Drain Punch
+- Wild Charge

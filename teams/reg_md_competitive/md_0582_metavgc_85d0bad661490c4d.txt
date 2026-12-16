@@ -1,0 +1,59 @@
+Heatran @ Heatranite
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Body Press
+- Flash Cannon
+- Heat Wave
+- Protect
+
+Greninja @ Focus Sash
+Ability: Battle Bond
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Water Shuriken
+- Dark Pulse
+- Ice Beam
+- Protect
+
+Armarouge @ Psychic Seed
+Ability: Flash Fire
+Level: 50
+EVs: 7 HP / 21 Def / 32 SpA / 6 Spe
+Modest Nature
+- Aura Sphere
+- Expanding Force
+- Burn Up
+- Protect
+
+Sinistcha @ Choice Specs
+Ability: Hospitality
+Level: 50
+EVs: 26 Def / 25 SpA / 15 SpD
+Modest Nature
+- Matcha Gotcha
+- Rage Powder
+- Life Dew
+- Shadow Ball
+
+Crabominable @ Crabominite
+Ability: Hyper Cutter
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Mach Punch
+- Drain Punch
+- Ice Hammer
+- Protect
+
+Indeedee-F @ Sitrus Berry
+Ability: Own Tempo
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Trick Room
+- Psychic
+- Helping Hand
+- Follow Me

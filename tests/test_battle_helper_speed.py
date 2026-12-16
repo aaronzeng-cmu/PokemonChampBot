@@ -567,3 +567,24 @@ def test_profile_describe_shows_an_interval_when_candidates_disagree():
     exact = profile("them:0", "Rillaboom", "them", 115)
     assert exact.describe() == "Rillaboom: 115"
     assert exact.is_exact
+
+
+def test_constant_speed_multiplier_explains_only_spread_independent_effects():
+    from src.battle_helper.speed import SpeedSample, _SpeedMods, _constant_speed_multiplier
+
+    mods = _SpeedMods(boost_stage=0, tailwind=False, paralyzed=False)
+    sample = SpeedSample("b", None, stored_spe=101, effective_spe=202, action_speed=202)
+    swift = {"abilities": {"0": "Swift Swim"}}
+    assert _constant_speed_multiplier(sample, mods, swift, None) == 2.0
+    # Protosynthesis depends on the spread: never extrapolated, even with a matching ratio.
+    assert _constant_speed_multiplier(sample, mods, {"abilities": {"0": "Protosynthesis"}}, None) is None
+    # An unexplained ratio stays unknown.
+    odd = SpeedSample("b", None, stored_spe=101, effective_spe=170, action_speed=170)
+    assert _constant_speed_multiplier(odd, mods, swift, None) is None
+
+    class Scarf:
+        ability = None
+        item = "Choice Scarf"
+
+    scarf = SpeedSample("b", None, stored_spe=100, effective_spe=150, action_speed=150)
+    assert _constant_speed_multiplier(scarf, mods, {"abilities": {"0": "Pressure"}}, Scarf()) == 1.5

@@ -1,0 +1,59 @@
+Terrakion @ Choice Scarf
+Ability: justified
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Earthquake
+- Head Smash
+- Close Combat
+- Rock Blast
+
+Garchomp @ Sitrus Berry
+Ability: roughskin
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Timid Nature
+- Earthquake
+- Stealth Rock
+- Flamethrower
+- Draco Meteor
+
+Latios @ Life Orb
+Ability: levitate
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Surf
+
+Charizard @ Charizardite Y
+Ability: blaze
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Solar Beam
+- Flamethrower
+- Scorching Sands
+- Roost
+
+Golisopod @ Choice Band
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Leech Life
+
+Latias @ Rocky Helmet
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Modest Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Aura Sphere

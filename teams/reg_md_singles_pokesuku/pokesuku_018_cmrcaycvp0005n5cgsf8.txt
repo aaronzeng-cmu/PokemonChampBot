@@ -1,0 +1,59 @@
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Psychic Fangs
+- Bullet Punch
+- Hammer Arm
+- Ice Punch
+
+Hippowdon @ Leftovers
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Impish Nature
+- Earthquake
+- Yawn
+- Protect
+- Slack Off
+
+Primarina @ Sitrus Berry
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Substitute
+
+Hydreigon @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dark Pulse
+- Draco Meteor
+- Flamethrower
+- U-turn
+
+Garchomp @ Focus Sash
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Dragon Tail
+- Rock Tomb
+- Stealth Rock
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Shadow Ball
+- Sludge Wave
+- Perish Song
+- Protect

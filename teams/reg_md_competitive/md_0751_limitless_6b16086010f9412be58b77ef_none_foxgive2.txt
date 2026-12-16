@@ -1,0 +1,59 @@
+Volcarona @ Rocky Helmet
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Struggle Bug
+- Tailwind
+- Overheat
+- Rage Powder
+
+Palafin @ Mystic Water
+Ability: Zero to Hero
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Wave Crash
+- Haze
+- Protect
+- Jet Punch
+
+Latios @ Latiosite
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Ice Beam
+- Dragon Pulse
+- Luster Purge
+- Protect
+
+Mawile @ Mawilite
+Ability: hypercutter
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Play Rough
+- Rock Slide
+- Iron Head
+- Protect
+
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- High Horsepower
+- Wood Hammer
+- Grassy Glide
+- Fake Out
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Rain Dance
+- Helping Hand
+- Trick Room
+- Psychic

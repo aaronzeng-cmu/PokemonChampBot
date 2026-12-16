@@ -1,0 +1,59 @@
+Annihilape @ Assault Vest
+Ability: defiant
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Careful Nature
+- Rage Fist
+- Drain Punch
+- Bulk Up
+- Fire Punch
+
+Latios @ Life Orb
+Ability: levitate
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Ice Beam
+
+Salamence @ Salamencite
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Roost
+
+Meowscarada @ Choice Band
+Ability: protean
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Triple Axel
+- Flower Trick
+- U-turn
+- Low Kick
+
+Golisopod @ Crabominite
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Jolly Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Close Combat
+
+Archaludon @ Red Card
+Ability: stamina
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Draco Meteor
+- Flash Cannon
+- Thunderbolt
+- Roar

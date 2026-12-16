@@ -1,0 +1,59 @@
+Feraligatr @ Life Orb
+Ability: sheerforce
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Jolly Nature
+- Liquidation
+- Dragon Dance
+- Ice Punch
+- Earthquake
+
+Archaludon @ Leftovers
+Ability: stamina
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Timid Nature
+- Draco Meteor
+- Flash Cannon
+- Thunderbolt
+- Steel Beam
+
+Meganium @ Focus Sash
+Ability: overgrow
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Weather Ball
+- Solar Beam
+- Dazzling Gleam
+- Substitute
+
+Primarina @ Assault Vest
+Ability: torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Flip Turn
+
+Tyranitar @ Tyranitarite
+Ability: sandstream
+Level: 50
+EVs: 32 HP / 2 Atk / 32 SpD
+Careful Nature
+- Knock Off
+- Earthquake
+- Ice Punch
+- Rock Slide
+
+Golisopod @ Choice Band
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Jolly Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Close Combat

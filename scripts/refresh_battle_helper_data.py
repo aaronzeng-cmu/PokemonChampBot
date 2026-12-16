@@ -4,7 +4,8 @@
 Everything the helper reads at analysis time is local, so refreshing is an
 explicit, separate step. This script performs no network access: the public-team
 and metagame caches are downloaded by the existing fetchers
-(``scripts/fetch_opponent_teams.py``, ``scripts/fetch_pikalytics.py``) and this
+(``scripts/fetch_md_competitive_teams.py`` or ``scripts/fetch_opponent_teams.py``,
+``scripts/fetch_pikalytics_meta.py``) and this
 script only normalizes and indexes what is already on disk.
 
 Examples::
@@ -29,10 +30,10 @@ from config.settings import (
     BATTLE_FORMAT,
     BATTLE_HELPER_BATTLE_DATA_PATH,
     BATTLE_HELPER_DEX_PATH,
+    BATTLE_HELPER_PUBLIC_TEAMS_DIR,
     BATTLE_HELPER_SINGLES_DEX_PATH,
     BATTLE_HELPER_DIR,
     OPPONENT_CSV_CACHE,
-    OPPONENT_POOL_DIR,
     PIKALYTICS_META_PATH,
     ROOT_DIR,
     SHOWDOWN_DIR,
@@ -119,7 +120,7 @@ def refresh_index() -> dict:
         "step": "index",
         "ok": index.size > 0,
         "sources": {
-            "public_teams": str(OPPONENT_POOL_DIR),
+            "public_teams": str(BATTLE_HELPER_PUBLIC_TEAMS_DIR),
             "vgcpastes_csv": str(OPPONENT_CSV_CACHE),
             "pikalytics": str(PIKALYTICS_META_PATH),
             "in_game_usage": str(BATTLE_HELPER_BATTLE_DATA_PATH),

@@ -1,0 +1,59 @@
+Regidrago @ Choice Scarf
+Ability: dragonsmaw
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dragon Energy
+- Earth Power
+- Draco Meteor
+- Dragon Pulse
+
+Golisopod @ Life Orb
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Leech Life
+
+Regieleki @ Magnet
+Ability: transistor
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Volt Switch
+- Thunderbolt
+- Reflect
+- Explosion
+
+Latias @ Leftovers
+Ability: levitate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Psyshock
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Magma Storm
+- Stealth Rock
+
+Salamence @ Choice Specs
+Ability: intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Naive Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Fire Blast

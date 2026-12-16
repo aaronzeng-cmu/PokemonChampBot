@@ -1,0 +1,59 @@
+Floette-Eternal @ Floettite
+Ability: flowerveil
+Level: 50
+EVs: 22 HP / 11 Def / 1 SpA / 32 Spe
+Timid Nature
+- Moonblast
+- Calm Mind
+- Synthesis
+- Draining Kiss
+
+Corviknight @ Leftovers
+Ability: pressure
+Level: 50
+EVs: 32 HP / 28 Def / 6 Spe
+Relaxed Nature
+- Roost
+- U-turn
+- Iron Defense
+- Brave Bird
+
+Milotic @ Sitrus Berry
+Ability: marvelscale
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Modest Nature
+- Recover
+- Scald
+- Mirror Coat
+- Flip Turn
+
+Salamence @ Life Orb
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Flamethrower
+
+Latios @ Choice Specs
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Thunderbolt
+
+Gliscor @ Choice Band
+Ability: poisonheal
+Level: 50
+EVs: 29 HP / 5 Def / 32 SpD
+Careful Nature
+- Earthquake
+- Protect
+- Toxic
+- U-turn

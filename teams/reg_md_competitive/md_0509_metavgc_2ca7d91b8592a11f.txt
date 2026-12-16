@@ -1,0 +1,59 @@
+Gardevoir @ Gardevoirite
+Ability: Synchronize
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Hyper Voice
+- Thunderbolt
+- Expanding Force
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 16 HP / 18 Atk / 32 Spe
+Jolly Nature
+- Protect
+- Rock Slide
+- Knock Off
+- Low Kick
+
+Cobalion @ Leftovers
+Ability: Justified
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Jolly Nature
+- Protect
+- Iron Head
+- Iron Defense
+- Body Slam
+
+Indeedee-F @ Rocky Helmet
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Follow Me
+- Helping Hand
+- Psychic
+- Trick Room
+
+Excadrill @ Focus Sash
+Ability: Sand Rush
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Protect
+- Rock Slide
+- Iron Head
+- High Horsepower
+
+Primarina @ Life Orb
+Ability: Liquid Voice
+Level: 50
+EVs: 28 HP / 1 Def / 14 SpA / 23 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Haze
+- Moonblast

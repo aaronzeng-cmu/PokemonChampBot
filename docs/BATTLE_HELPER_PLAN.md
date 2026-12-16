@@ -128,8 +128,13 @@ each additional 8"), matching the `8 × points − 4` bridge derived from the mo
 ```bash
 conda activate PokemonChampBot
 
-# Build the pinned dex bundle and the differential fixture (needs the checkout)
+# Build the pinned dex bundle and the differential fixture (pinned engine in vendor/showdown-engine)
 python scripts/refresh_battle_helper_data.py --dex --reference --index --report
+python scripts/refresh_battle_helper_data.py --format singles --dex
+
+# Metagame and public-team inputs for the index (networked; current regulation)
+python scripts/fetch_pikalytics_meta.py --top 50
+python scripts/fetch_md_competitive_teams.py                 # or --helper-manifest-only (no network)
 
 # Cache in-game usage and spread frequencies (the only networked step)
 python scripts/fetch_champions_battle_data.py --limit 80
@@ -204,11 +209,14 @@ python -m pytest tests/test_battle_helper_*.py -q
    with every number rather than hidden. Species outside the cache still fall back
    to zero investment, which makes damage dealt to them an over-estimate and
    damage from them an under-estimate; the assumptions panel says so.
-5. **Corpus provenance.** `teams/opponents/` was fetched by the training pipeline,
-   whose filter keeps only rows marked with EVs and replica status and which may
-   have rewritten classic EV spreads. Records carry
-   `spread_may_have_been_converted_by_training_fetcher`. A helper-owned fetch that
-   retains incomplete teams is future work.
+5. **Corpus provenance.** Under M-D the index reads `teams/reg_md_competitive/`
+   (528 Showdown-validated teams from MetaVGC, Limitless and Pokepaste). Its
+   `manifest.json` records each team's `spread_basis`: only 7 are published
+   pastes; 516 Limitless open team sheets and 5 partial pastes had stat points
+   filled in by the fetcher's heuristic, so the helper drops those spreads and
+   reports them missing (`inferred_spreads_dropped`). VGCPastes has no M-D tab
+   yet; its pool in `teams/opponents/` is older (the M-A tab) and is used only
+   when no competitive corpus exists for the current regulation.
 6. **Displayed HP rounding is unverified**, so a percentage widens across
    floor/round/ceil. Verifying the in-game rule would narrow every KO estimate.
 7. **Partial inference (M4).** Trusted equal-priority action order now filters
@@ -259,8 +267,8 @@ completion gate. Suggested future branch: `codex/battle-helper`. Do not create
 the branch from the current unfinished migration work or silently change the
 supported format. Start from the agreed migrated baseline and record its commit.
 
-The repository currently targets Regulation M-C. Reconfirm the target regulation
-when implementation starts; external sites may already default to another one.
+The repository targets `CURRENT_REGULATION` (Regulation M-D since 2026-12-05; the helper moved
+with it). Reconfirm the target regulation when it changes; external sites may lag or lead.
 This feature is an observer and adviser. Its launcher must not initialize policy
 execution, calibrated taps, or a second reader attached to the same game.
 
@@ -570,7 +578,8 @@ report and recoverable candidate reset, not eliminate every plausible opponent.
 2. **Existing VGCPastes/Pokepaste pipeline:** primary public corpus bootstrap.
    Preserve team IDs, source dates, replica labels and missing stat fields.
 3. **Pikalytics:** primary existing meta provider. Its homepage exposes
-   usage and tournament teams and defaults to M-C, matching this repository.
+   usage and tournament teams. The M-D cache (`teams/meta/pikalytics_reg_md.json`,
+   59 species) carries no data date or spreads yet.
    See [Pikalytics](https://www.pikalytics.com/).
 4. **MunchStats:** useful optional provider; its source documents format/rating
    JSON, spread-context data and VGCPastes search/raw-paste routes. Verify live
@@ -753,7 +762,7 @@ not proof of cartridge accuracy. Prefer small fixtures to committing battle dump
 Default recommendations are sufficient to begin offline work; these are not
 permission blockers for planning:
 
-- Confirm the target regulation and migrated baseline; M-C is now the default.
+- Confirm the target regulation and migrated baseline; M-D is now the default.
 - Start native PySide6 with a side panel plus compact overlay; verify dependency
   and Windows behavior before investing in elaborate styling.
 - Select the calculator based on the compatibility spike; retain the interface

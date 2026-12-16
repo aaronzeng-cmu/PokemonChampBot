@@ -229,6 +229,7 @@ def parse_hp_text(
     known_max: int | None = None,
     scale: int = 3,
     min_conf: float = 0.0,
+    require_fraction: bool = False,
 ) -> tuple[int, int] | None:
     """Read a ``current/max`` HP fraction from a HUD crop.
 
@@ -247,6 +248,13 @@ def parse_hp_text(
         current, maximum = int(match.group(1)), int(match.group(2))
         if maximum > 0 and current <= maximum * _MAX_HP_SLACK:
             return current, maximum
+    if require_fraction:
+        # At native scale the tilted slash often reads as 1 or 7. Require the
+        # entire fraction and a three-digit maximum, validated against the roster.
+        joined = re.fullmatch(r"(\d{1,3})[17](\d{3})", text)
+        if joined and 0 <= int(joined[1]) <= int(joined[2]) <= 450:
+            return int(joined[1]), int(joined[2])
+        return None
 
     digits = _DIGITS_RE.findall(text)
     if not digits:
@@ -291,19 +299,19 @@ def parse_hp_percent(
     min_conf: float = 0.0,
 ) -> float | None:
     """Read an enemy ``NN%`` HP readout. Returns percent in ``[0, 100]`` or ``None``."""
-    processed = preprocess_hp_crop(cropped_image, scale=scale)
-    if processed is None:
-        return None
-
-    text = _read_text(reader, processed, _PERCENT_ALLOWLIST, min_conf=min_conf)
-
-    match = _PERCENT_RE.search(text)
-    if match:
-        return float(min(100, max(0, int(match.group(1)))))
-
-    digits = _DIGITS_RE.findall(text)
-    if digits:
-        return float(min(100, max(0, int(digits[0]))))
+    # A different resize can separate the percent glyph from an extra OCR digit (58% -> 581%).
+    for crop_scale in (scale, 2 if scale != 2 else 3):
+        processed = preprocess_hp_crop(cropped_image, scale=crop_scale)
+        if processed is None:
+            return None
+        text = _read_text(reader, processed, _PERCENT_ALLOWLIST, min_conf=min_conf)
+        percent = _PERCENT_RE.search(text)
+        digits = _DIGITS_RE.search(text)
+        if digits is None:
+            return None
+        value = int(percent.group(1) if percent else digits.group())
+        if value <= 100:
+            return float(value)
     return None
 
 

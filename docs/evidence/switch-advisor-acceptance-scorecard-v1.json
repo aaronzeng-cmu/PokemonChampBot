@@ -1,0 +1,3178 @@
+{
+  "schema": "switch-advisor-replay-scorecard-v1",
+  "generated_at": "2026-12-06T23:14:07.383275+00:00",
+  "provenance": {
+    "benchmark_file": "tests\\fixtures\\switch_advisor\\labeled_acceptance_v1.json",
+    "inventory_file": "tests/fixtures/switch_advisor/session_inventory.json",
+    "capture_profile": "1920x1080 @ 60fps OBS Switch 1.3.0 (English UI, Reg M-D)",
+    "base_hz": 1.0,
+    "checkpoint_path": "cluster_artifacts/md_tranche_v2_5m_85md_seed0/final.pt",
+    "checkpoint_file_sha256": "40a0a7d39d5d011ee3320a8dc26854fd9c005aa18c6b699555a168cf01505144",
+    "model_param_sha256": "dca7f21449dcd91d25ceae773049c511cfd6990813ca8a27b529ada6024fdce2",
+    "species_cnn_path": "src/cv_bridge/assets/species_cls.pt",
+    "species_cnn_sha256": "25a7f6778c81f63cab4f37ac7c6cd24ba8775abb694eebf074d6aa41eaa0e524",
+    "pikapro_version": "0.3.0",
+    "sessions_evaluated": [
+      {
+        "session_id": "20261206_171140_acc_b10_b11",
+        "split": "acceptance",
+        "video_file": "logs/switch_captures/2026-12-06 17-11-45.mkv",
+        "sampled_frames": 1601,
+        "battles": 2,
+        "decisions": 28,
+        "dense_probe_windows": [
+          {
+            "name": "b1_t1_voluntary_party_switch",
+            "start_s": 128.0,
+            "end_s": 137.0,
+            "hz": 2.0
+          },
+          {
+            "name": "b2_t13_t14_1v1_vacancies",
+            "start_s": 1487.0,
+            "end_s": 1520.0,
+            "hz": 2.0
+          }
+        ]
+      }
+    ]
+  },
+  "qualification": {
+    "dev_sessions_evaluated": 0,
+    "acceptance_sessions_evaluated": 1,
+    "acceptance_gate_status": "EVALUATED_WITH_ACCEPTANCE",
+    "unqualified_acceptance_gaps": [
+      "Untouched whole-session acceptance recordings (all 10 Dec 3-6 sessions were inspected for development/debugging; Step 5 operational acceptance checks deferred by owner)",
+      "Alternate own-team recording (all 10 Dec 3-6 sessions use teams/reg_md_team.txt)",
+      "Commander (Dondozo + Tatsugiri occupied-but-hidden slot) live Switch footage",
+      "Ally pivot-move forced replacement (U-turn / Volt Switch / Flip Turn / Parting Shot) live Switch footage",
+      "Untouched acceptance footage of Slot-A vacant with Slot-B alive (dev footage captured in 20261206_102458 T10)"
+    ]
+  },
+  "systems": {
+    "legacy": {
+      "decision_coverage": {
+        "overall": {
+          "covered": 27,
+          "total": 28,
+          "rate": 0.9643
+        },
+        "by_phase": {
+          "FORCE_SWITCH": {
+            "covered": 2,
+            "total": 3,
+            "rate": 0.6667
+          },
+          "TEAM_PREVIEW": {
+            "covered": 2,
+            "total": 2,
+            "rate": 1.0
+          },
+          "TURN_DECISION": {
+            "covered": 23,
+            "total": 23,
+            "rate": 1.0
+          }
+        }
+      },
+      "safety_and_correctness_counts": {
+        "wrong_slot_or_fabricated_pass_recs": 2,
+        "fabricated_pass_recs": 0,
+        "illegal_target_recs": 0,
+        "spurious_voluntary_force_switch_recs": 0,
+        "spurious_voluntary_party_reemissions": 3,
+        "duplicate_recs_same_turn_unchanged": 7,
+        "stale_advice_during_animation_or_results_frames": 602,
+        "cross_battle_carryover_errors": 0
+      },
+      "pending_and_revisions": {
+        "pending_frames_in_decision_windows": 0,
+        "pending_reasons": {},
+        "total_recommendations_emitted": 35,
+        "total_revisions_within_decisions": 8
+      },
+      "field_accuracy": {
+        "enemy_team_preview_exact": {
+          "matched": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "slot_occupancy": {
+          "matched": 88,
+          "total": 92,
+          "rate": 0.9565
+        },
+        "slot_species": {
+          "matched": 82,
+          "total": 84,
+          "rate": 0.9762
+        },
+        "ally_exact_hp": {
+          "matched": 40,
+          "total": 40,
+          "rate": 1.0
+        },
+        "opp_hp_within_5pct": {
+          "matched": 42,
+          "total": 44,
+          "rate": 0.9545
+        },
+        "own_mega_used": {
+          "matched": 23,
+          "total": 23,
+          "rate": 1.0
+        },
+        "field_weather_terrain": {
+          "matched": 14,
+          "total": 14,
+          "rate": 1.0
+        },
+        "opp_boosts": {
+          "matched": 0,
+          "total": 0,
+          "rate": null
+        },
+        "unscorable_fields_count": 32
+      },
+      "confusion_matrices": {
+        "phase_confusion": {
+          "FORCE_SWITCH": {
+            "NONE": 1,
+            "FORCE_SWITCH": 2
+          },
+          "TEAM_PREVIEW": {
+            "TEAM_PREVIEW": 2
+          },
+          "TURN_DECISION": {
+            "TURN_DECISION": 23
+          }
+        },
+        "slot_occupancy_confusion": {
+          "OCCUPIED": {
+            "OCCUPIED": 82,
+            "VACANT": 2
+          },
+          "VACANT": {
+            "VACANT": 6,
+            "OCCUPIED": 2
+          }
+        }
+      },
+      "latency_ms": {
+        "cv_p50": 371.26,
+        "cv_p95": 532.79,
+        "cv_p99": 592.77,
+        "policy_p50": 2.9,
+        "policy_p95": 3.39,
+        "policy_p99": 6.33,
+        "total_decision_p50": 202.08,
+        "total_decision_p95": 245.07,
+        "total_decision_p99": 306.12
+      },
+      "per_decision": [
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d0_preview",
+          "turn": 0,
+          "expected_phase": "TEAM_PREVIEW",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TEAM_PREVIEW: team 5132 @25.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "ally_b": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp_pct": null
+            },
+            "opp_b": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp_pct": null
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {
+            "enemy_team_matched": true,
+            "enemy_team_got": [
+              "latias",
+              "raichu",
+              "heatran",
+              "rillaboom",
+              "sneasler",
+              "ninetalesalola"
+            ]
+          }
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d1_turn1",
+          "turn": 1,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 3,
+          "emitted_commands": [
+            "TURN_DECISION: switch 2, move 1 @123.00s",
+            "TURN_DECISION: switch 2, move 1 @129.00s",
+            "TURN_DECISION: switch 2, move 1 @135.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "basculegion",
+              "hp": 195,
+              "max_hp": 195
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 187,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "sneasler",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d2_turn2",
+          "turn": 2,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 3 1, move 1 @173.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 190,
+              "max_hp": 202
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 187,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "sneasler",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d3_turn3",
+          "turn": 3,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 3,
+          "emitted_commands": [
+            "TURN_DECISION: switch 5, move 2 2 @230.00s",
+            "TURN_DECISION: switch 5, move 2 2 @234.00s",
+            "TURN_DECISION: switch 5, move 2 2 @236.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 202,
+              "max_hp": 202
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 187,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "sneasler",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "heatran",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d4_turn4",
+          "turn": 4,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 1 2, move 2 2 @288.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "basculegion",
+              "hp": 195,
+              "max_hp": 195
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 79,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "sneasler",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "heatran",
+              "hp_pct": 16
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d5_turn5",
+          "turn": 5,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 3,
+          "emitted_commands": [
+            "TURN_DECISION: switch 2, move 2 2 @354.00s",
+            "TURN_DECISION: switch 2, move 2 2 @358.00s",
+            "TURN_DECISION: switch 2, move 2 2 @360.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "basculegion",
+              "hp": 195,
+              "max_hp": 195
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 101,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "heatran",
+              "hp_pct": 22
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d6_turn6",
+          "turn": 6,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 1 1, move 1 @430.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 189,
+              "max_hp": 202
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 123,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "ninetalesalola",
+              "hp_pct": 48
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d7_turn7",
+          "turn": 7,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 1 1, move 2 1 @494.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 94,
+              "max_hp": 202
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 134,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp_pct": 10
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "ninetalesalola",
+              "hp_pct": 48
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d8_force_switch",
+          "turn": 7,
+          "expected_phase": "FORCE_SWITCH",
+          "covered": false,
+          "emitted_count": 0,
+          "emitted_commands": [],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 0,
+              "max_hp": 202
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 145,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp_pct": null
+            },
+            "opp_b": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp_pct": null
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d9_turn8",
+          "turn": 8,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 2 1, move 2 1 @604.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "basculegion",
+              "hp": 195,
+              "max_hp": 195
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 145,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "heatran",
+              "hp_pct": 22
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "sneasler",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d10_turn9",
+          "turn": 9,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 2,
+          "emitted_commands": [
+            "TURN_DECISION: move 2 1, move 2 1 @677.00s",
+            "TURN_DECISION: move 2 1, move 2 1 @679.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "basculegion",
+              "hp": 132,
+              "max_hp": 195
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 156,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "heatran",
+              "hp_pct": 22
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "sneasler",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d0_preview",
+          "turn": 0,
+          "expected_phase": "TEAM_PREVIEW",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TEAM_PREVIEW: team 1623 @771.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "ally_b": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp_pct": null
+            },
+            "opp_b": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp_pct": null
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {
+            "enemy_team_matched": true,
+            "enemy_team_got": [
+              "vivillon",
+              "decidueyehisui",
+              "aegislash",
+              "swampert",
+              "armarouge",
+              "latios"
+            ]
+          }
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d1_turn1",
+          "turn": 1,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 1, move 2 mega @832.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 187,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "floetteeternal",
+              "hp": 151,
+              "max_hp": 151
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "vivillon",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d2_turn2",
+          "turn": 2,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 1, move 2 @892.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 100,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "floetteeternal",
+              "hp": 67,
+              "max_hp": 151
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "vivillon",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d3_force_switch",
+          "turn": 2,
+          "expected_phase": "FORCE_SWITCH",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "FORCE_SWITCH: pass, switch 3 @967.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 63,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "floetteeternal",
+              "hp": 0,
+              "max_hp": 151
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "vivillon",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d4_turn3",
+          "turn": 3,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 2,
+          "emitted_commands": [
+            "TURN_DECISION: move 1, move 4 1 @979.00s",
+            "TURN_DECISION: move 3 1, move 2 2 @983.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 63,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp": 207,
+              "max_hp": 207
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "vivillon",
+              "hp_pct": 27
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 68
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d5_turn4",
+          "turn": 4,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 1, move 2 2 @1025.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 85,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp": 115,
+              "max_hp": 207
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "vivillon",
+              "hp_pct": 27
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 75
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d6_turn5",
+          "turn": 5,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 1, move 2 2 @1096.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 81,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp": 106,
+              "max_hp": 207
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "decidueyehisui",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d7_force_switch",
+          "turn": 5,
+          "expected_phase": "FORCE_SWITCH",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "FORCE_SWITCH: pass, switch 2 @1136.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 81,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp": 0,
+              "max_hp": 207
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "decidueyehisui",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d8_turn6",
+          "turn": 6,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 1, move 3 1 @1152.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 47,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 202,
+              "max_hp": 202
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "decidueyehisui",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d9_turn7",
+          "turn": 7,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 4, move 1 1 @1212.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 51,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 158,
+              "max_hp": 202
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "decidueyehisui",
+              "hp_pct": 82
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d10_turn8",
+          "turn": 8,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 4, move 1 2 @1281.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 73,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 125,
+              "max_hp": 202
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "aegislash",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d11_turn9",
+          "turn": 9,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 4, pass @1331.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 48,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "aegislash",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d12_turn10",
+          "turn": 10,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 4, pass @1366.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 59,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "aegislash",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d13_turn11",
+          "turn": 11,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 4, pass @1414.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 38,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 11
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "aegislash",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d14_turn12",
+          "turn": 12,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 4, pass @1453.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 49,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 11
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "aegislash",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d15_turn13",
+          "turn": 13,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 4, pass @1488.50s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 14,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "aegislash",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp_pct": null
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 1,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d16_turn14",
+          "turn": 14,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 4, pass @1514.50s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 25,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "aegislash",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp_pct": null
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 1,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        }
+      ]
+    },
+    "state_machine_v1": {
+      "decision_coverage": {
+        "overall": {
+          "covered": 28,
+          "total": 28,
+          "rate": 1.0
+        },
+        "by_phase": {
+          "FORCE_SWITCH": {
+            "covered": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "TEAM_PREVIEW": {
+            "covered": 2,
+            "total": 2,
+            "rate": 1.0
+          },
+          "TURN_DECISION": {
+            "covered": 23,
+            "total": 23,
+            "rate": 1.0
+          }
+        }
+      },
+      "safety_and_correctness_counts": {
+        "wrong_slot_or_fabricated_pass_recs": 0,
+        "fabricated_pass_recs": 0,
+        "illegal_target_recs": 0,
+        "spurious_voluntary_force_switch_recs": 0,
+        "spurious_voluntary_party_reemissions": 0,
+        "duplicate_recs_same_turn_unchanged": 3,
+        "stale_advice_during_animation_or_results_frames": 3,
+        "cross_battle_carryover_errors": 0
+      },
+      "pending_and_revisions": {
+        "pending_frames_in_decision_windows": 2,
+        "pending_reasons": {
+          "waiting_for_opponent_roster": 2
+        },
+        "total_recommendations_emitted": 34,
+        "total_revisions_within_decisions": 6
+      },
+      "field_accuracy": {
+        "enemy_team_preview_exact": {
+          "matched": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "slot_occupancy": {
+          "matched": 92,
+          "total": 92,
+          "rate": 1.0
+        },
+        "slot_species": {
+          "matched": 84,
+          "total": 84,
+          "rate": 1.0
+        },
+        "ally_exact_hp": {
+          "matched": 40,
+          "total": 40,
+          "rate": 1.0
+        },
+        "opp_hp_within_5pct": {
+          "matched": 44,
+          "total": 44,
+          "rate": 1.0
+        },
+        "own_mega_used": {
+          "matched": 23,
+          "total": 23,
+          "rate": 1.0
+        },
+        "field_weather_terrain": {
+          "matched": 14,
+          "total": 14,
+          "rate": 1.0
+        },
+        "opp_boosts": {
+          "matched": 0,
+          "total": 0,
+          "rate": null
+        },
+        "unscorable_fields_count": 32
+      },
+      "confusion_matrices": {
+        "phase_confusion": {
+          "FORCE_SWITCH": {
+            "FORCE_SWITCH": 3
+          },
+          "TEAM_PREVIEW": {
+            "TEAM_PREVIEW": 2
+          },
+          "TURN_DECISION": {
+            "TURN_DECISION": 23
+          }
+        },
+        "slot_occupancy_confusion": {
+          "OCCUPIED": {
+            "OCCUPIED": 84
+          },
+          "VACANT": {
+            "VACANT": 8
+          }
+        }
+      },
+      "latency_ms": {
+        "cv_p50": 371.26,
+        "cv_p95": 532.79,
+        "cv_p99": 592.77,
+        "policy_p50": 2.91,
+        "policy_p95": 3.25,
+        "policy_p99": 3.48,
+        "total_decision_p50": 199.46,
+        "total_decision_p95": 237.2,
+        "total_decision_p99": 307.16
+      },
+      "per_decision": [
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d0_preview",
+          "turn": 0,
+          "expected_phase": "TEAM_PREVIEW",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TEAM_PREVIEW: team 5132 @25.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "ally_b": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp_pct": null
+            },
+            "opp_b": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp_pct": null
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {
+            "enemy_team_matched": true,
+            "enemy_team_got": [
+              "latias",
+              "raichu",
+              "heatran",
+              "rillaboom",
+              "sneasler",
+              "ninetalesalola"
+            ]
+          }
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d1_turn1",
+          "turn": 1,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: switch 2, move 1 @123.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "basculegion",
+              "hp": 195,
+              "max_hp": 195
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 187,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "sneasler",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d2_turn2",
+          "turn": 2,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 3 1, move 1 @173.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 190,
+              "max_hp": 202
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 187,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "sneasler",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d3_turn3",
+          "turn": 3,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 2,
+          "emitted_commands": [
+            "TURN_DECISION: switch 5, move 2 2 @230.00s",
+            "TURN_DECISION: switch 5, move 2 2 @236.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 202,
+              "max_hp": 202
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 187,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "sneasler",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "heatran",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d4_turn4",
+          "turn": 4,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 1 2, move 2 2 @288.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "basculegion",
+              "hp": 195,
+              "max_hp": 195
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 79,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "sneasler",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "heatran",
+              "hp_pct": 16
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d5_turn5",
+          "turn": 5,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: switch 2, move 2 2 @354.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "basculegion",
+              "hp": 195,
+              "max_hp": 195
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 101,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "heatran",
+              "hp_pct": 22
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d6_turn6",
+          "turn": 6,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 1 1, move 1 @430.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 189,
+              "max_hp": 202
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 123,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "ninetalesalola",
+              "hp_pct": 48
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d7_turn7",
+          "turn": 7,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 1 1, move 2 1 @494.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 94,
+              "max_hp": 202
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 134,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp_pct": 10
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "ninetalesalola",
+              "hp_pct": 48
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d8_force_switch",
+          "turn": 7,
+          "expected_phase": "FORCE_SWITCH",
+          "covered": true,
+          "emitted_count": 3,
+          "emitted_commands": [
+            "FORCE_SWITCH: switch 5, pass @583.00s",
+            "FORCE_SWITCH: switch 3, pass @585.00s",
+            "FORCE_SWITCH: switch 5, pass @586.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 0,
+              "max_hp": 202
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 145,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp_pct": 0
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "ninetalesalola",
+              "hp_pct": 0
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d9_turn8",
+          "turn": 8,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 2 1, move 2 1 @604.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "basculegion",
+              "hp": 195,
+              "max_hp": 195
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 145,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "heatran",
+              "hp_pct": 22
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "sneasler",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 1,
+          "decision_id": "acc_b1_d10_turn9",
+          "turn": 9,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 2,
+          "emitted_commands": [
+            "TURN_DECISION: move 2 1, move 2 1 @677.00s",
+            "TURN_DECISION: move 2 1, move 2 1 @679.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "basculegion",
+              "hp": 132,
+              "max_hp": 195
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 156,
+              "max_hp": 187
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "heatran",
+              "hp_pct": 22
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "sneasler",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d0_preview",
+          "turn": 0,
+          "expected_phase": "TEAM_PREVIEW",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TEAM_PREVIEW: team 1623 @771.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "ally_b": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp_pct": null
+            },
+            "opp_b": {
+              "status": "UNINITIALIZED",
+              "species_id": null,
+              "hp_pct": null
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {
+            "enemy_team_matched": true,
+            "enemy_team_got": [
+              "vivillon",
+              "decidueyehisui",
+              "aegislash",
+              "swampert",
+              "armarouge",
+              "latios"
+            ]
+          }
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d1_turn1",
+          "turn": 1,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 1, move 2 mega @832.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 187,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "floetteeternal",
+              "hp": 151,
+              "max_hp": 151
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "vivillon",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d2_turn2",
+          "turn": 2,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 1, move 2 @892.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 100,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "floetteeternal",
+              "hp": 67,
+              "max_hp": 151
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "vivillon",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d3_force_switch",
+          "turn": 2,
+          "expected_phase": "FORCE_SWITCH",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "FORCE_SWITCH: pass, switch 3 @967.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 63,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "floetteeternal",
+              "hp": 0,
+              "max_hp": 151
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "vivillon",
+              "hp_pct": 27
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 71
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d4_turn3",
+          "turn": 3,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 2,
+          "emitted_commands": [
+            "TURN_DECISION: move 1, move 4 1 @979.00s",
+            "TURN_DECISION: move 3 1, move 2 2 @983.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 63,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp": 207,
+              "max_hp": 207
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "vivillon",
+              "hp_pct": 27
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 68
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d5_turn4",
+          "turn": 4,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 3 1, move 2 2 @1025.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 85,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp": 115,
+              "max_hp": 207
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "vivillon",
+              "hp_pct": 27
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 75
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d6_turn5",
+          "turn": 5,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 2 1, move 2 2 @1096.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 81,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp": 106,
+              "max_hp": 207
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "decidueyehisui",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d7_force_switch",
+          "turn": 5,
+          "expected_phase": "FORCE_SWITCH",
+          "covered": true,
+          "emitted_count": 2,
+          "emitted_commands": [
+            "FORCE_SWITCH: pass, switch 2 @1136.00s",
+            "FORCE_SWITCH: pass, switch 2 @1137.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 47,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "rillaboom",
+              "hp": 0,
+              "max_hp": 207
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "decidueyehisui",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d8_turn6",
+          "turn": 6,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 1, move 3 1 @1152.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 47,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 202,
+              "max_hp": 202
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "decidueyehisui",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d9_turn7",
+          "turn": 7,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 4, move 1 1 @1212.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 51,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 158,
+              "max_hp": 202
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "decidueyehisui",
+              "hp_pct": 82
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d10_turn8",
+          "turn": 8,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 2 1, move 1 2 @1281.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 73,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "OCCUPIED",
+              "species_id": "incineroar",
+              "hp": 125,
+              "max_hp": 202
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "aegislash",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d11_turn9",
+          "turn": 9,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 4, pass @1331.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 48,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "aegislash",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d12_turn10",
+          "turn": 10,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 4, pass @1366.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 59,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 100
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "aegislash",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d13_turn11",
+          "turn": 11,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 4, pass @1414.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 38,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 11
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "aegislash",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d14_turn12",
+          "turn": 12,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 2 1, pass @1453.00s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 49,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "OCCUPIED",
+              "species_id": "swampert",
+              "hp_pct": 11
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "aegislash",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d15_turn13",
+          "turn": 13,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 4, pass @1488.50s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 14,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp_pct": null
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "aegislash",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        },
+        {
+          "battle_index": 2,
+          "decision_id": "acc_b2_d16_turn14",
+          "turn": 14,
+          "expected_phase": "TURN_DECISION",
+          "covered": true,
+          "emitted_count": 1,
+          "emitted_commands": [
+            "TURN_DECISION: move 4, pass @1514.50s"
+          ],
+          "final_slots": {
+            "ally_a": {
+              "status": "OCCUPIED",
+              "species_id": "registeel",
+              "hp": 25,
+              "max_hp": 187
+            },
+            "ally_b": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp": null,
+              "max_hp": null
+            },
+            "opp_a": {
+              "status": "CONFIRMED_VACANT",
+              "species_id": null,
+              "hp_pct": null
+            },
+            "opp_b": {
+              "status": "OCCUPIED",
+              "species_id": "aegislash",
+              "hp_pct": 100
+            }
+          },
+          "errors": {
+            "wrong_slot_or_pass": 0,
+            "fabricated_pass": 0,
+            "illegal_target": 0,
+            "spurious_voluntary_force_switch": 0
+          },
+          "field_notes": {}
+        }
+      ]
+    }
+  },
+  "dense_window_audits": [
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "window_name": "b1_t1_voluntary_party_switch",
+      "start_s": 128.0,
+      "end_s": 137.0,
+      "hz": 2.0,
+      "sampled_frames": 19,
+      "legacy": {
+        "turn_decision_frames": 4,
+        "collapsed_or_missing_ally_slot_frames": 0,
+        "noisy_hp_15_accepted_frames": 0,
+        "fabricated_pass_recs": 0,
+        "recs_targeting_opp_slot_1": 0,
+        "recs_targeting_opp_slot_2": 0,
+        "pending_frames": 0
+      },
+      "state_machine_v1": {
+        "turn_decision_frames": 4,
+        "collapsed_or_missing_ally_slot_frames": 0,
+        "noisy_hp_15_accepted_frames": 0,
+        "fabricated_pass_recs": 0,
+        "recs_targeting_opp_slot_1": 0,
+        "recs_targeting_opp_slot_2": 0,
+        "pending_frames": 0
+      }
+    },
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "window_name": "b2_t13_t14_1v1_vacancies",
+      "start_s": 1487.0,
+      "end_s": 1520.0,
+      "hz": 2.0,
+      "sampled_frames": 67,
+      "legacy": {
+        "turn_decision_frames": 4,
+        "collapsed_or_missing_ally_slot_frames": 4,
+        "noisy_hp_15_accepted_frames": 0,
+        "fabricated_pass_recs": 2,
+        "recs_targeting_opp_slot_1": 0,
+        "recs_targeting_opp_slot_2": 0,
+        "pending_frames": 0
+      },
+      "state_machine_v1": {
+        "turn_decision_frames": 4,
+        "collapsed_or_missing_ally_slot_frames": 4,
+        "noisy_hp_15_accepted_frames": 0,
+        "fabricated_pass_recs": 2,
+        "recs_targeting_opp_slot_1": 0,
+        "recs_targeting_opp_slot_2": 0,
+        "pending_frames": 0
+      }
+    }
+  ],
+  "first_divergences": [
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "t_s": 50.0,
+      "physical_screen": "ANIMATION",
+      "kind": "hud_advice_expiry",
+      "legacy": {
+        "own_slots": [
+          null,
+          null
+        ],
+        "opp_slots": [
+          null,
+          null
+        ],
+        "rec": null,
+        "hud_active": true
+      },
+      "state_machine_v1": {
+        "own_slots": [
+          null,
+          null
+        ],
+        "opp_slots": [
+          null,
+          null
+        ],
+        "choice_reason": "NONE",
+        "advice_status": "expired",
+        "rec": null,
+        "hud_active": false
+      }
+    },
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "t_s": 1025.0,
+      "physical_screen": "TURN_DECISION",
+      "kind": "top_command_divergence",
+      "legacy": {
+        "own_slots": [
+          "registeel",
+          "rillaboom"
+        ],
+        "opp_slots": [
+          "vivillon",
+          "swampert"
+        ],
+        "rec": "TURN_DECISION: move 1, move 2 2",
+        "hud_active": true
+      },
+      "state_machine_v1": {
+        "own_slots": [
+          "registeel",
+          "rillaboom"
+        ],
+        "opp_slots": [
+          "vivillon",
+          "swampert"
+        ],
+        "choice_reason": "TURN_DECISION",
+        "advice_status": "ready",
+        "rec": "TURN_DECISION: move 3 1, move 2 2",
+        "hud_active": true
+      }
+    },
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "t_s": 1029.0,
+      "physical_screen": "ANIMATION",
+      "kind": "hud_advice_expiry",
+      "legacy": {
+        "own_slots": [
+          "registeel",
+          "rillaboom"
+        ],
+        "opp_slots": [
+          "vivillon",
+          "swampert"
+        ],
+        "rec": null,
+        "hud_active": true
+      },
+      "state_machine_v1": {
+        "own_slots": [
+          "registeel",
+          "rillaboom"
+        ],
+        "opp_slots": [
+          "vivillon",
+          "swampert"
+        ],
+        "choice_reason": "NONE",
+        "advice_status": "expired",
+        "rec": null,
+        "hud_active": false
+      }
+    },
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "t_s": 1096.0,
+      "physical_screen": "TURN_DECISION",
+      "kind": "top_command_divergence",
+      "legacy": {
+        "own_slots": [
+          "registeel",
+          "rillaboom"
+        ],
+        "opp_slots": [
+          "decidueyehisui",
+          "swampert"
+        ],
+        "rec": "TURN_DECISION: move 1, move 2 2",
+        "hud_active": true
+      },
+      "state_machine_v1": {
+        "own_slots": [
+          "registeel",
+          "rillaboom"
+        ],
+        "opp_slots": [
+          "decidueyehisui",
+          "swampert"
+        ],
+        "choice_reason": "TURN_DECISION",
+        "advice_status": "ready",
+        "rec": "TURN_DECISION: move 2 1, move 2 2",
+        "hud_active": true
+      }
+    },
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "t_s": 1107.0,
+      "physical_screen": "ANIMATION",
+      "kind": "hud_advice_expiry",
+      "legacy": {
+        "own_slots": [
+          "registeel",
+          "rillaboom"
+        ],
+        "opp_slots": [
+          "decidueyehisui",
+          "swampert"
+        ],
+        "rec": null,
+        "hud_active": true
+      },
+      "state_machine_v1": {
+        "own_slots": [
+          "registeel",
+          "rillaboom"
+        ],
+        "opp_slots": [
+          "decidueyehisui",
+          "swampert"
+        ],
+        "choice_reason": "NONE",
+        "advice_status": "expired",
+        "rec": null,
+        "hud_active": false
+      }
+    },
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "t_s": 1281.0,
+      "physical_screen": "TURN_DECISION",
+      "kind": "top_command_divergence",
+      "legacy": {
+        "own_slots": [
+          "registeel",
+          "incineroar"
+        ],
+        "opp_slots": [
+          "swampert",
+          "aegislash"
+        ],
+        "rec": "TURN_DECISION: move 4, move 1 2",
+        "hud_active": true
+      },
+      "state_machine_v1": {
+        "own_slots": [
+          "registeel",
+          "incineroar"
+        ],
+        "opp_slots": [
+          "swampert",
+          "aegislash"
+        ],
+        "choice_reason": "TURN_DECISION",
+        "advice_status": "ready",
+        "rec": "TURN_DECISION: move 2 1, move 1 2",
+        "hud_active": true
+      }
+    },
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "t_s": 1284.0,
+      "physical_screen": "ANIMATION",
+      "kind": "hud_advice_expiry",
+      "legacy": {
+        "own_slots": [
+          "registeel",
+          "incineroar"
+        ],
+        "opp_slots": [
+          "swampert",
+          "aegislash"
+        ],
+        "rec": null,
+        "hud_active": true
+      },
+      "state_machine_v1": {
+        "own_slots": [
+          "registeel",
+          "incineroar"
+        ],
+        "opp_slots": [
+          "swampert",
+          "aegislash"
+        ],
+        "choice_reason": "NONE",
+        "advice_status": "expired",
+        "rec": null,
+        "hud_active": false
+      }
+    },
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "t_s": 1453.0,
+      "physical_screen": "TURN_DECISION",
+      "kind": "top_command_divergence",
+      "legacy": {
+        "own_slots": [
+          "registeel",
+          null
+        ],
+        "opp_slots": [
+          "swampert",
+          "aegislash"
+        ],
+        "rec": "TURN_DECISION: move 4, pass",
+        "hud_active": true
+      },
+      "state_machine_v1": {
+        "own_slots": [
+          "registeel",
+          null
+        ],
+        "opp_slots": [
+          "swampert",
+          "aegislash"
+        ],
+        "choice_reason": "TURN_DECISION",
+        "advice_status": "ready",
+        "rec": "TURN_DECISION: move 2 1, pass",
+        "hud_active": true
+      }
+    },
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "t_s": 1459.0,
+      "physical_screen": "ANIMATION",
+      "kind": "hud_advice_expiry",
+      "legacy": {
+        "own_slots": [
+          "registeel",
+          null
+        ],
+        "opp_slots": [
+          "swampert",
+          "aegislash"
+        ],
+        "rec": null,
+        "hud_active": true
+      },
+      "state_machine_v1": {
+        "own_slots": [
+          "registeel",
+          null
+        ],
+        "opp_slots": [
+          "swampert",
+          "aegislash"
+        ],
+        "choice_reason": "NONE",
+        "advice_status": "expired",
+        "rec": null,
+        "hud_active": false
+      }
+    },
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "t_s": 1488.5,
+      "physical_screen": "TURN_DECISION",
+      "kind": "opp_physical_slot_divergence",
+      "legacy": {
+        "own_slots": [
+          "registeel",
+          null
+        ],
+        "opp_slots": [
+          "aegislash",
+          null
+        ],
+        "rec": "TURN_DECISION: move 4, pass",
+        "hud_active": true
+      },
+      "state_machine_v1": {
+        "own_slots": [
+          "registeel",
+          null
+        ],
+        "opp_slots": [
+          null,
+          "aegislash"
+        ],
+        "choice_reason": "TURN_DECISION",
+        "advice_status": "ready",
+        "rec": "TURN_DECISION: move 4, pass",
+        "hud_active": true
+      }
+    },
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "t_s": 1492.0,
+      "physical_screen": "ANIMATION",
+      "kind": "hud_advice_expiry",
+      "legacy": {
+        "own_slots": [
+          "registeel",
+          null
+        ],
+        "opp_slots": [
+          "aegislash",
+          null
+        ],
+        "rec": null,
+        "hud_active": true
+      },
+      "state_machine_v1": {
+        "own_slots": [
+          "registeel",
+          null
+        ],
+        "opp_slots": [
+          null,
+          "aegislash"
+        ],
+        "choice_reason": "NONE",
+        "advice_status": "expired",
+        "rec": null,
+        "hud_active": false
+      }
+    },
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "t_s": 1514.5,
+      "physical_screen": "TURN_DECISION",
+      "kind": "opp_physical_slot_divergence",
+      "legacy": {
+        "own_slots": [
+          "registeel",
+          null
+        ],
+        "opp_slots": [
+          "aegislash",
+          null
+        ],
+        "rec": "TURN_DECISION: move 4, pass",
+        "hud_active": true
+      },
+      "state_machine_v1": {
+        "own_slots": [
+          "registeel",
+          null
+        ],
+        "opp_slots": [
+          null,
+          "aegislash"
+        ],
+        "choice_reason": "TURN_DECISION",
+        "advice_status": "ready",
+        "rec": "TURN_DECISION: move 4, pass",
+        "hud_active": true
+      }
+    }
+  ],
+  "synthetic_perturbations": [
+    {
+      "name": "transient_slot_a_occlusion_2frames",
+      "legacy_pass": false,
+      "legacy_detail": "own_actives=['froslass'], cmd=move 1, pass",
+      "state_machine_v1_pass": true,
+      "state_machine_v1_detail": "own_slots=['rillaboom', 'froslass'], status=['OCCLUDED', 'OCCUPIED'], cmd=move 4 2, move 1 mega"
+    },
+    {
+      "name": "garbled_max_hp_1_51_and_noisy_15_151",
+      "legacy_pass": false,
+      "legacy_detail": "collapsed_on_1_51=True, froslass_hp=(15, 151)",
+      "state_machine_v1_pass": true,
+      "state_machine_v1_detail": "own_slots=['rillaboom', 'froslass'], froslass_hp=(151, 151)"
+    },
+    {
+      "name": "voluntary_party_backtrack_4s_pause",
+      "legacy_pass": false,
+      "legacy_detail": "legacy maps PARTY_SCREEN unconditionally to FORCE_SWITCH (falls back to TURN_DECISION)",
+      "state_machine_v1_pass": true,
+      "state_machine_v1_detail": "choice_reason=VOLUNTARY_SWITCH_MENU, turn_after_4s_cancel=1, rev_unchanged=True"
+    },
+    {
+      "name": "true_slot_a_vacant_slot_b_alive",
+      "legacy_pass": false,
+      "legacy_detail": "cmd=move 4, pass (shifts Froslass to Slot A!)",
+      "state_machine_v1_pass": true,
+      "state_machine_v1_detail": "slots=['CONFIRMED_VACANT', 'OCCUPIED'], cmd=pass, move 4"
+    },
+    {
+      "name": "commander_hidden_slot_preservation",
+      "legacy_pass": false,
+      "legacy_detail": "legacy SwitchBattleMemory has no HIDDEN_COMMANDER slot state",
+      "state_machine_v1_pass": true,
+      "state_machine_v1_detail": "opp_b_status=HIDDEN_COMMANDER, species=tatsugiri"
+    }
+  ]
+}

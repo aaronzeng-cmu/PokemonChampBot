@@ -1,0 +1,59 @@
+Feraligatr @ Life Orb
+Ability: sheerforce
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Jolly Nature
+- Liquidation
+- Dragon Dance
+- Aqua Jet
+- Earthquake
+
+Garchomp @ Choice Scarf
+Ability: roughskin
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Timid Nature
+- Earthquake
+- Stealth Rock
+- Flamethrower
+- Draco Meteor
+
+Primarina @ Chesto Berry
+Ability: torrent
+Level: 50
+EVs: 32 HP / 18 Def / 16 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Energy Ball
+
+Mimikyu @ Scope Lens
+Ability: disguise
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Shadow Claw
+
+Golisopod @ Choice Band
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Leech Life
+
+Latias @ Rocky Helmet
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Modest Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Aura Sphere

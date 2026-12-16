@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Switch Play · starting</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: dark; --bg:#0d1117; --panel:#161b22; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --bad:#f85149; }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { height: 100%; display: grid; place-items: center; }
+  .box { width: min(560px, 90vw); text-align: center; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+  p { color: var(--muted); margin: 6px 0; }
+  .bar { height: 4px; background: var(--panel); border-radius: 2px; overflow: hidden; margin: 22px 0 14px; }
+  .bar::after { content: ""; display: block; height: 100%; width: 35%; background: var(--accent);
+    animation: slide 1.4s ease-in-out infinite; }
+  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+  .failed .bar { display: none; }
+  .failed h1 { color: var(--bad); }
+  code { font: 13px Consolas, monospace; color: var(--text); background: var(--panel); padding: 2px 6px;
+    border-radius: 4px; word-break: break-all; }
+  @media (prefers-reduced-motion: reduce) { .bar::after { animation: none; width: 100%; opacity: .5; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="box" id="box" role="status" aria-live="polite">
+    <h1 id="title">Starting the bot…</h1>
+    <div class="bar"></div>
+    <p id="detail">Loading the vision, the bot and the damage engine. This takes up to a minute.</p>
+    <p id="log" hidden></p>
+  </div>
+</main>
+<script>
+  const params = new URLSearchParams(location.search);
+  const target = params.get('target') || 'http://127.0.0.1:8788/play/';
+  const logPath = params.get('log') || '';
+  const origin = new URL(target).origin;
+  const started = Date.now();
+  const TIMEOUT_MS = 180000;
+  const title = document.getElementById('title');
+  const detail = document.getElementById('detail');
+  const logLine = document.getElementById('log');
+
+  async function ready() {
+    try {
+      // The health route allows any origin, so this page (file://) can read it: go on only when the
+      // Switch Play advisor answers, not just anything listening on the port.
+      const r = await fetch(origin + '/api/switch_play/health', { cache: 'no-store' });
+      if (!r.ok) return false;
+      const body = await r.json();
+      return Boolean(body && body.ok === true && body.app === 'switch_play');
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function tick() {
+    if (await ready()) {
+      title.textContent = 'Opening the play window…';
+      location.replace(target);
+      return;
+    }
+    const elapsed = Date.now() - started;
+    if (elapsed > 45000 && elapsed <= TIMEOUT_MS) {
+      detail.textContent = 'Still starting. The first start after a reboot can take longer.';
+    }
+    if (elapsed > TIMEOUT_MS) {
+      document.getElementById('box').classList.add('failed');
+      title.textContent = "The bot didn't start";
+      detail.textContent = 'Close this window and run start_switch_play again. If it keeps failing, the log says why:';
+      if (logPath) { logLine.hidden = false; logLine.innerHTML = ''; const c = document.createElement('code'); c.textContent = logPath; logLine.appendChild(c); }
+      setTimeout(tick, 5000);  // keep trying quietly; the launcher may restart the bot
+      return;
+    }
+    setTimeout(tick, 500);
+  }
+  tick();
+</script>
+</body>
+</html>

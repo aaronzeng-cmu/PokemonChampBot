@@ -10,15 +10,17 @@
  *
  * Usage:
  *   node tools/champions_engine/dump_champions_dex.js \
- *     --showdown C:/Projects/Fun/pokemon-showdown \
- *     --format gen9championsvgc2026regmc \
- *     --out data/battle_helper/champions_dex.json
+ *     --showdown vendor/showdown-engine/node_modules/pokemon-showdown \
+ *     --format <BATTLE_FORMAT from config/settings.py> \
+ *     --out data/battle_helper/champions_dex_<regulation slug>.json
+ *
+ * Normally run through `python scripts/refresh_battle_helper_data.py --dex`.
  */
 
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const {execFileSync} = require('child_process');
+const {requiredArg, showdownCommit} = require('./sim_support');
 
 const SCHEMA_VERSION = 1;
 
@@ -31,13 +33,6 @@ function parseArgs(argv) {
 	return out;
 }
 
-function showdownCommit(showdownDir) {
-	try {
-		return execFileSync('git', ['-C', showdownDir, 'rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();
-	} catch (err) {
-		return null;
-	}
-}
 
 /** Damage-relevant move fields. Anything omitted here is resolved by the worker. */
 const MOVE_FIELDS = [
@@ -169,9 +164,9 @@ function pickAbility(ability, dex) {
 
 function main() {
 	const args = parseArgs(process.argv);
-	const showdownDir = path.resolve(args.showdown || 'C:/Projects/Fun/pokemon-showdown');
-	const formatId = args.format || 'gen9championsvgc2026regmc';
-	const outPath = path.resolve(args.out || 'data/battle_helper/champions_dex.json');
+	const showdownDir = path.resolve(requiredArg(args, 'showdown', 'dump_champions_dex'));
+	const formatId = requiredArg(args, 'format', 'dump_champions_dex');
+	const outPath = path.resolve(requiredArg(args, 'out', 'dump_champions_dex'));
 
 	const {Dex} = require(path.join(showdownDir, 'dist/sim/dex'));
 	const format = Dex.formats.get(formatId);

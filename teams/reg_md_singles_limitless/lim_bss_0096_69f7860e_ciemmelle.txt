@@ -1,0 +1,59 @@
+Primarina @ Leftovers
+Ability: Liquid Voice
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Substitute
+- Draining Kiss
+- Calm Mind
+- Psychic Noise
+
+Garchomp @ Haban Berry
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Outrage
+- Stealth Rock
+- Earthquake
+- Stone Edge
+
+Corviknight @ Sitrus Berry
+Ability: Pressure
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Roost
+- Defog
+- U-turn
+- Body Press
+
+Venusaur @ Venusaurite
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Giga Drain
+- Sludge Bomb
+- Synthesis
+- Earth Power
+
+Hydreigon @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dark Pulse
+- Dragon Pulse
+- Fire Blast
+- U-turn
+
+Volcarona @ Chesto Berry
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 32 Def / 2 Spe
+Bold Nature
+- Quiver Dance
+- Rest
+- Fiery Dance
+- Giga Drain

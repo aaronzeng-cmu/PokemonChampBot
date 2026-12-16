@@ -19,6 +19,8 @@ import zipfile
 
 import _path_setup  # noqa: F401
 from config.regulation import REGULATION
+from config.settings import SHOWDOWN_DIR
+from config.showdown import chacha20_dir, showdown_commit
 from src.battle_helper.version import __version__, READER_PROTOCOL
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +33,7 @@ def digest(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--showdown", type=Path, default=ROOT.parent / "pokemon-showdown")
+    parser.add_argument("--showdown", type=Path, default=SHOWDOWN_DIR, help="pinned engine (default: vendor/showdown-engine)")
     parser.add_argument("--node", type=Path, default=Path(shutil.which("node") or "node.exe"))
     parser.add_argument("--stage-only", action="store_true")
     parser.add_argument("--refresh-lock", action="store_true", help="explicitly update the reviewed runtime lock to this build environment")
@@ -64,7 +66,7 @@ def main():
         copy(ROOT / "tools/champions_engine" / name, "tools/champions_engine/" + name)
     for directory in ("sim", "data", "lib", "config"):
         tree(args.showdown / "dist" / directory, "vendor/showdown/dist/" + directory)
-    tree(args.showdown / "node_modules/ts-chacha20", "vendor/showdown/node_modules/ts-chacha20")
+    tree(chacha20_dir(args.showdown), "vendor/showdown/node_modules/ts-chacha20")
     copy(args.showdown / "LICENSE", "vendor/showdown/LICENSE")
     copy(args.showdown / "package.json", "vendor/showdown/package.json")
     copy(args.node, "vendor/node.exe")
@@ -126,8 +128,8 @@ def main():
         return subprocess.check_output(["git", "-c", f"safe.directory={cwd.resolve().as_posix()}", *cmd], cwd=cwd, text=True).strip()
     manifest = {"version": __version__, "build_id": build_id, "reader_protocol": READER_PROTOCOL,
                 "git_commit": git("rev-parse", "HEAD"), "dirty": bool(git("status", "--porcelain")),
-                "showdown_commit": git("rev-parse", "HEAD", cwd=args.showdown),
-                "showdown_dirty": bool(git("status", "--porcelain", cwd=args.showdown)),
+                "showdown_commit": showdown_commit(args.showdown),
+                "showdown_dirty": bool((args.showdown / ".git").exists() and git("status", "--porcelain", cwd=args.showdown)),
                 "python": sys.version.split()[0], "node": subprocess.check_output([str(args.node), "--version"], text=True).strip(),
                 "build_tools": {name: metadata.version(name) for name in ("pyinstaller", "pyinstaller-hooks-contrib", "setuptools", "packaging")},
                 "format_id": REGULATION.doubles_format, "dependencies": versions, "resource_sha256": hashes,

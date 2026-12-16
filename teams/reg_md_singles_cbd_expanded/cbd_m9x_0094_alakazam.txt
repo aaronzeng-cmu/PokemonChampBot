@@ -1,0 +1,59 @@
+Alakazam @ Choice Specs
+Ability: magicguard
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Bold Nature
+- Shadow Ball
+- Psychic
+- Focus Blast
+- Nasty Plot
+
+Garchomp @ Sitrus Berry
+Ability: roughskin
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Scale Shot
+
+Indeedee @ Choice Scarf
+Ability: psychicsurge
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Expanding Force
+- Mystical Fire
+- Dazzling Gleam
+- Encore
+
+Dragonite @ Dragoninite
+Ability: multiscale
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Modest Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Roost
+
+Primarina @ Leftovers
+Ability: torrent
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Bold Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Energy Ball
+
+Latias @ Assault Vest
+Ability: levitate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Psyshock

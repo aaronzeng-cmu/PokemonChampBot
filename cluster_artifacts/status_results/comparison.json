@@ -1,0 +1,489 @@
+{
+  "panel_sha256": "657e223d26d08077642a9c3ca8099438508f0db4bfea46f251fe4d9a8376d3df",
+  "engine_commit": "fa76963dc18f29769c412915476caec2864aff5a",
+  "development_only": true,
+  "runs": {
+    "v3": {
+      "model_sha256": "7eb69c3dde97fe6166c6c30e7c66a7ed7c65f8d138cc445d9c8598f4410079c8",
+      "training_exposure": {},
+      "total": {
+        "scheduled": 384,
+        "wins": 345,
+        "losses": 39,
+        "draws": 0,
+        "score": 0.8984375,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "disable_locks": 93,
+          "disable_move_locks": 93,
+          "encore_locks": 52,
+          "encored_failed_moves": 26,
+          "forced_losses_at_count_one": 0,
+          "lock_cant_actions": 29,
+          "lock_struggle_actions": 14,
+          "lock_turns_lost": 69,
+          "perish_ko_legal_switch_at_one": 46,
+          "perish_ko_no_switch_with_bench": 38,
+          "perish_ko_uncertain_switch": 24,
+          "perish_kos": 108,
+          "perish_slot_turns": 450,
+          "perish_trapped_slot_turns": 160
+        }
+      },
+      "specialists": {
+        "games": 288,
+        "wins": 251,
+        "wins_avoiding_signature": 259
+      },
+      "by_group": {
+        "encore": {
+          "games": 96,
+          "wins": 70,
+          "wins_avoiding_signature": 70
+        },
+        "disable": {
+          "games": 96,
+          "wins": 89,
+          "wins_avoiding_signature": 95
+        },
+        "perish_trap": {
+          "games": 96,
+          "wins": 92,
+          "wins_avoiding_signature": 94
+        },
+        "ordinary": {
+          "games": 96,
+          "wins": 94,
+          "wins_avoiding_signature": null
+        }
+      },
+      "by_team": {
+        "primary_switch_team": {
+          "games": 192,
+          "wins": 167,
+          "wins_avoiding_signature": null
+        },
+        "alternate_switch_team": {
+          "games": 192,
+          "wins": 178,
+          "wins_avoiding_signature": null
+        }
+      },
+      "sableye_charizard": {
+        "primary_switch_team": {
+          "games": 24,
+          "wins": 12,
+          "wins_avoiding_signature": 14
+        },
+        "alternate_switch_team": {
+          "games": 24,
+          "wins": 14,
+          "wins_avoiding_signature": 18
+        }
+      },
+      "protect_revealed": 0.9825,
+      "protect_hidden": 0.995
+    },
+    "A_control": {
+      "model_sha256": "85830abd038b9dc7c51dac8c5a72f5e787126cfb5f5a9dcec610fb77c1f65aa1",
+      "training_exposure": {},
+      "total": {
+        "scheduled": 384,
+        "wins": 344,
+        "losses": 40,
+        "draws": 0,
+        "score": 0.8958333333333334,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "disable_locks": 78,
+          "disable_move_locks": 78,
+          "encore_locks": 72,
+          "encored_failed_moves": 54,
+          "forced_losses_at_count_one": 0,
+          "lock_cant_actions": 14,
+          "lock_struggle_actions": 4,
+          "lock_turns_lost": 72,
+          "perish_ko_legal_switch_at_one": 50,
+          "perish_ko_no_switch_with_bench": 34,
+          "perish_ko_uncertain_switch": 22,
+          "perish_kos": 106,
+          "perish_slot_turns": 458,
+          "perish_trapped_slot_turns": 158
+        }
+      },
+      "specialists": {
+        "games": 288,
+        "wins": 254,
+        "wins_avoiding_signature": 264
+      },
+      "by_group": {
+        "encore": {
+          "games": 96,
+          "wins": 68,
+          "wins_avoiding_signature": 78
+        },
+        "disable": {
+          "games": 96,
+          "wins": 92,
+          "wins_avoiding_signature": 92
+        },
+        "perish_trap": {
+          "games": 96,
+          "wins": 94,
+          "wins_avoiding_signature": 94
+        },
+        "ordinary": {
+          "games": 96,
+          "wins": 90,
+          "wins_avoiding_signature": null
+        }
+      },
+      "by_team": {
+        "primary_switch_team": {
+          "games": 192,
+          "wins": 176,
+          "wins_avoiding_signature": null
+        },
+        "alternate_switch_team": {
+          "games": 192,
+          "wins": 168,
+          "wins_avoiding_signature": null
+        }
+      },
+      "sableye_charizard": {
+        "primary_switch_team": {
+          "games": 24,
+          "wins": 16,
+          "wins_avoiding_signature": 16
+        },
+        "alternate_switch_team": {
+          "games": 24,
+          "wins": 14,
+          "wins_avoiding_signature": 22
+        }
+      },
+      "protect_revealed": 0.8672,
+      "protect_hidden": 0.9734
+    },
+    "B_observations": {
+      "model_sha256": "aaf235ee29cfd705957becac8118309743b39f50806195fe3e95b7ce3398c77d",
+      "training_exposure": {},
+      "total": {
+        "scheduled": 384,
+        "wins": 330,
+        "losses": 54,
+        "draws": 0,
+        "score": 0.859375,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "disable_locks": 102,
+          "disable_move_locks": 102,
+          "encore_locks": 98,
+          "encored_failed_moves": 88,
+          "forced_losses_at_count_one": 0,
+          "lock_cant_actions": 54,
+          "lock_struggle_actions": 23,
+          "lock_turns_lost": 165,
+          "perish_ko_legal_switch_at_one": 18,
+          "perish_ko_no_switch_with_bench": 32,
+          "perish_ko_uncertain_switch": 28,
+          "perish_kos": 78,
+          "perish_slot_turns": 436,
+          "perish_trapped_slot_turns": 152
+        }
+      },
+      "specialists": {
+        "games": 288,
+        "wins": 234,
+        "wins_avoiding_signature": 249
+      },
+      "by_group": {
+        "encore": {
+          "games": 96,
+          "wins": 56,
+          "wins_avoiding_signature": 68
+        },
+        "disable": {
+          "games": 96,
+          "wins": 84,
+          "wins_avoiding_signature": 87
+        },
+        "perish_trap": {
+          "games": 96,
+          "wins": 94,
+          "wins_avoiding_signature": 94
+        },
+        "ordinary": {
+          "games": 96,
+          "wins": 96,
+          "wins_avoiding_signature": null
+        }
+      },
+      "by_team": {
+        "primary_switch_team": {
+          "games": 192,
+          "wins": 162,
+          "wins_avoiding_signature": null
+        },
+        "alternate_switch_team": {
+          "games": 192,
+          "wins": 168,
+          "wins_avoiding_signature": null
+        }
+      },
+      "sableye_charizard": {
+        "primary_switch_team": {
+          "games": 24,
+          "wins": 10,
+          "wins_avoiding_signature": 10
+        },
+        "alternate_switch_team": {
+          "games": 24,
+          "wins": 2,
+          "wins_avoiding_signature": 16
+        }
+      },
+      "protect_revealed": 0.7301,
+      "protect_hidden": 0.897
+    },
+    "C_specialists": {
+      "model_sha256": "9fdd5dcb5f29727b8be3cdea2367904319306a11d89f05533dc6834599d73717",
+      "training_exposure": {
+        "disable_games": 34853,
+        "disable_games_with_effect": 25342,
+        "encore_games": 35041,
+        "encore_games_with_effect": 18817,
+        "perishsong_games": 34941,
+        "perishsong_games_with_effect": 32212
+      },
+      "total": {
+        "scheduled": 384,
+        "wins": 333,
+        "losses": 51,
+        "draws": 0,
+        "score": 0.8671875,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "disable_locks": 114,
+          "disable_move_locks": 114,
+          "encore_locks": 126,
+          "encored_failed_moves": 98,
+          "forced_losses_at_count_one": 0,
+          "lock_cant_actions": 36,
+          "lock_struggle_actions": 16,
+          "lock_turns_lost": 150,
+          "perish_ko_legal_switch_at_one": 36,
+          "perish_ko_no_switch_with_bench": 42,
+          "perish_ko_uncertain_switch": 22,
+          "perish_kos": 100,
+          "perish_slot_turns": 436,
+          "perish_trapped_slot_turns": 166
+        }
+      },
+      "specialists": {
+        "games": 288,
+        "wins": 244,
+        "wins_avoiding_signature": 264
+      },
+      "by_group": {
+        "encore": {
+          "games": 96,
+          "wins": 64,
+          "wins_avoiding_signature": 82
+        },
+        "disable": {
+          "games": 96,
+          "wins": 86,
+          "wins_avoiding_signature": 92
+        },
+        "perish_trap": {
+          "games": 96,
+          "wins": 94,
+          "wins_avoiding_signature": 90
+        },
+        "ordinary": {
+          "games": 96,
+          "wins": 89,
+          "wins_avoiding_signature": null
+        }
+      },
+      "by_team": {
+        "primary_switch_team": {
+          "games": 192,
+          "wins": 166,
+          "wins_avoiding_signature": null
+        },
+        "alternate_switch_team": {
+          "games": 192,
+          "wins": 167,
+          "wins_avoiding_signature": null
+        }
+      },
+      "sableye_charizard": {
+        "primary_switch_team": {
+          "games": 24,
+          "wins": 8,
+          "wins_avoiding_signature": 14
+        },
+        "alternate_switch_team": {
+          "games": 24,
+          "wins": 10,
+          "wins_avoiding_signature": 24
+        }
+      },
+      "protect_revealed": 0.7674,
+      "protect_hidden": 0.9411
+    },
+    "D_combined": {
+      "model_sha256": "dbfdf98c810f30c9b080c8f52e985b95463b5c85225e6c49d31678f12207f87f",
+      "training_exposure": {
+        "disable_games": 34853,
+        "disable_games_with_effect": 24776,
+        "encore_games": 35041,
+        "encore_games_with_effect": 18154,
+        "perishsong_games": 34941,
+        "perishsong_games_with_effect": 31516
+      },
+      "total": {
+        "scheduled": 384,
+        "wins": 325,
+        "losses": 59,
+        "draws": 0,
+        "score": 0.8463541666666666,
+        "technical_failures": 0,
+        "engine_rejections": 0,
+        "status": {
+          "disable_locks": 116,
+          "disable_move_locks": 116,
+          "encore_locks": 110,
+          "encored_failed_moves": 70,
+          "forced_losses_at_count_one": 0,
+          "lock_cant_actions": 24,
+          "lock_struggle_actions": 10,
+          "lock_turns_lost": 104,
+          "perish_ko_legal_switch_at_one": 34,
+          "perish_ko_no_switch_with_bench": 16,
+          "perish_ko_uncertain_switch": 10,
+          "perish_kos": 60,
+          "perish_slot_turns": 384,
+          "perish_trapped_slot_turns": 94
+        }
+      },
+      "specialists": {
+        "games": 288,
+        "wins": 239,
+        "wins_avoiding_signature": 272
+      },
+      "by_group": {
+        "encore": {
+          "games": 96,
+          "wins": 53,
+          "wins_avoiding_signature": 80
+        },
+        "disable": {
+          "games": 96,
+          "wins": 90,
+          "wins_avoiding_signature": 96
+        },
+        "perish_trap": {
+          "games": 96,
+          "wins": 96,
+          "wins_avoiding_signature": 96
+        },
+        "ordinary": {
+          "games": 96,
+          "wins": 86,
+          "wins_avoiding_signature": null
+        }
+      },
+      "by_team": {
+        "primary_switch_team": {
+          "games": 192,
+          "wins": 162,
+          "wins_avoiding_signature": null
+        },
+        "alternate_switch_team": {
+          "games": 192,
+          "wins": 163,
+          "wins_avoiding_signature": null
+        }
+      },
+      "sableye_charizard": {
+        "primary_switch_team": {
+          "games": 24,
+          "wins": 14,
+          "wins_avoiding_signature": 16
+        },
+        "alternate_switch_team": {
+          "games": 24,
+          "wins": 1,
+          "wins_avoiding_signature": 24
+        }
+      },
+      "protect_revealed": 0.9959,
+      "protect_hidden": 0.9983
+    }
+  },
+  "comparisons": {
+    "A_control minus v3": {
+      "specialist_gain_pp": 1.04,
+      "family_bootstrap_95_pp": [
+        -5.9,
+        6.6
+      ]
+    },
+    "B_observations minus v3": {
+      "specialist_gain_pp": -5.9,
+      "family_bootstrap_95_pp": [
+        -15.63,
+        0.69
+      ]
+    },
+    "C_specialists minus v3": {
+      "specialist_gain_pp": -2.43,
+      "family_bootstrap_95_pp": [
+        -10.07,
+        4.86
+      ]
+    },
+    "D_combined minus v3": {
+      "specialist_gain_pp": -4.17,
+      "family_bootstrap_95_pp": [
+        -13.19,
+        3.47
+      ]
+    },
+    "B_observations minus A_control": {
+      "specialist_gain_pp": -6.94,
+      "family_bootstrap_95_pp": [
+        -20.83,
+        4.17
+      ]
+    },
+    "D_combined minus C_specialists": {
+      "specialist_gain_pp": -1.74,
+      "family_bootstrap_95_pp": [
+        -9.72,
+        6.94
+      ]
+    },
+    "C_specialists minus A_control": {
+      "specialist_gain_pp": -3.47,
+      "family_bootstrap_95_pp": [
+        -13.89,
+        6.94
+      ]
+    },
+    "D_combined minus B_observations": {
+      "specialist_gain_pp": 1.74,
+      "family_bootstrap_95_pp": [
+        -4.17,
+        6.25
+      ]
+    }
+  }
+}

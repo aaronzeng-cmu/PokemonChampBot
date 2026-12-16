@@ -1,0 +1,59 @@
+Primarina @ Assault Vest
+Ability: torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Flip Turn
+
+Heatran @ Leftovers
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 32 SpA / 3 Spe
+Calm Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Lava Plume
+
+Salamence @ Choice Specs
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 19 Atk / 14 SpA / 32 Spe
+Jolly Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Draco Meteor
+
+Golisopod @ Choice Band
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Spe
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Swords Dance
+
+Dragonite @ Weakness Policy
+Ability: multiscale
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Flamethrower
+
+Gliscor @ Life Orb
+Ability: poisonheal
+Level: 50
+EVs: 29 HP / 5 Def / 32 SpD
+Careful Nature
+- Earthquake
+- Protect
+- Toxic
+- U-turn

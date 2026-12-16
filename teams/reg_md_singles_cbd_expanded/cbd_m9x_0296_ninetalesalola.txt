@@ -1,0 +1,59 @@
+Ninetales-Alola @ Light Clay
+Ability: snowwarning
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Aurora Veil
+- Freeze-Dry
+- Encore
+- Blizzard
+
+Primarina @ Sitrus Berry
+Ability: torrent
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Quiet Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Encore
+
+Hippowdon @ Rocky Helmet
+Ability: sandstream
+Level: 50
+EVs: 32 HP / 12 Def / 22 SpD
+Relaxed Nature
+- Earthquake
+- Yawn
+- Stealth Rock
+- Ice Fang
+
+Dragonite @ Expert Belt
+Ability: multiscale
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Thunderbolt
+
+Golisopod @ Golisopite
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 SpD
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Leech Life
+
+Salamence @ Choice Scarf
+Ability: intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Naive Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Fire Blast

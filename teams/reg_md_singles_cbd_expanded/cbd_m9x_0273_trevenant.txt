@@ -1,0 +1,59 @@
+Trevenant @ Lum Berry
+Ability: harvest
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Careful Nature
+- Leech Seed
+- Will-O-Wisp
+- Protect
+- Curse
+
+Dondozo @ Assault Vest
+Ability: unaware
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Wave Crash
+- Avalanche
+- Rest
+- Sleep Talk
+
+Rillaboom @ Miracle Seed
+Ability: grassysurge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Superpower
+
+Latias @ Latiasite
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Mystical Fire
+
+Heatran @ Leftovers
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 32 SpA / 3 Spe
+Calm Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Lava Plume
+
+Mawile @ Focus Sash
+Ability: intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Jolly Nature
+- Play Rough
+- Sucker Punch
+- Fire Fang
+- Thunder Punch

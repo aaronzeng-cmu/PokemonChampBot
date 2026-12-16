@@ -1,0 +1,59 @@
+Indeedee @ Choice Scarf
+Ability: psychicsurge
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Expanding Force
+- Mystical Fire
+- Dazzling Gleam
+- Encore
+
+Hippowdon @ Leftovers
+Ability: sandstream
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Careful Nature
+- Earthquake
+- Yawn
+- Stealth Rock
+- Whirlwind
+
+Meowscarada @ Life Orb
+Ability: protean
+Level: 50
+EVs: 32 Atk / 1 Def / 1 SpD / 32 Spe
+Naive Nature
+- Triple Axel
+- Flower Trick
+- U-turn
+- Sucker Punch
+
+Archaludon @ Red Card
+Ability: stamina
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Draco Meteor
+- Flash Cannon
+- Thunderbolt
+- Roar
+
+Primarina @ Assault Vest
+Ability: torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Flip Turn
+
+Dragonite @ Dragoninite
+Ability: multiscale
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Modest Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Roost

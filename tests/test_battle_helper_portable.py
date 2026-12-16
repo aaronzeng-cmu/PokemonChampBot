@@ -223,6 +223,7 @@ def test_owned_reader_restarts_after_exit_and_stops_with_window(qapp, monkeypatc
     replacement = tmp_path / "replacement"
     replacement.mkdir()
     monkeypatch.setattr("src.battle_helper.live_session.wait_for_owned_reader_exit", lambda _session: True)
+    monkeypatch.setattr("src.battle_helper.ui.desktop_services.find_ldplayer_adb", lambda _configured=None: tmp_path / "adb.exe")
 
     def ensure(**kwargs):
         assert kwargs["owner_pid"] == os.getpid()

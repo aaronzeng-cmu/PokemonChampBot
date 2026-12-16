@@ -1,0 +1,14 @@
+{
+  "_comment": "Second-seed replication of the first scaled Champions Singles tranche (Dec 7, 2026), run after tranche 1 seed 0 (config/selfplay/md_singles_tranche1_1m.json) reached ADVANCE. Identical recipe, budget (4096 rounds x 256 = 1,048,576 games), roster and milestone cadence; only the seed differs. Evaluated under config/selfplay/md_singles_tranche1_eval_protocol_v1_replication.json.",
+  "seed": 2026120740,
+  "ppo_rounds": 4096,
+  "games_per_round": 256,
+  "critic_warmup_rounds": 4,
+  "width": 128,
+  "threads": 8,
+  "device": "cuda",
+  "preview_mode": "learned",
+  "carryover_sample_prob": 0.50,
+  "eval_checkpoint_every": 256,
+  "checkpoint_every": 32
+}

@@ -1,0 +1,59 @@
+Registeel @ Leftovers
+Ability: clearbody
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Body Press
+- Iron Defense
+- Amnesia
+- Metal Burst
+
+Golisopod @ Assault Vest
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- U-turn
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Hasty Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Aura Sphere
+
+Rillaboom @ Miracle Seed
+Ability: grassysurge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Superpower
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Magma Storm
+
+Garchomp @ Focus Sash
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Earth Power

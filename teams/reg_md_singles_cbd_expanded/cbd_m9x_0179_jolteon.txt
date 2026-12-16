@@ -1,0 +1,59 @@
+Jolteon @ Flame Orb
+Ability: voltabsorb
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Thunderbolt
+- Alluring Voice
+- Volt Switch
+- Calm Mind
+
+Gyarados @ Gyaradosite
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Power Whip
+- Earthquake
+- Dragon Dance
+- Temper Flare
+
+Primarina @ Sitrus Berry
+Ability: torrent
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Quiet Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Encore
+
+Heatran @ Assault Vest
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 30 SpA / 5 Spe
+Bold Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Power Gem
+
+Espeon @ Choice Specs
+Ability: magicbounce
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Timid Nature
+- Psychic
+- Shadow Ball
+- Power Gem
+- Grass Knot
+
+Tyranitar @ Tyranitarite
+Ability: sandstream
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Knock Off
+- Earthquake
+- Ice Punch
+- Stone Edge

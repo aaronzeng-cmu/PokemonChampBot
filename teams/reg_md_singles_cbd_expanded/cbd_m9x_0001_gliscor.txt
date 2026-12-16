@@ -1,0 +1,59 @@
+Gliscor @ Choice Band
+Ability: poisonheal
+Level: 50
+EVs: 29 HP / 5 Def / 32 SpD
+Careful Nature
+- Earthquake
+- Protect
+- Toxic
+- U-turn
+
+Heatran @ Assault Vest
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 30 SpA / 5 Spe
+Bold Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Power Gem
+
+Dondozo @ Chesto Berry
+Ability: unaware
+Level: 50
+EVs: 2 HP / 32 Atk / 32 SpD
+Impish Nature
+- Wave Crash
+- Avalanche
+- Rest
+- Protect
+
+Garchomp @ Garchompite Z
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Flamethrower
+
+Meowscarada @ Life Orb
+Ability: protean
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Triple Axel
+- Flower Trick
+- U-turn
+- Low Kick
+
+Latias @ Rocky Helmet
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Modest Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Aura Sphere

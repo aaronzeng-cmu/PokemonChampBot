@@ -523,6 +523,12 @@ class DesktopServices(QObject):
         from ..live_session import ensure_live_journal
         adb = find_ldplayer_adb(prefs.get("adb"))
         if adb is None:
+            if self._auto_connect:
+                # Auto-connect retries every 5 s; a modal here would stack up while LDPlayer is absent.
+                message = "Waiting for LDPlayer… adb.exe not found; set it under Helper → Emulator settings"
+                self.window.statusBar().showMessage(message)
+                self._connection_notice("waiting; retrying", message)
+                return
             QMessageBox.warning(self.window, "LDPlayer connection", "LDPlayer's adb.exe was not found. Open Helper → Emulator settings and browse to adb.exe in your LDPlayer folder.")
             return
         self._job("Connecting", lambda: ensure_live_journal(

@@ -1,0 +1,59 @@
+Rampardos @ Choice Band
+Ability: sheerforce
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Brave Nature
+- Earthquake
+- Supercell Slam
+- Head Smash
+- Avalanche
+
+Raichu @ Focus Sash
+Ability: lightningrod
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Jolly Nature
+- Zap Cannon
+- Focus Blast
+- Grass Knot
+- Substitute
+
+Corviknight @ Weakness Policy
+Ability: pressure
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Impish Nature
+- Roost
+- U-turn
+- Iron Defense
+- Taunt
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Magma Storm
+
+Primarina @ Sitrus Berry
+Ability: torrent
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Quiet Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Encore
+
+Golisopod @ Life Orb
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Jolly Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Close Combat

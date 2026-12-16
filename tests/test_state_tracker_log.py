@@ -20,6 +20,10 @@ from src.core.data.state_tokenizer import (
 from src.cv_bridge.battle_log_parser import parse_string
 from src.cv_bridge.state_tracker import LiveBattleTracker
 
+# Pinned copy of the June 2026 live team (Choice Scarf Ninetales-Alola, Clams); these tests
+# rely on its sets, while teams/champions_live_team.json follows whatever is played now.
+CLAMS_TEAM = Path(__file__).parent / "fixtures" / "state_tracker_choice_team.json"
+
 
 def _seed() -> LiveBattleTracker:
     t = LiveBattleTracker(battle_format="doubles", player_side="p1")
@@ -381,7 +385,7 @@ def test_active_icon_cannot_promote_an_unbrought_teammate() -> None:
 def test_live_form_reveal_does_not_duplicate_canonical_brought_identity():
     """Regression for validation battle 1: floette + floetteeternal became five."""
     t = LiveBattleTracker(battle_format="doubles", player_side="p1")
-    t.load_player_team_file("teams/champions_live_team.json")
+    t.load_player_team_file(str(CLAMS_TEAM))
     t.record_brought_ally(
         ["sinistcha", "milotic", "floetteeternal", "ceruledge"]
     )
@@ -741,7 +745,7 @@ def _legal_move_slots(mask) -> list[int]:
 
 def _seed_choice_team() -> LiveBattleTracker:
     t = LiveBattleTracker(battle_format="doubles", player_side="p1")
-    t.load_player_team_file("teams/champions_live_team.json")
+    t.load_player_team_file(str(CLAMS_TEAM))
     t.record_brought_ally(["ninetalesalola", "ceruledge", "milotic", "sinistcha"])
     t.update_from_perception(
         {
@@ -858,7 +862,7 @@ def test_non_choice_item_is_not_locked():
 
 def test_active_party_rows_excludes_on_field_partner_by_species():
     t = LiveBattleTracker(battle_format="doubles", player_side="p1")
-    t.load_player_team_file("teams/champions_live_team.json")
+    t.load_player_team_file(str(CLAMS_TEAM))
     # Party-screen row order == brought (preview-selection) order.
     t.record_brought_ally(["milotic", "sinistcha", "ceruledge", "ninetalesalola"])
     t.update_from_perception(

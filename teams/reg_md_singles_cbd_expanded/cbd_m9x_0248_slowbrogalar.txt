@@ -1,0 +1,59 @@
+Slowbro-Galar @ Quick Claw
+Ability: quickdraw
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Shell Side Arm
+- Ice Beam
+- Psychic
+- Flamethrower
+
+Greninja-Bond @ Focus Sash
+Ability: battlebond
+Level: 50
+EVs: 2 Atk / 32 SpA / 32 Spe
+Modest Nature
+- Dark Pulse
+- Ice Beam
+- Sludge Wave
+- Water Shuriken
+
+Primarina @ Leftovers
+Ability: torrent
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Bold Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Energy Ball
+
+Dragonite @ Rocky Helmet
+Ability: multiscale
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Thunderbolt
+
+Latios @ Choice Specs
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Thunderbolt
+
+Heatran @ Assault Vest
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 32 SpA / 3 Spe
+Calm Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Lava Plume

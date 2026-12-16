@@ -1,0 +1,59 @@
+Scolipede @ Scolipite
+Ability: speedboost
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Jolly Nature
+- Baton Pass
+- Protect
+- Iron Defense
+- Earthquake
+
+Gholdengo @ Air Balloon
+Ability: goodasgold
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Calm Nature
+- Shadow Ball
+- Make It Rain
+- Thunderbolt
+- Recover
+
+Gyarados @ Expert Belt
+Ability: intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Power Whip
+- Earthquake
+- Dragon Dance
+- Ice Fang
+
+Rillaboom @ Choice Band
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Drum Beating
+
+Heatran @ Leftovers
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 32 SpA / 3 Spe
+Calm Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Lava Plume
+
+Latias @ Rocky Helmet
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Modest Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Aura Sphere

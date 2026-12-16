@@ -1,0 +1,59 @@
+Heatran @ Life Orb
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Flash Cannon
+- Heat Crash
+- Earth Power
+- Protect
+
+Froslass @ Froslassite
+Ability: Cursed Body
+Level: 50
+EVs: 25 HP / 26 SpD / 15 Spe
+Timid Nature
+- Aurora Veil
+- Blizzard
+- Shadow Ball
+- Protect
+
+Regieleki @ Focus Sash
+Ability: Transistor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Electroweb
+- Thunderbolt
+- Volt Switch
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Adamant Nature
+- Close Combat
+- Gunk Shot
+- Fake Out
+- Protect
+
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Careful Nature
+- Fake Out
+- Wood Hammer
+- Grassy Glide
+- U-turn
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe
+Adamant Nature
+- Last Respects
+- Wave Crash
+- Flip Turn
+- Aqua Jet

@@ -1,0 +1,59 @@
+Politoed @ Choice Specs
+Ability: drizzle
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Encore
+- Perish Song
+- Surf
+- Earth Power
+
+Swampert @ Swampertite
+Ability: torrent
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Earthquake
+- Flip Turn
+- Ice Punch
+- Wave Crash
+
+Garchomp @ Focus Sash
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Earth Power
+
+Archaludon @ Leftovers
+Ability: stamina
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Timid Nature
+- Draco Meteor
+- Flash Cannon
+- Thunderbolt
+- Steel Beam
+
+Basculegion @ Mystic Water
+Ability: adaptability
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Adamant Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Ice Fang
+
+Salamence @ Salamencite
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Roost

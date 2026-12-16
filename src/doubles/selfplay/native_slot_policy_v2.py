@@ -18,6 +18,7 @@ from .native_slot_policy import (
     _masked_logs,
 )
 from .common import require
+from .public_status import MEMBER_FIELDS, MOVE_FIELDS, STATUS_WIDTH
 
 
 class NativeSlotPolicyV2(nn.Module):
@@ -79,6 +80,12 @@ class NativeSlotPolicyV2(nn.Module):
             nn.Linear(width, 1),
         )
 
+        if layout.status_version:
+            self.status_member = nn.Linear(len(MEMBER_FIELDS), width, bias=False)
+            self.status_move = nn.Linear(len(MOVE_FIELDS), width, bias=False)
+            nn.init.zeros_(self.status_member.weight)
+            nn.init.zeros_(self.status_move.weight)
+
         kind, targets, moves, switches, gimmick = (
             np.array(table[key][:slot_size], dtype=np.int64)
             for key in ('kind', 'target', 'move_slot', 'switch', 'gimmick')
@@ -100,17 +107,29 @@ class NativeSlotPolicyV2(nn.Module):
         ):
             self.register_buffer(name, torch.as_tensor(array), persistent=False)
 
+    def initialize_from(self, weights):
+        """Allow only the two zero projections to be absent from a legacy parent."""
+        if self.layout.status_version and "status_member.weight" not in weights and "status_move.weight" not in weights:
+            weights = {**weights, "status_member.weight": torch.zeros_like(self.status_member.weight),
+                       "status_move.weight": torch.zeros_like(self.status_move.weight)}
+        self.load_state_dict(weights, strict=True)
+
     def forward(self, obs: torch.Tensor, mask: torch.Tensor):
         layout = self.layout
         fields = obs[:, EMPTY * layout.row:layout.width]
         rows = obs[:, :EMPTY * layout.row].reshape(-1, EMPTY, layout.row)
         active = obs[:, layout.width:layout.width + 2 * ACTIVE].to(dtype=torch.long)
-        extras = obs[:, layout.width + 2 * ACTIVE:].reshape(-1, EMPTY, ROW_EXTRAS)
+        extras = obs[:, layout.width + 2 * ACTIVE:layout.base_size].reshape(-1, EMPTY, ROW_EXTRAS)
 
         move_rows = rows[:, :, layout.move_at:].reshape(-1, EMPTY, MOVES, layout.move_step)
         move_extras = extras[:, :, MON_EXTRAS:].reshape(-1, EMPTY, MOVES, MOVE_EXTRAS)
         move_known = move_rows[:, :, :, :1]
-        moves = self.move_encoder(torch.cat((move_rows, move_extras), dim=-1)) * move_known
+        moves = self.move_encoder(torch.cat((move_rows, move_extras), dim=-1))
+        if layout.status_version:
+            status = obs[:, layout.base_size:].reshape(-1, EMPTY, STATUS_WIDTH)
+            move_status = status[:, :, len(MEMBER_FIELDS):].reshape(-1, EMPTY, MOVES, len(MOVE_FIELDS))
+            moves = moves + self.status_move(move_status)
+        moves = moves * move_known
         moves_mean = moves.mean(dim=2)
         moves_max = moves.masked_fill(move_known <= 0, -1e4).max(dim=2).values
         has_any_move = (move_known.sum(dim=2) > 0).to(obs.dtype)
@@ -122,7 +141,10 @@ class NativeSlotPolicyV2(nn.Module):
             extras[:, :, :MON_EXTRAS],
             moves_mean,
             moves_max,
-        ), dim=-1)) * present
+        ), dim=-1))
+        if layout.status_version:
+            members = members + self.status_member(status[:, :, :len(MEMBER_FIELDS)])
+        members = members * present
 
         members_pad = torch.cat((members, torch.zeros_like(members[:, :1])), dim=1)
         moves_pad = torch.cat((moves, torch.zeros_like(moves[:, :1])), dim=1)

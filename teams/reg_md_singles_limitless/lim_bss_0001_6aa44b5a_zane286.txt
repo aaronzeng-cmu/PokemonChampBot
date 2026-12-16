@@ -1,0 +1,59 @@
+Maushold @ Wide Lens
+Ability: Technician
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Jolly Nature
+- Population Bomb
+- Bite
+- Tidy Up
+- Encore
+
+Arboliva @ Grassy Seed
+Ability: Seed Sower
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Relaxed Nature
+- Giga Drain
+- Leech Seed
+- Strength Sap
+- Protect
+
+Feraligatr @ Feraligite
+Ability: Sheer Force
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Liquidation
+- Ice Punch
+- Body Slam
+- Dragon Dance
+
+Espathra @ Focus Sash
+Ability: Speed Boost
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Lumina Crash
+- Protect
+- Baton Pass
+- Calm Mind
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Modest Nature
+- Air Slash
+- Ice Beam
+- Flamethrower
+- Extreme Speed
+
+Heliolisk @ Life Orb
+Ability: Dry Skin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Thunderbolt
+- Hyper Voice
+- Volt Switch
+- Focus Blast

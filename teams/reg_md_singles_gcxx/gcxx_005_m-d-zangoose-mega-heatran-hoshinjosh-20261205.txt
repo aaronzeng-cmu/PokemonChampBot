@@ -1,0 +1,59 @@
+Heatran @ Heatranite
+Ability: Flash Fire
+Level: 50
+EVs: 30 HP / 32 SpA / 4 Spe
+Modest Nature
+- Flamethrower
+- Flash Cannon
+- Earth Power
+- Power Gem
+
+Rillaboom @ Choice Band
+Ability: Grassy Surge
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+- U-turn
+
+Latios @ Choice Specs
+Ability: Levitate
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Draco Meteor
+- Luster Purge
+- Aura Sphere
+- Thunderbolt
+
+Zangoose @ Toxic Orb
+Ability: Toxic Boost
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Fake Out
+- Facade
+- Knock Off
+- Quick Attack
+
+Primarina @ Sitrus Berry
+Ability: Torrent
+Level: 50
+EVs: 30 HP / 32 SpA / 4 Spe
+Modest Nature
+- Sparkling Aria
+- Moonblast
+- Encore
+- Aqua Jet
+
+Gholdengo @ Air Balloon
+Ability: Good as Gold
+Level: 50
+EVs: 32 HP / 24 SpA / 8 SpD / 2 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Nasty Plot
+- Recover

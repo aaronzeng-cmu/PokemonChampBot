@@ -1,0 +1,853 @@
+{
+  "schema": "singles-tranche-eval-evidence-v1",
+  "generated_at_utc": "2026-12-08T12:15:46.605458+00:00",
+  "note": "Compact copy of build/singles_tranche3_eval_v1/report.json and build/singles_tranche3_monitor.json (per-game rows and checkpoints stay in build/, which git ignores). Showdown scores are for the first-named player with family product-weight bootstrap 95% intervals; A1 pools the dev and human-panel games against tranche 2. Monitor scores are native pikapro trend lines, not protocol scores.",
+  "protocol": {
+    "path": "config/selfplay/md_singles_tranche3_matchup_head_eval_protocol_v1.json",
+    "sha256": "394e4e96521adb8021726ac585d38b7c2414bc9cb3285a146df4ae2ca1ba432c"
+  },
+  "training": {
+    "status": "complete",
+    "cursor": {
+      "rounds": 4096,
+      "games": 1048576,
+      "samples": 21484430,
+      "steps": 124906
+    },
+    "model_sha256": "5246899aa4f5120bad32e76b49575ef0742ba343e8f8698c31ddefc520ef4595",
+    "parameters": 397444,
+    "games_per_hour": 450644.7582313759,
+    "peak_gpu_mb": 374.142578125,
+    "session_seconds": 8376.606,
+    "seed": 2026120750,
+    "preview_head": "matchup",
+    "config": "config/selfplay/md_singles_tranche3_matchup_head.json",
+    "roster": "data/reg_md/md_singles_train_roster_v2.json",
+    "out_dir": "build/singles_tranche3_1m_matchup_v2_seed0",
+    "turn_capped_games": {
+      "total": 1,
+      "by_round": {
+        "3913": 1
+      }
+    }
+  },
+  "candidates": {
+    "tranche3_matchup_vs_max_damage": {
+      "tranche3_matchup": {
+        "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\build\\singles_tranche3_1m_matchup_v2_seed0\\final.pt",
+        "checkpoint_sha256": "4a25dc6db6805029db04ef07400aeaf50999257c5794e60e8edb70a5f3717001",
+        "model_sha256": "5246899aa4f5120bad32e76b49575ef0742ba343e8f8698c31ddefc520ef4595",
+        "preview_mode": "learned",
+        "preview_head": "matchup",
+        "cursor": {
+          "rounds": 4096,
+          "games": 1048576,
+          "samples": 21484430,
+          "steps": 124906
+        },
+        "training_seed": 2026120750,
+        "width": 128
+      }
+    },
+    "tranche3_matchup_vs_max_damage__human_md": {
+      "tranche3_matchup": {
+        "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\build\\singles_tranche3_1m_matchup_v2_seed0\\final.pt",
+        "checkpoint_sha256": "4a25dc6db6805029db04ef07400aeaf50999257c5794e60e8edb70a5f3717001",
+        "model_sha256": "5246899aa4f5120bad32e76b49575ef0742ba343e8f8698c31ddefc520ef4595",
+        "preview_mode": "learned",
+        "preview_head": "matchup",
+        "cursor": {
+          "rounds": 4096,
+          "games": 1048576,
+          "samples": 21484430,
+          "steps": 124906
+        },
+        "training_seed": 2026120750,
+        "width": 128
+      }
+    },
+    "tranche3_matchup_vs_simple_heuristics": {
+      "tranche3_matchup": {
+        "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\build\\singles_tranche3_1m_matchup_v2_seed0\\final.pt",
+        "checkpoint_sha256": "4a25dc6db6805029db04ef07400aeaf50999257c5794e60e8edb70a5f3717001",
+        "model_sha256": "5246899aa4f5120bad32e76b49575ef0742ba343e8f8698c31ddefc520ef4595",
+        "preview_mode": "learned",
+        "preview_head": "matchup",
+        "cursor": {
+          "rounds": 4096,
+          "games": 1048576,
+          "samples": 21484430,
+          "steps": 124906
+        },
+        "training_seed": 2026120750,
+        "width": 128
+      }
+    },
+    "tranche3_matchup_vs_tranche2_v2": {
+      "tranche3_matchup": {
+        "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\build\\singles_tranche3_1m_matchup_v2_seed0\\final.pt",
+        "checkpoint_sha256": "4a25dc6db6805029db04ef07400aeaf50999257c5794e60e8edb70a5f3717001",
+        "model_sha256": "5246899aa4f5120bad32e76b49575ef0742ba343e8f8698c31ddefc520ef4595",
+        "preview_mode": "learned",
+        "preview_head": "matchup",
+        "cursor": {
+          "rounds": 4096,
+          "games": 1048576,
+          "samples": 21484430,
+          "steps": 124906
+        },
+        "training_seed": 2026120750,
+        "width": 128
+      },
+      "tranche2_v2": {
+        "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\build\\singles_tranche2_1m_roster_v2_seed0\\final.pt",
+        "checkpoint_sha256": "c8d8064da7b6ad971a75644ce0cabb9a34c523f96d424a51a14988ba404aaf6a",
+        "model_sha256": "776dffecfacf06a2cfab13d3d5ed52a10e58d9de475f65a5cd68f76539fe7f9a",
+        "preview_mode": "learned",
+        "preview_head": "additive",
+        "cursor": {
+          "rounds": 4096,
+          "games": 1048576,
+          "samples": 21653744,
+          "steps": 127237
+        },
+        "training_seed": 2026120750,
+        "width": 128
+      }
+    },
+    "tranche3_matchup_vs_tranche2_v2__human_md": {
+      "tranche3_matchup": {
+        "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\build\\singles_tranche3_1m_matchup_v2_seed0\\final.pt",
+        "checkpoint_sha256": "4a25dc6db6805029db04ef07400aeaf50999257c5794e60e8edb70a5f3717001",
+        "model_sha256": "5246899aa4f5120bad32e76b49575ef0742ba343e8f8698c31ddefc520ef4595",
+        "preview_mode": "learned",
+        "preview_head": "matchup",
+        "cursor": {
+          "rounds": 4096,
+          "games": 1048576,
+          "samples": 21484430,
+          "steps": 124906
+        },
+        "training_seed": 2026120750,
+        "width": 128
+      },
+      "tranche2_v2": {
+        "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\build\\singles_tranche2_1m_roster_v2_seed0\\final.pt",
+        "checkpoint_sha256": "c8d8064da7b6ad971a75644ce0cabb9a34c523f96d424a51a14988ba404aaf6a",
+        "model_sha256": "776dffecfacf06a2cfab13d3d5ed52a10e58d9de475f65a5cd68f76539fe7f9a",
+        "preview_mode": "learned",
+        "preview_head": "additive",
+        "cursor": {
+          "rounds": 4096,
+          "games": 1048576,
+          "samples": 21653744,
+          "steps": 127237
+        },
+        "training_seed": 2026120750,
+        "width": 128
+      }
+    }
+  },
+  "complete": true,
+  "summaries": {
+    "max_damage_vs_simple_heuristics": {
+      "games": 552,
+      "score_a": 0.2917,
+      "wins_a": 161,
+      "draws": 0,
+      "losses_a": 391,
+      "technical_failures": 0,
+      "wilson_ci95_a": [
+        0.2553,
+        0.3309
+      ],
+      "family_bootstrap_ci95_a": [
+        0.2271,
+        0.3588
+      ],
+      "pair_cluster_ci95_a": [
+        0.2554,
+        0.3297
+      ],
+      "mean_turns": 8.82,
+      "wall_seconds": 49.1,
+      "preview_a_top_leads": {
+        "Garchomp": 56,
+        "Primarina": 38,
+        "Hippowdon": 37,
+        "Golisopod": 33,
+        "Heatran": 27,
+        "Archaludon": 26,
+        "Salamence": 26,
+        "Gyarados": 24,
+        "Lucario": 23,
+        "Mimikyu": 22,
+        "Latios": 20,
+        "Rillaboom": 19
+      }
+    },
+    "tranche3_matchup_vs_max_damage": {
+      "games": 552,
+      "score_a": 0.8641,
+      "wins_a": 477,
+      "draws": 0,
+      "losses_a": 75,
+      "technical_failures": 0,
+      "wilson_ci95_a": [
+        0.833,
+        0.8902
+      ],
+      "family_bootstrap_ci95_a": [
+        0.8068,
+        0.917
+      ],
+      "pair_cluster_ci95_a": [
+        0.8351,
+        0.8931
+      ],
+      "mean_turns": 8.39,
+      "wall_seconds": 63.0,
+      "preview_a_top_leads": {
+        "Lucario": 78,
+        "Gholdengo": 53,
+        "Heatran": 40,
+        "Primarina": 38,
+        "Latios": 35,
+        "Rillaboom": 30,
+        "Mimikyu": 29,
+        "Dragonite": 28,
+        "Archaludon": 25,
+        "Indeedee": 21,
+        "Cinderace": 21,
+        "Garchomp": 19
+      }
+    },
+    "tranche3_matchup_vs_max_damage__human_md": {
+      "games": 360,
+      "score_a": 0.8861,
+      "wins_a": 319,
+      "draws": 0,
+      "losses_a": 41,
+      "technical_failures": 0,
+      "wilson_ci95_a": [
+        0.8491,
+        0.9149
+      ],
+      "family_bootstrap_ci95_a": [
+        0.8171,
+        0.9507
+      ],
+      "pair_cluster_ci95_a": [
+        0.8472,
+        0.9194
+      ],
+      "mean_turns": 8.53,
+      "wall_seconds": 41.2,
+      "preview_a_top_leads": {
+        "Meganium": 58,
+        "Indeedee": 55,
+        "Cinderace": 31,
+        "Golisopod": 24,
+        "Archaludon": 23,
+        "Rillaboom": 21,
+        "Mimikyu": 15,
+        "Tyranitar": 15,
+        "Latios": 13,
+        "Gholdengo": 13,
+        "Zangoose": 12,
+        "Rotom-Heat": 12
+      }
+    },
+    "tranche3_matchup_vs_simple_heuristics": {
+      "games": 552,
+      "score_a": 0.7391,
+      "wins_a": 408,
+      "draws": 0,
+      "losses_a": 144,
+      "technical_failures": 0,
+      "wilson_ci95_a": [
+        0.7009,
+        0.774
+      ],
+      "family_bootstrap_ci95_a": [
+        0.6673,
+        0.8047
+      ],
+      "pair_cluster_ci95_a": [
+        0.7029,
+        0.7754
+      ],
+      "mean_turns": 8.51,
+      "wall_seconds": 60.4,
+      "preview_a_top_leads": {
+        "Lucario": 78,
+        "Gholdengo": 53,
+        "Heatran": 40,
+        "Primarina": 38,
+        "Latios": 35,
+        "Rillaboom": 30,
+        "Mimikyu": 29,
+        "Dragonite": 28,
+        "Archaludon": 25,
+        "Indeedee": 21,
+        "Cinderace": 21,
+        "Garchomp": 19
+      }
+    },
+    "tranche3_matchup_vs_tranche2_v2": {
+      "games": 552,
+      "score_a": 0.4873,
+      "wins_a": 269,
+      "draws": 0,
+      "losses_a": 283,
+      "technical_failures": 0,
+      "wilson_ci95_a": [
+        0.4459,
+        0.529
+      ],
+      "family_bootstrap_ci95_a": [
+        0.4248,
+        0.5481
+      ],
+      "pair_cluster_ci95_a": [
+        0.4457,
+        0.529
+      ],
+      "mean_turns": 9.88,
+      "wall_seconds": 74.0,
+      "preview_a_top_leads": {
+        "Lucario": 78,
+        "Gholdengo": 53,
+        "Heatran": 40,
+        "Primarina": 38,
+        "Latios": 35,
+        "Rillaboom": 30,
+        "Mimikyu": 29,
+        "Dragonite": 28,
+        "Archaludon": 25,
+        "Indeedee": 21,
+        "Cinderace": 21,
+        "Garchomp": 19
+      }
+    },
+    "tranche3_matchup_vs_tranche2_v2__human_md": {
+      "games": 360,
+      "score_a": 0.55,
+      "wins_a": 198,
+      "draws": 0,
+      "losses_a": 162,
+      "technical_failures": 0,
+      "wilson_ci95_a": [
+        0.4984,
+        0.6006
+      ],
+      "family_bootstrap_ci95_a": [
+        0.45,
+        0.6463
+      ],
+      "pair_cluster_ci95_a": [
+        0.4917,
+        0.6083
+      ],
+      "mean_turns": 11.56,
+      "wall_seconds": 55.3,
+      "preview_a_top_leads": {
+        "Meganium": 58,
+        "Indeedee": 55,
+        "Cinderace": 31,
+        "Golisopod": 24,
+        "Archaludon": 23,
+        "Rillaboom": 21,
+        "Mimikyu": 15,
+        "Tyranitar": 15,
+        "Latios": 13,
+        "Gholdengo": 13,
+        "Zangoose": 12,
+        "Rotom-Heat": 12
+      }
+    }
+  },
+  "gates": {
+    "tranche3_matchup": {
+      "G1_head_to_head": {
+        "score": 0.8641,
+        "family_ci95": [
+          0.8068,
+          0.917
+        ],
+        "pass": true,
+        "point_above_half": true
+      },
+      "G2_independent_non_inferiority": {
+        "matched_games": 552,
+        "mean_difference": 0.4475,
+        "family_bootstrap_ci95": [
+          0.332,
+          0.5475
+        ],
+        "pass": true
+      },
+      "G4_technical": {
+        "technical_failures": 0,
+        "matchups": [
+          "tranche3_matchup_vs_max_damage",
+          "tranche3_matchup_vs_max_damage__human_md",
+          "tranche3_matchup_vs_simple_heuristics",
+          "tranche3_matchup_vs_tranche2_v2",
+          "tranche3_matchup_vs_tranche2_v2__human_md"
+        ],
+        "pass": true
+      },
+      "all_pass": true
+    },
+    "tranche2_v2": {
+      "G4_technical": {
+        "technical_failures": 0,
+        "matchups": [
+          "tranche3_matchup_vs_tranche2_v2",
+          "tranche3_matchup_vs_tranche2_v2__human_md"
+        ],
+        "pass": true
+      },
+      "all_pass": false
+    }
+  },
+  "decision": {
+    "verdict": "REJECT",
+    "primary_candidate": "tranche3_matchup",
+    "pooled_gates": {
+      "A1_vs_additive_dev_and_human": {
+        "matchups": [
+          "tranche3_matchup_vs_tranche2_v2",
+          "tranche3_matchup_vs_tranche2_v2__human_md"
+        ],
+        "games": 912,
+        "score": 0.5121,
+        "wilson_ci95": [
+          0.4796,
+          0.5444
+        ],
+        "family_ci95": [
+          0.4554,
+          0.5688
+        ],
+        "threshold_lb": 0.5,
+        "pass": false
+      },
+      "A2_vs_additive_dev": {
+        "matchups": [
+          "tranche3_matchup_vs_tranche2_v2"
+        ],
+        "games": 552,
+        "score": 0.4873,
+        "wilson_ci95": [
+          0.4459,
+          0.529
+        ],
+        "family_ci95": [
+          0.4248,
+          0.5481
+        ],
+        "threshold_lb": 0.45,
+        "pass": false
+      }
+    },
+    "human_md_panel": {
+      "tranche3_matchup_vs_max_damage__human_md": {
+        "score_a": 0.8861,
+        "games": 360,
+        "wilson_ci95_a": [
+          0.8491,
+          0.9149
+        ],
+        "family_bootstrap_ci95_a": [
+          0.8171,
+          0.9507
+        ],
+        "technical_failures": 0
+      },
+      "tranche3_matchup_vs_tranche2_v2__human_md": {
+        "score_a": 0.55,
+        "games": 360,
+        "wilson_ci95_a": [
+          0.4984,
+          0.6006
+        ],
+        "family_bootstrap_ci95_a": [
+          0.45,
+          0.6463
+        ],
+        "technical_failures": 0
+      }
+    }
+  },
+  "mechanism_descriptive": {
+    "tranche2_additive_final": {
+      "dev": {
+        "entropy_norm": 0.3545,
+        "lead_top_share": 0.5803,
+        "lead_opponent_tv": 0.34,
+        "vs_simple_heuristics": 0.7283,
+        "vs_max_base_power": 0.875
+      },
+      "human_md": {
+        "entropy_norm": 0.3303,
+        "lead_top_share": 0.6757,
+        "lead_opponent_tv": 0.2856,
+        "vs_simple_heuristics": 0.7222,
+        "vs_max_base_power": 0.8889
+      }
+    },
+    "tranche3_matchup_final": {
+      "dev": {
+        "entropy_norm": 0.3039,
+        "lead_top_share": 0.5735,
+        "lead_opponent_tv": 0.4218,
+        "vs_simple_heuristics": 0.7283,
+        "vs_max_base_power": 0.8678
+      },
+      "human_md": {
+        "entropy_norm": 0.2783,
+        "lead_top_share": 0.5916,
+        "lead_opponent_tv": 0.4104,
+        "vs_simple_heuristics": 0.7111,
+        "vs_max_base_power": 0.8333
+      }
+    }
+  },
+  "monitor": {
+    "pools": {
+      "dev": "config/selfplay/md_singles_dev_pool_v1.json",
+      "human_md": "config/selfplay/md_singles_human_panel_v1.json"
+    },
+    "opponents": [
+      "simple_heuristics",
+      "max_base_power"
+    ],
+    "trend": [
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-000256.pt",
+        "games_trained": 65536,
+        "model_sha256": "5c486ef27a6f",
+        "dev": {
+          "entropy_norm": 0.4829,
+          "lead_top_share": 0.5813,
+          "lead_opponent_tv": 0.1739,
+          "vs_simple_heuristics": 0.5562,
+          "vs_max_base_power": 0.7862
+        },
+        "human_md": {
+          "entropy_norm": 0.5168,
+          "lead_top_share": 0.4514,
+          "lead_opponent_tv": 0.2116,
+          "vs_simple_heuristics": 0.6333,
+          "vs_max_base_power": 0.8333
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-000512.pt",
+        "games_trained": 131072,
+        "model_sha256": "c700fe765b1c",
+        "dev": {
+          "entropy_norm": 0.4959,
+          "lead_top_share": 0.614,
+          "lead_opponent_tv": 0.2557,
+          "vs_simple_heuristics": 0.5616,
+          "vs_max_base_power": 0.7464
+        },
+        "human_md": {
+          "entropy_norm": 0.4757,
+          "lead_top_share": 0.6232,
+          "lead_opponent_tv": 0.2072,
+          "vs_simple_heuristics": 0.5889,
+          "vs_max_base_power": 0.7444
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-000768.pt",
+        "games_trained": 196608,
+        "model_sha256": "798319cbadd8",
+        "dev": {
+          "entropy_norm": 0.4788,
+          "lead_top_share": 0.5032,
+          "lead_opponent_tv": 0.289,
+          "vs_simple_heuristics": 0.5797,
+          "vs_max_base_power": 0.7699
+        },
+        "human_md": {
+          "entropy_norm": 0.4305,
+          "lead_top_share": 0.4849,
+          "lead_opponent_tv": 0.3081,
+          "vs_simple_heuristics": 0.5667,
+          "vs_max_base_power": 0.7333
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-001024.pt",
+        "games_trained": 262144,
+        "model_sha256": "ab3512ba4e71",
+        "dev": {
+          "entropy_norm": 0.4391,
+          "lead_top_share": 0.5288,
+          "lead_opponent_tv": 0.4061,
+          "vs_simple_heuristics": 0.6268,
+          "vs_max_base_power": 0.8297
+        },
+        "human_md": {
+          "entropy_norm": 0.4689,
+          "lead_top_share": 0.4986,
+          "lead_opponent_tv": 0.3819,
+          "vs_simple_heuristics": 0.5444,
+          "vs_max_base_power": 0.7
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-001280.pt",
+        "games_trained": 327680,
+        "model_sha256": "f655c9c16d4e",
+        "dev": {
+          "entropy_norm": 0.4155,
+          "lead_top_share": 0.5282,
+          "lead_opponent_tv": 0.3923,
+          "vs_simple_heuristics": 0.5833,
+          "vs_max_base_power": 0.8007
+        },
+        "human_md": {
+          "entropy_norm": 0.4273,
+          "lead_top_share": 0.5048,
+          "lead_opponent_tv": 0.3641,
+          "vs_simple_heuristics": 0.6444,
+          "vs_max_base_power": 0.8333
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-001536.pt",
+        "games_trained": 393216,
+        "model_sha256": "7214db6faab8",
+        "dev": {
+          "entropy_norm": 0.3857,
+          "lead_top_share": 0.5364,
+          "lead_opponent_tv": 0.3723,
+          "vs_simple_heuristics": 0.6612,
+          "vs_max_base_power": 0.8315
+        },
+        "human_md": {
+          "entropy_norm": 0.3875,
+          "lead_top_share": 0.541,
+          "lead_opponent_tv": 0.3798,
+          "vs_simple_heuristics": 0.6667,
+          "vs_max_base_power": 0.7333
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-001792.pt",
+        "games_trained": 458752,
+        "model_sha256": "67c32497c28b",
+        "dev": {
+          "entropy_norm": 0.3604,
+          "lead_top_share": 0.5831,
+          "lead_opponent_tv": 0.3914,
+          "vs_simple_heuristics": 0.683,
+          "vs_max_base_power": 0.8424
+        },
+        "human_md": {
+          "entropy_norm": 0.337,
+          "lead_top_share": 0.5936,
+          "lead_opponent_tv": 0.3719,
+          "vs_simple_heuristics": 0.6778,
+          "vs_max_base_power": 0.8444
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-002048.pt",
+        "games_trained": 524288,
+        "model_sha256": "eba4262af9bb",
+        "dev": {
+          "entropy_norm": 0.3864,
+          "lead_top_share": 0.4949,
+          "lead_opponent_tv": 0.4527,
+          "vs_simple_heuristics": 0.6757,
+          "vs_max_base_power": 0.8207
+        },
+        "human_md": {
+          "entropy_norm": 0.3346,
+          "lead_top_share": 0.5532,
+          "lead_opponent_tv": 0.4158,
+          "vs_simple_heuristics": 0.7222,
+          "vs_max_base_power": 0.8444
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-002304.pt",
+        "games_trained": 589824,
+        "model_sha256": "fd9b6af79fb3",
+        "dev": {
+          "entropy_norm": 0.3617,
+          "lead_top_share": 0.5089,
+          "lead_opponent_tv": 0.4297,
+          "vs_simple_heuristics": 0.6775,
+          "vs_max_base_power": 0.8098
+        },
+        "human_md": {
+          "entropy_norm": 0.3679,
+          "lead_top_share": 0.5479,
+          "lead_opponent_tv": 0.384,
+          "vs_simple_heuristics": 0.6111,
+          "vs_max_base_power": 0.7556
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-002560.pt",
+        "games_trained": 655360,
+        "model_sha256": "6aa3512f0374",
+        "dev": {
+          "entropy_norm": 0.3489,
+          "lead_top_share": 0.579,
+          "lead_opponent_tv": 0.3942,
+          "vs_simple_heuristics": 0.6667,
+          "vs_max_base_power": 0.8406
+        },
+        "human_md": {
+          "entropy_norm": 0.3607,
+          "lead_top_share": 0.595,
+          "lead_opponent_tv": 0.366,
+          "vs_simple_heuristics": 0.6889,
+          "vs_max_base_power": 0.8556
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-002816.pt",
+        "games_trained": 720896,
+        "model_sha256": "99693122fd99",
+        "dev": {
+          "entropy_norm": 0.3316,
+          "lead_top_share": 0.4765,
+          "lead_opponent_tv": 0.4945,
+          "vs_simple_heuristics": 0.6957,
+          "vs_max_base_power": 0.8424
+        },
+        "human_md": {
+          "entropy_norm": 0.3101,
+          "lead_top_share": 0.5393,
+          "lead_opponent_tv": 0.4468,
+          "vs_simple_heuristics": 0.6222,
+          "vs_max_base_power": 0.8556
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-003072.pt",
+        "games_trained": 786432,
+        "model_sha256": "597f91f0e394",
+        "dev": {
+          "entropy_norm": 0.3345,
+          "lead_top_share": 0.4661,
+          "lead_opponent_tv": 0.4804,
+          "vs_simple_heuristics": 0.6757,
+          "vs_max_base_power": 0.8514
+        },
+        "human_md": {
+          "entropy_norm": 0.2984,
+          "lead_top_share": 0.5139,
+          "lead_opponent_tv": 0.4761,
+          "vs_simple_heuristics": 0.6889,
+          "vs_max_base_power": 0.8556
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-003328.pt",
+        "games_trained": 851968,
+        "model_sha256": "0bfbaa424d37",
+        "dev": {
+          "entropy_norm": 0.3063,
+          "lead_top_share": 0.496,
+          "lead_opponent_tv": 0.4889,
+          "vs_simple_heuristics": 0.6938,
+          "vs_max_base_power": 0.8478
+        },
+        "human_md": {
+          "entropy_norm": 0.2791,
+          "lead_top_share": 0.5693,
+          "lead_opponent_tv": 0.4374,
+          "vs_simple_heuristics": 0.7778,
+          "vs_max_base_power": 0.8889
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-003584.pt",
+        "games_trained": 917504,
+        "model_sha256": "7e281b5e4823",
+        "dev": {
+          "entropy_norm": 0.3087,
+          "lead_top_share": 0.5353,
+          "lead_opponent_tv": 0.4414,
+          "vs_simple_heuristics": 0.7228,
+          "vs_max_base_power": 0.875
+        },
+        "human_md": {
+          "entropy_norm": 0.283,
+          "lead_top_share": 0.5878,
+          "lead_opponent_tv": 0.4085,
+          "vs_simple_heuristics": 0.7111,
+          "vs_max_base_power": 0.8333
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-003840.pt",
+        "games_trained": 983040,
+        "model_sha256": "d760ddf5dd6f",
+        "dev": {
+          "entropy_norm": 0.3059,
+          "lead_top_share": 0.503,
+          "lead_opponent_tv": 0.4689,
+          "vs_simple_heuristics": 0.712,
+          "vs_max_base_power": 0.8514
+        },
+        "human_md": {
+          "entropy_norm": 0.2914,
+          "lead_top_share": 0.5559,
+          "lead_opponent_tv": 0.4555,
+          "vs_simple_heuristics": 0.8,
+          "vs_max_base_power": 0.8667
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/checkpoints/round-004096.pt",
+        "games_trained": 1048576,
+        "model_sha256": "5246899aa4f5",
+        "dev": {
+          "entropy_norm": 0.3039,
+          "lead_top_share": 0.5735,
+          "lead_opponent_tv": 0.4218,
+          "vs_simple_heuristics": 0.7283,
+          "vs_max_base_power": 0.8678
+        },
+        "human_md": {
+          "entropy_norm": 0.2783,
+          "lead_top_share": 0.5916,
+          "lead_opponent_tv": 0.4104,
+          "vs_simple_heuristics": 0.7111,
+          "vs_max_base_power": 0.8333
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/final.pt",
+        "games_trained": 1048576,
+        "model_sha256": "5246899aa4f5",
+        "dev": {
+          "entropy_norm": 0.3039,
+          "lead_top_share": 0.5735,
+          "lead_opponent_tv": 0.4218,
+          "vs_simple_heuristics": 0.7283,
+          "vs_max_base_power": 0.8678
+        },
+        "human_md": {
+          "entropy_norm": 0.2783,
+          "lead_top_share": 0.5916,
+          "lead_opponent_tv": 0.4104,
+          "vs_simple_heuristics": 0.7111,
+          "vs_max_base_power": 0.8333
+        }
+      }
+    ]
+  }
+}

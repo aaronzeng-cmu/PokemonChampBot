@@ -1,0 +1,59 @@
+Cinderace @ Choice Band
+Ability: libero
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Naive Nature
+- Pyro Ball
+- High Jump Kick
+- Gunk Shot
+- Will-O-Wisp
+
+Garchomp @ Sitrus Berry
+Ability: roughskin
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Scale Shot
+
+Latias @ Latiasite
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Mystical Fire
+
+Salamence @ Choice Scarf
+Ability: intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Naive Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Fire Blast
+
+Mimikyu @ Spell Tag
+Ability: disguise
+Level: 50
+EVs: 29 HP / 32 Atk / 5 Def
+Brave Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Curse
+
+Golisopod @ Crabominite
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Spe
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Swords Dance

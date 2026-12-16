@@ -1,0 +1,59 @@
+Corviknight @ Weakness Policy
+Ability: pressure
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Impish Nature
+- Roost
+- U-turn
+- Iron Defense
+- Taunt
+
+Gliscor @ Toxic Orb
+Ability: poisonheal
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Earthquake
+- Protect
+- Toxic
+- Substitute
+
+Garchomp @ Focus Sash
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Earth Power
+
+Gengar @ Choice Scarf
+Ability: cursedbody
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Naive Nature
+- Sludge Wave
+- Shadow Ball
+- Destiny Bond
+- Hex
+
+Latios @ Life Orb
+Ability: levitate
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Ice Beam
+
+Latias @ Latiasite
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Mystical Fire

@@ -588,8 +588,7 @@ def test_helper_ui_instance_lock_prevents_duplicate_windows(tmp_path, qapp):
     again.unlock()
 
 
-def test_live_ui_waits_for_ldplayer_and_retries_without_popup(window, qapp, monkeypatch, tmp_path):
-    from PySide6.QtCore import QEventLoop, QTimer
+def test_live_ui_without_adb_keeps_waiting_without_popup(window, qapp, monkeypatch, tmp_path):
     from src.battle_helper import live_session
     from src.battle_helper.runtime import STANDARD_PROFILE
     from src.battle_helper.ui import desktop_services
@@ -597,6 +596,32 @@ def test_live_ui_waits_for_ldplayer_and_retries_without_popup(window, qapp, monk
     team = tmp_path / "team.txt"
     team.write_text("team", encoding="utf-8")
     monkeypatch.setattr(desktop_services, "own_team_file", lambda _format_id: team)
+    monkeypatch.setattr(desktop_services, "find_ldplayer_adb", lambda _configured=None: None)
+    warnings = []
+    monkeypatch.setattr(desktop_services.QMessageBox, "warning", lambda *args: warnings.append(args))
+    attempts = []
+    monkeypatch.setattr(live_session, "ensure_live_journal", lambda **_kwargs: attempts.append(True))
+    services = desktop_services.DesktopServices(window, STANDARD_PROFILE, auto_connect=True)
+    services._retry_auto_connect()
+    qapp.processEvents()
+    assert warnings == [] and attempts == []
+    assert "adb.exe not found" in window.statusBar().currentMessage()
+    assert services._auto_timer.isActive()
+    services.disconnect()
+
+
+def test_live_ui_waits_for_ldplayer_and_retries_without_popup(window, monkeypatch, tmp_path):
+    from PySide6.QtCore import QDeadlineTimer
+    from PySide6.QtTest import QTest
+    from src.battle_helper import live_session
+    from src.battle_helper.runtime import STANDARD_PROFILE
+    from src.battle_helper.ui import desktop_services
+
+    team = tmp_path / "team.txt"
+    team.write_text("team", encoding="utf-8")
+    monkeypatch.setattr(desktop_services, "own_team_file", lambda _format_id: team)
+    # Hermetic: LDPlayer need not be installed on the test machine.
+    monkeypatch.setattr(desktop_services, "find_ldplayer_adb", lambda _configured=None: tmp_path / "adb.exe")
     warnings = []
     monkeypatch.setattr(desktop_services.QMessageBox, "warning", lambda *args: warnings.append(args))
     attempts = []
@@ -616,25 +641,24 @@ def test_live_ui_waits_for_ldplayer_and_retries_without_popup(window, qapp, monk
     assert services._auto_timer.interval() == 5_000
     window.show()
 
-    def drain():
-        loop = QEventLoop()
-        QTimer.singleShot(100, loop.quit)
-        loop.exec()
-        qapp.processEvents()
+    def wait_for_attempt(expected):
+        # The worker records the attempt before Qt delivers its completion to the UI.
+        deadline = QDeadlineTimer(2_000)
+        while len(attempts) < expected or "Connecting" in services.busy:
+            assert not deadline.hasExpired(), f"Connection attempt {expected} did not complete"
+            QTest.qWait(10)
+        assert len(attempts) == expected
 
-    drain()
-    assert len(attempts) == 1
+    wait_for_attempt(1)
     assert "Waiting for LDPlayer" in window.statusBar().currentMessage()
     assert warnings == []
     assert window.isVisible()
     services._retry_auto_connect()
-    drain()
-    assert len(attempts) == 2
+    wait_for_attempt(2)
     assert warnings == []
     assert services._auto_timer.isActive()
     services._retry_auto_connect()
-    drain()
-    assert len(attempts) == 3
+    wait_for_attempt(3)
     assert opened == [tmp_path / "session"]
     assert not services._auto_timer.isActive()
     services.close()

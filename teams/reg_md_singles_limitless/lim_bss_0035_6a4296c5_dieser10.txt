@@ -1,0 +1,59 @@
+Meowscarada @ Choice Scarf
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Triple Axel
+- Flower Trick
+- Knock Off
+- U-turn
+
+Ninetales-Alola @ Focus Sash
+Ability: Snow Warning
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Aurora Veil
+- Blizzard
+- Freeze-Dry
+- Moonblast
+
+Bellibolt @ Magnet
+Ability: Electromorphosis
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Toxic
+- Slack Off
+- Volt Switch
+- Parabolic Charge
+
+Volcarona @ Sitrus Berry
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 32 Def / 2 Spe
+Bold Nature
+- Fiery Dance
+- Giga Drain
+- Morning Sun
+- Quiver Dance
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Brave Bird
+- Blaze Kick
+- Roost
+
+Gholdengo @ Leftovers
+Ability: Good as Gold
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Bold Nature
+- Make It Rain
+- Shadow Ball
+- Nasty Plot
+- Recover

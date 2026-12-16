@@ -1,0 +1,59 @@
+Regidrago @ Choice Scarf
+Ability: dragonsmaw
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dragon Energy
+- Earth Power
+- Draco Meteor
+- Dragon Pulse
+
+Latias @ Choice Specs
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 SpA / 32 Spe
+Bold Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Draco Meteor
+
+Rillaboom @ Life Orb
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Careful Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Wood Hammer
+
+Charizard @ Air Balloon
+Ability: blaze
+Level: 50
+EVs: 28 HP / 7 Def / 11 SpA / 20 Spe
+Modest Nature
+- Solar Beam
+- Flamethrower
+- Scorching Sands
+- Dragon Pulse
+
+Salamence @ Salamencite
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Roost
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Flip Turn

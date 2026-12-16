@@ -1,0 +1,54 @@
+Meganium @ Meganiumite
+Ability: overgrow
+Level: 50
+- Solar Beam
+- Weather Ball
+- Dazzling Gleam
+- Trailblaze
+EVs: 2 HP / 32 SpA / 32 Spe
+
+Samurott-Hisui @ Focus Sash
+Ability: Torrent
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+- Ceaseless Edge
+- Sacred Sword
+- Sucker Punch
+- Encore
+
+Hippowdon @ Sitrus Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP
+- Earthquake
+- Stealth Rock
+- Yawn
+- Whirlwind
+
+Basculegion (M) @ Spell Tag
+Ability: Adaptability
+Level: 50
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Agility
+EVs: 2 HP / 32 Atk / 32 Spe
+
+Kingambit @ Lum Berry
+Ability: Supreme Overlord
+Level: 50
+EVs: 32 Atk / 32 Spe
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Swords Dance
+
+Pinsir @ Pinsirite
+Ability: hypercutter
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Jolly Nature
+- Body Slam
+- Storm Throw
+- Quick Attack
+- Swords Dance

@@ -98,7 +98,7 @@ def test_writer_emits_standard_header_candidate_observation_and_end(tmp_path):
     assert records[0]["schema"] == "pcb.battle"
     assert records[0]["version"] == "1.0"
     assert records[0]["session_id"] == "session-1"
-    assert records[0]["format"]["regulation"] == "M-C"
+    assert records[0]["format"]["regulation"] == REGULATION.display
     assert records[0]["format"]["showdown_format_id"] is None
     assert records[0]["format"]["gametype"] is None
     assert records[0]["capabilities"]["state_authority"] is False

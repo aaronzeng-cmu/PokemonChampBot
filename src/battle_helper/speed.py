@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from itertools import combinations
-from typing import Iterable, Mapping, Sequence
+from typing import Any, Iterable, Mapping, Sequence
 
 from src.core.data.roster_profile import roster_species_key
 
@@ -289,20 +289,25 @@ class SpeedService:
                     effective.append(sample.effective_spe)
                     continue
                 incomplete = True
-                if sample.effective_spe != _apply_speed_mods(sample.stored_spe, mods):
-                    unavailable = True
-                    continue
                 species = ((context.handle.entities.get(profile.entity_id) or {}).get("species")
                            or (candidate.mega_species if candidate else None) or mon.species.value)
                 entry = self.dex.species(species)
                 if not entry:
                     unavailable = True
                     continue
+                # A multiplier the stage/paralysis/Tailwind model does not know can be carried to the
+                # legal bounds only when it is constant for every spread (Swift Swim in rain, Choice
+                # Scarf, ...) and explains the engine's sample. Spread-dependent effects such as
+                # Protosynthesis, or an unexplained ratio, keep the profile unavailable.
+                ratio = _constant_speed_multiplier(sample, mods, entry, candidate)
+                if ratio is None:
+                    unavailable = True
+                    continue
                 base = self.dex.base_stats(species)["spe"]
                 limits = (champions_stat(base, 0, stat="spe", nature="Brave"),
                           champions_stat(base, CHAMPIONS_MAX_PER_STAT, stat="spe", nature="Timid"))
                 stored.extend(limits)
-                effective.extend(_apply_speed_mods(value, mods) for value in limits)
+                effective.extend(max(1, int(_apply_speed_mods(value, mods) * ratio)) for value in limits)
             if not incomplete:
                 out.append(profile)
             elif unavailable or not stored:
@@ -395,6 +400,37 @@ class _SpeedMods:
     boost_stage: int = 0
     tailwind: bool = False
     paralyzed: bool = False
+
+
+# Speed multipliers that do not depend on the spread, so one engine sample proves them for every spread.
+_CONSTANT_SPEED_ABILITIES: Mapping[str, float] = {
+    "swiftswim": 2.0, "chlorophyll": 2.0, "sandrush": 2.0, "slushrush": 2.0, "surgesurfer": 2.0,
+    "unburden": 2.0, "quickfeet": 1.5, "slowstart": 0.5,
+}
+_CONSTANT_SPEED_ITEMS: Mapping[str, float] = {
+    "choicescarf": 1.5, "ironball": 0.5, "machobrace": 0.5, "poweranklet": 0.5, "powerband": 0.5,
+    "powerbelt": 0.5, "powerbracer": 0.5, "powerlens": 0.5, "powerweight": 0.5,
+}
+
+
+def _constant_speed_multiplier(sample: SpeedSample, mods: "_SpeedMods", species_entry: Mapping[str, Any],
+                               candidate: Any) -> float | None:
+    """The extra multiplier in ``sample`` if a constant ability/item explains it, else None."""
+    known = _apply_speed_mods(sample.stored_spe, mods)
+    if sample.effective_spe == known:
+        return 1.0
+    abilities = {to_id(name) for name in (species_entry.get("abilities") or {}).values()}
+    if candidate is not None and getattr(candidate, "ability", None):
+        abilities.add(to_id(candidate.ability))
+    item = to_id(getattr(candidate, "item", None) or "") if candidate is not None else ""
+    item_options = (1.0, _CONSTANT_SPEED_ITEMS[item]) if item in _CONSTANT_SPEED_ITEMS else (1.0,)
+    for ability in abilities:
+        for ability_mult in (1.0, _CONSTANT_SPEED_ABILITIES.get(ability, 1.0)):
+            for item_mult in item_options:
+                multiplier = ability_mult * item_mult
+                if multiplier != 1.0 and abs(int(known * multiplier) - sample.effective_spe) <= 1:
+                    return multiplier
+    return None
 
 
 def _apply_speed_mods(stored: int, mods: _SpeedMods) -> int:

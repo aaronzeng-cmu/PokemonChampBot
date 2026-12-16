@@ -15,8 +15,11 @@
       --accent: #a3e635;
       --accent-soft: rgba(163, 230, 53, 0.14);
       --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.16);
       --red: #fb7185;
+      --red-soft: rgba(251, 113, 133, 0.15);
       --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
       --green: #4ade80;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,96 +27,242 @@
       background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      padding: 16px;
+      padding: 14px;
       line-height: 1.4;
     }
     .header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 12px 16px; background: var(--panel);
-      border: 1px solid var(--border); border-radius: 12px; margin-bottom: 14px;
+      gap: 10px; padding: 11px 15px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px;
     }
     .title-row { display: flex; align-items: center; gap: 10px; }
     .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
     .dot.warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
     .dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
-    h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.2px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .badge {
-      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
       background: var(--panel-alt); border: 1px solid var(--border); color: var(--muted);
     }
     .badge.state { color: #09111f; background: var(--accent); border-color: var(--accent); font-weight: 800; }
     .badge.field { color: var(--blue); border-color: rgba(56,189,248,0.4); }
+    .badge.manual { color: #fef08a; background: var(--amber-soft); border-color: rgba(251,191,36,0.55); }
     .grid {
-      display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px;
+      display: grid; grid-template-columns: 1.32fr 1.05fr; gap: 13px; align-items: start;
     }
-    @media (max-width: 1020px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1080px) { .grid { grid-template-columns: 1fr; } }
     .card {
       background: var(--panel); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px 16px; margin-bottom: 14px;
+      border-radius: 12px; padding: 13px 15px; margin-bottom: 12px;
     }
     .card h2 {
-      font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px;
-      color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .rec-item {
-      padding: 12px 14px; border-radius: 10px; background: var(--panel-alt);
-      border: 1px solid var(--border); margin-bottom: 8px;
+      padding: 11px 13px; border-radius: 10px; background: var(--panel-alt);
+      border: 1px solid var(--border); margin-bottom: 7px;
     }
-    .rec-item.top {
-      background: var(--accent-soft); border-color: var(--accent);
-    }
+    .rec-item.top { background: var(--accent-soft); border-color: var(--accent); }
     .rec-top-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .rec-human { font-size: 17px; font-weight: 750; color: var(--text); }
+    .rec-human { font-size: 16px; font-weight: 750; color: var(--text); }
     .rec-item.top .rec-human { color: #f7fee7; }
     .rec-prob { font-size: 15px; font-weight: 800; color: var(--accent); white-space: nowrap; }
     .rec-raw { font-size: 12px; color: var(--muted); margin-top: 3px; font-family: ui-monospace, Consolas, monospace; }
-    .win-bar-wrap { margin-top: 10px; }
-    .win-bar-track {
-      height: 10px; border-radius: 999px; background: #26324d; overflow: hidden; margin-top: 4px;
+    .rec-dmg-list { display: flex; flex-direction: column; gap: 3px; margin-top: 5px; }
+    .rec-dmg-pill {
+      font-size: 12px; color: #bae6fd; background: rgba(56, 189, 248, 0.1);
+      border-left: 2px solid var(--blue); border-radius: 5px; padding: 3px 8px;
+      font-family: ui-monospace, Consolas, monospace;
     }
+    .rec-warn-list { display: flex; flex-direction: column; gap: 3px; margin-top: 5px; }
+    .rec-warn-pill {
+      font-size: 12px; font-weight: 700; color: #fef08a; background: rgba(251, 191, 36, 0.15);
+      border-left: 3px solid var(--amber); border-radius: 5px; padding: 4px 8px;
+    }
+    .rec-alt-box {
+      padding: 9px 12px; border-radius: 9px; background: rgba(56, 189, 248, 0.10);
+      border: 1px dashed rgba(56, 189, 248, 0.65); margin-top: 7px;
+    }
+    .rec-alt-label {
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px;
+      color: var(--blue); margin-bottom: 3px;
+    }
+    .status-pill {
+      display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 4px;
+      margin-left: 5px; vertical-align: middle; background: rgba(251,113,133,0.22); color: #fecdd3;
+      border: 1px solid rgba(251,113,133,0.45);
+    }
+    .protect-pill {
+      display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 4px;
+      margin-left: 5px; vertical-align: middle; background: var(--amber-soft); color: #fef08a;
+      border: 1px solid rgba(251,191,36,0.5);
+    }
+    .badge.opp-field { color: #fecdd3; border-color: rgba(251,113,133,0.45); background: rgba(251,113,133,0.12); }
+    .speed-strip {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px;
+    }
+    .speed-pill {
+      font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 7px;
+      background: var(--panel-alt); border: 1px solid var(--border);
+    }
+    .speed-pill.us { border-color: rgba(56,189,248,0.55); color: #bae6fd; }
+    .speed-pill.them { border-color: rgba(251,113,133,0.55); color: #fecdd3; }
+    .dmg-cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; }
+    @media (max-width: 820px) { .dmg-cols { grid-template-columns: 1fr; } }
+    .dmg-group-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 5px; color: var(--muted);
+    }
+    .dmg-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 4px 7px; border-radius: 6px; background: #0e1628;
+      border: 1px solid rgba(37,51,82,0.7); margin-bottom: 4px; font-size: 12px;
+    }
+    .dmg-row-main { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dmg-row-vals { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; }
+    .ko-tag {
+      font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+      background: rgba(147,163,195,0.16); color: var(--muted);
+    }
+    .ko-tag.ohko { background: rgba(74,222,128,0.2); color: var(--green); }
+    .ko-tag.twohko { background: rgba(251,191,36,0.18); color: var(--amber); }
+    .ko-tag.danger { background: rgba(251,113,133,0.22); color: #fda4af; }
+    .ko-tag.immune { background: rgba(251,113,133,0.14); color: var(--red); }
+    .seen-tag {
+      font-size: 10px; font-weight: 800; padding: 1px 4px; border-radius: 4px; margin-right: 4px;
+      background: rgba(251,113,133,0.22); color: #fecdd3;
+    }
+    .meta-tag {
+      font-size: 10px; font-weight: 700; padding: 1px 4px; border-radius: 4px; margin-right: 4px;
+      background: rgba(147,163,195,0.15); color: var(--muted);
+    }
+    .win-bar-wrap { margin-top: 9px; }
+    .win-bar-track { height: 9px; border-radius: 999px; background: #26324d; overflow: hidden; margin-top: 4px; }
     .win-bar-fill {
       height: 100%; background: linear-gradient(90deg, var(--red), var(--amber), var(--green));
       transition: width 0.25s ease;
     }
-    .slots-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .slots-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .mon-card {
-      background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px;
     }
     .mon-card.opp { border-left: 3px solid var(--red); }
     .mon-card.own { border-left: 3px solid var(--blue); }
-    .mon-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; }
-    .hp-track { height: 7px; border-radius: 999px; background: #0f172a; margin: 6px 0; overflow: hidden; }
+    .mon-card.pinned { box-shadow: inset 0 0 0 1px rgba(251,191,36,0.55); }
+    .mon-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; gap: 6px; }
+    .hp-track { height: 6px; border-radius: 999px; background: #0f172a; margin: 5px 0; overflow: hidden; }
     .hp-fill { height: 100%; background: var(--green); transition: width 0.2s ease; }
     .hp-fill.mid { background: var(--amber); }
     .hp-fill.low { background: var(--red); }
-    .mon-sub { font-size: 12px; color: var(--muted); }
-    .roster-row {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    }
+    .mon-sub { font-size: 11.5px; color: var(--muted); }
+    .roster-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .roster-chip {
       padding: 7px 9px; border-radius: 8px; background: var(--panel-alt);
-      border: 1px solid var(--border); font-size: 13px;
+      border: 1px solid var(--border); font-size: 12.5px; cursor: pointer; transition: border-color 0.15s;
     }
+    .roster-chip:hover { border-color: var(--amber); }
     .roster-chip.fainted { opacity: 0.45; text-decoration: line-through; }
     .events {
-      max-height: 240px; overflow-y: auto; font-family: ui-monospace, Consolas, monospace;
-      font-size: 12px; color: var(--muted);
+      max-height: 200px; overflow-y: auto; font-family: ui-monospace, Consolas, monospace;
+      font-size: 11.5px; color: var(--muted);
     }
     .ev-line { padding: 3px 0; border-bottom: 1px solid rgba(37,51,82,0.45); }
     .ev-t { color: var(--blue); margin-right: 6px; }
-    .preview-img {
-      width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block;
-    }
+    .preview-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; }
     .btn {
       background: var(--panel-alt); color: var(--text); border: 1px solid var(--border);
-      padding: 4px 10px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600;
+      padding: 4px 9px; border-radius: 7px; cursor: pointer; font-size: 11.5px; font-weight: 600;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
     }
     .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active { background: var(--blue-soft); border-color: var(--blue); color: #e0f2fe; }
+    .btn.pinned { background: var(--amber-soft); border-color: var(--amber); color: #fef3c7; }
+    .btn.danger { border-color: rgba(251,113,133,0.45); color: #fda4af; }
+    .btn.danger:hover { background: var(--red-soft); border-color: var(--red); color: #ffe4e6; }
+    .btn.sm { padding: 2px 7px; font-size: 11px; }
+    .team-select {
+      background: var(--panel-alt); color: var(--text); border: 1px solid rgba(56,189,248,0.45);
+      border-radius: 7px; padding: 3px 8px; font-size: 12px; font-weight: 600; max-width: 280px;
+      cursor: pointer; outline: none;
+    }
+    .team-select:hover, .team-select:focus { border-color: var(--accent); }
     .banner {
       padding: 10px 14px; border-radius: 10px; background: rgba(251,191,36,0.12);
       border: 1px solid rgba(251,191,36,0.5); color: #fde68a; margin-bottom: 12px; font-size: 13px;
     }
+
+    /* Manual Override Panel */
+    .ov-section {
+      padding: 9px 10px; border-radius: 9px; background: rgba(24, 35, 59, 0.55);
+      border: 1px solid rgba(37, 51, 82, 0.85); margin-bottom: 9px;
+    }
+    .ov-label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
+      color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+    .pill-row:last-child { margin-bottom: 0; }
+    .ov-tabs { display: flex; gap: 6px; margin-bottom: 9px; }
+    .ov-tab {
+      flex: 1; text-align: center; padding: 6px 8px; border-radius: 8px; cursor: pointer;
+      font-size: 12px; font-weight: 700; background: var(--panel-alt);
+      border: 1px solid var(--border); color: var(--muted);
+    }
+    .ov-tab.active { background: var(--blue-soft); border-color: var(--blue); color: var(--text); }
+    .ov-pane { display: none; }
+    .ov-pane.active { display: block; }
+
+    /* Fuzzy Search Picker */
+    .fuzzy-wrap { position: relative; flex: 1; min-width: 140px; }
+    .fuzzy-input {
+      width: 100%; background: #0c1322; color: var(--text); border: 1px solid var(--border);
+      border-radius: 7px; padding: 6px 9px; font-size: 12.5px; outline: none;
+    }
+    .fuzzy-input:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(56,189,248,0.2); }
+    .fuzzy-menu {
+      position: absolute; top: calc(100% + 3px); left: 0; right: 0; z-index: 40;
+      background: #0f172a; border: 1px solid var(--blue); border-radius: 8px;
+      max-height: 220px; overflow-y: auto; box-shadow: 0 10px 26px rgba(0,0,0,0.55);
+      display: none;
+    }
+    .fuzzy-menu.open { display: block; }
+    .fuzzy-opt {
+      padding: 6px 9px; font-size: 12.5px; cursor: pointer; display: flex;
+      justify-content: space-between; align-items: center; gap: 6px;
+      border-bottom: 1px solid rgba(37,51,82,0.4);
+    }
+    .fuzzy-opt:last-child { border-bottom: none; }
+    .fuzzy-opt:hover, .fuzzy-opt.hi { background: rgba(56,189,248,0.22); color: #fff; }
+    .fuzzy-tag { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+    .fuzzy-tag.roster { color: var(--accent); font-weight: 700; }
+
+    .own-row {
+      display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center;
+      padding: 5px 7px; border-radius: 7px; background: #0e1628; border: 1px solid rgba(37,51,82,0.7);
+      margin-bottom: 5px; font-size: 12px;
+    }
+    .own-row.fainted { opacity: 0.55; }
+    .inline-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+    .num-input {
+      width: 64px; background: #0c1322; color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 4px 6px; font-size: 12px; text-align: center;
+    }
+    .boost-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .boost-box {
+      background: #0e1628; border: 1px solid var(--border); border-radius: 7px; padding: 4px;
+      text-align: center; font-size: 11px;
+    }
+    .boost-val { font-weight: 800; font-size: 12px; margin: 2px 0; color: var(--text); }
+    .boost-val.pos { color: var(--green); }
+    .boost-val.neg { color: var(--red); }
+    .toast {
+      position: fixed; bottom: 14px; right: 14px; background: #10203a; border: 1px solid var(--accent);
+      color: #f7fee7; padding: 8px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45); opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60;
+    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -128,6 +277,9 @@
     <div class="badges">
       <span id="stateBadge" class="badge state">WAITING</span>
       <span id="battleBadge" class="badge">Battle #1 · Turn 0</span>
+      <select id="teamSelect" class="team-select" title="Active Switch team (auto-detected on Team Preview; click to override)" style="display:none;"></select>
+      <span id="teamAutoBadge" class="badge field" style="display:none;">Auto Team</span>
+      <span id="overrideCountBadge" class="badge manual" style="display:none;">0 Manual</span>
       <span id="fieldBadges" class="badges"></span>
       <button id="togglePreview" class="btn">Show Live Feed</button>
     </div>
@@ -136,6 +288,7 @@
   <div id="signalBanner" class="banner" style="display:none;"></div>
 
   <div class="grid">
+    <!-- LEFT COLUMN: Recommendations, Active Board, Opponent Roster -->
     <div>
       <div class="card">
         <h2>
@@ -161,12 +314,176 @@
       </div>
 
       <div class="card">
-        <h2><span>Opponent Revealed Roster</span><span id="benchSummary" style="text-transform:none;"></span></h2>
+        <h2>
+          <span>Damage Calculator &amp; Speed Order (Reg M-D)</span>
+          <span id="dmgMeta" style="font-weight:500;text-transform:none;font-size:11px;">Waiting for active board...</span>
+        </h2>
+        <div id="speedStrip" class="speed-strip"></div>
+        <div id="dmgGrid" class="dmg-cols">
+          <div style="color:var(--muted);font-size:12.5px;">Damage ranges appear once active Pokémon are on the field.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span>Opponent Revealed Roster <span style="font-weight:400;text-transform:none;font-size:11px;">(click chip to toggle Faint)</span></span><span id="benchSummary" style="text-transform:none;"></span></h2>
         <div id="enemyRoster" class="roster-row"></div>
       </div>
     </div>
 
+    <!-- RIGHT COLUMN: Quick Manual Override Deck, Preview, Battle Events -->
     <div>
+      <div class="card">
+        <h2>
+          <span>Manual Override (Instant Recompute)</span>
+          <span style="display:flex;gap:6px;">
+            <button id="btnRecompute" class="btn sm">Recompute</button>
+            <button id="btnClearAll" class="btn sm danger">Clear All</button>
+          </span>
+        </h2>
+
+        <!-- Always-visible 1-click Field & Side Conditions -->
+        <div class="ov-section">
+          <div class="ov-label">
+            <span>Weather</span>
+            <button id="clrWeather" class="btn sm" style="display:none;" onclick="sendOverride({action:'clear_override',key:'weather'})">Auto</button>
+          </div>
+          <div class="pill-row" id="weatherPills">
+            <button class="btn" data-val="None">None</button>
+            <button class="btn" data-val="Snow">Snow</button>
+            <button class="btn" data-val="SunnyDay">Sun</button>
+            <button class="btn" data-val="RainDance">Rain</button>
+            <button class="btn" data-val="Sandstorm">Sand</button>
+          </div>
+
+          <div class="ov-label" style="margin-top:8px;">
+            <span>Terrain</span>
+            <button id="clrTerrain" class="btn sm" style="display:none;" onclick="sendOverride({action:'clear_override',key:'terrain'})">Auto</button>
+          </div>
+          <div class="pill-row" id="terrainPills">
+            <button class="btn" data-val="None">None</button>
+            <button class="btn" data-val="Grassy Terrain">Grassy</button>
+            <button class="btn" data-val="Psychic Terrain">Psychic</button>
+            <button class="btn" data-val="Electric Terrain">Electric</button>
+            <button class="btn" data-val="Misty Terrain">Misty</button>
+          </div>
+
+          <div class="ov-label" style="margin-top:8px;"><span>Field &amp; Your Side Toggles</span></div>
+          <div class="pill-row" id="sidePills">
+            <button class="btn" id="btnTR">Trick Room</button>
+            <button class="btn" id="btnMega">Mega Used</button>
+            <button class="btn" data-sc="Aurora Veil">Aurora Veil</button>
+            <button class="btn" data-sc="Tailwind">Tailwind</button>
+            <button class="btn" data-sc="Reflect">Reflect</button>
+            <button class="btn" data-sc="Light Screen">Light Screen</button>
+          </div>
+        </div>
+
+        <!-- Tabs for Opponent Search / Your Team / Preview Roster -->
+        <div class="ov-tabs">
+          <div class="ov-tab active" data-tab="opp">Opponent Slots &amp; Boosts</div>
+          <div class="ov-tab" data-tab="own">Your Slots &amp; Bench</div>
+          <div class="ov-tab" data-tab="roster">Preview Roster (6)</div>
+        </div>
+
+        <!-- TAB 1: Opponent Active Slots, HP, Boosts, Item/Ability (Fuzzy Search!) -->
+        <div class="ov-pane active" id="pane-opp">
+          <div class="ov-section">
+            <div class="ov-label">
+              <span>Opp Slot A (+1)</span>
+              <span style="display:flex;gap:4px;">
+                <button class="btn sm" onclick="sendOverride({action:'set_opp_slot',slot_index:0,status:'CONFIRMED_VACANT',species_id:null})">Vacant</button>
+                <button class="btn sm" id="clrOpp0" style="display:none;" onclick="sendOverride({action:'clear_override',key:'opp_slot_0'})">Auto</button>
+              </span>
+            </div>
+            <div class="inline-row">
+              <div class="fuzzy-wrap" id="oppSlot0Picker"></div>
+              <input id="oppSlot0Hp" class="num-input" type="number" min="0" max="100" placeholder="HP%" />
+              <button class="btn sm" onclick="applyOppHp(0)">Set%</button>
+            </div>
+            <div class="pill-row">
+              <button class="btn sm" onclick="quickOppHp(0,100)">100%</button>
+              <button class="btn sm" onclick="quickOppHp(0,75)">75%</button>
+              <button class="btn sm" onclick="quickOppHp(0,50)">50%</button>
+              <button class="btn sm" onclick="quickOppHp(0,25)">25%</button>
+              <button class="btn sm danger" onclick="quickOppHp(0,0)">0% Faint</button>
+            </div>
+          </div>
+
+          <div class="ov-section">
+            <div class="ov-label">
+              <span>Opp Slot B (+2)</span>
+              <span style="display:flex;gap:4px;">
+                <button class="btn sm" onclick="sendOverride({action:'set_opp_slot',slot_index:1,status:'CONFIRMED_VACANT',species_id:null})">Vacant</button>
+                <button class="btn sm" onclick="setOppCommander(1)">Commander</button>
+                <button class="btn sm" id="clrOpp1" style="display:none;" onclick="sendOverride({action:'clear_override',key:'opp_slot_1'})">Auto</button>
+              </span>
+            </div>
+            <div class="inline-row">
+              <div class="fuzzy-wrap" id="oppSlot1Picker"></div>
+              <input id="oppSlot1Hp" class="num-input" type="number" min="0" max="100" placeholder="HP%" />
+              <button class="btn sm" onclick="applyOppHp(1)">Set%</button>
+            </div>
+            <div class="pill-row">
+              <button class="btn sm" onclick="quickOppHp(1,100)">100%</button>
+              <button class="btn sm" onclick="quickOppHp(1,75)">75%</button>
+              <button class="btn sm" onclick="quickOppHp(1,50)">50%</button>
+              <button class="btn sm" onclick="quickOppHp(1,25)">25%</button>
+              <button class="btn sm danger" onclick="quickOppHp(1,0)">0% Faint</button>
+            </div>
+          </div>
+
+          <div class="ov-section">
+            <div class="ov-label">
+              <span>Opponent Boosts / Item / Ability</span>
+              <span style="display:flex;gap:4px;">
+                <button id="boostTargetA" class="btn sm active" onclick="selectBoostTarget(0)">Opp A</button>
+                <button id="boostTargetB" class="btn sm" onclick="selectBoostTarget(1)">Opp B</button>
+              </span>
+            </div>
+            <div id="boostTargetName" style="font-size:12px;color:var(--blue);font-weight:700;margin-bottom:6px;">Select an active opponent</div>
+            <div class="boost-grid" id="boostGrid"></div>
+            <div class="inline-row" style="margin-top:8px;margin-bottom:0;">
+              <div class="fuzzy-wrap" id="oppItemPicker"></div>
+              <div class="fuzzy-wrap" id="oppAbilityPicker"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Your Active Slots, Bench (Brought 4), Fainted, HP -->
+        <div class="ov-pane" id="pane-own">
+          <div class="ov-section">
+            <div class="ov-label">
+              <span>Quick Own Slot Actions</span>
+              <span style="display:flex;gap:4px;">
+                <button class="btn sm" onclick="sendOverride({action:'set_own_slot',slot_index:0,status:'CONFIRMED_VACANT',species_id:null})">Slot A Vacant</button>
+                <button class="btn sm" onclick="sendOverride({action:'set_own_slot',slot_index:1,status:'CONFIRMED_VACANT',species_id:null})">Slot B Vacant</button>
+                <button class="btn sm" id="clrOwnSlots" style="display:none;" onclick="clearOwnSlots()">Auto Slots</button>
+              </span>
+            </div>
+            <div class="inline-row">
+              <span style="font-size:11.5px;color:var(--muted);">Slot A HP:</span>
+              <input id="ownSlot0Hp" class="num-input" type="number" min="0" max="999" placeholder="HP" />
+              <button class="btn sm" onclick="applyOwnHp(0)">Set</button>
+              <span style="font-size:11.5px;color:var(--muted);margin-left:6px;">Slot B HP:</span>
+              <input id="ownSlot1Hp" class="num-input" type="number" min="0" max="999" placeholder="HP" />
+              <button class="btn sm" onclick="applyOwnHp(1)">Set</button>
+            </div>
+            <div id="ownTeamControls"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Enemy 6-Mon Preview Roster Override (Fuzzy Search!) -->
+        <div class="ov-pane" id="pane-roster">
+          <div class="ov-section">
+            <div class="ov-label">
+              <span>Fix Misread Enemy Preview Slots (1-6)</span>
+              <button class="btn sm" id="clrEnemyTeam" style="display:none;" onclick="sendOverride({action:'clear_override',key:'enemy_team'})">Auto Roster</button>
+            </div>
+            <div id="enemyRosterPickers"></div>
+          </div>
+        </div>
+      </div>
+
       <div id="previewCard" class="card" style="display:none;">
         <h2><span>Live Capture Preview (1080p downscaled)</span><span id="fpsMeta"></span></h2>
         <img id="previewImg" class="preview-img" alt="Switch live preview" />
@@ -179,13 +496,48 @@
     </div>
   </div>
 
+  <div id="toast" class="toast"></div>
+
   <script>
     let showPreview = false;
+    let catalog = { species: [], items: [], abilities: [], own_team: [], team_pool: [], active_team_id: '' };
+    let loadedCatalogTeamId = '';
+    let lastState = null;
+    let boostTargetSlot = 0;
+
+    document.getElementById('teamSelect').addEventListener('change', ev => {
+      const tid = ev.target.value;
+      if (tid) {
+        sendOverride({ action: 'select_team', team_id: tid }, `Switched team -> ${tid}`).then(() => loadCatalog());
+      }
+    });
+
     document.getElementById('togglePreview').addEventListener('click', () => {
       showPreview = !showPreview;
       document.getElementById('previewCard').style.display = showPreview ? 'block' : 'none';
       document.getElementById('togglePreview').textContent = showPreview ? 'Hide Live Feed' : 'Show Live Feed';
     });
+
+    document.querySelectorAll('.ov-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.ov-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.ov-pane').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('pane-' + tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
 
     function hpClass(pct) {
       if (pct <= 20) return 'low';
@@ -193,115 +545,808 @@
       return '';
     }
 
-    function esc(s) {
-      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    // Fast fuzzy scorer: prefix > word-boundary > substring > ordered subsequence (e.g. "wp" -> Weakness Policy, "slm" -> Salamence)
+    function fuzzyScore(query, target) {
+      const q = query.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (!q) return 1;
+      const tRaw = target.toLowerCase();
+      const t = tRaw.replace(/[^a-z0-9]/g, '');
+      if (t === q) return 1000;
+      if (t.startsWith(q)) return 850 - t.length;
+      const words = tRaw.split(/[\s\-']+/).filter(Boolean);
+      for (const w of words) {
+        if (w.startsWith(q)) return 750 - t.length;
+      }
+      // Initials match (e.g., "wp" -> "Weakness Policy", "av" -> "Assault Vest")
+      const initials = words.map(w => w[0]).join('');
+      if (initials.startsWith(q) && q.length >= 2) return 720 - t.length;
+      const subIdx = t.indexOf(q);
+      if (subIdx >= 0) return 600 - subIdx * 4 - t.length;
+      // Ordered subsequence match
+      let qi = 0, gaps = 0, lastHit = -1;
+      for (let ti = 0; ti < t.length && qi < q.length; ti++) {
+        if (t[ti] === q[qi]) {
+          if (lastHit >= 0) gaps += (ti - lastHit - 1);
+          lastHit = ti;
+          qi++;
+        }
+      }
+      if (qi === q.length) return Math.max(10, 420 - gaps * 8 - t.length);
+      return 0;
+    }
+
+    // Reusable fuzzy combobox (never clobbered by poll loop!)
+    function createFuzzyPicker(containerEl, { placeholder, getOptions, onSelect }) {
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'fuzzy-input';
+      input.placeholder = placeholder;
+      input.autocomplete = 'off';
+      const menu = document.createElement('div');
+      menu.className = 'fuzzy-menu';
+      containerEl.innerHTML = '';
+      containerEl.appendChild(input);
+      containerEl.appendChild(menu);
+
+      let matches = [];
+      let hiIdx = 0;
+
+      function renderList() {
+        const q = input.value.trim();
+        const opts = getOptions();
+        const scored = [];
+        for (const o of opts) {
+          let sc = fuzzyScore(q, o.name);
+          if (o.id) sc = Math.max(sc, fuzzyScore(q, o.id));
+          if (sc > 0) {
+            if (o.boost) sc += o.boost;
+            scored.push({ ...o, _sc: sc });
+          }
+        }
+        scored.sort((a, b) => b._sc - a._sc || a.name.localeCompare(b.name));
+        matches = scored.slice(0, 14);
+        hiIdx = 0;
+        if (!matches.length) {
+          menu.innerHTML = '<div class="fuzzy-opt" style="color:var(--muted);cursor:default;">No matches</div>';
+        } else {
+          menu.innerHTML = matches.map((m, idx) => `
+            <div class="fuzzy-opt ${idx === 0 ? 'hi' : ''}" data-idx="${idx}">
+              <span>${esc(m.name)}</span>
+              <span class="fuzzy-tag ${m.isRoster ? 'roster' : ''}">${esc(m.tag || '')}</span>
+            </div>
+          `).join('');
+          menu.querySelectorAll('.fuzzy-opt').forEach(el => {
+            el.addEventListener('mousedown', ev => {
+              ev.preventDefault();
+              const chosen = matches[Number(el.dataset.idx)];
+              if (chosen) commit(chosen);
+            });
+          });
+        }
+        menu.classList.add('open');
+      }
+
+      function updateHighlight() {
+        menu.querySelectorAll('.fuzzy-opt').forEach((el, idx) => {
+          el.classList.toggle('hi', idx === hiIdx);
+        });
+        const active = menu.children[hiIdx];
+        if (active) active.scrollIntoView({ block: 'nearest' });
+      }
+
+      function commit(chosen) {
+        input.value = chosen.name;
+        menu.classList.remove('open');
+        input.blur();
+        onSelect(chosen);
+      }
+
+      input.addEventListener('focus', () => { input.select(); renderList(); });
+      input.addEventListener('input', renderList);
+      input.addEventListener('blur', () => setTimeout(() => menu.classList.remove('open'), 130));
+      input.addEventListener('keydown', ev => {
+        if (ev.key === 'ArrowDown') {
+          ev.preventDefault();
+          if (matches.length) { hiIdx = (hiIdx + 1) % matches.length; updateHighlight(); }
+        } else if (ev.key === 'ArrowUp') {
+          ev.preventDefault();
+          if (matches.length) { hiIdx = (hiIdx - 1 + matches.length) % matches.length; updateHighlight(); }
+        } else if (ev.key === 'Enter') {
+          ev.preventDefault();
+          if (matches[hiIdx]) commit(matches[hiIdx]);
+        } else if (ev.key === 'Escape') {
+          menu.classList.remove('open');
+          input.blur();
+        }
+      });
+
+      return {
+        input,
+        setDisplay(text) {
+          if (document.activeElement !== input) input.value = text || '';
+        },
+      };
+    }
+
+    async function sendOverride(payload, toastText) {
+      try {
+        const res = await fetch('/api/override', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const out = await res.json();
+        if (!out.ok) {
+          showToast('Override failed: ' + (out.error || 'unknown'));
+          return;
+        }
+        if (out.state) applyState(out.state);
+        showToast(toastText || 'Updated & recomputed');
+      } catch (err) {
+        showToast('Override error: ' + err.message);
+      }
+    }
+
+    function getSpeciesOptions({ prioritizeEnemyRoster = true } = {}) {
+      const rosterIds = new Set(
+        prioritizeEnemyRoster && lastState && lastState.memory && lastState.memory.enemy_team
+          ? lastState.memory.enemy_team.map(e => e.species_id).filter(id => id && id !== 'unknown')
+          : []
+      );
+      return (catalog.species || []).map(s => ({
+        id: s.id,
+        name: s.name,
+        isRoster: rosterIds.has(s.id),
+        boost: rosterIds.has(s.id) ? 500 : 0,
+        tag: rosterIds.has(s.id) ? 'Opponent Team' : (s.types || []).join('/'),
+      }));
+    }
+
+    let oppPicker0, oppPicker1, itemPicker, abilityPicker;
+    const rosterPickers = [];
+
+    function initControls() {
+      // Weather pills
+      document.querySelectorAll('#weatherPills button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.val === 'None' ? null : btn.dataset.val;
+          sendOverride({ action: 'set_field', weather: v }, 'Weather → ' + btn.textContent);
+        });
+      });
+      // Terrain pills
+      document.querySelectorAll('#terrainPills button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.val === 'None' ? null : btn.dataset.val;
+          sendOverride({ action: 'set_field', terrain: v }, 'Terrain → ' + btn.textContent);
+        });
+      });
+      // Trick Room / Mega / Side conditions
+      document.getElementById('btnTR').addEventListener('click', () => {
+        const cur = Boolean(lastState && lastState.memory && lastState.memory.trick_room);
+        sendOverride({ action: 'set_field', trick_room: !cur }, 'Trick Room → ' + (!cur ? 'ON' : 'OFF'));
+      });
+      document.getElementById('btnMega').addEventListener('click', () => {
+        const cur = Boolean(lastState && lastState.memory && lastState.memory.own_mega_used);
+        sendOverride({ action: 'set_field', own_mega_used: !cur }, 'Mega Used → ' + (!cur ? 'YES' : 'NO'));
+      });
+      document.querySelectorAll('#sidePills button[data-sc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sendOverride({ action: 'set_field', toggle_side_condition: btn.dataset.sc }, 'Toggled ' + btn.dataset.sc);
+        });
+      });
+      document.getElementById('btnRecompute').addEventListener('click', () => {
+        sendOverride({ action: 'recompute' }, 'Recomputed recommendations');
+      });
+      document.getElementById('btnClearAll').addEventListener('click', () => {
+        sendOverride({ action: 'clear_override', key: 'all' }, 'Cleared all overrides (back to CV)');
+      });
+
+      // Opponent slot fuzzy pickers
+      oppPicker0 = createFuzzyPicker(document.getElementById('oppSlot0Picker'), {
+        placeholder: 'Search Opp A (e.g. "sal", "heatran")...',
+        getOptions: () => getSpeciesOptions({ prioritizeEnemyRoster: true }),
+        onSelect: chosen => sendOverride({ action: 'set_opp_slot', slot_index: 0, status: 'OCCUPIED', species_id: chosen.id }, 'Opp A → ' + chosen.name),
+      });
+      oppPicker1 = createFuzzyPicker(document.getElementById('oppSlot1Picker'), {
+        placeholder: 'Search Opp B (e.g. "megan", "incin")...',
+        getOptions: () => getSpeciesOptions({ prioritizeEnemyRoster: true }),
+        onSelect: chosen => sendOverride({ action: 'set_opp_slot', slot_index: 1, status: 'OCCUPIED', species_id: chosen.id }, 'Opp B → ' + chosen.name),
+      });
+
+      // Opponent Item & Ability fuzzy pickers
+      itemPicker = createFuzzyPicker(document.getElementById('oppItemPicker'), {
+        placeholder: 'Search Item (e.g. "wp", "scarf", "av")...',
+        getOptions: () => [{ id: '', name: 'Clear Item', tag: 'reset', boost: 200 }, ...(catalog.items || []).map(x => ({ id: x.name, name: x.name, tag: 'item' }))],
+        onSelect: chosen => {
+          const sp = getSelectedBoostOpp();
+          if (!sp) return showToast('No opponent in selected slot');
+          sendOverride({ action: 'set_opp_meta', species_id: sp, item: chosen.id || null }, `${sp}: Item → ${chosen.id || 'None'}`);
+        },
+      });
+      abilityPicker = createFuzzyPicker(document.getElementById('oppAbilityPicker'), {
+        placeholder: 'Search Ability (e.g. "weak", "intim")...',
+        getOptions: () => [{ id: '', name: 'Clear Ability', tag: 'reset', boost: 200 }, ...(catalog.abilities || []).map(x => ({ id: x.name, name: x.name, tag: 'ability' }))],
+        onSelect: chosen => {
+          const sp = getSelectedBoostOpp();
+          if (!sp) return showToast('No opponent in selected slot');
+          sendOverride({ action: 'set_opp_meta', species_id: sp, ability: chosen.id || null }, `${sp}: Ability → ${chosen.id || 'None'}`);
+        },
+      });
+
+      // Boost grid static skeleton
+      const stats = [['atk','Atk'], ['def','Def'], ['spa','SpA'], ['spd','SpD'], ['spe','Spe']];
+      document.getElementById('boostGrid').innerHTML = stats.map(([k, lbl]) => `
+        <div class="boost-box">
+          <div style="color:var(--muted);">${lbl}</div>
+          <div class="boost-val" id="bval-${k}">0</div>
+          <div style="display:flex;gap:3px;justify-content:center;">
+            <button class="btn sm" onclick="bumpBoost('${k}', -1)">-</button>
+            <button class="btn sm" onclick="bumpBoost('${k}', 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      // 6 Enemy preview roster fuzzy pickers
+      const rpHost = document.getElementById('enemyRosterPickers');
+      rpHost.innerHTML = '';
+      for (let i = 0; i < 6; i++) {
+        const row = document.createElement('div');
+        row.className = 'inline-row';
+        row.innerHTML = `<span style="width:22px;font-size:11.5px;color:var(--muted);font-weight:700;">#${i + 1}</span>`;
+        const wrap = document.createElement('div');
+        wrap.className = 'fuzzy-wrap';
+        row.appendChild(wrap);
+        rpHost.appendChild(row);
+        const picker = createFuzzyPicker(wrap, {
+          placeholder: `Search enemy slot #${i + 1}...`,
+          getOptions: () => getSpeciesOptions({ prioritizeEnemyRoster: false }),
+          onSelect: chosen => sendOverride({ action: 'set_enemy_team_slot', index: i, species_id: chosen.id }, `Enemy #${i + 1} → ${chosen.name}`),
+        });
+        rosterPickers.push(picker);
+      }
+
+      // Enter key on HP inputs
+      ['oppSlot0Hp', 'oppSlot1Hp'].forEach((id, idx) => {
+        document.getElementById(id).addEventListener('keydown', ev => { if (ev.key === 'Enter') applyOppHp(idx); });
+      });
+      ['ownSlot0Hp', 'ownSlot1Hp'].forEach((id, idx) => {
+        document.getElementById(id).addEventListener('keydown', ev => { if (ev.key === 'Enter') applyOwnHp(idx); });
+      });
+    }
+
+    function renderOwnTeamControls() {
+      const host = document.getElementById('ownTeamControls');
+      if (!catalog.own_team || !catalog.own_team.length) return;
+      host.innerHTML = catalog.own_team.map(m => `
+        <div class="own-row" id="ownrow-${esc(m.species_id)}">
+          <div>
+            <strong>${esc(m.species)}</strong>
+            <span style="color:var(--muted);font-size:11px;" id="ownhp-${esc(m.species_id)}">(${m.max_hp} HP)</span>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button class="btn sm" id="ownA-${esc(m.species_id)}" onclick="setOwnSlot(0,'${esc(m.species_id)}')">Slot A</button>
+            <button class="btn sm" id="ownB-${esc(m.species_id)}" onclick="setOwnSlot(1,'${esc(m.species_id)}')">Slot B</button>
+            <button class="btn sm" id="ownBr-${esc(m.species_id)}" onclick="toggleOwnBrought('${esc(m.species_id)}')">Bring</button>
+            <button class="btn sm danger" id="ownFnt-${esc(m.species_id)}" onclick="sendOverride({action:'toggle_own_fainted',species_id:'${esc(m.species_id)}'},'Toggled ${esc(m.species)} fainted')">Fnt</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setOwnSlot(slotIdx, spId) {
+      sendOverride({ action: 'set_own_slot', slot_index: slotIdx, status: 'OCCUPIED', species_id: spId }, `Slot ${slotIdx === 0 ? 'A' : 'B'} → ${spId}`);
+    }
+
+    function clearOwnSlots() {
+      sendOverride({ action: 'clear_override', key: 'own_slot_0' }, 'Released Slot A');
+      sendOverride({ action: 'clear_override', key: 'own_slot_1' }, 'Released own slots');
+    }
+
+    function toggleOwnBrought(spId) {
+      const cur = new Set((lastState && lastState.memory && lastState.memory.own_brought) || []);
+      if (cur.has(spId)) cur.delete(spId);
+      else if (cur.size < 4) cur.add(spId);
+      else return showToast('Already 4 brought — unselect one first');
+      sendOverride({ action: 'set_own_brought', species_ids: Array.from(cur) }, 'Updated Brought 4');
+    }
+
+    function applyOwnHp(idx) {
+      const sl = lastState && lastState.memory && lastState.memory.own_slots && lastState.memory.own_slots[idx];
+      if (!sl || !sl.species_id) return showToast('No ally in Slot ' + (idx === 0 ? 'A' : 'B'));
+      const val = Number(document.getElementById(`ownSlot${idx}Hp`).value);
+      if (Number.isNaN(val)) return;
+      sendOverride({ action: 'set_own_slot', slot_index: idx, status: 'OCCUPIED', species_id: sl.species_id, hp: val }, `${sl.species} HP → ${val}`);
+    }
+
+    function quickOppHp(idx, pct) {
+      const sl = lastState && lastState.memory && lastState.memory.opp_slots && lastState.memory.opp_slots[idx];
+      if (!sl || !sl.species_id) return showToast('Pick opponent species first');
+      sendOverride({ action: 'set_opp_slot', slot_index: idx, status: sl.status || 'OCCUPIED', species_id: sl.species_id, hp_pct: pct }, `${sl.species} → ${pct}%`);
+    }
+
+    function applyOppHp(idx) {
+      const val = Number(document.getElementById(`oppSlot${idx}Hp`).value);
+      if (!Number.isNaN(val)) quickOppHp(idx, val);
+    }
+
+    function setOppCommander(idx) {
+      const sl = lastState && lastState.memory && lastState.memory.opp_slots && lastState.memory.opp_slots[idx];
+      const sp = (sl && sl.species_id) || 'tatsugiri';
+      sendOverride({ action: 'set_opp_slot', slot_index: idx, status: 'HIDDEN_COMMANDER', species_id: sp }, `Opp ${idx === 0 ? 'A' : 'B'} → Commander (${sp})`);
+    }
+
+    function selectBoostTarget(idx) {
+      boostTargetSlot = idx;
+      document.getElementById('boostTargetA').classList.toggle('active', idx === 0);
+      document.getElementById('boostTargetB').classList.toggle('active', idx === 1);
+      if (lastState) syncOverrideControlStates(lastState);
+    }
+
+    function getSelectedBoostOpp() {
+      const sl = lastState && lastState.memory && lastState.memory.opp_slots && lastState.memory.opp_slots[boostTargetSlot];
+      return sl ? sl.species_id : null;
+    }
+
+    function bumpBoost(stat, delta) {
+      const sp = getSelectedBoostOpp();
+      if (!sp) return showToast('No opponent in selected slot');
+      sendOverride({ action: 'set_opp_boost', species_id: sp, stat, delta }, `${sp} ${stat.toUpperCase()} ${delta > 0 ? '+' : ''}${delta}`);
+    }
+
+    function syncOverrideControlStates(d) {
+      const mem = d.memory || {};
+      const ov = mem.manual_overrides || {};
+      const ovKeys = Object.keys(ov);
+      const ovBadge = document.getElementById('overrideCountBadge');
+      ovBadge.style.display = ovKeys.length ? 'inline-block' : 'none';
+      ovBadge.textContent = `${ovKeys.length} Manual Override${ovKeys.length === 1 ? '' : 's'}`;
+
+      // Weather pills
+      const curW = mem.weather || 'None';
+      document.getElementById('clrWeather').style.display = ('weather' in ov) ? 'inline-block' : 'none';
+      document.querySelectorAll('#weatherPills button').forEach(btn => {
+        const isSel = btn.dataset.val === curW;
+        btn.classList.toggle('active', isSel && !('weather' in ov));
+        btn.classList.toggle('pinned', isSel && ('weather' in ov));
+      });
+
+      // Terrain pills
+      const curT = mem.terrain || 'None';
+      document.getElementById('clrTerrain').style.display = ('terrain' in ov) ? 'inline-block' : 'none';
+      document.querySelectorAll('#terrainPills button').forEach(btn => {
+        const isSel = btn.dataset.val === curT;
+        btn.classList.toggle('active', isSel && !('terrain' in ov));
+        btn.classList.toggle('pinned', isSel && ('terrain' in ov));
+      });
+
+      // Side & flags
+      const btnTR = document.getElementById('btnTR');
+      btnTR.classList.toggle('active', Boolean(mem.trick_room) && !('trick_room' in ov));
+      btnTR.classList.toggle('pinned', Boolean(mem.trick_room) && ('trick_room' in ov));
+      const btnMega = document.getElementById('btnMega');
+      btnMega.classList.toggle('active', Boolean(mem.own_mega_used) && !('own_mega_used' in ov));
+      btnMega.classList.toggle('pinned', Boolean(mem.own_mega_used) && ('own_mega_used' in ov));
+      const scSet = new Set(mem.own_side_conditions || []);
+      document.querySelectorAll('#sidePills button[data-sc]').forEach(btn => {
+        const has = scSet.has(btn.dataset.sc);
+        btn.classList.toggle('active', has && !('own_side_conditions' in ov));
+        btn.classList.toggle('pinned', has && ('own_side_conditions' in ov));
+      });
+
+      // Opponent slot pickers (sync display text only when NOT focused!)
+      const oppSlots = mem.opp_slots || [];
+      document.getElementById('clrOpp0').style.display = ('opp_slot_0' in ov) ? 'inline-block' : 'none';
+      document.getElementById('clrOpp1').style.display = ('opp_slot_1' in ov) ? 'inline-block' : 'none';
+      if (oppPicker0) oppPicker0.setDisplay(oppSlots[0] && oppSlots[0].species ? oppSlots[0].species : (oppSlots[0] && oppSlots[0].status === 'CONFIRMED_VACANT' ? '[VACANT]' : ''));
+      if (oppPicker1) oppPicker1.setDisplay(oppSlots[1] && oppSlots[1].species ? oppSlots[1].species : (oppSlots[1] && oppSlots[1].status === 'CONFIRMED_VACANT' ? '[VACANT]' : ''));
+      [0, 1].forEach(i => {
+        const inp = document.getElementById(`oppSlot${i}Hp`);
+        if (document.activeElement !== inp) inp.value = (oppSlots[i] && oppSlots[i].hp_pct != null) ? oppSlots[i].hp_pct : '';
+      });
+
+      // Boosts + item/ability target
+      const targetSl = oppSlots[boostTargetSlot];
+      const targetSp = targetSl && targetSl.species_id;
+      document.getElementById('boostTargetName').textContent = targetSp
+        ? `Editing: ${targetSl.species} (Opp ${boostTargetSlot === 0 ? 'A' : 'B'})`
+        : `Opp ${boostTargetSlot === 0 ? 'A' : 'B'} is empty`;
+      const oppEntry = (mem.opp_actives || []).find(x => x.species_id === targetSp) || (mem.enemy_team || []).find(x => x.species_id === targetSp) || {};
+      const boosts = oppEntry.boosts || {};
+      ['atk','def','spa','spd','spe'].forEach(k => {
+        const v = Number(boosts[k] || 0);
+        const el = document.getElementById('bval-' + k);
+        if (el) {
+          el.textContent = v > 0 ? `+${v}` : String(v);
+          el.className = 'boost-val ' + (v > 0 ? 'pos' : (v < 0 ? 'neg' : ''));
+        }
+      });
+      if (itemPicker) itemPicker.setDisplay(oppEntry.item || '');
+      if (abilityPicker) abilityPicker.setDisplay(oppEntry.ability || '');
+
+      // Own slots & bench controls
+      const ownSlots = mem.own_slots || [];
+      document.getElementById('clrOwnSlots').style.display = ('own_slot_0' in ov || 'own_slot_1' in ov) ? 'inline-block' : 'none';
+      [0, 1].forEach(i => {
+        const inp = document.getElementById(`ownSlot${i}Hp`);
+        if (document.activeElement !== inp) inp.value = (ownSlots[i] && ownSlots[i].hp != null) ? ownSlots[i].hp : '';
+      });
+      const broughtSet = new Set(mem.own_brought || []);
+      const faintSet = new Set(mem.own_fainted || []);
+      (catalog.own_team || []).forEach(m => {
+        const sp = m.species_id;
+        const row = document.getElementById('ownrow-' + sp);
+        if (!row) return;
+        const isA = ownSlots[0] && ownSlots[0].species_id === sp;
+        const isB = ownSlots[1] && ownSlots[1].species_id === sp;
+        const isBr = broughtSet.has(sp);
+        const isFnt = faintSet.has(sp);
+        row.classList.toggle('fainted', isFnt);
+        document.getElementById('ownA-' + sp).classList.toggle('pinned', isA && ('own_slot_0' in ov));
+        document.getElementById('ownA-' + sp).classList.toggle('active', isA && !('own_slot_0' in ov));
+        document.getElementById('ownB-' + sp).classList.toggle('pinned', isB && ('own_slot_1' in ov));
+        document.getElementById('ownB-' + sp).classList.toggle('active', isB && !('own_slot_1' in ov));
+        document.getElementById('ownBr-' + sp).classList.toggle('pinned', isBr && ('own_brought' in ov));
+        document.getElementById('ownBr-' + sp).classList.toggle('active', isBr && !('own_brought' in ov));
+        document.getElementById('ownFnt-' + sp).classList.toggle('pinned', isFnt);
+      });
+
+      // Enemy preview roster pickers
+      document.getElementById('clrEnemyTeam').style.display = ('enemy_team' in ov) ? 'inline-block' : 'none';
+      const et = mem.enemy_team || [];
+      for (let i = 0; i < 6; i++) {
+        if (rosterPickers[i]) rosterPickers[i].setDisplay(et[i] && et[i].species !== 'Unknown' ? et[i].species : '');
+      }
+    }
+
+    function applyState(d) {
+      lastState = d;
+      const dot = document.getElementById('statusDot');
+      dot.className = 'dot ' + (d.signal_ok ? '' : 'warn');
+      document.getElementById('subMeta').textContent =
+        `Source: ${d.source_name} · Model: ${d.model_label} · CV: ${d.cv_ms}ms · Frames: ${d.frames_processed}`;
+      const uiLabel = d.choice_reason && d.choice_reason !== 'NONE' && d.choice_reason !== d.ui_state
+        ? `${d.ui_state} · ${d.choice_reason}`
+        : (d.ui_state || 'WAITING');
+      document.getElementById('stateBadge').textContent = uiLabel;
+      const activeTid = d.memory.active_team_id || '';
+      if (activeTid && loadedCatalogTeamId && activeTid !== loadedCatalogTeamId) {
+        loadCatalog();
+      }
+      const teamSel = document.getElementById('teamSelect');
+      if (teamSel && activeTid && document.activeElement !== teamSel && teamSel.value !== activeTid) {
+        teamSel.value = activeTid;
+      }
+      const autoBadge = document.getElementById('teamAutoBadge');
+      if (autoBadge) {
+        if (d.memory.team_auto_detected) {
+          autoBadge.style.display = 'inline-block';
+          autoBadge.textContent = 'Preview Auto';
+        } else {
+          autoBadge.style.display = 'none';
+        }
+      }
+      document.getElementById('battleBadge').textContent =
+        `Battle #${d.memory.battle_index} · Turn ${d.memory.turn}` + (d.decision_rev ? ` · Rev ${d.decision_rev}` : '');
+      document.getElementById('logDirMeta').textContent = d.log_dir_short || '';
+
+      const banner = document.getElementById('signalBanner');
+      if (d.signal_warning) {
+        banner.style.display = 'block';
+        banner.textContent = d.signal_warning;
+      } else {
+        banner.style.display = 'none';
+      }
+
+      const ov = d.memory.manual_overrides || {};
+      const fb = [];
+      if (d.memory.weather) fb.push(`<span class="badge ${'weather' in ov ? 'manual' : 'field'}">Weather: ${esc(d.memory.weather)}</span>`);
+      if (d.memory.terrain) fb.push(`<span class="badge ${'terrain' in ov ? 'manual' : 'field'}">Terrain: ${esc(d.memory.terrain)}</span>`);
+      if (d.memory.trick_room) fb.push(`<span class="badge ${'trick_room' in ov ? 'manual' : 'field'}">Trick Room</span>`);
+      for (const sc of (d.memory.own_side_conditions || [])) {
+        fb.push(`<span class="badge ${'own_side_conditions' in ov ? 'manual' : 'field'}">${esc(sc)}</span>`);
+      }
+      for (const sc of (d.memory.opp_side_conditions || [])) {
+        fb.push(`<span class="badge opp-field">Opp ${esc(sc)}</span>`);
+      }
+      document.getElementById('fieldBadges').innerHTML = fb.join('');
+      document.getElementById('megaBadge').textContent = d.memory.own_mega_used ? 'Mega: USED' : 'Mega: Available';
+
+      // Recommendations
+      const rec = d.recommendation;
+      const adviceStatus = d.advice_status || (rec && rec.ok ? 'ready' : 'idle');
+      const recList = document.getElementById('recList');
+      const winWrap = document.getElementById('winWrap');
+      if (adviceStatus === 'pending') {
+        document.getElementById('recMeta').textContent = `PENDING · ${d.pending_reason || 'awaiting corroborated state'}`;
+        recList.innerHTML = `<div class="banner" style="margin-bottom:0;">Waiting for corroborated state: <strong>${esc(d.pending_reason || 'incomplete slots')}</strong>${d.resolving_menu ? ` (open/settle <code>${esc(d.resolving_menu)}</code>)` : ''}. Use Manual Override on the right to force immediately.</div>`;
+        winWrap.style.display = 'none';
+      } else if (adviceStatus === 'expired' || adviceStatus === 'idle' || !rec || !rec.ok) {
+        document.getElementById('recMeta').textContent = adviceStatus === 'expired' ? 'Turn executing / cleared' : 'Waiting';
+        recList.innerHTML = `<div style="color:var(--muted);font-size:14px;">${adviceStatus === 'expired' ? 'Previous turn advice expired — waiting for next decision menu...' : 'Waiting for Team Preview or Turn Decision...'}</div>`;
+        winWrap.style.display = 'none';
+      } else if (rec.candidates && rec.candidates.length) {
+        const ppTag = rec.pp_provenance ? ` · PP:${rec.pp_provenance}` : '';
+        const revTag = rec.revision_reason === 'manual_override' ? ' · MANUAL' : '';
+        document.getElementById('recMeta').textContent =
+          `${rec.phase} (rev ${rec.decision_rev || 0}${revTag}) · ${rec.legal_actions} legal · ${rec.latency_ms}ms (${rec.engine}${ppTag})`;
+        let recHtml = rec.candidates.map((c, idx) => `
+          <div class="rec-item ${idx === 0 ? 'top' : ''}">
+            <div class="rec-top-row">
+              <div class="rec-human">#${idx + 1} · ${esc(c.human)}</div>
+              <div class="rec-prob">${(c.prob * 100).toFixed(1)}%</div>
+            </div>
+            ${(c.protect_warnings && c.protect_warnings.length) ? `
+              <div class="rec-warn-list">
+                ${c.protect_warnings.map(w => `<div class="rec-warn-pill">⚠ ${esc(w.text || w)}</div>`).join('')}
+              </div>
+            ` : ''}
+            ${(c.damage_notes && c.damage_notes.length) ? `
+              <div class="rec-dmg-list">
+                ${c.damage_notes.map(n => `<div class="rec-dmg-pill">${esc(n.summary)}</div>`).join('')}
+              </div>
+            ` : ''}
+            <div class="rec-raw">${esc(c.command)}</div>
+          </div>
+        `).join('');
+        if (rec.non_protect_alternative && rec.non_protect_alternative.human) {
+          const alt = rec.non_protect_alternative;
+          recHtml += `
+            <div class="rec-alt-box">
+              <div class="rec-alt-label">Best Non-Protect Alternative (policy backup)</div>
+              <div class="rec-top-row">
+                <div class="rec-human" style="font-size:14.5px;">${esc(alt.human)}</div>
+                <div class="rec-prob" style="color:var(--blue);font-size:13.5px;">${(alt.prob * 100).toFixed(1)}%</div>
+              </div>
+              ${(alt.damage_notes && alt.damage_notes.length) ? `
+                <div class="rec-dmg-list">
+                  ${alt.damage_notes.map(n => `<div class="rec-dmg-pill">${esc(n.summary)}</div>`).join('')}
+                </div>
+              ` : ''}
+              <div class="rec-raw">${esc(alt.command)}</div>
+            </div>
+          `;
+        }
+        recList.innerHTML = recHtml;
+        winWrap.style.display = 'block';
+        document.getElementById('winPctText').textContent = `${rec.win_prob_pct.toFixed(1)}% (v=${rec.value.toFixed(3)})`;
+        document.getElementById('winFill').style.width = `${Math.max(2, Math.min(98, rec.win_prob_pct))}%`;
+      }
+
+      // Active Board
+      const oppSlots = d.memory.opp_slots;
+      const oppHtml = oppSlots && oppSlots.length === 2
+        ? oppSlots.map((sl, i) => {
+            const lbl = i === 0 ? 'Slot A (+1)' : 'Slot B (+2)';
+            const pinned = (`opp_slot_${i}` in ov) ? ' pinned' : '';
+            if (sl.status === 'CONFIRMED_VACANT') {
+              return `<div class="mon-card opp${pinned}" style="opacity:0.45;"><div class="mon-head"><span>${lbl}: VACANT</span><span>0%</span></div><div class="mon-sub">${esc(sl.vacant_reason || 'fainted')}</div></div>`;
+            }
+            if (!sl.species_id) {
+              return `<div class="mon-card opp${pinned}" style="opacity:0.55;"><div class="mon-head"><span>${lbl}: —</span><span>—</span></div><div class="mon-sub">${esc(sl.status)}</div></div>`;
+            }
+            const m = (d.memory.opp_actives || []).find(x => x.species_id === sl.species_id) || {};
+            const pct = sl.hp_pct ?? 100;
+            const tag = sl.status === 'OCCLUDED' ? ' [occluded]' : (sl.status === 'HIDDEN_COMMANDER' ? ' [Commander]' : '');
+            const stPill = (m.status ? `<span class="status-pill">${esc(String(m.status).toUpperCase())}</span>` : '')
+              + (m.perish_count ? `<span class="status-pill" title="Faints when the count reaches 0; switching out resets it">PERISH ${m.perish_count}</span>` : '');
+            const bStr = Object.entries(m.boosts || {}).map(([k,v]) => `${k.toUpperCase()}${v > 0 ? '+' : ''}${v}`).join(' ');
+            const inf = m.item_inferred;
+            const infStr = !m.item && inf ? `<span title="${esc(inf.reason || '')}" style="text-decoration:underline dotted;">${esc(inf.item)} (inferred)</span>${m.choice_locked_move ? ' locked: ' + esc(m.choice_locked_move) : ''} · ` : '';
+            const notStr = (m.items_ruled_out || []).length ? `<span style="color:var(--muted);">not ${esc(m.items_ruled_out.join(' / '))}</span> · ` : '';
+            return `
+              <div class="mon-card opp${pinned}">
+                <div class="mon-head"><span>${esc(sl.species)}${tag}${pinned ? ' ★' : ''}${stPill}</span><span>${pct}%</span></div>
+                <div class="hp-track"><div class="hp-fill ${hpClass(pct)}" style="width:${pct}%"></div></div>
+                <div class="mon-sub">
+                  ${lbl}${bStr ? ' · <strong style="color:var(--amber);">' + esc(bStr) + '</strong>' : ''} · ${m.ability ? esc(m.ability) + ' · ' : ''}${m.item ? esc(m.item) + ' · ' : ''}${infStr}${notStr}${(m.moves || []).length ? esc(m.moves.join(', ')) : 'CTS'}
+                </div>
+              </div>
+            `;
+          }).join('')
+        : '';
+      document.getElementById('oppActives').innerHTML = oppHtml || '<div style="color:var(--muted);font-size:13px;">No opponent actives detected yet</div>';
+
+      const ownSlots = d.memory.own_slots;
+      const ownHtml = ownSlots && ownSlots.length === 2
+        ? ownSlots.map((sl, i) => {
+            const lbl = i === 0 ? 'Slot A (L)' : 'Slot B (R)';
+            const pinned = (`own_slot_${i}` in ov) ? ' pinned' : '';
+            if (sl.status === 'CONFIRMED_VACANT') {
+              return `<div class="mon-card own${pinned}" style="opacity:0.45;"><div class="mon-head"><span>${lbl}: VACANT</span><span>0/0</span></div><div class="mon-sub">${esc(sl.vacant_reason || 'fainted')}</div></div>`;
+            }
+            if (!sl.species_id) {
+              return `<div class="mon-card own${pinned}" style="opacity:0.55;"><div class="mon-head"><span>${lbl}: —</span><span>—</span></div><div class="mon-sub">${esc(sl.status)}</div></div>`;
+            }
+            const m = (d.memory.own_actives || []).find(x => x.species_id === sl.species_id) || {};
+            const hp = sl.hp ?? 0, mx = sl.max_hp ?? 1;
+            const pct = mx > 0 ? Math.round(100 * hp / mx) : 0;
+            const tag = sl.hp_carried ? ' [HP unconfirmed]' : sl.status === 'OCCLUDED' ? ' [held]' : '';
+            const stPill = m.status ? `<span class="status-pill">${esc(String(m.status).toUpperCase())}</span>` : '';
+            const trapPill = m.trapped ? `<span class="status-pill" title="Cannot switch out">TRAPPED (${esc(m.trapped.move_name || m.trapped.move || 'Vortex')})</span>` : '';
+            const protPill = (m.protect_streak && m.protect_streak > 0) ? `<span class="protect-pill">Protect ×${m.protect_streak}</span>` : '';
+            const lockPill = (m.encore_move ? `<span class="status-pill" title="Can only use this move">ENCORE (${esc(m.encore_move)})</span>` : '')
+              + (m.taunted ? `<span class="status-pill" title="Status moves blocked">TAUNT</span>` : '')
+              + (m.disabled_move ? `<span class="status-pill" title="This move cannot be used">DISABLED (${esc(m.disabled_move)})</span>` : '')
+              + (m.perish_count ? `<span class="status-pill" title="Faints when the count reaches 0; switching out resets it">PERISH ${m.perish_count}</span>` : '');
+            const ownBStr = Object.entries(m.boosts || {}).map(([k,v]) => `${k.toUpperCase()}${v > 0 ? '+' : ''}${v}`).join(' ');
+            return `
+              <div class="mon-card own${pinned}">
+                <div class="mon-head"><span>${esc(sl.species)}${m.mega ? ' (Mega)' : ''}${tag}${pinned ? ' ★' : ''}${stPill}${trapPill}${lockPill}${protPill}</span><span>${hp}/${mx}</span></div>
+                <div class="hp-track"><div class="hp-fill ${hpClass(pct)}" style="width:${pct}%"></div></div>
+                <div class="mon-sub">${lbl}${ownBStr ? ' · <strong style="color:var(--green);">' + esc(ownBStr) + '</strong>' : ''} · ${esc(m.item || '')} · ${esc((m.moves || []).join(' / '))}</div>
+              </div>
+            `;
+          }).join('')
+        : '';
+      document.getElementById('ownActives').innerHTML = ownHtml || '<div style="color:var(--muted);font-size:13px;">Waiting for battle start...</div>';
+
+      // Damage Calculator & Speed Order
+      renderDamagePanel(d.damage);
+
+      // Bench & Enemy Roster (clickable to toggle opponent fainted!)
+      const benchTxt = (d.memory.own_bench || []).map(b => `${b.species} (${b.hp}/${b.max_hp}${b.fainted ? ' FNT' : ''})`).join(', ');
+      document.getElementById('benchSummary').textContent = benchTxt ? `Your Bench: ${benchTxt}` : '';
+      document.getElementById('enemyRoster').innerHTML = (d.memory.enemy_team || []).map(e => `
+        <div class="roster-chip ${e.fainted ? 'fainted' : ''}" onclick="if('${esc(e.species_id)}'!=='unknown') sendOverride({action:'toggle_opp_fainted',species_id:'${esc(e.species_id)}'},'Toggled ${esc(e.species)} fainted')">
+          <strong>${esc(e.species)}</strong> ${e.hp_pct !== null ? `(${e.hp_pct}%)` : ''}
+          <div style="font-size:11px;color:var(--muted);">${esc([e.ability, e.item, ...(e.moves || [])].filter(Boolean).join(' · ') || '—')}</div>
+        </div>
+      `).join('') || '<div style="color:var(--muted);font-size:13px;">Waiting for Team Preview...</div>';
+
+      // Events
+      const evs = (d.memory.recent_events || []).slice().reverse();
+      document.getElementById('eventList').innerHTML = evs.map(e =>
+        `<div class="ev-line"><span class="ev-t">[${e.t}s]</span><strong>${esc(e.kind)}:</strong> ${esc(e.text)}</div>`
+      ).join('') || '<div style="color:var(--muted);">No events yet.</div>';
+
+      syncOverrideControlStates(d);
+      if (showPreview) {
+        document.getElementById('previewImg').src = '/api/preview.jpg?t=' + Date.now();
+      }
+    }
+
+    function koTagClass(ko, isIncoming, immune) {
+      if (immune) return 'immune';
+      const s = String(ko || '');
+      if (s.includes('OHKO')) return isIncoming ? 'danger' : 'ohko';
+      if (s.startsWith('2')) return 'twohko';
+      return '';
+    }
+
+    function renderDamagePanel(dmg) {
+      const metaEl = document.getElementById('dmgMeta');
+      const speedEl = document.getElementById('speedStrip');
+      const gridEl = document.getElementById('dmgGrid');
+      if (!dmg || !dmg.available) {
+        metaEl.textContent = (dmg && dmg.error && dmg.error !== 'disabled') ? `Unavailable (${dmg.error})` : 'Disabled / waiting';
+        speedEl.innerHTML = '';
+        gridEl.innerHTML = '<div style="color:var(--muted);font-size:12.5px;">Battle Helper damage calculator not active.</div>';
+        return;
+      }
+      if (!dmg.ready) {
+        metaEl.textContent = 'Ready · waiting for active board';
+        speedEl.innerHTML = '';
+        gridEl.innerHTML = '<div style="color:var(--muted);font-size:12.5px;">Damage ranges appear once active Pokémon are on the field.</div>';
+        return;
+      }
+      const teamTxt = dmg.matched_team ? ` · ${dmg.matched_team}` : '';
+      metaEl.textContent = `Showdown M-D · ${dmg.latency_ms}ms${teamTxt}`;
+
+      // Speed order strip
+      const spList = dmg.speed || [];
+      if (spList.length) {
+        const orderLbl = dmg.trick_room
+          ? '<span class="badge manual" style="font-size:10.5px;padding:2px 7px;">TRICK ROOM (Slowest First)</span>'
+          : '<span style="font-size:11px;color:var(--muted);font-weight:700;">SPEED:</span>';
+        const pills = spList.map(p => {
+          const val = p.min_spe == null ? '?' : (p.exact || p.min_spe === p.max_spe ? `${p.min_spe}` : `${p.min_spe}–${p.max_spe}`);
+          const mod = (p.modifiers && p.modifiers.length) ? ` (${p.modifiers.join(', ')})` : '';
+          return `<span class="speed-pill ${p.side === 'us' ? 'us' : 'them'}">${esc(p.species)} ${esc(val)}${esc(mod)}</span>`;
+        }).join('<span style="color:var(--muted);font-size:11px;">›</span>');
+        speedEl.innerHTML = orderLbl + pills;
+      } else {
+        speedEl.innerHTML = '';
+      }
+
+      // Outgoing damage rows grouped by attacker
+      const outRows = dmg.outgoing || [];
+      const byAttacker = new Map();
+      for (const r of outRows) {
+        const key = `${r.attacker_slot ?? 9}:${r.attacker}`;
+        if (!byAttacker.has(key)) byAttacker.set(key, { name: r.attacker, slot: r.attacker_slot, rows: [] });
+        byAttacker.get(key).rows.push(r);
+      }
+      let outHtml = '<div><div class="dmg-group-title" style="color:var(--blue);">Your Outgoing Damage</div>';
+      if (!byAttacker.size) {
+        outHtml += '<div style="color:var(--muted);font-size:12px;">No damaging moves.</div>';
+      } else {
+        for (const grp of byAttacker.values()) {
+          const slotLbl = grp.slot === 0 ? 'A' : (grp.slot === 1 ? 'B' : '');
+          outHtml += `<div style="font-size:11px;color:var(--text);font-weight:700;margin:4px 0 3px;">${slotLbl ? `[${slotLbl}] ` : ''}${esc(grp.name)}</div>`;
+          for (const r of grp.rows) {
+            const pctStr = r.immune ? '0%' : `${r.min_pct.toFixed(0)}–${r.max_pct.toFixed(0)}%`;
+            const spr = r.is_spread ? ' <span style="color:var(--muted);font-size:10px;">(spr)</span>' : '';
+            const cls = koTagClass(r.ko, false, r.immune);
+            outHtml += `
+              <div class="dmg-row" title="${esc(r.candidate || '')}">
+                <div class="dmg-row-main"><strong>${esc(r.move)}</strong>${spr} → ${esc(r.target)}</div>
+                <div class="dmg-row-vals">
+                  <span>${pctStr}</span>
+                  <span class="ko-tag ${cls}">${esc(r.ko)}</span>
+                </div>
+              </div>
+            `;
+          }
+        }
+      }
+      outHtml += '</div>';
+
+      // Incoming threats
+      const incRows = dmg.incoming || [];
+      let incHtml = '<div><div class="dmg-group-title" style="color:var(--red);">Incoming Threats</div>';
+      if (!incRows.length) {
+        incHtml += '<div style="color:var(--muted);font-size:12px;">No threats modeled.</div>';
+      } else {
+        for (const r of incRows) {
+          const pctStr = r.immune ? '0%' : `${r.min_pct.toFixed(0)}–${r.max_pct.toFixed(0)}%`;
+          const badge = r.is_revealed ? '<span class="seen-tag">SEEN</span>' : '<span class="meta-tag">META</span>';
+          const cls = koTagClass(r.ko, true, r.immune);
+          incHtml += `
+            <div class="dmg-row" title="${esc(r.source_label || r.candidate || '')}">
+              <div class="dmg-row-main">${badge}<strong>${esc(r.attacker)}</strong> ${esc(r.move)} → ${esc(r.target)}</div>
+              <div class="dmg-row-vals">
+                <span>${pctStr}</span>
+                <span class="ko-tag ${cls}">${esc(r.ko)}</span>
+              </div>
+            </div>
+          `;
+        }
+      }
+      incHtml += '</div>';
+      gridEl.innerHTML = outHtml + incHtml;
+    }
+
+    function renderTeamPoolSelect() {
+      const sel = document.getElementById('teamSelect');
+      const pool = catalog.team_pool || [];
+      if (!sel || !pool.length) return;
+      sel.innerHTML = pool.map(t => {
+        const shortSp = (t.species || []).join(' / ');
+        return `<option value="${esc(t.team_id)}">${esc(t.team_id)} · ${esc(shortSp)}</option>`;
+      }).join('');
+      const want = (lastState && lastState.memory && lastState.memory.active_team_id) || catalog.active_team_id || pool[0].team_id;
+      sel.value = want;
+      sel.style.display = 'inline-block';
+    }
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch('/api/catalog', { cache: 'no-store' });
+        catalog = await res.json();
+        loadedCatalogTeamId = catalog.active_team_id || '';
+        renderTeamPoolSelect();
+        renderOwnTeamControls();
+      } catch (err) {
+        console.error('Failed to load catalog', err);
+      }
     }
 
     async function poll() {
       try {
         const res = await fetch('/api/state', { cache: 'no-store' });
         const d = await res.json();
-        const dot = document.getElementById('statusDot');
-        dot.className = 'dot ' + (d.signal_ok ? '' : 'warn');
-        document.getElementById('subMeta').textContent =
-          `Source: ${d.source_name} · Model: ${d.model_label} · CV: ${d.cv_ms}ms · Frames: ${d.frames_processed}`;
-        document.getElementById('stateBadge').textContent = d.ui_state || 'WAITING';
-        document.getElementById('battleBadge').textContent =
-          `Battle #${d.memory.battle_index} · Turn ${d.memory.turn}`;
-        document.getElementById('logDirMeta').textContent = d.log_dir_short || '';
-
-        const banner = document.getElementById('signalBanner');
-        if (d.signal_warning) {
-          banner.style.display = 'block';
-          banner.textContent = d.signal_warning;
-        } else {
-          banner.style.display = 'none';
-        }
-
-        // Field badges
-        const fb = [];
-        if (d.memory.weather) fb.push(`<span class="badge field">Weather: ${esc(d.memory.weather)}</span>`);
-        if (d.memory.terrain) fb.push(`<span class="badge field">Terrain: ${esc(d.memory.terrain)}</span>`);
-        if (d.memory.trick_room) fb.push(`<span class="badge field">Trick Room</span>`);
-        for (const sc of (d.memory.own_side_conditions || [])) {
-          fb.push(`<span class="badge field">${esc(sc)}</span>`);
-        }
-        document.getElementById('fieldBadges').innerHTML = fb.join('');
-        document.getElementById('megaBadge').textContent = d.memory.own_mega_used ? 'Mega: USED' : 'Mega: Available';
-
-        // Recommendations
-        const rec = d.recommendation;
-        const recList = document.getElementById('recList');
-        const winWrap = document.getElementById('winWrap');
-        if (rec && rec.ok && rec.candidates && rec.candidates.length) {
-          document.getElementById('recMeta').textContent =
-            `${rec.phase} · ${rec.legal_actions} legal · ${rec.latency_ms}ms (${rec.engine})`;
-          recList.innerHTML = rec.candidates.map((c, idx) => `
-            <div class="rec-item ${idx === 0 ? 'top' : ''}">
-              <div class="rec-top-row">
-                <div class="rec-human">#${idx + 1} · ${esc(c.human)}</div>
-                <div class="rec-prob">${(c.prob * 100).toFixed(1)}%</div>
-              </div>
-              <div class="rec-raw">${esc(c.command)}</div>
-            </div>
-          `).join('');
-          winWrap.style.display = 'block';
-          document.getElementById('winPctText').textContent = `${rec.win_prob_pct.toFixed(1)}% (v=${rec.value.toFixed(3)})`;
-          document.getElementById('winFill').style.width = `${Math.max(2, Math.min(98, rec.win_prob_pct))}%`;
-        } else if (rec && rec.reason) {
-          document.getElementById('recMeta').textContent = rec.reason;
-        }
-
-        // Active cards
-        const oppHtml = (d.memory.opp_actives || []).map(m => `
-          <div class="mon-card opp">
-            <div class="mon-head"><span>${esc(m.species)}</span><span>${m.hp_pct}%</span></div>
-            <div class="hp-track"><div class="hp-fill ${hpClass(m.hp_pct)}" style="width:${m.hp_pct}%"></div></div>
-            <div class="mon-sub">
-              ${m.ability ? 'Ability: ' + esc(m.ability) + ' · ' : ''}${m.item ? 'Item: ' + esc(m.item) + ' · ' : ''}${(m.moves || []).length ? 'Moves: ' + esc(m.moves.join(', ')) : 'CTS unrevealed'}
-            </div>
-          </div>
-        `).join('');
-        document.getElementById('oppActives').innerHTML = oppHtml || '<div style="color:var(--muted);font-size:13px;">No opponent actives detected yet</div>';
-
-        const ownHtml = (d.memory.own_actives || []).map(m => {
-          const pct = m.max_hp > 0 ? Math.round(100 * m.hp / m.max_hp) : 0;
-          return `
-            <div class="mon-card own">
-              <div class="mon-head"><span>${esc(m.species)}${m.mega ? ' (Mega)' : ''}</span><span>${m.hp}/${m.max_hp}</span></div>
-              <div class="hp-track"><div class="hp-fill ${hpClass(pct)}" style="width:${pct}%"></div></div>
-              <div class="mon-sub">${esc(m.item)} · ${esc((m.moves || []).join(' / '))}</div>
-            </div>
-          `;
-        }).join('');
-        document.getElementById('ownActives').innerHTML = ownHtml || '<div style="color:var(--muted);font-size:13px;">Waiting for battle start...</div>';
-
-        // Bench & Enemy Roster
-        const benchTxt = (d.memory.own_bench || []).map(b => `${b.species} (${b.hp}/${b.max_hp})`).join(', ');
-        document.getElementById('benchSummary').textContent = benchTxt ? `Your Bench: ${benchTxt}` : '';
-        document.getElementById('enemyRoster').innerHTML = (d.memory.enemy_team || []).map(e => `
-          <div class="roster-chip ${e.fainted ? 'fainted' : ''}">
-            <strong>${esc(e.species)}</strong> ${e.hp_pct !== null ? `(${e.hp_pct}%)` : ''}
-            <div style="font-size:11px;color:var(--muted);">${esc([e.ability, e.item, ...(e.moves || [])].filter(Boolean).join(' · ') || '—')}</div>
-          </div>
-        `).join('') || '<div style="color:var(--muted);font-size:13px;">Waiting for Team Preview...</div>';
-
-        // Events
-        const evs = (d.memory.recent_events || []).slice().reverse();
-        document.getElementById('eventList').innerHTML = evs.map(e =>
-          `<div class="ev-line"><span class="ev-t">[${e.t}s]</span><strong>${esc(e.kind)}:</strong> ${esc(e.text)}</div>`
-        ).join('') || '<div style="color:var(--muted);">No events yet.</div>';
-
-        if (showPreview) {
-          document.getElementById('previewImg').src = '/api/preview.jpg?t=' + Date.now();
-        }
+        applyState(d);
       } catch (err) {
         document.getElementById('statusDot').className = 'dot err';
         document.getElementById('subMeta').textContent = 'Advisor disconnected: ' + err.message;
       }
     }
-    setInterval(poll, 300);
-    poll();
+
+    initControls();
+    loadCatalog().then(() => {
+      poll();
+      setInterval(poll, 300);
+    });
   </script>
 </body>
 </html>

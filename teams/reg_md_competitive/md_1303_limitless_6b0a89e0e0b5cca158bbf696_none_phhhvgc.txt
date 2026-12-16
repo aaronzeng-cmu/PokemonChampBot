@@ -1,0 +1,59 @@
+Dondozo @ Leftovers
+Ability: Unaware
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Careful Nature
+- Order Up
+- Earthquake
+- Wave Crash
+- Protect
+
+Tatsugiri @ Focus Sash
+Ability: Commander
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Muddy Water
+- Draco Meteor
+- Helping Hand
+- Protect
+
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Wood Hammer
+- Grassy Glide
+- High Horsepower
+- Fake Out
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Shadow Ball
+- Sludge Bomb
+- Haze
+- Protect
+
+Regieleki @ Magnet
+Ability: Transistor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Electro Ball
+- Thunderbolt
+- Volt Switch
+- Protect
+
+Heatran @ Shuca Berry
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Heat Crash
+- Flash Cannon
+- Protect

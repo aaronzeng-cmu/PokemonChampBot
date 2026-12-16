@@ -1,0 +1,59 @@
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Jolly Nature
+- Volt Tackle
+- Play Rough
+- Drain Punch
+- Volt Switch
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Modest Nature
+- Hyper Voice
+- Mystical Fire
+- Quick Attack
+- Hyper Beam
+
+Jolteon @ Magnet
+Ability: Volt Absorb
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Alluring Voice
+- Shadow Ball
+- Rising Voltage
+- Volt Switch
+
+Serperior @ Leftovers
+Ability: Contrary
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Leaf Storm
+- Dragon Pulse
+- Glare
+- Protect
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Timid Nature
+- Draco Meteor
+- Flamethrower
+- Air Slash
+- Roost
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Low Kick

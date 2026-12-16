@@ -1,0 +1,59 @@
+Regirock @ Weakness Policy
+Ability: sturdy
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Body Press
+- Stone Edge
+- Ice Punch
+- Stealth Rock
+
+Heatran @ Leftovers
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 32 SpA / 3 Spe
+Calm Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Lava Plume
+
+Garchomp @ Choice Scarf
+Ability: roughskin
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Timid Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Draco Meteor
+
+Primarina @ Choice Specs
+Ability: torrent
+Level: 50
+EVs: 32 HP / 18 Def / 16 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Calm Mind
+
+Latias @ Latiasite
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Mystical Fire
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Flip Turn

@@ -1,12 +1,13 @@
 """Score Pikapro choices from the Pokémon and move that each choice addresses."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 import torch
 from torch import nn
 
 from .common import require
+from .public_status import STATUS_WIDTH
 
 
 ROSTER = 6
@@ -25,6 +26,12 @@ class SlotObservation:
     row: int
     move_at: int
     move_step: int
+    status_version: int = 0
+
+    def configured(self, config):
+        version = config.get("status_version", 0)
+        require(version in (0, 1), f"Unsupported status observation version {version}")
+        return replace(self, status_version=version)
 
     @classmethod
     def from_columns(cls, columns):
@@ -40,10 +47,21 @@ class SlotObservation:
         return cls(len(columns), row, move, move_step)
 
     @property
-    def size(self):
+    def base_size(self):
         return self.width + 2*ACTIVE + EMPTY*ROW_EXTRAS
 
-    def encode(self, obs, view):
+    @property
+    def size(self):
+        return self.base_size + (EMPTY * STATUS_WIDTH if self.status_version else 0)
+
+    def encode_channel(self, channel):
+        if not self.status_version:
+            return self.encode(channel.obs, channel.view)
+        view = channel.view
+        status = channel.public_status.encode(view, channel.side, channel.status_menu, channel.mask)
+        return self.encode(channel.obs, view, status)
+
+    def encode(self, obs, view, status=None):
         """Add public physical slot addresses, stats and known move properties."""
         result = np.zeros(self.size, dtype=np.float32)
         result[:self.width] = obs
@@ -52,7 +70,10 @@ class SlotObservation:
         for i, pokemon in enumerate(view.all_active_pokemons):
             if pokemon is not None:
                 slots[i] = pokemon.row + (ROSTER if i >= ACTIVE else 0)
-        extras = result[self.width+2*ACTIVE:].reshape(EMPTY, ROW_EXTRAS)
+        if self.status_version:
+            require(status is not None, "Status observations require public move history")
+            result[self.base_size:] = status
+        extras = result[self.width+2*ACTIVE:self.base_size].reshape(EMPTY, ROW_EXTRAS)
         for side, team in enumerate((view.team, view.opponent_team)):
             for pokemon in team.values():
                 cells = extras[side*ROSTER+pokemon.row]

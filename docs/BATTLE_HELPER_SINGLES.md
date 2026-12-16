@@ -49,7 +49,7 @@ comes from the native world position and opponent subtitle stream.
 
 ```powershell
 conda run -n PokemonChampBot python scripts/refresh_battle_helper_data.py --format singles --dex
-conda run -n PokemonChampBot python scripts/fetch_champions_battle_data.py --format Singles --all --regulation-confirmed MC
+conda run -n PokemonChampBot python scripts/fetch_champions_battle_data.py --format Singles --all   # add --regulation-confirmed MD once verified
 conda run -n PokemonChampBot python scripts/run_battle_helper.py --spec path/to/singles_board.json
 ```
 
@@ -58,7 +58,9 @@ builds include the Singles dex and include the Singles usage cache when present.
 No Singles public-team corpus is bundled; the current fallback is the in-game
 usage data, then observed values only.
 The repository's existing `teams/singles_opponents` pastes are from Season M-1
-and Regulation M-A, so they are not used as M-C opponent hypotheses.
+and Regulation M-A, so they are not used as current-regulation opponent hypotheses.
+Under M-D the Singles dex is `champions_dex_singles_reg_md.json` (`gen9championsbssregmd`,
+engine `fa76963`); the M-6 (M-C) numbers above are historical.
 
 ## Paired capture validation
 

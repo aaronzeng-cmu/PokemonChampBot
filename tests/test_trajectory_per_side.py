@@ -9,7 +9,7 @@ from src.core.data.state_tokenizer import N_TOKENS, TRAJECTORY_DEPTH, trajectory
 
 
 def test_per_side_trajectory_not_interleaved():
-    path = __import__("pathlib").Path("data/raw_logs/gen9championsvgc2026regma-2629508270.log")
+    path = __import__("pathlib").Path(__file__).parent / ("fixtures/replay_logs/gen9championsvgc2026regma-2629508270.log")
     samples = parse_log_file(path, skip_rating=True)
     p1 = [s for s in samples if s.side == "p1" and s.sample_kind == "turn"]
     p1.sort(key=lambda s: s.turn)
@@ -30,7 +30,7 @@ def test_per_side_trajectory_not_interleaved():
 
 
 def test_p1_p2_histories_independent_lengths():
-    path = __import__("pathlib").Path("data/raw_logs/gen9championsvgc2026regma-2629508270.log")
+    path = __import__("pathlib").Path(__file__).parent / ("fixtures/replay_logs/gen9championsvgc2026regma-2629508270.log")
     samples = parse_log_file(path, skip_rating=True)
     p1_turns = {s.turn for s in samples if s.side == "p1" and s.sample_kind == "turn"}
     p2_turns = {s.turn for s in samples if s.side == "p2" and s.sample_kind == "turn"}

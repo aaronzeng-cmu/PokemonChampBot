@@ -1,0 +1,59 @@
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Jolly Nature
+- Double-Edge
+- Earthquake
+- Temper Flare
+- Dragon Dance
+
+Archaludon @ Sitrus Berry
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 13 Def / 18 SpD / 3 Spe
+Bold Nature
+- Draco Meteor
+- Thunderbolt
+- Stealth Rock
+- Roar
+
+Greninja @ Focus Sash
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Ice Beam
+- Sludge Wave
+- Mud Shot
+- Toxic Spikes
+
+Primarina @ Assault Vest
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 16 Def / 18 SpA
+Quiet Nature
+- Sparkling Aria
+- Moonblast
+- Flip Turn
+- Aqua Jet
+
+Aegislash @ Weakness Policy
+Ability: Stance Change
+Level: 50
+EVs: 32 HP / 3 Def / 31 SpA
+Quiet Nature
+- Shadow Ball
+- Sacred Sword
+- Shadow Sneak
+- King’s Shield
+
+Indeedee @ Choice Specs
+Ability: Psychic Surge
+Level: 50
+EVs: 15 Def / 25 SpA / 26 Spe
+Timid Nature
+- Expanding Force
+- Mystical Fire
+- Dazzling Gleam
+- Psychic Noise

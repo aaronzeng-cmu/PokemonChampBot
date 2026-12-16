@@ -1,0 +1,59 @@
+Regidrago @ Life Orb
+Ability: Dragon's Maw
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Energy
+- Draco Meteor
+- Earth Power
+- Protect
+
+Registeel @ Leftovers
+Ability: Clear Body
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Relaxed Nature
+- Body Press
+- Iron Head
+- Iron Defense
+- Protect
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Moonblast
+- Tailwind
+- Encore
+- Protect
+
+Audino @ Audinite
+Ability: Regenerator
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Sassy Nature
+- Dazzling Gleam
+- Life Dew
+- Trick Room
+- Protect
+
+Maushold @ Wide Lens
+Ability: Technician
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Jolly Nature
+- Population Bomb
+- Follow Me
+- Helping Hand
+- Protect
+
+Heatran @ Assault Vest
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Flash Cannon
+- Earth Power
+- Power Gem

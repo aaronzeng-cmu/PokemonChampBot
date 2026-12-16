@@ -1,0 +1,59 @@
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Level: 50
+EVs: 17 HP / 7 Def / 10 SpA / 32 Spe
+Timid Nature
+- Sludge Bomb
+- Power Gem
+- Mud Shot
+- Stealth Rock
+
+Gyarados @ Gyaradosite
+Ability: Intimidate
+Level: 50
+EVs: 5 HP / 32 Atk / 3 Def / 26 Spe
+Adamant Nature
+- Waterfall
+- Earthquake
+- Taunt
+- Dragon Dance
+
+Aegislash @ Leftovers
+Ability: Stance Change
+Level: 50
+EVs: 32 HP / 11 Atk / 5 Def / 18 SpD
+Careful Nature
+- Poltergeist
+- Shadow Sneak
+- Swords Dance
+- King’s Shield
+
+Scovillain @ Scovillainite
+Ability: Insomnia
+Level: 50
+EVs: 31 HP / 20 Def / 2 SpA / 13 Spe
+Bold Nature
+- Flamethrower
+- Giga Drain
+- Protect
+- Leech Seed
+
+Hippowdon @ Sitrus Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Yawn
+- Earthquake
+- Slack Off
+- Stealth Rock
+
+Floette-Eternal @ Choice Scarf
+Ability: Symbiosis
+Level: 50
+EVs: 10 HP / 2 Def / 22 SpA / 32 Spe
+Timid Nature
+- Moonblast
+- Light of Ruin
+- Skill Swap
+- Trick

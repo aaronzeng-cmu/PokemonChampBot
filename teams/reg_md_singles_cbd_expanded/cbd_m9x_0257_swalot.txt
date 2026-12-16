@@ -1,0 +1,59 @@
+Swalot @ Air Balloon
+Ability: liquidooze
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Fire Punch
+- Gunk Shot
+- Ice Punch
+- Thunder Punch
+
+Slurpuff @ Sitrus Berry
+Ability: unburden
+Level: 50
+EVs: 32 SpA / 32 Spe
+Modest Nature
+- Sticky Web
+- Yawn
+- Endeavor
+- Flamethrower
+
+Absol @ Focus Sash
+Ability: justified
+Level: 50
+EVs: 19 HP / 16 Atk / 23 Def / 8 Spe
+Jolly Nature
+- Shadow Claw
+- Sucker Punch
+- Close Combat
+- Shadow Sneak
+
+Salamence @ Salamencite
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Roost
+
+Primarina @ Leftovers
+Ability: torrent
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Quiet Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Encore
+
+Scrafty @ Quick Claw
+Ability: intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Careful Nature
+- Drain Punch
+- Knock Off
+- Poison Jab
+- Ice Punch

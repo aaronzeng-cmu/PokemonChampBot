@@ -1,0 +1,59 @@
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Light of Ruin
+- Draining Kiss
+- Calm Mind
+- Misty Terrain
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Thunderbolt
+- Draco Meteor
+- Ice Beam
+- Flamethrower
+
+Diggersby @ Focus Sash
+Ability: Huge Power
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Earthquake
+- Ice Punch
+- Gunk Shot
+- Quick Attack
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 32 Atk / 1 Def / 1 SpD / 32 Spe
+Jolly Nature
+- Wave Crash
+- Last Respects
+- Flip Turn
+- Aqua Jet
+
+Rotom-Heat @ Sitrus Berry
+Ability: Levitate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpA
+Bold Nature
+- Volt Switch
+- Overheat
+- Nasty Plot
+- Will-O-Wisp
+
+Umbreon @ Leftovers
+Ability: Inner Focus
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Foul Play
+- Yawn
+- Protect
+- Wish

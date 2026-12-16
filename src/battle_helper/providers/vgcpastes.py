@@ -24,7 +24,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
-from config.settings import OPPONENT_CSV_CACHE, OPPONENT_POOL_DIR
+from config.regulation import REGULATION
+from config.settings import BATTLE_HELPER_PUBLIC_TEAMS_DIR, OPPONENT_CSV_CACHE
 
 from ..contracts import CandidateSource, SetCandidate
 from ..dex import ChampionsDex, to_id
@@ -213,6 +214,15 @@ class LocalCorpus:
         }
 
 
+_INFERRED_SPREAD_BASES = frozenset({"inferred", "partial"})
+
+
+def _drop_spread_lines(text: str) -> str:
+    """Remove ``EVs:`` lines, keeping species, item, ability, nature and moves."""
+    kept = [line for line in text.splitlines() if not line.strip().startswith("EVs:")]
+    return "\n".join(kept) + "\n"
+
+
 def load_local_public_teams(
     dex: ChampionsDex,
     *,
@@ -220,8 +230,14 @@ def load_local_public_teams(
     csv_cache: Path | str | None = None,
     retrieved_at: str = "",
 ) -> LocalCorpus:
-    """Load every locally cached public team, including incomplete ones."""
-    directory = Path(pool_dir or OPPONENT_POOL_DIR)
+    """Load every locally cached public team, including incomplete ones.
+
+    A ``manifest.json`` beside the pastes may name each team's source and its
+    ``spread_basis``. Spreads a fetcher inferred (``inferred``/``partial``) are
+    dropped, so the record reports them missing instead of presenting a guess as
+    a published spread. A manifest that names another regulation is refused.
+    """
+    directory = Path(pool_dir or BATTLE_HELPER_PUBLIC_TEAMS_DIR)
     problems: list[str] = []
     if not directory.is_dir():
         return LocalCorpus(problems=(f"public_team_dir_missing:{directory}",))
@@ -233,6 +249,9 @@ def load_local_public_teams(
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
             problems.append(f"manifest_unreadable:{exc}")
+    declared = manifest.get("regulation")
+    if declared and str(declared).upper() != REGULATION.code:
+        return LocalCorpus(problems=(f"public_team_pool_regulation:{declared}!={REGULATION.code}:{directory}",))
     by_file = {
         str(entry.get("file")): entry for entry in (manifest.get("teams") or []) if entry.get("file")
     }
@@ -252,10 +271,12 @@ def load_local_public_teams(
         paste_id = str(entry.get("paste_id") or "")
         sheet = sheet_metadata.get(paste_id, {})
         team_id = str(entry.get("team_id") or sheet.get("team_id") or path.stem)
+        spread_basis = str(entry.get("spread_basis") or "")
         source = CandidateSource(
             kind="published_team",
-            name=f"VGCPastes {team_id}" if team_id else "VGCPastes",
-            url=POKEPASTE_URL.format(paste_id=paste_id) if paste_id else sheet_url,
+            name=str(entry.get("source_name") or (f"VGCPastes {team_id}" if team_id else "VGCPastes")),
+            url=str(entry.get("source_url") or "")
+            or (POKEPASTE_URL.format(paste_id=paste_id) if paste_id else sheet_url),
             retrieved_at=retrieved_at,
             population="public team sheets and tournament pastes",
             notes=tuple(
@@ -263,15 +284,19 @@ def load_local_public_teams(
                 for note in (
                     f"sheet_evs={sheet.get('evs')}" if sheet.get("evs") else "",
                     f"replica_status={sheet.get('replica_status')}" if sheet.get("replica_status") else "",
-                    "spread_may_have_been_converted_by_training_fetcher",
+                    f"spread_basis={spread_basis}" if spread_basis else "spread_may_have_been_converted_by_training_fetcher",
+                    "inferred_spreads_dropped" if spread_basis in _INFERRED_SPREAD_BASES else "",
                 )
                 if note
             ),
         )
+        text = path.read_text(encoding="utf-8")
+        if spread_basis in _INFERRED_SPREAD_BASES:
+            text = _drop_spread_lines(text)
         try:
             records.append(
                 record_from_paste(
-                    path.read_text(encoding="utf-8"),
+                    text,
                     dex=dex,
                     team_id=team_id,
                     source=source,

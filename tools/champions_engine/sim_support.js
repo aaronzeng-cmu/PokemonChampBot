@@ -200,6 +200,46 @@ function rollLadder(battle, attacker, target, moveName, options) {
 	return {rolls, basePower: basePowerUsed, moveType};
 }
 
+/*
+ * Callers (src/battle_helper/engine/client.py, scripts/refresh_battle_helper_data.py)
+ * always pass the pinned engine and the CURRENT_REGULATION format, so neither has
+ * a default here that could silently target another regulation.
+ */
+function requiredArg(args, key, script) {
+	const value = args[key];
+	if (!value) throw new Error(`${script}: --${key} is required`);
+	return value;
+}
+
+/*
+ * Commit of a Showdown build. A checkout answers with git HEAD; the vendored pin
+ * (vendor/showdown-engine/node_modules/pokemon-showdown) is not a git checkout and
+ * sits inside this repository, so `git -C` there would report the wrong repo.
+ * npm records the resolved commit of the git dependency in .package-lock.json.
+ */
+function showdownCommit(showdownDir) {
+	const fs = require('fs');
+	const path = require('path');
+	if (fs.existsSync(path.join(showdownDir, '.git'))) {
+		try {
+			const {execFileSync} = require('child_process');
+			return execFileSync('git', ['-C', showdownDir, 'rev-parse', 'HEAD'], {
+				encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+			}).trim();
+		} catch (err) {
+			return null;
+		}
+	}
+	try {
+		const lock = JSON.parse(fs.readFileSync(path.join(showdownDir, '..', '.package-lock.json'), 'utf8'));
+		const resolved = lock.packages['node_modules/pokemon-showdown'].resolved;
+		const commit = String(resolved).split('#').pop();
+		return /^[0-9a-f]{40}$/.test(commit) ? commit : null;
+	} catch (err) {
+		return null;
+	}
+}
+
 module.exports = {
 	ROLL_COUNT,
 	STAT_IDS,
@@ -209,7 +249,9 @@ module.exports = {
 	hpFromPercent,
 	prepareCalcMove,
 	restoreBoard,
+	requiredArg,
 	restoreMonState,
 	rollLadder,
+	showdownCommit,
 	zeroStats,
 };

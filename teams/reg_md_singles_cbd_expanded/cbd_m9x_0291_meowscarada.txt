@@ -1,0 +1,59 @@
+Meowscarada @ Focus Sash
+Ability: protean
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Triple Axel
+- Flower Trick
+- U-turn
+- Thunder Punch
+
+Charizard @ Charizardite Y
+Ability: blaze
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Solar Beam
+- Flamethrower
+- Flare Blitz
+- Scorching Sands
+
+Latios @ Choice Scarf
+Ability: levitate
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Flip Turn
+
+Latias @ Rocky Helmet
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Modest Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Aura Sphere
+
+Mawile @ Assault Vest
+Ability: intimidate
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Play Rough
+- Sucker Punch
+- Fire Fang
+- Knock Off
+
+Basculegion @ Choice Band
+Ability: adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Flip Turn

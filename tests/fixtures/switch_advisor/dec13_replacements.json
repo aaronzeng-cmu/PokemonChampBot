@@ -1,0 +1,20 @@
+{
+  "team": "dec11_singles_team.txt",
+  "backs": {
+    "garchomp": "Garchomp||LumBerry|RoughSkin|SwordsDance,Earthquake,FireFang,ScaleShot|Adamant|2,32,1,,,31||||50|",
+    "meowscarada": "Meowscarada||ChoiceScarf|Protean|KnockOff,LowKick,TripleAxel,FlowerTrick|Adamant|,32,7,,,27||||50|",
+    "heatran": "Heatran||AirBalloon|FlashFire|EarthPower,FlashCannon,MagmaStorm,StealthRock|Modest|32,,,32,,2||||50|",
+    "golisopod": "Golisopod||Golisopite|EmergencyExit|IronHead,FirstImpression,CloseCombat,Uturn|Adamant|32,32,,,,2||||50|"
+  },
+  "primarina": {
+    "bulky":   ["AssaultVest", "Modest", "32,,20,14,,", [23022, 3309]],
+    "mixed":   ["AssaultVest", "Modest", "32,,12,22,,", [23022, 3309]],
+    "offense": ["AssaultVest", "Modest", "32,,2,32,,",  [23022, 3309]],
+    "no_vest_control": ["MysticWater", "Calm", "32,,,2,32,", [9269, 39137]]
+  },
+  "screens": {
+    "reflect_8": ["LightClay", "move 1"],
+    "reflect_5": ["Magnet", "move 1"],
+    "none": ["Magnet", "move 3"]
+  }
+}

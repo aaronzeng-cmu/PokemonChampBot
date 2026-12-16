@@ -53,6 +53,28 @@ def test_rejects_wrong_identity_and_nested_data(change):
         validate_battle(payload, "Singles", "pikachu")
 
 
+def test_index_is_compacted_to_the_fields_the_helper_reads():
+    # Shape of the 2026-12 upstream index: page summaries and a daily CSV list per season.
+    raw = {"generatedAt": "2026-12-05T00:00:00Z", "dataVersion": "1", "seasons": ["Current", "M9"],
+           "defaultSeason": "Current", "pokemonPages": ["x"] * 3, "dailyDataFolders": ["d"] * 90,
+           "pokemon": [{"name": "Heatran", "showdownId": "heatran", "slug": "heatran", "learnableMoveNames": ["a"] * 80,
+                        "summary": {"primary": {"hp": 166, "attack": 110, "defense": 126, "sp_attack": 150,
+                                                "sp_defense": 126, "speed": 97, "title": "Heatran"},
+                                    "battleSummary": {"big": "x" * 1000}},
+                        "battleDataCsvs": [{"season": "Current", "format": "Doubles", "path": "Doubles/Heatran.csv"},
+                                           {"season": "M9", "format": "Doubles", "path": "d", "date": "05_12_2026", "daily": True}]}]}
+    compact = validate_index(raw)
+    row = compact["pokemon"][0]
+    assert set(compact) == {"generatedAt", "dataVersion", "seasons", "defaultSeason", "pokemon"}
+    assert row["battleDataCsvs"] == [{"season": "Current", "format": "Doubles", "path": "Doubles/Heatran.csv"}]
+    assert row["summary"] == {"primary": {"hp": 166, "attack": 110, "defense": 126, "sp_attack": 150,
+                                          "sp_defense": 126, "speed": 97}}
+    assert "learnableMoveNames" not in row
+    assert validate_index(compact) == compact
+    stats = normalize_battle(battle("Doubles", "heatran"), row, "Doubles", "heatran")["displayed_base_stats"]
+    assert stats == {"hp": 166, "atk": 110, "def": 126, "spa": 150, "spd": 126, "spe": 97}
+
+
 def test_json_and_index_validation():
     with pytest.raises(ValueError):
         _finite_json(b'{"x": NaN}')

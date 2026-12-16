@@ -1,0 +1,59 @@
+Milotic @ Assault Vest
+Ability: marvelscale
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpA
+Bold Nature
+- Scald
+- Recover
+- Mirror Coat
+- Icy Wind
+
+Garchomp @ Garchompite Z
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Flamethrower
+- Outrage
+
+Rillaboom @ Life Orb
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Jolly Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Knock Off
+
+Golisopod @ Choice Band
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Jolly Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Close Combat
+
+Salamence @ Rocky Helmet
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 19 Atk / 14 SpA / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Flamethrower
+
+Charizard @ Charizardite Y
+Ability: blaze
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Solar Beam
+- Flamethrower
+- Scorching Sands
+- Roost

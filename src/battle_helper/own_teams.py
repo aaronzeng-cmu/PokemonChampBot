@@ -56,6 +56,13 @@ def recent_own_team_pastes(
     live = base / "teams" / ("singles_bss_team.txt" if format_id == REGULATION.singles_format else "champions_live_team.txt")
     if live.is_file():
         files.append(live)
+    if format_id != REGULATION.singles_format:
+        reg_team = base / "teams" / REGULATION.team_filename
+        if reg_team.is_file():
+            files.append(reg_team)
+        switch_pool = base / "teams" / REGULATION.switch_roster_dirname
+        if switch_pool.is_dir():
+            files.extend(sorted(path for path in switch_pool.glob("*.txt") if path.is_file()))
     folder = history_directory(base, format_id=format_id)
     if folder.is_dir():
         files.extend(path for path in folder.glob("*.txt") if path.is_file())

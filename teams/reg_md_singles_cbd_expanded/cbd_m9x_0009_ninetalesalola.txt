@@ -1,0 +1,59 @@
+Ninetales-Alola @ Focus Sash
+Ability: snowwarning
+Level: 50
+EVs: 11 HP / 22 Def / 1 SpD / 32 Spe
+Modest Nature
+- Aurora Veil
+- Freeze-Dry
+- Encore
+- Moonblast
+
+Basculegion @ Spell Tag
+Ability: adaptability
+Level: 50
+EVs: 32 Atk / 1 Def / 1 SpD / 32 Spe
+Brave Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Substitute
+
+Latios @ Life Orb
+Ability: levitate
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Ice Beam
+
+Gliscor @ Toxic Orb
+Ability: poisonheal
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Earthquake
+- Protect
+- Toxic
+- Substitute
+
+Golisopod @ Assault Vest
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- U-turn
+
+Primarina @ Leftovers
+Ability: torrent
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Bold Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Energy Ball

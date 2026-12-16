@@ -1,0 +1,59 @@
+Arcanine @ Assault Vest
+Ability: intimidate
+Level: 50
+EVs: 32 HP / 2 Atk / 32 Def
+Bold Nature
+- Morning Sun
+- Will-O-Wisp
+- Flare Blitz
+- Snarl
+
+Latios @ Choice Specs
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Thunderbolt
+
+Primarina @ Sitrus Berry
+Ability: torrent
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Quiet Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Encore
+
+Rillaboom @ Life Orb
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Careful Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Wood Hammer
+
+Salamence @ Rocky Helmet
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Flamethrower
+
+Dragonite @ Weakness Policy
+Ability: multiscale
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Flamethrower

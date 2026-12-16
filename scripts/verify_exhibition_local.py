@@ -9,14 +9,17 @@ Starts the HTTP server on 127.0.0.1 (ephemeral port), proves:
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
+import secrets
 from pathlib import Path
 import sqlite3
 import sys
 import threading
 import time
+from unittest.mock import patch
 from urllib.request import Request, urlopen
 
 import numpy as np
@@ -30,9 +33,11 @@ from src.doubles.exhibition.service import ExhibitionConfig  # noqa: E402
 from src.doubles.selfplay.common import fresh_output, require  # noqa: E402
 from src.doubles.selfplay.provenance import write_json  # noqa: E402
 
+VERIFY_TOKEN = secrets.token_urlsafe(32)
+
 
 def _req(base: str, path: str, *, method: str = 'GET', body: dict | None = None, token: str | None = None):
-    headers = {'Content-Type': 'application/json'}
+    headers = {'Content-Type': 'application/json', 'X-Admin-Token': VERIFY_TOKEN}
     if token:
         headers['X-Player-Token'] = token
     data = json.dumps(body).encode('utf-8') if body is not None else None
@@ -45,13 +50,15 @@ def _req(base: str, path: str, *, method: str = 'GET', body: dict | None = None,
         return resp.status, raw, dt_ms
 
 
-def _play_battle(base: str, team_a: str, team_b: str, sheet: str, seed: list[int], pol_seed: int, *, is_test: bool = False):
+def _play_battle(base: str, team_a: str, team_b: str, sheet: str, seed: list[int], pol_seed: int, *,
+                 is_test: bool = False, model_version: str | None = None):
     turn_latencies = []
     st, created, create_ms = _req(
         base, '/api/battles', method='POST',
         body={
             'team_id': team_a, 'bot_team_id': team_b, 'sheet_mode': sheet,
             'is_test': is_test, 'seed': seed, 'bot_policy_seed': pol_seed,
+            'model_version': model_version,
         },
     )
     require(st == 201, f'Create battle failed: {st}')
@@ -91,11 +98,41 @@ def _play_battle(base: str, team_a: str, team_b: str, sheet: str, seed: list[int
     }
 
 
+def _benchmark_search(base, service, teams):
+    decisions = []
+    choose = service._bot_choose_from_own_channel
+
+    def timed_choice(room):
+        choice, ms = choose(room)
+        decisions.append({
+            'battle_id': room['battle_id'], 'turn': room['turns'], 'phase': room['views'][1]['request']['phase'],
+            'bot_ms': round(ms, 2), 'searched': room['last_bot_searched'], 'reason': room['last_search_reason'],
+        })
+        return choice, ms
+
+    games = []
+    with patch.object(service, '_bot_choose_from_own_channel', timed_choice):
+        for i in range(3):
+            result = _play_battle(base, teams[2*i], teams[2*i+1], 'ots', [11+i, 22, 33, 44], 3100+i,
+                                  is_test=True, model_version=service.search_model_version)
+            games.append(result['battle_id'])
+    latency = [d['bot_ms'] for d in decisions]
+    reasons = Counter(d['reason'] for d in decisions if not d['searched'])
+    return {
+        'model_version': service.search_model_version, 'battle_ids': games, 'decisions': decisions,
+        'bot_p50_ms': round(float(np.quantile(latency, 0.50)), 2),
+        'bot_p95_ms': round(float(np.quantile(latency, 0.95)), 2),
+        'bot_max_ms': max(latency), 'fallback_count': sum(reasons.values()), 'fallback_reasons': dict(reasons),
+    }
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out', type=Path, default=ROOT / 'tmp' / f'exhibition-verify-{time.strftime("%Y%m%d-%H%M%S")}',
                    help='New output directory (must not exist)')
     p.add_argument('--device', default='cpu', help='Benchmark on cpu (matches standard cloud container)')
+    p.add_argument('--benchmark-search', action='store_true')
+    p.add_argument('--torch-threads', type=int)
     args = p.parse_args()
 
     out = fresh_output(args.out)
@@ -104,7 +141,8 @@ def main():
 
     proc = psutil.Process(os.getpid())
     rss_before_mb = proc.memory_info().rss / (1024 * 1024)
-    cfg = ExhibitionConfig(db_path=db_path, pool_size=16, abandon_timeout_seconds=10, device=args.device)
+    cfg = ExhibitionConfig(db_path=db_path, pool_size=16, abandon_timeout_seconds=10, device=args.device,
+                           allow_test_controls=True, admin_token=VERIFY_TOKEN, torch_threads=args.torch_threads)
     httpd, service = create_server('127.0.0.1', 0, cfg)
     port = httpd.server_address[1]
     base = f'http://127.0.0.1:{port}'
@@ -131,6 +169,8 @@ def main():
             base, '/api/battles', method='POST',
             body={'team_id': teams[4], 'bot_team_id': teams[5], 'sheet_mode': 'ots', 'seed': [1, 2, 3, 4], 'bot_policy_seed': 1003},
         )
+        _req(base, f'/api/battles/{f_res["battle"]["battle_id"]}/action', method='POST', token=f_res['player_token'],
+             body={'decision_id': f_res['battle']['ui']['decision_id'], 'order': [0, 1, 2, 3]})
         _req(base, f'/api/battles/{f_res["battle"]["battle_id"]}/forfeit', method='POST', token=f_res['player_token'], body={})
         # Duplicate forfeit must stay idempotent
         _req(base, f'/api/battles/{f_res["battle"]["battle_id"]}/forfeit', method='POST', token=f_res['player_token'], body={})
@@ -153,6 +193,8 @@ def main():
             ]
             conc_results = [f.result() for f in futs]
         conc_wall_s = time.perf_counter() - t_conc
+        search = _benchmark_search(base, service, teams) if args.benchmark_search else None
+        search_games = len(search['battle_ids']) if search else 0
 
         # 4. Scoreboard reconciliation check
         st, sb, _ = _req(base, '/api/scoreboard')
@@ -161,16 +203,17 @@ def main():
             raw_total = conn.execute('SELECT COUNT(*) FROM terminal_events').fetchone()[0]
             raw_scored = conn.execute('SELECT COUNT(*) FROM terminal_events WHERE scored = 1').fetchone()[0]
             raw_distinct = conn.execute('SELECT COUNT(DISTINCT battle_id) FROM terminal_events').fetchone()[0]
-        require(raw_total == 8 and raw_distinct == 8 and raw_scored == 3,
+        require(raw_total == raw_distinct == 8 + search_games and raw_scored == 3,
                 f'SQLite reconciliation failed: total={raw_total}, distinct={raw_distinct}, scored={raw_scored}')
         require(lt['adjudicated_human_games'] == 3 and lt['valid_forfeits_human'] == 1
-                and lt['abandoned_disconnects'] == 1 and lt['automated_test_games'] == 4,
+                and lt['abandoned_disconnects'] == 1 and lt['automated_test_games'] == 4 + search_games,
                 f'Scoreboard mismatch: {lt}')
 
         all_lat = b_ots['turn_latencies_ms'] + b_cts['turn_latencies_ms'] + [
             x for r in conc_results for x in r['turn_latencies_ms']
         ]
         rss_after_mb = proc.memory_info().rss / (1024 * 1024)
+        combined_rss_mb = rss_after_mb + sum(child.memory_info().rss for child in proc.children(recursive=True)) / 2**20
         report = {
             'schema': 'exhibition-local-proof-v1',
             'regulation': service.regulation,
@@ -187,6 +230,7 @@ def main():
                 'concurrent_4_rooms_wall_seconds': round(conc_wall_s, 2),
                 'rss_before_mb': round(rss_before_mb, 1),
                 'rss_after_mb': round(rss_after_mb, 1),
+                'combined_rss_mb': round(combined_rss_mb, 1),
             },
             'battles': {
                 'ots_human': {k: v for k, v in b_ots.items() if k != 'turn_latencies_ms'},
@@ -203,6 +247,8 @@ def main():
             'sample_replay_html': str(out / 'sample_exhibition_replay.html'),
             'all_passed': True,
         }
+        if search:
+            report['search_benchmark'] = {**search, 'torch_threads': args.torch_threads}
         write_json(out / 'report.json', report)
         print(
             f'EXHIBITION LOCAL PROOF PASS | cold_start={service.cold_start_ms:.0f}ms | '

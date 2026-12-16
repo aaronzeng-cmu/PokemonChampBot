@@ -1,0 +1,59 @@
+Diggersby @ Assault Vest
+Ability: hugepower
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Jolly Nature
+- Earthquake
+- Ice Punch
+- Quick Attack
+- Thunder Punch
+
+Latias @ Rocky Helmet
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Modest Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Aura Sphere
+
+Regieleki @ Magnet
+Ability: transistor
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Modest Nature
+- Volt Switch
+- Thunderbolt
+- Reflect
+- Explosion
+
+Rotom-Wash @ Leftovers
+Ability: levitate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Thunderbolt
+
+Rillaboom @ Life Orb
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Jolly Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Knock Off
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Hasty Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Aura Sphere

@@ -1,0 +1,59 @@
+Rotom-Heat @ Chesto Berry
+Ability: Levitate
+Level: 50
+EVs: 32 HP / 1 Def / 32 SpA / 1 SpD
+Modest Nature
+- Overheat
+- Discharge
+- Nasty Plot
+- Volt Switch
+
+Primarina @ Focus Sash
+Ability: Torrent
+Level: 50
+EVs: 2 Atk / 32 SpA / 32 Spe
+Mild Nature
+- Moonblast
+- Surf
+- Encore
+- Aqua Jet
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Shadow Sneak
+- Wood Hammer
+- Play Rough
+- Swords Dance
+
+Garchomp-Mega-Z @ Garchompite Z
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Pulse
+- Flamethrower
+- Power Gem
+- Draco Meteor
+
+Gallade (M) @ Galladite
+Ability: steadfast
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Sacred Sword
+- Leaf Blade
+- Triple Axel
+- Rock Tomb
+
+Metagross @ Metagrossite
+Ability: clearbody
+Level: 50
+EVs: 10 HP / 25 Atk / 8 SpA / 23 Spe
+Adamant Nature
+- Psychic Fangs
+- Earthquake
+- Grass Knot
+- Bullet Punch

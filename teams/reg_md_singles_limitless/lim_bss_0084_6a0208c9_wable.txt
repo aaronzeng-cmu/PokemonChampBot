@@ -1,0 +1,59 @@
+Starmie @ Starminite
+Ability: Natural Cure
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Liquidation
+- Flip Turn
+- Zen Headbutt
+- Aqua Jet
+
+Garchomp @ Haban Berry
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Swords Dance
+- Rock Tomb
+- Earthquake
+- Fire Fang
+
+Archaludon @ Sitrus Berry
+Ability: Stamina
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Stealth Rock
+- Iron Head
+- Dragon Tail
+- Thunder Wave
+
+Primarina @ Chesto Berry
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Sparkling Aria
+- Moonblast
+- Calm Mind
+- Rest
+
+Heracross @ Heracronite
+Ability: Guts
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Bullet Seed
+- Pin Missile
+- Earthquake
+
+Snorlax @ Leftovers
+Ability: Thick Fat
+Level: 50
+EVs: 28 HP / 32 Def / 6 SpD
+Careful Nature
+- Yawn
+- Protect
+- Double-Edge
+- Earthquake

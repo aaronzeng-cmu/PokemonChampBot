@@ -1,0 +1,59 @@
+Tatsugiri @ Tatsugirinite
+Ability: Commander
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Muddy Water
+- Icy Wind
+- Protect
+- Draco Meteor
+
+Dondozo @ Leftovers
+Ability: Oblivious
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Wave Crash
+- Order Up
+- Earthquake
+- Protect
+
+Scovillain @ White Herb
+Ability: Moody
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Calm Nature
+- Overheat
+- Leech Seed
+- Rage Powder
+- Protect
+
+Gardevoir @ Choice Specs
+Ability: Telepathy
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Moonblast
+- Psychic
+- Mystical Fire
+- Draining Kiss
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Impish Nature
+- Fake Out
+- Throat Chop
+- Flare Blitz
+- Parting Shot
+
+Hydreigon @ Focus Sash
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Earth Power
+- Draco Meteor
+- Tailwind
+- Rain Dance

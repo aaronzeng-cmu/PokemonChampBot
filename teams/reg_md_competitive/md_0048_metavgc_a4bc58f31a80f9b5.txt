@@ -1,0 +1,59 @@
+Politoed @ Life Orb
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 24 Def / 7 SpD / 3 Spe
+Calm Nature
+- Earth Power
+- Helping Hand
+- Weather Ball
+- Protect
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Drill Run
+- Leech Life
+- Iron Head
+- Protect
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 29 HP / 14 Def / 23 SpD
+Calm Nature
+- Trick Room
+- Beat Up
+- Expanding Force
+- Protect
+
+Archaludon @ Assault Vest
+Ability: Stamina
+Level: 50
+EVs: 31 HP / 1 Def / 5 SpA / 29 SpD
+Bold Nature
+- Electro Shot
+- Snarl
+- Dragon Pulse
+- Flash Cannon
+
+Basculegion @ Choice Band
+Ability: Swift Swim
+Level: 50
+EVs: 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe
+Adamant Nature
+- Liquidation
+- Last Respects
+- Flip Turn
+- Aqua Jet
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 11 Def / 23 Spe
+Timid Nature
+- Zap Cannon
+- Fake Out
+- Focus Blast
+- Protect

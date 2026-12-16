@@ -10,6 +10,7 @@ Supports:
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import copy
 import json
 import os
@@ -29,10 +30,14 @@ if str(ROOT) not in sys.path:
 from config.regulation import REGULATION  # noqa: E402
 from src.doubles.selfplay.native_slot_policy import SlotObservation  # noqa: E402
 from src.doubles.selfplay.native_slot_policy_v2 import NativeSlotPolicyV2  # noqa: E402
+from src.doubles.selfplay.status_training import (  # noqa: E402
+    EncoreCurriculum, RecordedHistory, assign_specialists, specialist_mask, specialist_pool,
+)
 from src.doubles.selfplay.pikapro_env import FORMAT, load_pikapro  # noqa: E402
 from src.doubles.selfplay.common import (  # noqa: E402
     gae,
     parameter_hash,
+    parameter_hash_from_state,
     require,
     restore_rng,
     rng_state,
@@ -73,7 +78,23 @@ DEFAULT_CONFIG = {
     'imitation_checkpoint': None,
     'regulation': REGULATION.code,
     'md_team_sample_prob': 0.0,
+    'md_published_sample_prob': 0.0,
+    'md_exact_boost': 1.0,
+    'pinned_anchor_checkpoints': [],
 }
+
+
+def _frozen_policy(layout, slot_size, state_dict, device):
+    """A frozen NativeSlotPolicyV2 sized from its own weights (league anchors may be narrower than the learner)."""
+    from pikapro.rl import action_table
+
+    width = int(state_dict['move_encoder.0.weight'].shape[0])
+    cond_dim = int(state_dict['condition_first.weight'].shape[0])
+    m = NativeSlotPolicyV2(layout, action_table(FORMAT), slot_size, width=width, cond_dim=cond_dim).to(device).eval()
+    m.initialize_from(state_dict)
+    for p in m.parameters():
+        p.requires_grad_(False)
+    return m
 
 
 class _VectorStep:
@@ -85,16 +106,27 @@ class _VectorStep:
 
 
 class _SlotVector:
-    def __init__(self, env, layout: SlotObservation):
+    def __init__(self, env, layout: SlotObservation, specialists=None):
         self.env, self.layout = env, layout
+        self.specialists = specialists or {}
+        self.histories = {}
+        if self.specialists:
+            from pikapro.rl import action_table
+            self.table = action_table(FORMAT)
 
     def reset(self, seed: int):
         step = self.env.reset(seed=seed)
         self.first_episode = step.episode.copy()
+        lanes = range(len(step.episode)) if self.layout.status_version else self.specialists
+        self.histories = {i: RecordedHistory(self.env.record(i), FORMAT) for i in lanes}
         return self._encode(step)
 
     def step(self, actions):
-        return self._encode(self.env.step(actions))
+        step = self.env.step(actions)
+        for lane, history in self.histories.items():
+            if step.episode[lane] == self.first_episode[lane]:
+                history.advance(self.env.record(lane))
+        return self._encode(step)
 
     def take_errors(self):
         return self.env.take_errors()
@@ -103,7 +135,11 @@ class _SlotVector:
         features = np.zeros((*step.obs.shape[:2], self.layout.size), dtype=np.float32)
         new = step.needs_action & (step.episode == self.first_episode)[:, None]
         for lane, side in zip(*np.nonzero(new), strict=True):
-            features[lane, side] = self.layout.encode(step.obs[lane, side], self.env.view(int(lane), int(side)))
+            view = self.env.view(int(lane), int(side))
+            status = None
+            if self.layout.status_version:
+                status = self.histories[lane].features(view, int(side), step.masks[lane, side])
+            features[lane, side] = self.layout.encode(step.obs[lane, side], view, status)
         return _VectorStep(step, features)
 
 
@@ -115,21 +151,63 @@ def _sample_matchups(
     md_indices: np.ndarray | None = None,
     carryover_indices: np.ndarray | None = None,
     md_prob: float = 0.0,
+    md_published_indices: np.ndarray | None = None,
+    md_published_weights: np.ndarray | None = None,
+    md_inferred_indices: np.ndarray | None = None,
+    md_published_prob: float = 0.0,
 ):
     n_teams = len(roster)
     half = n_games // 2
+    use_spread_stratified = (
+        md_published_prob > 0.0
+        and md_published_indices is not None
+        and len(md_published_indices) >= 2
+    )
     use_stratified = (
-        md_prob > 0.0
+        not use_spread_stratified
+        and md_prob > 0.0
         and md_indices is not None
         and carryover_indices is not None
         and len(md_indices) >= 2
         and len(carryover_indices) >= 2
     )
+
+    def _pick_from_spread_tiers(exclude: int | None = None) -> int:
+        # Bucket probabilities:
+        #   [0, pub_p): published-spread real M-D teams (exact 6/6 boosted if md_published_weights set)
+        #   [pub_p, md_p): remaining real M-D teams (inferred OTS / partial)
+        #   [md_p, 1.0): carryover teams
+        pub_p = min(max(md_published_prob, 0.0), 1.0)
+        md_p = min(max(md_prob, pub_p), 1.0)
+        has_inferred = md_inferred_indices is not None and len(md_inferred_indices) >= 1
+        has_carry = carryover_indices is not None and len(carryover_indices) >= 1
+        for _attempt in range(16):
+            u = float(rng.random())
+            if u < pub_p or (not has_inferred and not has_carry):
+                if md_published_weights is not None:
+                    pick = int(rng.choice(md_published_indices, p=md_published_weights))
+                else:
+                    pick = int(md_published_indices[int(rng.integers(len(md_published_indices)))])
+            elif u < md_p and has_inferred:
+                pick = int(md_inferred_indices[int(rng.integers(len(md_inferred_indices)))])
+            elif has_carry:
+                pick = int(carryover_indices[int(rng.integers(len(carryover_indices)))])
+            elif has_inferred:
+                pick = int(md_inferred_indices[int(rng.integers(len(md_inferred_indices)))])
+            else:
+                pick = int(md_published_indices[int(rng.integers(len(md_published_indices)))])
+            if exclude is None or pick != exclude:
+                return pick
+        return int(md_published_indices[0]) if exclude != int(md_published_indices[0]) else int(md_published_indices[1])
+
     groups = []
     for mode in ('cts', 'ots'):
         pairs = []
         for _ in range(half):
-            if use_stratified:
+            if use_spread_stratified:
+                t0 = _pick_from_spread_tiers()
+                t1 = _pick_from_spread_tiers(exclude=t0)
+            elif use_stratified:
                 pool0 = md_indices if rng.random() < md_prob else carryover_indices
                 pool1 = md_indices if rng.random() < md_prob else carryover_indices
                 t0 = int(pool0[int(rng.integers(len(pool0)))])
@@ -144,7 +222,8 @@ def _sample_matchups(
     return groups
 
 
-def _gather(env, learner, opp, n_games: int, learner_sides: np.ndarray | None, seed: int, device: str):
+def _gather(env, learner, opp, n_games: int, learner_sides: np.ndarray | None, seed: int, device: str,
+            specialist_anchor=None):
     last = env.reset(seed=seed)
     episodes = last.episode.copy()
     active = np.ones(n_games, dtype=bool)
@@ -169,10 +248,21 @@ def _gather(env, learner, opp, n_games: int, learner_sides: np.ndarray | None, s
                 streams[lane][side].append((obs[i], mask[i], acts[i], ologs[i], ovals[i]))
         else:
             is_l = (sides == learner_sides[lanes])
-            for flag, mdl in ((True, learner), (False, opp)):
-                sel = np.flatnonzero(is_l == flag)
+            scripted = np.zeros_like(is_l)
+            if env.specialists:
+                scripted = ~is_l & np.isin(lanes, list(env.specialists))
+            for flag, mdl, selected in ((True, learner, is_l), (False, opp, ~is_l & ~scripted),
+                                        (False, specialist_anchor, scripted)):
+                sel = np.flatnonzero(selected)
                 if len(sel) == 0:
                     continue
+                if selected is scripted:
+                    for idx in sel:
+                        lane = int(lanes[idx])
+                        side, tactic = env.specialists[lane]
+                        require(side == sides[idx], 'Specialist assigned to learner')
+                        mask[idx] = specialist_mask(env.env.view(lane, side), env.histories[lane].public,
+                                                    side, tactic, mask[idx], env.table)
                 with torch.inference_mode():
                     lp, v = mdl(torch.as_tensor(obs[sel], device=device), torch.as_tensor(mask[sel], device=device))
                     chosen = torch.multinomial(lp.exp(), 1)
@@ -272,7 +362,7 @@ def _ppo_update(model, optimizer, batch, cfg, device: str, ent_coef: float, *, c
 
 def _atomic_save_checkpoint(out: Path, round_idx: int, model, optimizer, scheduler,
                             snapshots, np_rng: np.random.Generator, cursor: dict,
-                            cfg: dict, round_log: list) -> Path:
+                            cfg: dict, round_log: list, *, pinned_count: int = 1) -> Path:
     latest_dir = out / 'latest'
     latest_dir.mkdir(parents=True, exist_ok=True)
     state_tmp = latest_dir / 'state.pt.tmp'
@@ -285,6 +375,7 @@ def _atomic_save_checkpoint(out: Path, round_idx: int, model, optimizer, schedul
         'torch_rng': rng_state(),
         'np_rng_state': np_rng.bit_generator.state,
         'snapshots': [s.state_dict() for s in snapshots],
+        'pinned_count': int(pinned_count),
         'cursor': cursor,
         'config': cfg,
     }
@@ -368,12 +459,46 @@ def train(out: Path, cfg: dict, *, base_dir: Path = ROOT, pause_after_rounds: in
         if isinstance(roster_raw, dict) and roster_raw.get('carryover_indices')
         else None
     )
+    md_published_indices = (
+        np.asarray(roster_raw['md_published_indices'], dtype=np.int64)
+        if isinstance(roster_raw, dict) and roster_raw.get('md_published_indices')
+        else None
+    )
+    md_inferred_indices = (
+        np.asarray(roster_raw['md_inferred_indices'], dtype=np.int64)
+        if isinstance(roster_raw, dict) and roster_raw.get('md_inferred_indices')
+        else None
+    )
+    md_exact_set = (
+        set(int(x) for x in roster_raw['md_exact_indices'])
+        if isinstance(roster_raw, dict) and roster_raw.get('md_exact_indices')
+        else set()
+    )
     md_prob = float(cfg.get('md_team_sample_prob', 0.0) or 0.0)
+    md_published_prob = float(cfg.get('md_published_sample_prob', 0.0) or 0.0)
+    md_exact_boost = float(cfg.get('md_exact_boost', 1.0) or 1.0)
+    md_published_weights = None
+    if md_published_indices is not None and len(md_published_indices) > 0 and md_exact_boost > 1.0 and md_exact_set:
+        w = np.asarray(
+            [md_exact_boost if int(idx) in md_exact_set else 1.0 for idx in md_published_indices],
+            dtype=np.float64,
+        )
+        md_published_weights = w / w.sum()
 
     options = {'threads': cfg['threads'], 'masks': 'joint', 'opponent': 'external',
                'reward': 'terminal', 'hp': 'percent', 'max_turns': 200, 'spin_us': 0}
     probe = VecEnv(FORMAT, n=1, teams=((']'.join(roster[0]), ']'.join(roster[1])),), **options)
-    layout = SlotObservation.from_columns(probe.observation['columns'])
+    layout = SlotObservation.from_columns(probe.observation['columns']).configured(cfg)
+    fraction = float(cfg.get('specialist_fraction', 0))
+    require(0 <= fraction <= 0.5, 'Specialists occupy at most the league half of games')
+    curriculum = None
+    if cfg.get("encore_curriculum"):
+        require(fraction > 0, "Encore curriculum needs specialist games")
+        curriculum = EncoreCurriculum(roster, roster_raw["team_metadata"])
+        pools = None
+    else:
+        pools = specialist_pool([roster[i] for i in md_indices] if md_indices is not None else roster) if fraction else None
+    options['record'] = bool(layout.status_version or fraction)
     slot_size = pk.ActionSpace(FORMAT).slot_size
     del probe
 
@@ -400,12 +525,8 @@ def train(out: Path, cfg: dict, *, base_dir: Path = ROOT, pause_after_rounds: in
         # does not advance the restored CPU torch generator on CPU resumes.
         snapshots = []
         for sd in saved['snapshots']:
-            s = NativeSlotPolicyV2(layout, action_table(FORMAT), slot_size,
-                                   width=cfg['width'], cond_dim=cfg['cond_dim']).to(device).eval()
-            s.load_state_dict(sd, strict=True)
-            for p in s.parameters():
-                p.requires_grad_(False)
-            snapshots.append(s)
+            snapshots.append(_frozen_policy(layout, slot_size, sd, device))
+        pinned_count = int(saved.get('pinned_count', 1))
         t_rng = dict(saved['torch_rng'])
         if torch.cuda.is_available() and t_rng.get('cuda'):
             if len(t_rng['cuda']) != torch.cuda.device_count():
@@ -431,7 +552,9 @@ def train(out: Path, cfg: dict, *, base_dir: Path = ROOT, pause_after_rounds: in
                 parent_pt = tp
                 parent_payload = torch.load(parent_pt, weights_only=True, map_location='cpu')
             parent_sd = parent_payload['model'] if isinstance(parent_payload, dict) and 'model' in parent_payload else parent_payload
-            model.load_state_dict(parent_sd, strict=True)
+            require(not reuse_parent_optimizer or set(parent_sd) == set(model.state_dict()),
+                    'Reset optimizer when adding status inputs')
+            model.initialize_from(parent_sd)
             parent_cursor = parent_payload.get('cursor', {}) if isinstance(parent_payload, dict) else {}
             parent_cfg = parent_payload.get('config', {}) if isinstance(parent_payload, dict) else {}
             inherited_games = int(parent_cursor.get('games', 0)) + int(parent_cursor.get('inherited_games', 0))
@@ -445,7 +568,7 @@ def train(out: Path, cfg: dict, *, base_dir: Path = ROOT, pause_after_rounds: in
             cfg['transfer_parent'] = {
                 'checkpoint_path': str(parent_pt.resolve()),
                 'checkpoint_sha256': file_hash(parent_pt),
-                'parent_model_sha256': parameter_hash(model),
+                'parent_model_sha256': parameter_hash_from_state(parent_sd),
                 'inherited_games': inherited_games,
                 'inherited_rounds': int(parent_cursor.get('rounds', 0)),
                 'parent_regulation': parent_cfg.get('regulation', 'MC'),
@@ -460,10 +583,31 @@ def train(out: Path, cfg: dict, *, base_dir: Path = ROOT, pause_after_rounds: in
             ip = _resolve_path(cfg['imitation_checkpoint'], base_dir)
             loaded_init = torch.load(ip, weights_only=True, map_location='cpu')
             sd = loaded_init['model'] if isinstance(loaded_init, dict) and 'model' in loaded_init else loaded_init
-            model.load_state_dict(sd, strict=True)
+            model.initialize_from(sd)
         snapshots = [copy.deepcopy(model).eval()]
         for p in snapshots[0].parameters():
             p.requires_grad_(False)
+        anchor_paths = list(cfg.get('pinned_anchor_checkpoints') or [])
+        anchor_records = []
+        for raw_anchor in anchor_paths:
+            ap_path = _resolve_path(str(raw_anchor), base_dir)
+            require(ap_path.is_file(), f'Pinned anchor checkpoint not found: {raw_anchor} -> {ap_path}')
+            a_payload = torch.load(ap_path, weights_only=True, map_location='cpu')
+            a_sd = a_payload['model'] if isinstance(a_payload, dict) and 'model' in a_payload else a_payload
+            a_mdl = _frozen_policy(layout, slot_size, a_sd, device)
+            snapshots.append(a_mdl)
+            anchor_records.append({
+                'path': str(raw_anchor),
+                'sha256': file_hash(ap_path),
+                'model_sha256': parameter_hash(a_mdl),
+            })
+        pinned_count = len(snapshots)
+        if anchor_records:
+            cfg = dict(cfg)
+            cfg['pinned_anchors_resolved'] = anchor_records
+            print(f'Pinned {pinned_count} immutable league anchors (parent + {len(anchor_records)} historical)', flush=True)
+        require(cfg['max_snapshots'] > pinned_count,
+                f'max_snapshots ({cfg["max_snapshots"]}) must exceed pinned_count ({pinned_count})')
 
         # Critic warmup (skipped on transfer unless explicitly requested with critic_warmup_rounds > 0).
         if cfg['critic_warmup_rounds'] > 0:
@@ -472,6 +616,8 @@ def train(out: Path, cfg: dict, *, base_dir: Path = ROOT, pause_after_rounds: in
                 groups = _sample_matchups(
                     np_rng, roster, cfg['games_per_round'],
                     md_indices=md_indices, carryover_indices=carryover_indices, md_prob=md_prob,
+                    md_published_indices=md_published_indices, md_published_weights=md_published_weights,
+                    md_inferred_indices=md_inferred_indices, md_published_prob=md_published_prob,
                 )
                 streams, rewards = [], []
                 for j, (mode, pairs) in enumerate(groups):
@@ -519,12 +665,38 @@ def train(out: Path, cfg: dict, *, base_dir: Path = ROOT, pause_after_rounds: in
             groups = _sample_matchups(
                 np_rng, roster, cfg['games_per_round'],
                 md_indices=md_indices, carryover_indices=carryover_indices, md_prob=md_prob,
+                md_published_indices=md_published_indices, md_published_weights=md_published_weights,
+                md_inferred_indices=md_inferred_indices, md_published_prob=md_published_prob,
             )
             streams, rewards = [], []
+            exposures = Counter()
             for j, (mode, pairs) in enumerate(groups):
                 sides = np_rng.integers(0, 2, size=len(pairs)) if use_league else None
-                env = _SlotVector(VecEnv(FORMAT, n=len(pairs), teams=pairs, ots=(mode == 'ots'), **options), layout)
-                s, rw = _gather(env, model, opp_model, len(pairs), sides, cfg['seed'] + 10000 + 2 * r + j, device)
+                specialists = {}
+                if use_league and curriculum:
+                    specialists = curriculum.assign(pairs, sides, fraction, cfg['seed'] + 20000 + 2*r + j)
+                elif use_league and pools:
+                    specialists = assign_specialists(pairs, sides, pools, fraction, cfg['seed'] + 20000 + 2*r + j)
+                env = _SlotVector(VecEnv(FORMAT, n=len(pairs), teams=pairs, ots=(mode == 'ots'), **options),
+                                  layout, specialists)
+                s, rw = _gather(env, model, opp_model, len(pairs), sides, cfg['seed'] + 10000 + 2 * r + j,
+                                device, specialist_anchor=snapshots[0])
+                for lane, (side, move) in specialists.items():
+                    exposures[move + '_games'] += 1
+                    effect = 'perish3' if move == 'perishsong' else move
+                    hits = env.histories[lane].exposure[(f'p{2-side}', effect)]
+                    exposures[move + '_games_with_effect'] += int(hits > 0)
+                    if curriculum:
+                        lead = pairs[lane][side].split("|", 2)
+                        species = (lead[1] or lead[0]).lower()
+                        kind = species if species in ("sableye", "whimsicott") else "other"
+                        exposures[f"{mode}_{kind}_games"] += 1
+                        first = env.histories[lane].first_encore.get(f"p{2-side}")
+                        if first:
+                            turn, locked = first
+                            exposures[f"{mode}_{kind}_locks"] += 1
+                            if turn == 2 and locked in ("protect", "fakeout"):
+                                exposures[f"{mode}_{kind}_turn2_{locked}"] += 1
                 streams.extend(s)
                 rewards.extend(rw)
                 del env
@@ -542,6 +714,8 @@ def train(out: Path, cfg: dict, *, base_dir: Path = ROOT, pause_after_rounds: in
                 'kl': info['kl'], 'vloss': info['vloss'], 'entropy': info['entropy'],
                 'winrate': float((np.asarray(rewards) + 1).mean() / 2), 'seconds': time.perf_counter() - t0,
             }
+            if pools or curriculum:
+                rec['specialists'] = dict(exposures)
             round_log.append(rec)
             with (out / 'metrics.jsonl').open('a', encoding='utf-8') as mf:
                 mf.write(json.dumps(rec, separators=(',', ':')) + '\n')
@@ -552,10 +726,14 @@ def train(out: Path, cfg: dict, *, base_dir: Path = ROOT, pause_after_rounds: in
                 if len(snapshots) < cfg['max_snapshots']:
                     snapshots.append(snap)
                 else:
-                    idx = 1 + (((r + 1) // cfg['snapshot_every'] - 1) % (cfg['max_snapshots'] - 1))
+                    rolling_cap = max(cfg['max_snapshots'] - pinned_count, 1)
+                    idx = pinned_count + (((r + 1) // cfg['snapshot_every'] - 1) % rolling_cap)
                     snapshots[idx] = snap
             if (r + 1) % cfg['checkpoint_every'] == 0:
-                _atomic_save_checkpoint(out, r + 1, model, ppo_opt, ppo_sched, snapshots, np_rng, cursor, cfg, round_log)
+                _atomic_save_checkpoint(
+                    out, r + 1, model, ppo_opt, ppo_sched, snapshots, np_rng, cursor, cfg, round_log,
+                    pinned_count=pinned_count,
+                )
             eval_every = int(cfg.get('eval_checkpoint_every', 1024))
             if eval_every > 0 and (r + 1) % eval_every == 0:
                 _save_eval_weights(out, r + 1, model, cursor, cfg)
@@ -568,7 +746,10 @@ def train(out: Path, cfg: dict, *, base_dir: Path = ROOT, pause_after_rounds: in
         if prev_sigterm is not None:
             signal.signal(signal.SIGTERM, prev_sigterm)
 
-    resume_path = _atomic_save_checkpoint(out, cursor['rounds'], model, ppo_opt, ppo_sched, snapshots, np_rng, cursor, cfg, round_log)
+    resume_path = _atomic_save_checkpoint(
+        out, cursor['rounds'], model, ppo_opt, ppo_sched, snapshots, np_rng, cursor, cfg, round_log,
+        pinned_count=pinned_count,
+    )
     # Also write final.pt when completed.
     if cursor['rounds'] == n_rounds:
         final_pt = out / 'final.pt'

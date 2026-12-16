@@ -1,7 +1,9 @@
 # Building the portable helper
 
 Use the `PokemonChampBot` Python 3.11 environment on Windows. Build inputs are the
-sibling simulator checkout (`../pokemon-showdown`, or pass `--showdown`) and the pinned
+pinned simulator in `vendor/showdown-engine/` (`python scripts/setup_showdown_engine.py`, or
+pass `--showdown`), the dex bundles for `CURRENT_REGULATION`
+(`python scripts/refresh_battle_helper_data.py --dex` and `--format singles --dex`) and the pinned
 observer binary in `vendor/direct_reader/` (`scripts/setup_direct_reader.ps1`). The build
 workspace is `build/helper-release/`; the ZIP lands in `dist/`. End users need neither
 checkout nor Python.
@@ -68,6 +70,17 @@ PokemonChampHelper.exe --self-check C:/writable/check.json
 PokemonChampHelper.exe --self-check C:/writable/replay-check.json C:/recording/events.jsonl
 PokemonChampHelper.exe --self-check-ui C:/writable/helper.png
 ```
+
+Without freezing, run the same check on a `--stage-only` bundle from source (Frida comes from the
+build-tools folder):
+
+```powershell
+$env:BATTLE_HELPER_RESOURCES = "$PWD/build/helper-release/stage"; $env:PYTHONPATH = "$PWD/build/helper-build-tools"
+python scripts/run_portable_helper.py --self-check
+```
+
+On 2026-12-05 the staged M-D bundle passed it: `showdown_commit` `fa76963`, format
+`gen9championsvgc2026regmd`, 16 damage results, four speed profiles, no heavy runtimes loaded.
 
 The first verifies resources, observer hash, Frida import, simulator startup, and
 four-profile/16-result example analysis. The optional journal exercises guarded

@@ -1,0 +1,59 @@
+Dragapult @ Spell Tag
+Ability: Infiltrator
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Draco Meteor
+- Shadow Ball
+- Flamethrower
+- U-turn
+
+Garchomp @ Dragon Fang
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Stealth Rock
+- Earthquake
+- Dragon Tail
+- Fire Fang
+
+Scizor @ Scizorite
+Ability: Technician
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Bullet Punch
+- U-turn
+- Superpower
+- Knock Off
+
+Slowbro @ Shell Bell
+Ability: Regenerator
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Scald
+- Slack Off
+- Ice Beam
+- Future Sight
+
+Aegislash @ Metal Coat
+Ability: Stance Change
+Level: 50
+EVs: 32 HP / 32 Atk / 1 Def / 1 SpD
+Adamant Nature
+- Shadow Ball
+- Close Combat
+- King's Shield
+- Shadow Sneak
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Modest Nature
+- Hyper Voice
+- Mystical Fire
+- Quick Attack
+- Calm Mind

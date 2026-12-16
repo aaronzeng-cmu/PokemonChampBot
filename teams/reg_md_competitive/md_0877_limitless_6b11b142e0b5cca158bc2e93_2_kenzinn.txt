@@ -1,0 +1,59 @@
+Malamar @ Sitrus Berry
+Ability: Contrary
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Sassy Nature
+- Superpower
+- Knock Off
+- Trick Room
+- Protect
+
+Mawile @ Mawilite
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Play Rough
+- Iron Head
+- Sucker Punch
+- Protect
+
+Camerupt @ Cameruptite
+Ability: Solid Rock
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Eruption
+- Earth Power
+- Heat Wave
+- Protect
+
+Dondozo @ Leftovers
+Ability: Oblivious
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Liquidation
+- Stomping Tantrum
+- Rock Slide
+- Protect
+
+Sinistcha @ Rocky Helmet
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Relaxed Nature
+- Rage Powder
+- Matcha Gotcha
+- Trick Room
+- Strength Sap
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Moonblast
+- Tickle
+- Energy Ball
+- Fake Tears

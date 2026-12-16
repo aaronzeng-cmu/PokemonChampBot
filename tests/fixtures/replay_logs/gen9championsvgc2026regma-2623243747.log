@@ -1,0 +1,159 @@
+|j|☆Sweet Pea2
+|j|☆htr guy
+|t:|1780395168
+|gametype|doubles
+|player|p1|Sweet Pea2|dawn-gen4pt|1417
+|player|p2|htr guy|hala|1375
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-A
+|rated|
+|rule|Species Clause: Limit one of each Pokémon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Glaceon, L50, M|
+|poke|p1|Aerodactyl, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Corviknight, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Camerupt, L50, F|
+|poke|p2|Crabominable, L50, M|
+|poke|p2|Scizor, L50, F|
+|poke|p2|Meowscarada, L50, M|
+|teampreview|4
+|inactive|Battle timer is ON: inactive players will automatically lose when time's up. (requested by htr guy)
+|
+|t:|1780395216
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Kangaskhan|Kangaskhan, L50, F|100/100
+|turn|1
+|
+|t:|1780395234
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Kangaskhan|Fake Out|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|54/100
+|-damage|p2b: Kangaskhan|54/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1780395250
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|move|p1b: Primarina|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|13/100
+|-damage|p2b: Kangaskhan|10/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|37/100|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Psychic|p1b: Primarina
+|-damage|p1b: Primarina|68/100
+|move|p2b: Kangaskhan|Last Resort|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|upkeep
+|
+|t:|1780395265
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|turn|3
+|
+|t:|1780395281
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Farigiraf|Psychic|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|move|p2b: Kangaskhan|Last Resort|p1a: Garchomp
+|-damage|p1a: Garchomp|33/100
+|-damage|p2b: Kangaskhan|0 fnt|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p2b: Kangaskhan
+|move|p1a: Garchomp|Earthquake|p2a: Farigiraf|[spread] p2a
+|-activate|p1b: Froslass|move: Protect
+|-damage|p2a: Farigiraf|12/100
+|
+|upkeep
+|
+|t:|1780395297
+|switch|p2b: Camerupt|Camerupt, L50, F|100/100
+|turn|4
+|
+|t:|1780395309
+|switch|p1b: Aerodactyl|Aerodactyl, L50, F|100/100
+|-ability|p1b: Aerodactyl|Unnerve
+|detailschange|p2b: Camerupt|Camerupt-Mega, L50, F
+|-mega|p2b: Camerupt|Camerupt|Cameruptite
+|move|p2a: Farigiraf|Helping Hand|p2b: Camerupt
+|-singleturn|p2b: Camerupt|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2b: Camerupt|Eruption|p1a: Garchomp|[spread] p1b
+|-activate|p1a: Garchomp|move: Protect
+|-resisted|p1b: Aerodactyl|1
+|-damage|p1b: Aerodactyl|22/100
+|
+|upkeep
+|turn|5
+|
+|t:|1780395331
+|switch|p2a: Scizor|Scizor, L50, F|100/100
+|move|p1b: Aerodactyl|Wide Guard|p1b: Aerodactyl
+|-singleturn|p1b: Aerodactyl|Wide Guard
+|move|p2b: Camerupt|Eruption|p1b: Aerodactyl|[spread] 
+|-activate|p1a: Garchomp|move: Wide Guard
+|-activate|p1b: Aerodactyl|move: Wide Guard
+|move|p1a: Garchomp|Earthquake|p2a: Scizor|[spread] p2a,p2b
+|-activate|p1b: Aerodactyl|move: Wide Guard
+|-supereffective|p2b: Camerupt|1
+|-damage|p2a: Scizor|68/100
+|-damage|p2b: Camerupt|31/100
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1780395355
+|move|p2b: Camerupt|Protect|p2b: Camerupt
+|-singleturn|p2b: Camerupt|Protect
+|move|p2a: Scizor|Bullet Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|3/100
+|-damage|p2a: Scizor|56/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1b: Aerodactyl|Rock Slide|p2b: Camerupt|[spread] p2a
+|-activate|p2b: Camerupt|move: Protect
+|-damage|p2a: Scizor|29/100
+|move|p1a: Garchomp|Fire Fang|p2a: Scizor
+|-supereffective|p2a: Scizor|2
+|-damage|p2a: Scizor|0 fnt
+|faint|p2a: Scizor
+|
+|upkeep
+|
+|t:|1780395368
+|switch|p2a: Farigiraf|Farigiraf, L50, F|12/100
+|turn|7
+|c|☆htr guy|Ahhh i messed up
+|c|☆htr guy|Gg
+|
+|t:|1780395386
+|move|p1b: Aerodactyl|Rock Slide|p2a: Farigiraf|[spread] p2a
+|-miss|p1b: Aerodactyl|p2b: Camerupt
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|move|p1a: Garchomp|Earthquake|p2b: Camerupt|[spread] p2b
+|-immune|p1b: Aerodactyl
+|-supereffective|p2b: Camerupt|1
+|-damage|p2b: Camerupt|0 fnt
+|faint|p2b: Camerupt
+|
+|win|Sweet Pea2
+|raw|Sweet Pea2's rating: 1417 &rarr; <strong>1435</strong><br />(+18 for winning)
+|raw|htr guy's rating: 1375 &rarr; <strong>1357</strong><br />(-18 for losing)

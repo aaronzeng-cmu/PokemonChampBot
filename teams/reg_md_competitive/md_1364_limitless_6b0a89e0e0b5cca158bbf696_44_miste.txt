@@ -1,0 +1,59 @@
+Abomasnow @ Abomasite
+Ability: Soundproof
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Protect
+- Blizzard
+- Energy Ball
+- Earth Power
+
+Primarina @ Mystic Water
+Ability: Liquid Voice
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Protect
+- Haze
+- Hyper Voice
+- Moonblast
+
+Perrserker @ Life Orb
+Ability: Tough Claws
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Fake Out
+- Close Combat
+- Iron Head
+- Knock Off
+
+Farigiraf @ Colbur Berry
+Ability: Armor Tail
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Protect
+- Psychic
+- Trick Room
+- Helping Hand
+
+Camerupt @ Cameruptite
+Ability: Solid Rock
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Ancient Power
+- Protect
+- Heat Wave
+- Earth Power
+
+Goodra-Hisui @ Leftovers
+Ability: Sap Sipper
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Relaxed Nature
+- Protect
+- Dragon Pulse
+- Flamethrower
+- Flash Cannon

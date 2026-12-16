@@ -1,0 +1,59 @@
+Malamar @ Leftovers
+Ability: contrary
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Calm Nature
+- Superpower
+- Baton Pass
+- Knock Off
+- Psycho Cut
+
+Primarina @ Choice Specs
+Ability: torrent
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Bold Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Energy Ball
+
+Corviknight @ Weakness Policy
+Ability: pressure
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Impish Nature
+- Roost
+- U-turn
+- Iron Defense
+- Taunt
+
+Rillaboom @ Choice Band
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Drum Beating
+
+Scolipede @ Scolipite
+Ability: speedboost
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Jolly Nature
+- Baton Pass
+- Protect
+- Iron Defense
+- Earthquake
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Hasty Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Aura Sphere

@@ -1,0 +1,59 @@
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Shadow Ball
+- Sludge Wave
+- Substitute
+- Nasty Plot
+
+Garchomp @ Focus Sash
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Stealth Rock
+- Earthquake
+- Outrage
+- Poison Jab
+
+Corviknight @ Leftovers
+Ability: Pressure
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Body Press
+- Iron Defense
+- U-turn
+- Roost
+
+Meowscarada @ Choice Scarf
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Flower Trick
+- U-turn
+- Knock Off
+- Triple Axel
+
+Bellibolt @ Sitrus Berry
+Ability: Electromorphosis
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Bold Nature
+- Parabolic Charge
+- Slack Off
+- Toxic
+- Soak
+
+Lopunny @ Lopunnite
+Ability: Limber
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Triple Axel
+- Swords Dance
+- Fake Out
+- Close Combat

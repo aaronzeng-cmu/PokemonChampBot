@@ -1,0 +1,59 @@
+Persian-Alola @ Choice Scarf
+Ability: furcoat
+Level: 50
+EVs: 31 HP / 29 Def / 6 Spe
+Bold Nature
+- Foul Play
+- Parting Shot
+- Taunt
+- Thunder Wave
+
+Slowking-Galar @ Sitrus Berry
+Ability: regenerator
+Level: 50
+EVs: 31 HP / 32 SpA / 3 SpD
+Modest Nature
+- Flamethrower
+- Sludge Bomb
+- Ice Beam
+- Psyshock
+
+Garchomp @ Garchompite Z
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Flamethrower
+
+Gliscor @ Choice Band
+Ability: poisonheal
+Level: 50
+EVs: 29 HP / 5 Def / 32 SpD
+Careful Nature
+- Earthquake
+- Protect
+- Toxic
+- U-turn
+
+Dondozo @ Assault Vest
+Ability: unaware
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Wave Crash
+- Avalanche
+- Rest
+- Sleep Talk
+
+Golisopod @ Crabominite
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Spe
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Swords Dance

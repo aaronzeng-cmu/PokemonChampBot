@@ -11,7 +11,7 @@ from src.doubles.data.replay_parser import parse_log_file
 from src.core.data.roster_profile import build_match_rosters
 
 def test_rotomwash_roster_and_action_labels():
-    path = ROOT / "data/raw_logs/gen9championsvgc2026regma-2622290332.log"
+    path = ROOT / "tests/fixtures/replay_logs/gen9championsvgc2026regma-2622290332.log"
     lines = path.read_text(encoding="utf-8").splitlines()
     rosters = build_match_rosters(lines)
     entry = rosters.p2.get("rotomwash")
@@ -31,7 +31,7 @@ def test_rotomwash_roster_and_action_labels():
 
 
 def test_mega_roster_moves_merge_to_base_species():
-    path = ROOT / "data/raw_logs/gen9championsvgc2026regma-2623243747.log"
+    path = ROOT / "tests/fixtures/replay_logs/gen9championsvgc2026regma-2623243747.log"
     lines = path.read_text(encoding="utf-8").splitlines()
     rosters = build_match_rosters(lines)
     entry = rosters.p2.get("camerupt")
@@ -51,7 +51,7 @@ def test_mega_roster_moves_merge_to_base_species():
 
 
 def test_faint_replacement_switch_not_labeled_as_turn_decision():
-    path = ROOT / "data/raw_logs/gen9championsvgc2026regma-2621223148.log"
+    path = ROOT / "tests/fixtures/replay_logs/gen9championsvgc2026regma-2621223148.log"
     samples = parse_log_file(path, skip_rating=True, keep_view_state=True)
     turn_sample = next(
         s for s in samples if s.turn == 3 and s.side == "p2" and s.sample_kind == "turn"
@@ -75,7 +75,7 @@ def test_faint_replacement_switch_not_labeled_as_turn_decision():
 
 
 def test_trajectory_stacking_shape():
-    path = ROOT / "data/raw_logs/gen9championsvgc2026regma-2622290332.log"
+    path = ROOT / "tests/fixtures/replay_logs/gen9championsvgc2026regma-2622290332.log"
     samples = parse_log_file(path, skip_rating=True)
     assert samples
     for sample in samples:

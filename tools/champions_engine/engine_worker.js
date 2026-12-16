@@ -28,6 +28,7 @@ const {
 	captureBoard,
 	hpFromPercent,
 	prepareCalcMove,
+	requiredArg,
 	restoreBoard,
 	rollLadder,
 	zeroStats,
@@ -48,8 +49,8 @@ function parseArgs(argv) {
 }
 
 const ARGS = parseArgs(process.argv);
-const SHOWDOWN_DIR = path.resolve(ARGS.showdown || 'C:/Projects/Fun/pokemon-showdown');
-const DEFAULT_FORMAT = ARGS.format || 'gen9championsvgc2026regmc';
+const SHOWDOWN_DIR = path.resolve(requiredArg(ARGS, 'showdown', 'engine_worker'));
+const DEFAULT_FORMAT = requiredArg(ARGS, 'format', 'engine_worker');
 
 const {Battle} = require(path.join(SHOWDOWN_DIR, 'dist/sim/battle'));
 const {Dex} = require(path.join(SHOWDOWN_DIR, 'dist/sim/dex'));

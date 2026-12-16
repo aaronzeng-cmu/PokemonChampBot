@@ -771,7 +771,14 @@ def main() -> None:
         and fx.get('neg_stat_points', {}).get('error_count') == 1
     )
 
-    doubles_ref_ok = (
+    mc_control_supplied = bool(args.mc_engine and args.mc_engine.exists())
+    historical_mc_control_ok = (
+        tr.get('frozen_mc_control_ots', {}).get('terminal') is True
+        if mc_control_supplied
+        else None
+    )
+
+    doubles_current_ok = (
         sd['doubles_format'].get('exists') is True
         and sd['doubles_format'].get('gameType') == 'doubles'
         and sd['doubles_format'].get('pickedTeamSize') == 4
@@ -790,8 +797,8 @@ def main() -> None:
         and tr.get('md_cts', {}).get('has_showteam') is False
         and tr.get('md_ots', {}).get('terminal') is True
         and tr.get('md_ots', {}).get('has_showteam') is True
-        and tr.get('frozen_mc_control_ots', {}).get('terminal') is True
     )
+    doubles_ref_ok = doubles_current_ok and (historical_mc_control_ok is not False)
     singles_ref_ok = (
         sd['singles_format'].get('exists') is True
         and sd['singles_format'].get('gameType') == 'singles'
@@ -810,7 +817,10 @@ def main() -> None:
         'showdown': sd,
         'pikapro': pk_probe,
         'backend_support_matrix': {
-            'showdown_reference_doubles': doubles_ref_ok,
+            'showdown_reference_doubles': doubles_current_ok,
+            'showdown_reference_doubles_with_historical_mc': doubles_ref_ok if mc_control_supplied else None,
+            'historical_mc_control_supplied': mc_control_supplied,
+            'historical_mc_control_ok': historical_mc_control_ok,
             'showdown_reference_singles': singles_ref_ok,
             'pikapro_policy_channel': bool(pk_probe['md_channel_accepted']),
             'pikapro_fast_trainer': bool(pk_probe['md_channel_accepted'] and pk_probe['md_newcomers_accepted']),
@@ -821,9 +831,10 @@ def main() -> None:
         'ready_for_accelerated_md_training': doubles_ref_ok and bool(pk_probe['md_channel_accepted'] and pk_probe['md_newcomers_accepted']),
     }
     write_json(out / 'report.json', report)
+    mc_tag = str(historical_mc_control_ok) if mc_control_supplied else 'skipped(no_mc_engine)'
     print(
         f'REG {reg.code} RELEASE GATE V2 | '
-        f'ref_doubles={doubles_ref_ok} ref_singles={singles_ref_ok} '
+        f'ref_doubles={doubles_current_ok} ref_singles={singles_ref_ok} hist_mc={mc_tag} '
         f'allowlist={allow.get("all_official_matched")} ({allow.get("matched_pokemon_count")}/{allow.get("official_pokemon_count")} pokes, '
         f'{allow.get("matched_item_count")}/{allow.get("official_item_count")} items) | '
         f'pikapro_channel={pk_probe["md_channel_accepted"]} pikapro_sim={pk_probe["md_newcomers_accepted"]} -> {out / "report.json"}',

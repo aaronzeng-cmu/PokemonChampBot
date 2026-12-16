@@ -1,0 +1,59 @@
+Sneasler @ Focus Sash
+Ability: unburden
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Impish Nature
+- Close Combat
+- Dire Claw
+- Fake Out
+- Fire Punch
+
+Primarina @ Choice Specs
+Ability: torrent
+Level: 50
+EVs: 32 HP / 18 Def / 16 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Calm Mind
+
+Meowscarada @ Choice Scarf
+Ability: protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Triple Axel
+- Flower Trick
+- U-turn
+- Knock Off
+
+Rillaboom @ Assault Vest
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Jolly Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Knock Off
+
+Heatran @ Heatranite
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 30 SpA / 5 Spe
+Bold Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Power Gem
+
+Latias @ Leftovers
+Ability: levitate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Psyshock

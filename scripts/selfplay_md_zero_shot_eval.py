@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+from collections.abc import Callable
 import copy
 import hashlib
 import html as html_lib
@@ -337,9 +338,11 @@ def _play_one_game(
     model: NativeSlotPolicyV2,
     layout: SlotObservation,
     device: str,
-    opponent: MDJointHeuristic,
+    opponent: MDJointHeuristic | Callable[[ShowdownChannelSession, dict, list[str], dict], str],
     *,
     verify_pikapro_mc: bool = False,
+    observe_step: Callable[[list[dict], list[dict | None], dict], None] | None = None,
+    observe_decision: Callable | None = None,
 ) -> dict[str, Any]:
     views = bridge.call({
         "op": "reset",
@@ -417,7 +420,7 @@ def _play_one_game(
 
             if side == learner_side:
                 t0 = time.perf_counter()
-                obs = layout.encode(ch.obs, ch.view)
+                obs = model.layout.encode_channel(ch)
                 mask = ch.mask.copy()
                 # Check CTS privacy at team preview (no foe moves known on CTS)
                 if sheet_mode == "cts" and req_view["phase"] == "preview":
@@ -436,8 +439,11 @@ def _play_one_game(
                         torch.as_tensor(common[None, :], device=device),
                     )
                     if pk_channel is not None:
-                        pk_obs = layout.encode(pk_channel.obs, pk_channel.view)
                         pk_mask = pk_channel.mask.copy()
+                        pk_status = None
+                        if model.layout.status_version:
+                            pk_status = ch.public_status.encode(pk_channel.view, ch.side, ch.status_menu, pk_mask)
+                        pk_obs = model.layout.encode(pk_channel.obs, pk_channel.view, pk_status)
                         require(np.allclose(obs, pk_obs, atol=1e-6), f"M-C control obs diff in {game_id}")
                         require(np.array_equal(mask, pk_mask), f"M-C control mask diff in {game_id}")
                         pk_logs, _ = model(
@@ -450,6 +456,8 @@ def _play_one_game(
                         pk_parity_checked += 1
 
                     act = int(torch.multinomial(logs[0].exp(), 1, generator=gen))
+                if observe_decision is not None and req_view["phase"] == "move":
+                    observe_decision(ch, req_view, list(indexed), logs[0].exp().cpu().numpy(), act)
                 cmd_text = ch.choice(act)
                 if pk_channel is not None:
                     pk_cmd = pk_channel.choice(act)
@@ -461,7 +469,10 @@ def _play_one_game(
                 decision_ms.append((time.perf_counter() - t0) * 1000.0)
                 decisions += 1
             else:
-                cmd_text = opponent.choose_command(ch, pkt["request"], commands)
+                if callable(opponent):
+                    cmd_text = opponent(ch, pkt["request"], commands, views[side])
+                else:
+                    cmd_text = opponent.choose_command(ch, pkt["request"], commands)
                 # Keep opponent session state synced by committing the action
                 opp_act = ch.encode_command(cmd_text)
                 if ch.mask[opp_act]:
@@ -474,6 +485,8 @@ def _play_one_game(
                 choices[side] = {"decision_id": req_view["decision_id"], "codes": req_view["legal_pairs"][k]}
 
         step = bridge.call({"op": "step", "id": game_id, "choices": choices})
+        if observe_step is not None:
+            observe_step(views, choices, step)
         if not step["accepted"]:
             rejections += 1
         views = step["views"]
@@ -552,6 +565,7 @@ def main() -> int:
     layout = SlotObservation.from_columns(champions_vgc_columns())
     loaded = torch.load(args.ckpt, weights_only=True, map_location="cpu")
     cfg = loaded["config"]
+    layout = layout.configured(cfg)
     model = NativeSlotPolicyV2(
         layout,
         champions_vgc_action_table(),

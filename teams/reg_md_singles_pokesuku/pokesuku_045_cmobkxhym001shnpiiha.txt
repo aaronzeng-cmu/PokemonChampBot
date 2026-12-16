@@ -1,0 +1,59 @@
+Kangaskhan @ Kangaskhanite
+Ability: Scrappy
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Sucker Punch
+- Body Slam
+- Ice Punch
+- Earthquake
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Outrage
+- Stealth Rock
+- Rock Tomb
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Draco Meteor
+- Thunderbolt
+- Air Slash
+- Extreme Speed
+
+Primarina @ Sitrus Berry
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Sparkling Aria
+- Moonblast
+- Misty Terrain
+- Aqua Jet
+
+Skeledirge
+Ability: Unaware
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Torch Song
+- Yawn
+- Shadow Ball
+- Slack Off
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Foul Play
+- Draco Meteor
+- Thunderbolt
+- Substitute

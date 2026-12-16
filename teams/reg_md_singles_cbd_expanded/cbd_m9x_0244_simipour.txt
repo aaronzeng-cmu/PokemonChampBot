@@ -1,0 +1,59 @@
+Simipour @ Focus Sash
+Ability: torrent
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Mild Nature
+- Surf
+- Ice Beam
+- Focus Blast
+- Fake Out
+
+Ariados @ Sitrus Berry
+Ability: insomnia
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Sticky Web
+- Toxic Thread
+- First Impression
+- Sucker Punch
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Hasty Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Aura Sphere
+
+Rillaboom @ Miracle Seed
+Ability: grassysurge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Superpower
+
+Stunfisk-Galar @ Leftovers
+Ability: mimicry
+Level: 50
+EVs: 32 HP / 2 Atk / 32 Def
+Impish Nature
+- Yawn
+- Snap Trap
+- Protect
+- Stealth Rock
+
+Regieleki @ Light Clay
+Ability: transistor
+Level: 50
+EVs: 30 HP / 32 SpA / 4 Spe
+Timid Nature
+- Volt Switch
+- Thunderbolt
+- Reflect
+- Thunder Cage

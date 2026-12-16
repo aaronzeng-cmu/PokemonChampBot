@@ -4,13 +4,16 @@ VGC Doubles and Singles AI and live companion tools for Pokémon Champions, on *
 (`CURRENT_REGULATION = "MD"` in [config/regulation.py](config/regulation.py); Showdown `fa76963`,
 `pikapro==0.3.0`).
 
+[Project roadmap and live validation](docs/AGENT_HANDOFF.md#project-roadmap) · [Model results and next experiments](docs/SELFPLAY.md#current-deployment-priority)
+
 | Pipeline | What it does | Start |
 |---|---|---|
-| **Switch live advisor** | Reads a docked Switch through OBS Virtual Camera, tracks the battle with CV and a 420-class species CNN, and shows top-3 moves from the promoted self-play policy on a web HUD. Read-only, never sends input. | `scripts\start_switch_advisor.bat` |
+| **Switch Play** | Read-only game view, advice and Battle Helper in one window. Detects Singles or Doubles at team preview. | `scripts\start_switch_play.bat` |
+| **Standalone Switch advisor** | Reads OBS Virtual Camera and shows ranked plays on a web HUD. | `scripts\start_switch_advisor.bat` |
 | **Web exhibition** | Showdown-backed battle site where people play the bot; SQLite scoreboard; optional OTS search. | `scripts\start_exhibition.bat` |
 | **Self-play training** | PPO self-play on `pikapro`, cluster bundle, Showdown qualification and search gates. | [docs/SELFPLAY.md](docs/SELFPLAY.md) |
 | **Battle Helper** | Desktop damage/speed companion fed by a passive emulator memory reader; portable Windows build. | `scripts\start_battle_helper_lean.cmd` |
-| **Singles** | BC transformer and MaskablePPO Singles players on local Showdown. | `scripts/verify_singles_baselines.py` |
+| **Singles** | Native bring-three self-play with a learned lead and reserves. Switch Play uses tranche 4 seed 0. | [Singles results and replay commands](docs/SELFPLAY.md#regulation-m-d-singles-model-roadmap) |
 
 ## Setup
 
@@ -27,15 +30,17 @@ Node.js ≥ 22.18 is required. `setup_showdown_engine.py` installs the pinned Sh
 
 Local files that are not in git and must exist (or be backed up):
 
-- `cluster_artifacts/md_tranche_v2_5m_85md_seed0/final.pt`: promoted policy (also `md_tranche_5m_seed0`, `w256_10m_seed0`).
+- Doubles uses `cluster_artifacts/md_tranche_v3_5m_spread_prio_seed0/final.pt` (v3).
+- Singles uses `build/singles_tranche4_8m_seed0/final.pt`. Keep the seed 1 checkpoint for paired experiments.
 - `src/cv_bridge/assets/species_cls.pt`: species CNN for the Switch advisor (`scripts/train_species_classifier.py` rebuilds it).
 - `data/exhibition/exhibition.sqlite`: exhibition scoreboard (created on first run).
 - `vendor/direct_reader/`: Battle Helper reader tooling (`scripts/setup_direct_reader.ps1`) and device-pulled game metadata.
 
 ## Switch live advisor
 
-In OBS, start both **Recording** and **Virtual Camera**, then run `scripts\start_switch_advisor.bat`.
-The HUD is at http://127.0.0.1:8788. Your team is read from `teams/reg_md_team.txt`.
+For the combined view, run `scripts\start_switch_play.bat`. Check the launch configuration with `python scripts/run_switch_play.py --dry-run`. Enable the OBS WebSocket server for automatic per-battle recordings. The default team exports are `teams/reg_md_team.txt` and `teams/reg_md_singles_team.txt`. Confirm the chosen format and team order at preview.
+
+For the standalone HUD at http://127.0.0.1:8788, start **Recording** and **Virtual Camera** in OBS, then run `scripts\start_switch_advisor.bat`.
 
 ```powershell
 python scripts/run_switch_live_advisor.py --list-cameras
@@ -53,19 +58,34 @@ python scripts/run_exhibition_server.py --search --open-browser   # qualified OT
 python scripts/verify_exhibition_local.py --device cpu            # end-to-end check (3 games, scoreboard)
 ```
 
-Serves http://127.0.0.1:8787 and the static UI in `web/exhibition/`.
+Serves http://127.0.0.1:8787 and the static UI in `web/exhibition/`. Players pick "Policy only" or
+"Policy + search" on the team picker; `--search` only changes which one is preselected.
+
+## Showdown server play
+
+```powershell
+python scripts/play_showdown_v2.py --games 4                                    # local pinned server, promoted policy vs pikapro simple_heuristics
+python scripts/play_showdown_v2.py --server localhost:8000 --accept --games 3   # wait for challenges to "slotv2"
+```
+
+Plays the promoted policy (no search) through `SlotV2ShowdownHandler`; reports go to `logs/showdown_v2/`.
 
 ## Battle Helper
 
 `scripts\start_battle_helper_lean.cmd` (lean) or `scripts\start_battle_helper.cmd` (diagnostic
-profile). Its dex bundle is per regulation; on M-D run `python scripts/refresh_battle_helper_data.py --dex`
-first (see the known gaps in [docs/AGENT_HANDOFF.md](docs/AGENT_HANDOFF.md)). The live reader attaches to rooted LDPlayer through Frida and only reads memory; run
+profile). It targets `CURRENT_REGULATION` (M-D) on the pinned engine. Its dex bundles are generated,
+not tracked: on a fresh checkout run `python scripts/refresh_battle_helper_data.py --dex` and
+`... --format singles --dex` once. The live reader attaches to rooted LDPlayer through Frida and only reads memory; run
 `scripts\setup_direct_reader.ps1` once. Portable build: [docs/HELPER_BUILD.md](docs/HELPER_BUILD.md).
 User setup: [docs/HELPER_CLEAN_PC_SETUP.md](docs/HELPER_CLEAN_PC_SETUP.md). Ten UI languages:
 [docs/HELPER_LANGUAGES.md](docs/HELPER_LANGUAGES.md). Reader safety rules and evidence:
 [docs/DIRECT_READER_HANDOFF.md](docs/DIRECT_READER_HANDOFF.md).
 
 ## Singles
+
+Run `python -m scripts.eval_singles_casebook` to replay eleven decisions on the current policy. See the [Singles roadmap](docs/SELFPLAY.md#regulation-m-d-singles-model-roadmap) for the paired replacement test and training comparisons.
+
+### Legacy imitation and reinforcement learning baselines
 
 ```powershell
 python scripts/verify_singles_baselines.py --out tmp/singles-check   # validate teams + BC/RL/max-damage battles
@@ -83,7 +103,7 @@ cd vendor/showdown-engine/node_modules/pokemon-showdown
 node pokemon-showdown start --no-security 8000
 ```
 
-Teams are in `teams/singles_bss_team.txt` and `teams/singles_opponents/`.
+The legacy teams are in `teams/singles_bss_team.txt` and `teams/singles_opponents/`.
 
 ## Layout
 

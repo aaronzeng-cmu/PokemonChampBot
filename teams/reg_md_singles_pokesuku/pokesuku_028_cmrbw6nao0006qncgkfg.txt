@@ -1,0 +1,59 @@
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Bullet Punch
+- Body Press
+- Iron Defense
+- Psychic Fangs
+
+Greninja @ Focus Sash
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dark Pulse
+- Water Shuriken
+- Icy Wind
+- Sludge Wave
+
+Garchomp @ Lum Berry
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Scale Shot
+- Earthquake
+- Rock Slide
+- Swords Dance
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Draco Meteor
+- Flamethrower
+- Haze
+- Roost
+
+Bellibolt @ Sitrus Berry
+Ability: Static
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Volt Switch
+- Toxic
+- Soak
+- Slack Off
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Shadow Sneak
+- Play Rough
+- Shadow Claw
+- Swords Dance

@@ -153,7 +153,7 @@ class ChampionsEngine:
             if not (self.showdown_dir / "dist" / "sim" / "battle.js").is_file():
                 raise EngineUnavailable(
                     f"Pinned Showdown build not found under {self.showdown_dir}. "
-                    "Run `npm install && npm run build` in the checkout (see setup_showdown.md)."
+                    "Run `python scripts/setup_showdown_engine.py`."
                 )
             try:
                 popen_kwargs: dict[str, Any] = {

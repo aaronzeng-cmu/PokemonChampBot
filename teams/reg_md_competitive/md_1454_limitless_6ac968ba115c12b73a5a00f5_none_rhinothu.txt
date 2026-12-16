@@ -1,0 +1,59 @@
+Regigigas @ Assault Vest
+Ability: Slow Start
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Drain Punch
+- Double-Edge
+- Heavy Slam
+- Avalanche
+
+Indeedee-F @ Psychic Seed
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Psychic
+- Follow Me
+- Skill Swap
+- Trick Room
+
+Glimmora @ Glimmoranite
+Ability: Toxic Debris
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Gunk Shot
+- Power Gem
+- Earth Power
+- Spiky Shield
+
+Heatran @ Heatranite
+Ability: Flash Fire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Heat Wave
+- Flash Cannon
+- Protect
+- Earth Power
+
+Basculegion @ Choice Band
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Flip Turn
+- Last Respects
+- Wave Crash
+- Aqua Jet
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 2 SpD / 32 Spe
+Timid Nature
+- Moonblast
+- Worry Seed
+- Protect
+- Tailwind

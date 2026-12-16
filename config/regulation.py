@@ -58,6 +58,10 @@ class Regulation:
         return f"{self.slug}_team.txt"
 
     @property
+    def switch_roster_dirname(self) -> str:
+        return f"{self.slug}_switch_roster"
+
+    @property
     def pikalytics_filename(self) -> str:
         return f"pikalytics_{self.slug}.json"
 

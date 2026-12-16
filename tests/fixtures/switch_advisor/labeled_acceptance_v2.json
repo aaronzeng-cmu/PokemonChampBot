@@ -1,0 +1,1096 @@
+{
+  "schema": "switch-advisor-labeled-decisions-v1",
+  "created_at": "2026-12-07",
+  "labeling_protocol": "Blind acceptance labeling from raw OBS 1080p60 video frames (2026-12-06 20-06-01.mkv) using 4 s contact sheets, 1 Hz window strips and full-resolution HUD crops (own HP, opponent HP %, top-left field ticker), done before inspecting live advisor recommendations or state in logs/switch_live/20261206_200558/events.jsonl or any replay reader output (only that log's event-kind counts were viewed). Windows run from the first 1 Hz frame showing the FIGHT/move/target/party menu to the last frame before 'Communicating...'. Field labels give weather and terrain on every turn (None when the ticker shows none); the battle had no weather. Boundary refinement (2026-12-07, after the first scoring run): four window starts set from 1 Hz strips (FORCE_SWITCH 680.0, T11 695.0, T13 832.0, T14 878.0) were moved 0.5 s earlier after video frames at 679.5/694.5/831.5/877.5 s showed the party screen or FIGHT menu already up; the original values are kept as start_s_1hz_label. No slot, species, HP, field or phase label changed.",
+  "sessions": [
+    {
+      "session_id": "20261206_200558_acc_b14",
+      "split": "acceptance",
+      "video_file": "logs/switch_captures/2026-12-06 20-06-01.mkv",
+      "team_file": "teams/reg_md_switch_roster/registeel_raichuy_floette_a1586526.txt",
+      "dense_probe_windows": [
+        {
+          "name": "b14_t10_flip_turn_ko_force_switch",
+          "start_s": 636.0,
+          "end_s": 696.0,
+          "hz": 2.0
+        },
+        {
+          "name": "b14_t12_t14_faints_and_vacancies",
+          "start_s": 784.0,
+          "end_s": 884.0,
+          "hz": 2.0
+        }
+      ],
+      "battles": [
+        {
+          "battle_index": 1,
+          "opponent_name": "Daddy",
+          "outcome": "loss",
+          "vp_earned": 162,
+          "enemy_team": [
+            "heatran",
+            "salamence",
+            "raichu",
+            "basculegion",
+            "ninetalesalola",
+            "rillaboom"
+          ],
+          "own_brought": [
+            "registeel",
+            "floetteeternal",
+            "incineroar",
+            "rillaboom"
+          ],
+          "results_window_s": [
+            1103.0,
+            1132.0
+          ],
+          "decisions": [
+            {
+              "decision_id": "acc2_b1_d0_preview",
+              "turn": 0,
+              "start_s": 32.0,
+              "end_s": 84.0,
+              "phase": "TEAM_PREVIEW",
+              "choice_reason": "TEAM_PREVIEW",
+              "enemy_team": [
+                "heatran",
+                "salamence",
+                "raichu",
+                "basculegion",
+                "ninetalesalola",
+                "rillaboom"
+              ],
+              "slots": null,
+              "unscorable_fields": [
+                "opp_sets",
+                "opp_brought_order"
+              ],
+              "notes": "Alternate own team (Registeel/Incineroar/Rillaboom/Raichu/Basculegion/Floette-Eternal); player picks 1:Registeel, 2:Floette-Eternal, 3:Incineroar, 4:Rillaboom."
+            },
+            {
+              "decision_id": "acc2_b1_d1_turn1",
+              "turn": 1,
+              "start_s": 102.0,
+              "end_s": 109.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 187,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "floetteeternal",
+                  "hp": 151,
+                  "max_hp": 151
+                },
+                "opp_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "basculegion",
+                  "hp_pct": 100
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "rillaboom",
+                  "hp_pct": 100
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": "Grassy Terrain"
+              },
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [
+                1,
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Grassy Terrain 5/5 from opposing Rillaboom's Grassy Surge; player switches Floette-Eternal out for Incineroar.",
+              "voluntary_party_windows_s": [
+                [
+                  108.0,
+                  109.5
+                ]
+              ]
+            },
+            {
+              "decision_id": "acc2_b1_d2_turn2",
+              "turn": 2,
+              "start_s": 161.0,
+              "end_s": 167.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 187,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "incineroar",
+                  "hp": 116,
+                  "max_hp": 202
+                },
+                "opp_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "heatran",
+                  "hp_pct": 100
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "rillaboom",
+                  "hp_pct": 100
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": "Grassy Terrain"
+              },
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [
+                1,
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Basculegion Flip Turned into Heatran (slot A) on T1; Rillaboom Fake Out flinched Registeel."
+            },
+            {
+              "decision_id": "acc2_b1_d3_turn3",
+              "turn": 3,
+              "start_s": 212.0,
+              "end_s": 222.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 187,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "incineroar",
+                  "hp": 128,
+                  "max_hp": 202
+                },
+                "opp_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "heatran",
+                  "hp_pct": 100
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "salamence",
+                  "hp_pct": 100
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": "Grassy Terrain"
+              },
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [
+                1,
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Opposing Rillaboom fainted on T2, Salamence sent to slot B; player switches Incineroar out for Rillaboom; Salamence Mega Evolves this turn.",
+              "voluntary_party_windows_s": [
+                [
+                  220.0,
+                  222.5
+                ]
+              ]
+            },
+            {
+              "decision_id": "acc2_b1_d4_turn4",
+              "turn": 4,
+              "start_s": 277.0,
+              "end_s": 285.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 187,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "rillaboom",
+                  "hp": 121,
+                  "max_hp": 207
+                },
+                "opp_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "heatran",
+                  "hp_pct": 23
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "salamence",
+                  "hp_pct": 100
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": "Grassy Terrain"
+              },
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [
+                1,
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Salamence is Mega; Rillaboom Fake Out, Registeel Body Press into Heatran Protect; Salamence sets Tailwind (opposing side)."
+            },
+            {
+              "decision_id": "acc2_b1_d5_turn5",
+              "turn": 5,
+              "start_s": 317.0,
+              "end_s": 337.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 187,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "rillaboom",
+                  "hp": 133,
+                  "max_hp": 207
+                },
+                "opp_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "heatran",
+                  "hp_pct": 29
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "salamence",
+                  "hp_pct": 100
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": "Grassy Terrain"
+              },
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [
+                1,
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Grassy Terrain 1/5; opposing Tailwind up; player switches Rillaboom out for Incineroar; Registeel Body Press KOs Heatran.",
+              "voluntary_party_windows_s": [
+                [
+                  332.0,
+                  337.5
+                ]
+              ]
+            },
+            {
+              "decision_id": "acc2_b1_d6_turn6",
+              "turn": 6,
+              "start_s": 398.0,
+              "end_s": 407.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 120,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "incineroar",
+                  "hp": 61,
+                  "max_hp": 202
+                },
+                "opp_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "basculegion",
+                  "hp_pct": 100
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "salamence",
+                  "hp_pct": 100
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": null
+              },
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [
+                1,
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Grassy Terrain ended after T5; Basculegion replaced Heatran in slot A; Incineroar Fake Out, Registeel Iron Defense."
+            },
+            {
+              "decision_id": "acc2_b1_d7_turn7",
+              "turn": 7,
+              "start_s": 432.0,
+              "end_s": 442.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 65,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "incineroar",
+                  "hp": 61,
+                  "max_hp": 202
+                },
+                "opp_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "basculegion",
+                  "hp_pct": 100
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "salamence",
+                  "hp_pct": 91
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": null
+              },
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [
+                1,
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "No terrain; player switches Incineroar out for Rillaboom (Grassy Surge on entry); Registeel Protect.",
+              "voluntary_party_windows_s": [
+                [
+                  440.0,
+                  442.5
+                ]
+              ]
+            },
+            {
+              "decision_id": "acc2_b1_d8_turn8",
+              "turn": 8,
+              "start_s": 491.0,
+              "end_s": 503.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 87,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "rillaboom",
+                  "hp": 35,
+                  "max_hp": 207
+                },
+                "opp_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "basculegion",
+                  "hp_pct": 100
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "salamence",
+                  "hp_pct": 91
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": "Grassy Terrain"
+              },
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [
+                1,
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Grassy Terrain 4/5; opposing Tailwind petered out before this menu; opponent withdraws Basculegion for Rillaboom this turn."
+            },
+            {
+              "decision_id": "acc2_b1_d9_turn9",
+              "turn": 9,
+              "start_s": 554.0,
+              "end_s": 561.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 109,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "rillaboom",
+                  "hp": 47,
+                  "max_hp": 207
+                },
+                "opp_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "rillaboom",
+                  "hp_pct": 100
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "salamence",
+                  "hp_pct": 31
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": "Grassy Terrain"
+              },
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [
+                1,
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Grassy Terrain 3/5; player switches Rillaboom out for Incineroar; opponent switches its Rillaboom back to Basculegion.",
+              "voluntary_party_windows_s": [
+                [
+                  560.0,
+                  561.5
+                ]
+              ]
+            },
+            {
+              "decision_id": "acc2_b1_d10_turn10",
+              "turn": 10,
+              "start_s": 607.0,
+              "end_s": 618.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 110,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "incineroar",
+                  "hp": 18,
+                  "max_hp": 202
+                },
+                "opp_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "basculegion",
+                  "hp_pct": 100
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "salamence",
+                  "hp_pct": 31
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": "Grassy Terrain"
+              },
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [
+                1,
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Grassy Terrain 2/5; opponent withdraws Salamence for Rillaboom (slot B); Basculegion Flip Turn KOs Incineroar and pivots to Salamence (slot A)."
+            },
+            {
+              "decision_id": "acc2_b1_d11_force_switch",
+              "turn": 10,
+              "start_s": 679.5,
+              "end_s": 688.5,
+              "phase": "FORCE_SWITCH",
+              "choice_reason": "FORCE_SWITCH",
+              "slots": null,
+              "required_replacements": [
+                "floetteeternal",
+                "rillaboom"
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Incineroar fainted to Basculegion Flip Turn; forced replacement between Floette-Eternal (151/151) and Rillaboom (47/207); player picks Rillaboom.",
+              "start_s_1hz_label": 680.0
+            },
+            {
+              "decision_id": "acc2_b1_d12_turn11",
+              "turn": 11,
+              "start_s": 694.5,
+              "end_s": 703.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 132,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "rillaboom",
+                  "hp": 47,
+                  "max_hp": 207
+                },
+                "opp_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "salamence",
+                  "hp_pct": 31
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "rillaboom",
+                  "hp_pct": 16
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": "Grassy Terrain"
+              },
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [
+                1,
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Grassy Terrain 1/5 (Rillaboom re-entry does not reset an active terrain); Salamence now slot A, opposing Rillaboom slot B.",
+              "start_s_1hz_label": 695.0
+            },
+            {
+              "decision_id": "acc2_b1_d13_turn12",
+              "turn": 12,
+              "start_s": 743.0,
+              "end_s": 751.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 151,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "rillaboom",
+                  "hp": 59,
+                  "max_hp": 207
+                },
+                "opp_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "salamence",
+                  "hp_pct": 20
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "rillaboom",
+                  "hp_pct": 22
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": null
+              },
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [
+                1,
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Grass disappeared after T11; player switches Rillaboom out for Floette-Eternal; Salamence re-sets Tailwind; Floette and Salamence faint.",
+              "voluntary_party_windows_s": [
+                [
+                  750.0,
+                  751.5
+                ]
+              ]
+            },
+            {
+              "decision_id": "acc2_b1_d14_force_switch",
+              "turn": 12,
+              "start_s": 808.0,
+              "end_s": 810.5,
+              "phase": "FORCE_SWITCH",
+              "choice_reason": "FORCE_SWITCH",
+              "slots": null,
+              "required_replacements": [
+                "rillaboom"
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Floette-Eternal fainted; Rillaboom (59/207) is the sole alive bench replacement; opponent sends Basculegion to slot B, its slot A stays empty."
+            },
+            {
+              "decision_id": "acc2_b1_d15_turn13",
+              "turn": 13,
+              "start_s": 831.5,
+              "end_s": 840.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 162,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "rillaboom",
+                  "hp": 59,
+                  "max_hp": 207
+                },
+                "opp_a": {
+                  "status": "CONFIRMED_VACANT",
+                  "species_id": null,
+                  "hp_pct": null
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "basculegion",
+                  "hp_pct": 100
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": "Grassy Terrain"
+              },
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Opposing slot A confirmed vacant (Salamence fainted, opposing Rillaboom fainted, Heatran fainted); Grassy Terrain 5/5 from our Rillaboom's re-entry; Rillaboom faints this turn.",
+              "start_s_1hz_label": 832.0
+            },
+            {
+              "decision_id": "acc2_b1_d16_turn14",
+              "turn": 14,
+              "start_s": 877.5,
+              "end_s": 882.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 184,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "CONFIRMED_VACANT",
+                  "species_id": null,
+                  "hp": null,
+                  "max_hp": null
+                },
+                "opp_a": {
+                  "status": "CONFIRMED_VACANT",
+                  "species_id": null,
+                  "hp_pct": null
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "basculegion",
+                  "hp_pct": 21
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": "Grassy Terrain"
+              },
+              "requires_two_ally_actions": false,
+              "allowed_pass_slots": [
+                1
+              ],
+              "valid_opp_target_slots": [
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "1v1: own slot B and opposing slot A both confirmed vacant (no own bench alive); Registeel Iron Defense.",
+              "start_s_1hz_label": 878.0
+            },
+            {
+              "decision_id": "acc2_b1_d17_turn15",
+              "turn": 15,
+              "start_s": 914.0,
+              "end_s": 933.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 136,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "CONFIRMED_VACANT",
+                  "species_id": null,
+                  "hp": null,
+                  "max_hp": null
+                },
+                "opp_a": {
+                  "status": "CONFIRMED_VACANT",
+                  "species_id": null,
+                  "hp_pct": null
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "basculegion",
+                  "hp_pct": 20
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": "Grassy Terrain"
+              },
+              "requires_two_ally_actions": false,
+              "allowed_pass_slots": [
+                1
+              ],
+              "valid_opp_target_slots": [
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "1v1 Grassy Terrain 3/5; Registeel Heavy Slam."
+            },
+            {
+              "decision_id": "acc2_b1_d18_turn16",
+              "turn": 16,
+              "start_s": 964.0,
+              "end_s": 966.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 88,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "CONFIRMED_VACANT",
+                  "species_id": null,
+                  "hp": null,
+                  "max_hp": null
+                },
+                "opp_a": {
+                  "status": "CONFIRMED_VACANT",
+                  "species_id": null,
+                  "hp_pct": null
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "basculegion",
+                  "hp_pct": 18
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": "Grassy Terrain"
+              },
+              "requires_two_ally_actions": false,
+              "allowed_pass_slots": [
+                1
+              ],
+              "valid_opp_target_slots": [
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "1v1 Grassy Terrain 2/5; Registeel Protect."
+            },
+            {
+              "decision_id": "acc2_b1_d19_turn17",
+              "turn": 17,
+              "start_s": 998.0,
+              "end_s": 1002.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 110,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "CONFIRMED_VACANT",
+                  "species_id": null,
+                  "hp": null,
+                  "max_hp": null
+                },
+                "opp_a": {
+                  "status": "CONFIRMED_VACANT",
+                  "species_id": null,
+                  "hp_pct": null
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "basculegion",
+                  "hp_pct": 24
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": "Grassy Terrain"
+              },
+              "requires_two_ally_actions": false,
+              "allowed_pass_slots": [
+                1
+              ],
+              "valid_opp_target_slots": [
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "1v1 Grassy Terrain 1/5; Registeel Heavy Slam; Basculegion Last Respects."
+            },
+            {
+              "decision_id": "acc2_b1_d20_turn18",
+              "turn": 18,
+              "start_s": 1038.0,
+              "end_s": 1043.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 62,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "CONFIRMED_VACANT",
+                  "species_id": null,
+                  "hp": null,
+                  "max_hp": null
+                },
+                "opp_a": {
+                  "status": "CONFIRMED_VACANT",
+                  "species_id": null,
+                  "hp_pct": null
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "basculegion",
+                  "hp_pct": 23
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": null
+              },
+              "requires_two_ally_actions": false,
+              "allowed_pass_slots": [
+                1
+              ],
+              "valid_opp_target_slots": [
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Grass disappeared after T17; Registeel Protect."
+            },
+            {
+              "decision_id": "acc2_b1_d21_turn19",
+              "turn": 19,
+              "start_s": 1067.0,
+              "end_s": 1078.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 73,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "CONFIRMED_VACANT",
+                  "species_id": null,
+                  "hp": null,
+                  "max_hp": null
+                },
+                "opp_a": {
+                  "status": "CONFIRMED_VACANT",
+                  "species_id": null,
+                  "hp_pct": null
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "basculegion",
+                  "hp_pct": 23
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": null
+              },
+              "requires_two_ally_actions": false,
+              "allowed_pass_slots": [
+                1
+              ],
+              "valid_opp_target_slots": [
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Registeel Protect again after T18 Protect -> 'But it failed!' (consecutive-Protect case)."
+            },
+            {
+              "decision_id": "acc2_b1_d22_turn20",
+              "turn": 20,
+              "start_s": 1095.0,
+              "end_s": 1099.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {
+                  "status": "OCCUPIED",
+                  "species_id": "registeel",
+                  "hp": 16,
+                  "max_hp": 187
+                },
+                "ally_b": {
+                  "status": "CONFIRMED_VACANT",
+                  "species_id": null,
+                  "hp": null,
+                  "max_hp": null
+                },
+                "opp_a": {
+                  "status": "CONFIRMED_VACANT",
+                  "species_id": null,
+                  "hp_pct": null
+                },
+                "opp_b": {
+                  "status": "OCCUPIED",
+                  "species_id": "basculegion",
+                  "hp_pct": 23
+                }
+              },
+              "own_mega_used": false,
+              "field": {
+                "weather": null,
+                "terrain": null
+              },
+              "requires_two_ally_actions": false,
+              "allowed_pass_slots": [
+                1
+              ],
+              "valid_opp_target_slots": [
+                2
+              ],
+              "unscorable_fields": [
+                "opp_spreads"
+              ],
+              "notes": "Registeel at 16/187; player forfeits from this menu (forfeit dialog 1098-1099 s)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

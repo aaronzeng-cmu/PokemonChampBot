@@ -520,14 +520,16 @@ function run(op) {
 
 const rl = readline.createInterface({input: process.stdin});
 rl.on("line", line => {
+  let rid = null;
   try {
     const msg = JSON.parse(line);
+    rid = msg?.rid ?? null;
     const results = msg.operations.map(op => {
       try { return {ok: true, result: run(op)}; }
       catch (e) { return {ok: false, error: String(e.stack || e.message)}; }
     });
-    process.stdout.write(JSON.stringify({results}) + "\n");
+    process.stdout.write(JSON.stringify({rid, results}) + "\n");
   } catch (e) {
-    process.stdout.write(JSON.stringify({error: String(e.message)}) + "\n");
+    process.stdout.write(JSON.stringify({rid, error: String(e.message)}) + "\n");
   }
 });

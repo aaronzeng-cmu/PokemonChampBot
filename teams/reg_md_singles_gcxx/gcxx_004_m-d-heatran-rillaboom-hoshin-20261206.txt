@@ -1,0 +1,59 @@
+Heatran @ Heatranite
+Ability: Flash Fire
+Level: 50
+EVs: 30 HP / 32 SpA / 4 Spe
+Modest Nature
+- Magma Storm
+- Flash Cannon
+- Earth Power
+- Power Gem
+
+Rillaboom @ Choice Band
+Ability: Grassy Surge
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+- U-turn
+
+Regidrago @ Choice Specs
+Ability: Dragon’s Maw
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Dragon Energy
+- Draco Meteor
+- Dragon Pulse
+- Earth Power
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Adamant Nature
+- Double-Edge
+- Earthquake
+- Temper Flare
+- Dragon Dance
+
+Primarina @ Sitrus Berry
+Ability: Torrent
+Level: 50
+EVs: 30 HP / 32 SpA / 4 Spe
+Modest Nature
+- Sparkling Aria
+- Moonblast
+- Encore
+- Aqua Jet
+
+Gholdengo @ Air Balloon
+Ability: Good as Gold
+Level: 50
+EVs: 32 HP / 24 SpA / 8 SpD / 2 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Nasty Plot
+- Recover

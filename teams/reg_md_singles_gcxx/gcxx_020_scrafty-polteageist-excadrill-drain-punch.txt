@@ -1,0 +1,59 @@
+Scrafty @ Scraftinite
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Knock Off
+- Drain Punch
+- Ice Punch
+- Poison Jab
+
+Polteageist @ White Herb
+Ability: Cursed Body
+Level: 50
+EVs: 14 HP / 26 Def / 26 Spe
+Bold Nature
+- Shell Smash
+- Baton Pass
+- Stored Power
+- Shadow Ball
+
+Excadrill @ Focus Sash
+Ability: Mold Breaker
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Iron Head
+- Earthquake
+- Rock Tomb
+- Swords Dance
+
+Ninetales-Alola @ Light Clay
+Ability: Snow Warning
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Freeze-Dry
+- Moonblast
+- Aurora Veil
+
+Tyranitar @ Sitrus Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Stone Edge
+- Knock Off
+- Earthquake
+- Ice Punch
+
+Meganium @ Meganiumite
+Ability: Leaf Guard
+Level: 50
+EVs: 6 HP / 1 Def / 32 SpA / 27 Spe
+Modest Nature
+- Solar Beam
+- Dazzling Gleam
+- Weather Ball
+- Trailblaze

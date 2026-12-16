@@ -1,0 +1,59 @@
+Conkeldurr @ Life Orb
+Ability: guts
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Careful Nature
+- Mach Punch
+- Drain Punch
+- Ice Punch
+- Knock Off
+
+Garchomp @ Sitrus Berry
+Ability: roughskin
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Scale Shot
+
+Primarina @ Assault Vest
+Ability: torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Flip Turn
+
+Regieleki @ Light Clay
+Ability: transistor
+Level: 50
+EVs: 30 HP / 32 SpA / 4 Spe
+Timid Nature
+- Volt Switch
+- Thunderbolt
+- Reflect
+- Thunder Cage
+
+Gliscor @ Focus Sash
+Ability: poisonheal
+Level: 50
+EVs: 29 HP / 15 Def / 22 SpD
+Jolly Nature
+- Earthquake
+- Protect
+- Toxic
+- Stealth Rock
+
+Latios @ Expert Belt
+Ability: levitate
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Ice Beam

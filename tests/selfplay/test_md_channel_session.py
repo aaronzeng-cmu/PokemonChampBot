@@ -216,3 +216,62 @@ def test_commander_pass_only_and_cts_privacy_on_md():
     for foe_i in (0, 1):
         for mv_i in range(4):
             assert sess.obs[cols.index(f"foe{foe_i}.move{mv_i}_known")] == 0.0
+
+
+def test_illusion_disguised_as_active_ally_keeps_the_real_one_targetable():
+    """Dec 8 regression: Zoroark switched in disguised as its side's active Dragapult. The switch handler cleared the
+    real Dragapult's slot (row None), so after |replace| the bot saw no foe there and single-target moves lost every
+    target (pikapro mask = pass only while Showdown offered moves; the OTS searcher raised 'Disjoint legal commands')."""
+    sess = open_channel_session("gen9championsvgc2026regmd", masks="joint", username="p2")
+    sess.feed_many([
+        "|player|p1|p1||",
+        "|player|p2|p2||",
+        "|teamsize|p1|4",
+        "|teamsize|p2|4",
+        "|poke|p1|Venusaur, L50, F|",
+        "|poke|p1|Dragapult, L50, M|",
+        "|poke|p1|Zoroark, L50, M|",
+        "|poke|p1|Charizard, L50, F|",
+        "|poke|p2|Primarina, L50, M|",
+        "|poke|p2|Arcanine, L50, M|",
+        "|teampreview|4",
+        "|start",
+        "|switch|p1a: Venusaur|Venusaur, L50, F|100/100",
+        "|switch|p1b: Dragapult|Dragapult, L50, M|100/100",
+        "|switch|p2a: Primarina|Primarina, L50, M|187/187",
+        "|switch|p2b: Arcanine|Arcanine, L50, M|167/167",
+        "|turn|1",
+        "|move|p2a: Primarina|Moonblast|p1a: Venusaur",
+        "|-damage|p1a: Venusaur|0 fnt",
+        "|faint|p1a: Venusaur",
+        "|upkeep",
+        "|switch|p1a: Dragapult|Dragapult, L50, M|100/100",
+        "|turn|2",
+        "|move|p2b: Arcanine|Flare Blitz|p1a: Dragapult",
+        "|-damage|p1a: Dragapult|40/100",
+        "|replace|p1a: Zoroark|Zoroark, L50, M",
+        "|-end|p1a: Zoroark|Illusion",
+        "|upkeep",
+        "|turn|3",
+    ])
+
+    def mon(ident, details, cond, moves):
+        return {"ident": ident, "details": details, "condition": cond, "active": True,
+                "stats": {"atk": 100, "def": 100, "spa": 100, "spd": 100, "spe": 100}, "moves": moves,
+                "baseAbility": "intimidate", "item": "", "ability": "intimidate", "commanding": False, "reviving": False}
+
+    move = {"move": "Flare Blitz", "id": "flareblitz", "pp": 15, "maxpp": 16, "target": "normal", "disabled": False}
+    sess.feed("|request|" + json.dumps({
+        "active": [{"moves": [dict(move, move="Moonblast", id="moonblast")]}, {"moves": [move]}],
+        "side": {"name": "p2", "id": "p2", "pokemon": [
+            mon("p2: Primarina", "Primarina, L50, M", "187/187", ["moonblast"]),
+            mon("p2: Arcanine", "Arcanine, L50, M", "167/167", ["flareblitz"]),
+        ]},
+    }))
+    assert sess.error is None
+    foe = sess._active_slots["p1"]
+    rows = {m.species_id: m.row for m in sess._public_mons["p1"]}
+    assert foe[0].row == rows["zoroark"] and foe[0].hp == 40
+    assert foe[1].row == rows["dragapult"] and foe[1].hp == 100
+    # Both of our Pokemon can hit the real Dragapult in foe slot B (target 2).
+    assert sess.mask[sess.encode_command("move 1 2, move 1 2")]

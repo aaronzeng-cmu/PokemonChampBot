@@ -3,7 +3,7 @@
 Produced the Dec 5 2026 M-D qualification (960 OTS games, alpha=0.40, W=2, K=6, C=2,
 min_row_prob=0.02, min_value_gain=0.01) used by the exhibition's ``*_search`` model.
 
-  python scripts/qualify_md_search.py --mode final_confirm --alpha 0.40 --min-row-prob 0.02 \
+  python scripts/qualify_md_search.py --mode final_confirm --pairs 120 --alpha 0.40 --min-row-prob 0.02 \
       --min-value-gain 0.01 --final-panel config/selfplay/md_final_panel_v2.json --out tmp/md-search-qualify-01
 """
 from __future__ import annotations
@@ -47,7 +47,7 @@ from src.doubles.selfplay.slot_v2_search import (
 )
 
 
-MD_V2_CKPT = ROOT / 'cluster_artifacts/md_tranche_v2_5m_85md_seed0/final.pt'
+MD_DEFAULT_CKPT = ROOT / 'cluster_artifacts/md_tranche_v3_5m_spread_prio_seed0/final.pt'  # promoted Dec 8
 MD_DEX = ROOT / 'data/reg_md/showdown_dex_fa76963.json'
 MD_DEV_POOL = ROOT / 'data/reg_md/md_dev_pool_v1.json'
 MD_FINAL_PANEL = ROOT / 'config/selfplay/md_final_panel_v1.json'  # spent; pass --final-panel for new runs
@@ -106,7 +106,7 @@ def _policy_only_choose(
     torch_gen: torch.Generator,
 ) -> dict[str, Any]:
     t0 = time.perf_counter()
-    obs = layout.encode(channel.obs, channel.view)
+    obs = layout.encode_channel(channel)
     mask = channel.mask
     indexed = {int(channel.encode_command(t)): t for t in commands}
     common = np.zeros_like(mask)
@@ -411,7 +411,7 @@ def run_matchup(
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--checkpoint', type=Path, default=MD_V2_CKPT)
+    ap.add_argument('--checkpoint', type=Path, default=MD_DEFAULT_CKPT)
     ap.add_argument('--dev-pool', type=Path, default=MD_DEV_POOL)
     ap.add_argument('--final-panel', type=Path, default=MD_FINAL_PANEL)
     ap.add_argument('--mode', choices=('dev_ablation', 'dev_ablation_v2', 'final_confirm', 'latency_bench'), required=True)
@@ -449,6 +449,7 @@ def main() -> None:
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     loaded = torch.load(ckpt, weights_only=True, map_location='cpu')
     mcfg = loaded['config']
+    layout = layout.configured(mcfg)
     model = NativeSlotPolicyV2(
         layout, champions_vgc_action_table(), SLOT_SIZE,
         width=int(mcfg['width']), cond_dim=int(mcfg['cond_dim']),

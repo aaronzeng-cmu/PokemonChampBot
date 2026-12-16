@@ -1,0 +1,328 @@
+{
+  "schema": "md-exhibition-pool-v1",
+  "frozen_at_utc": "2026-12-08T04:30:00+00:00",
+  "note": "The 16 exhibition teams as served since Dec 6 (evenly spaced entries of the Dec 6 md_competitive_teams.json, fetched 2026-12-06T19:47Z). Frozen so refreshing the training corpus does not change the exhibition pool; rebuild deliberately as v2 to rotate teams.",
+  "source_corpus_sha256": "7b79a88b3965f879f5b90cbbedbe9e659ac6095fe1b661d7e24fa9a1c883fcba",
+  "teams": [
+    {
+      "team_id": "md_0001_metavgc_00abee413a661b59",
+      "family_id": "5da1cecbcbe8b06e0eb62818f903a4f7809aab6dfc065ddf5abfcd4ef741a9cd",
+      "source": "metavgc",
+      "source_url": "https://metavgc.com/teams/tyranitar-mega-salamence-mega-by-paperbag34-at-off-meta-fight-club-13-no-restrictions-m-d",
+      "pokepaste_url": "https://pokepast.es/00abee413a661b59",
+      "player": "Paperbag34",
+      "tournament": "Off Meta Fight Club #13 (No restrictions) M-D",
+      "date": "2026-12-03T03:00:00.000Z",
+      "ev_source": "exact_pokepaste",
+      "species": [
+        "Tyranitar",
+        "Excadrill",
+        "Annihilape",
+        "Rillaboom",
+        "Salamence",
+        "Gholdengo"
+      ],
+      "packed_team": "Tyranitar||Tyranitarite|SandStream|KnockOff,RockSlide,LowKick,Protect|Jolly|16,18,,,,32||||50|]Excadrill||FocusSash|SandRush|HighHorsepower,IronHead,RockSlide,Protect|Jolly|2,32,,,,32||||50|]Annihilape||ChoiceScarf|Defiant|CloseCombat,PhantomForce,IcePunch,Uturn|Adamant|32,32,2,,,||||50|]Rillaboom||AssaultVest|GrassySurge|FakeOut,GrassyGlide,WoodHammer,HighHorsepower|Adamant|32,15,,,19,||||50|]Salamence||Salamencite|Intimidate|Flamethrower,HyperVoice,Tailwind,Protect|Timid|32,,2,,,32||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Protect|Modest|17,,,17,,32|N|||50|"
+    },
+    {
+      "team_id": "md_0108_metavgc_1bb4c47d9c55d393",
+      "family_id": "2e551bfeb342b37f614cfe2f390cc29bcf167d30542638ce9e01143692f203cd",
+      "source": "metavgc",
+      "source_url": "https://metavgc.com/teams/starmie-mega-tyranitar-mega-by-potatolinguini-at-off-meta-fight-club-13-no-restrictions-m-d",
+      "pokepaste_url": "https://pokepast.es/1bb4c47d9c55d393",
+      "player": "PotatoLinguini",
+      "tournament": "Off Meta Fight Club #13 (No restrictions) M-D",
+      "date": "2026-12-03T03:00:00.000Z",
+      "ev_source": "partial_sp_completed",
+      "species": [
+        "Starmie",
+        "Tyranitar",
+        "Regigigas",
+        "Sneasler",
+        "Rillaboom",
+        "Milotic"
+      ],
+      "packed_team": "Starmie||Starminite|NaturalCure|Liquidation,PsychoCut,SkillSwap,Protect|Jolly|2,32,,,,32|N|||50|]Tyranitar||Tyranitarite|SandStream|RockSlide,KnockOff,HighHorsepower,Protect|Adamant|32,32,2,,,||||50|]Regigigas||AssaultVest|SlowStart|RockSlide,DrainPunch,KnockOff,CrushGrip|Impish|32,,20,,14,|N|||50|]Sneasler||GrassySeed|Unburden|DireClaw,CloseCombat,FakeOut,Coaching|Adamant|,32,,,2,32||||50|]Rillaboom||LifeOrb|GrassySurge|FakeOut,GrassyGlide,WoodHammer,HighHorsepower|Adamant|32,15,,,19,||||50|]Milotic||AdrenalineOrb|Competitive|Scald,IcyWind,Haze,Protect|Modest|32,,21,11,,2||||50|"
+    },
+    {
+      "team_id": "md_0215_metavgc_9919fc83cb52f053",
+      "family_id": "dc0129526fd086d8025cb91aa66a789da029683c16a0f8e2da0315d540e8bbc8",
+      "source": "metavgc",
+      "source_url": "https://metavgc.com/teams/dragapult-rillaboom-by-shaikhvgc786-at-off-meta-fight-club-13-no-restrictions-m-d",
+      "pokepaste_url": "https://pokepast.es/9919fc83cb52f053",
+      "player": "shaikhvgc786",
+      "tournament": "Off Meta Fight Club #13 (No restrictions) M-D",
+      "date": "2026-12-03T03:00:00.000Z",
+      "ev_source": "partial_sp_completed",
+      "species": [
+        "Dragapult",
+        "Rillaboom",
+        "Basculegion",
+        "Maushold",
+        "Floette-Eternal",
+        "Heatran"
+      ],
+      "packed_team": "Dragapult||LifeOrb|ClearBody|ShadowBall,DracoMeteor,WillOWisp,LightScreen|Modest|2,,,32,,32||||50|]Rillaboom||AssaultVest|GrassySurge|FakeOut,GrassyGlide,WoodHammer,Uturn|Adamant|32,15,,,19,||||50|]Basculegion||MysticWater|Adaptability|WaveCrash,LastRespects,AquaJet,Protect|Adamant|15,32,3,,2,14|M|||50|]Maushold||FocusSash|FriendGuard|HelpingHand,SuperFang,Protect,FollowMe|Timid|32,,2,,,32|N|||50|]Floette|FloetteEternal|Floettite|FlowerVeil|CalmMind,Moonblast,DazzlingGleam,Protect|Modest|2,,,32,,32|F|||50|]Heatran||ShucaBerry|FlashFire|HeatWave,EarthPower,Substitute,Protect|Modest|2,,,32,,32||||50|"
+    },
+    {
+      "team_id": "md_0322_metavgc_16874657bdea4b27",
+      "family_id": "a4519f6346867f5bfc5cef26916a3e70594114dcc7f333b95be9fa8f077a8a6c",
+      "source": "metavgc",
+      "source_url": "https://metavgc.com/teams/chandelure-mega-metagross-mega-by-dametrix-at-r-vgc-regulation-m-d-kickoff-cup",
+      "pokepaste_url": "https://pokepast.es/16874657bdea4b27",
+      "player": "Dametrix",
+      "tournament": "r/VGC Regulation M-D Kickoff Cup",
+      "date": "2026-12-02T03:00:00.000Z",
+      "ev_source": "partial_sp_completed",
+      "species": [
+        "Regidrago",
+        "Indeedee-F",
+        "Chandelure",
+        "Sneasler",
+        "Milotic",
+        "Metagross"
+      ],
+      "packed_team": "Regidrago||DragonFang|DragonsMaw|DragonEnergy,DracoMeteor,EarthPower,Protect|Modest|2,,,32,,32|N|||50|]Indeedee|IndeedeeF|ColburBerry|PsychicSurge|Psyshock,FollowMe,TrickRoom,HelpingHand|Bold|32,,20,,14,|F|||50|]Chandelure||Chandelurite|FlashFire|HeatWave,ShadowBall,TrickRoom,Protect|Modest|32,,12,5,15,2||||50|]Sneasler||WhiteHerb|Unburden|CloseCombat,GunkShot,RockSlide,Protect|Jolly|,32,,,2,32||||50|]Milotic||PsychicSeed|MarvelScale|MuddyWater,Coil,Hypnosis,Recover|Calm|32,,10,17,5,2||||50|]Metagross||Metagrossite|ClearBody|IronHead,PsychicFangs,StompingTantrum,Protect|Jolly|,32,12,,,22|N|||50|"
+    },
+    {
+      "team_id": "md_0429_metavgc_a548f488512bde15",
+      "family_id": "4bf5b157305ef122f9e78cebbfe378f837afbaf42e3da2d4ce6cf09bf9abde67",
+      "source": "metavgc",
+      "source_url": "https://metavgc.com/teams/froslass-mega-staraptor-mega-by-santiago-sempe-at-vgc-1er-torneo-express-reg-m-d",
+      "pokepaste_url": "https://pokepast.es/a548f488512bde15",
+      "player": "Santiago Sempé",
+      "tournament": "VGC: 1er Torneo Express Reg M-D",
+      "date": "2026-12-02T03:00:00.000Z",
+      "ev_source": "partial_sp_completed",
+      "species": [
+        "Froslass",
+        "Heatran",
+        "Basculegion",
+        "Whimsicott",
+        "Staraptor",
+        "Regidrago"
+      ],
+      "packed_team": "Froslass||Froslassite|CursedBody|Blizzard,ShadowBall,Haze,Protect|Timid|25,,,,26,15|F|||50|]Heatran||LifeOrb|FlashFire|HeatWave,EarthPower,FlashCannon,Protect|Timid|2,,,32,,32||||50|]Basculegion||ChoiceBand|Adaptability|WaveCrash,LastRespects,AquaJet,FlipTurn|Adamant|15,32,3,,2,14|M|||50|]Whimsicott||FocusSash|Prankster|Moonblast,Charm,Tailwind,Protect|Timid|2,,,32,,32||||50|]Staraptor||Staraptite|Intimidate|CloseCombat,BraveBird,Roost,Protect|Jolly|29,1,,,4,32||||50|]Regidrago||DragonFang|DragonsMaw|DragonEnergy,DracoMeteor,EarthPower,Protect|Modest|2,,,32,,32|N|||50|"
+    },
+    {
+      "team_id": "md_0536_metavgc_a37942db433b1410",
+      "family_id": "d07d77cd870a01fff43a8a677bf0de1be2e21bec5bd8c053904c097a2dd7e7e9",
+      "source": "metavgc",
+      "source_url": "https://metavgc.com/teams/latias-mega-incineroar-by-lordzazle-at-off-meta-fight-club-13-no-restrictions-m-d",
+      "pokepaste_url": "https://pokepast.es/a37942db433b1410",
+      "player": "Lordzazle",
+      "tournament": "Off Meta Fight Club #13 (No restrictions) M-D",
+      "date": "2026-12-03T03:00:00.000Z",
+      "ev_source": "partial_sp_completed",
+      "species": [
+        "Incineroar",
+        "Latias",
+        "Dondozo",
+        "Tatsugiri",
+        "Flamigo",
+        "Gholdengo"
+      ],
+      "packed_team": "Incineroar||SitrusBerry|Intimidate|DarkestLariat,FlareBlitz,PartingShot,FakeOut|Adamant|32,32,2,,,||||50|]Latias||Latiasite|Levitate|DragonPulse,CalmMind,MistBall,Protect|Timid|2,,,32,,32|F|||50|]Dondozo||Leftovers|Unaware|Earthquake,OrderUp,Protect,Waterfall|Adamant|32,32,,,2,||||50|]Tatsugiri||Tatsugirinite|Commander|IcyWind,Surf,DragonPulse,Protect|Timid|2,,,32,,32||||50|]Flamigo||FocusSash|Scrappy|WideGuard,Tailwind,CloseCombat,BraveBird|Jolly|2,32,,,,32||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,NastyPlot,ShadowBall,Protect|Timid|7,,14,9,4,32|N|||50|"
+    },
+    {
+      "team_id": "md_0643_limitless_6b1183c0ada8eea1c94d81da_13_chickin890",
+      "family_id": "a49c8f475e0358b9117d946f8ea34c2b29b552ff52650bda6c126294b766c2d7",
+      "source": "limitless_vgc",
+      "source_url": "https://play.limitlesstcg.com/tournament/6b1183c0ada8eea1c94d81da/standings",
+      "pokepaste_url": "",
+      "player": "Chickin890",
+      "tournament": "Thavorian Trials 15 (M-D)",
+      "date": "2026-12-05T21:00:00.000Z",
+      "ev_source": "ots_nature_sp",
+      "species": [
+        "Heatran",
+        "Basculegion",
+        "Ninetales-Alola",
+        "Regidrago",
+        "Sneasler",
+        "Raichu"
+      ],
+      "packed_team": "Heatran||AssaultVest|FlashFire|FlashCannon,HeatWave,HeavySlam,EarthPower|Bold|32,,20,,14,||||50|]Basculegion||FocusSash|Adaptability|LastRespects,AquaJet,WaveCrash,FlipTurn|Adamant|2,32,,,,32|M|||50|]Ninetales|NinetalesAlola|LightClay|SnowWarning|Blizzard,Protect,FreezeDry,AuroraVeil|Modest|2,,,32,,32||||50|]Regidrago||DragonFang|DragonsMaw|DragonEnergy,DracoMeteor,Protect,EarthPower|Timid|2,,,32,,32|N|||50|]Sneasler||ElectricSeed|Unburden|CloseCombat,Protect,DireClaw,FakeOut|Jolly|2,32,,,,32||||50|]Raichu||RaichuniteX|LightningRod|FakeOut,RisingVoltage,VoltSwitch,Protect|Timid|2,,,32,,32||||50|"
+    },
+    {
+      "team_id": "md_0750_limitless_6b101d30ada8eea1c94d7699_51_darkip_8",
+      "family_id": "ccb634db2e5022dc6d07efd5bc98cb1bc6ed15e5580c3376d4cb7417b59d2733",
+      "source": "limitless_vgc",
+      "source_url": "https://play.limitlesstcg.com/tournament/6b101d30ada8eea1c94d7699/standings",
+      "pokepaste_url": "",
+      "player": "Darkip_8",
+      "tournament": "🏆 METAVGC ARENA #6 | REG M-D | $10 🏆",
+      "date": "2026-12-05T16:00:00.000Z",
+      "ev_source": "ots_nature_sp",
+      "species": [
+        "Latias",
+        "Floette-Eternal",
+        "Heatran",
+        "Basculegion",
+        "Rillaboom",
+        "Incineroar"
+      ],
+      "packed_team": "Latias||Latiasite|Levitate|DracoMeteor,MistBall,Tailwind,Protect|Timid|2,,,32,,32|F|||50|]Floette|FloetteEternal|Floettite|FlowerVeil|Moonblast,DazzlingGleam,CalmMind,Protect|Modest|2,,,32,,32|F|||50|]Heatran||LifeOrb|FlashFire|HeatWave,EarthPower,PowerGem,Protect|Timid|2,,,32,,32||||50|]Basculegion||GrassySeed|Adaptability|WaveCrash,AquaJet,LastRespects,Protect|Adamant|2,32,,,,32|M|||50|]Rillaboom||AssaultVest|GrassySurge|GrassyGlide,WoodHammer,HighHorsepower,FakeOut|Adamant|2,32,,,,32||||50|]Incineroar||SitrusBerry|Intimidate|FlareBlitz,DarkestLariat,PartingShot,FakeOut|Adamant|32,32,,,2,||||50|"
+    },
+    {
+      "team_id": "md_0857_limitless_6b0ee268e0b5cca158bc19b8_none_huntervg",
+      "family_id": "6f1de4e08416cfb5af4cf3fc1f8ac41314341344b7c016ebf382b752e8d1b426",
+      "source": "limitless_vgc",
+      "source_url": "https://play.limitlesstcg.com/tournament/6b0ee268e0b5cca158bc19b8/standings",
+      "pokepaste_url": "",
+      "player": "HunterVGC2326",
+      "tournament": "Metal's Meteor Mash-Up #10 (REG M-D)",
+      "date": "2026-12-05T00:00:00.000Z",
+      "ev_source": "ots_nature_sp",
+      "species": [
+        "Charizard",
+        "Garchomp",
+        "Whimsicott",
+        "Rillaboom",
+        "Gholdengo",
+        "Basculegion"
+      ],
+      "packed_team": "Charizard||CharizarditeX|Blaze|DragonClaw,FlareBlitz,SwordsDance,Protect|Adamant|2,32,,,,32||||50|]Garchomp||ChoiceBand|RoughSkin|DragonClaw,StompingTantrum,PoisonJab,RockSlide|Jolly|2,32,,,,32||||50|]Whimsicott||FocusSash|Prankster|Tailwind,Moonblast,SunnyDay,Protect|Timid|32,,,,2,32||||50|]Rillaboom||AssaultVest|GrassySurge|WoodHammer,GrassyGlide,HighHorsepower,FakeOut|Adamant|2,32,,,,32||||50|]Gholdengo||ChoiceSpecs|GoodasGold|MakeItRain,ShadowBall,Thunderbolt,PowerGem|Timid|2,,,32,,32|N|||50|]Basculegion||LifeOrb|Adaptability|LastRespects,Liquidation,AquaJet,Protect|Adamant|2,32,,,,32|M|||50|"
+    },
+    {
+      "team_id": "md_0964_limitless_6b0a89e0e0b5cca158bbf696_none_maxuki54",
+      "family_id": "db6926ae93ed4d6b19866e84645759117ce1ff43a5e40aec7e63b6555d3b022d",
+      "source": "limitless_vgc",
+      "source_url": "https://play.limitlesstcg.com/tournament/6b0a89e0e0b5cca158bbf696/standings",
+      "pokepaste_url": "",
+      "player": "Maxuki549",
+      "tournament": "Friday Fight Night 84! $50 Prize & Team Report M-D",
+      "date": "2026-12-04T23:00:00.000Z",
+      "ev_source": "ots_nature_sp",
+      "species": [
+        "Salamence",
+        "Heatran",
+        "Farigiraf",
+        "Mudsdale",
+        "Rillaboom",
+        "Primarina"
+      ],
+      "packed_team": "Salamence||Salamencite|Intimidate|HyperVoice,DragonPulse,Tailwind,Protect|Modest|2,,,32,,32||||50|]Heatran||Leftovers|FlashFire|HeatWave,EarthPower,PowerGem,Protect|Modest|2,,,32,,32||||50|]Farigiraf||ColburBerry|ArmorTail|Protect,TrickRoom,Psychic,HelpingHand|Sassy|32,,14,,20,||||50|]Mudsdale||LifeOrb|InnerFocus|HighHorsepower,HeavySlam,RockSlide,Protect|Adamant|32,32,2,,,||||50|]Rillaboom||AssaultVest|GrassySurge|GrassyGlide,WoodHammer,HighHorsepower,FakeOut|Adamant|2,32,,,,32||||50|]Primarina||GrassySeed|LiquidVoice|HyperVoice,CalmMind,Moonblast,Protect|Modest|32,,,32,2,||||50|"
+    },
+    {
+      "team_id": "md_1071_limitless_6b1075e2ada8eea1c94d799a_14_kingbob342",
+      "family_id": "190ce19784c39c43192542d13a830a9bd054890f5944adbf0287c5a14f3bfe01",
+      "source": "limitless_vgc",
+      "source_url": "https://play.limitlesstcg.com/tournament/6b1075e2ada8eea1c94d799a/standings",
+      "pokepaste_url": "",
+      "player": "KingBob3423",
+      "tournament": "Meeklosh's Fight Night Friday | REG M-D",
+      "date": "2026-12-04T20:00:00.000Z",
+      "ev_source": "ots_nature_sp",
+      "species": [
+        "Mawile",
+        "Rillaboom",
+        "Primarina",
+        "Arcanine-Hisui",
+        "Sneasler",
+        "Latias"
+      ],
+      "packed_team": "Mawile||Mawilite|HyperCutter|SuckerPunch,PlayRough,SwordsDance,Protect|Adamant|32,32,2,,,||||50|]Rillaboom||AssaultVest|GrassySurge|WoodHammer,GrassyGlide,HighHorsepower,FakeOut|Careful|32,,14,,20,||||50|]Primarina||MysticWater|LiquidVoice|Moonblast,Haze,HyperVoice,Protect|Modest|32,,,32,2,||||50|]Arcanine|ArcanineHisui|FocusSash|RockHead|HeadSmash,FlareBlitz,ExtremeSpeed,Protect|Jolly|2,32,,,,32||||50|]Sneasler||WhiteHerb|Unburden|DireClaw,CloseCombat,FakeOut,Protect|Adamant|2,32,,,,32||||50|]Latias||Latiasite|Levitate|DragonPulse,MistBall,Tailwind,Protect|Timid|2,,,32,,32|F|||50|"
+    },
+    {
+      "team_id": "md_1178_limitless_6ad8ecc3115c12b73a5a905e_27_simoeldiab",
+      "family_id": "811d9d9cfd95e84492f08cef2d3eada9a871cdd7e5616b677191361420793557",
+      "source": "limitless_vgc",
+      "source_url": "https://play.limitlesstcg.com/tournament/6ad8ecc3115c12b73a5a905e/standings",
+      "pokepaste_url": "",
+      "player": "Simoeldiablo",
+      "tournament": "Talon's FIGHT CLUB #112 POKEMON CHAMPIONS REG M-D",
+      "date": "2026-12-04T00:00:00.000Z",
+      "ev_source": "ots_nature_sp",
+      "species": [
+        "Regidrago",
+        "Gholdengo",
+        "Whimsicott",
+        "Staraptor",
+        "Raichu",
+        "Incineroar"
+      ],
+      "packed_team": "Regidrago||LifeOrb|DragonsMaw|DragonEnergy,DracoMeteor,EarthPower,Protect|Timid|2,,,32,,32|N|||50|]Gholdengo||MetalCoat|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Protect|Modest|2,,,32,,32|N|||50|]Whimsicott||BabiriBerry|Prankster|Moonblast,Tailwind,LightScreen,Charm|Timid|32,,,,2,32||||50|]Staraptor||Staraptite|Intimidate|BraveBird,CloseCombat,Roost,Protect|Jolly|2,32,,,,32||||50|]Raichu||RaichuniteY|LightningRod|ZapCannon,FocusBlast,FakeOut,Protect|Timid|2,,,32,,32||||50|]Incineroar||SitrusBerry|Intimidate|FlareBlitz,DarkestLariat,PartingShot,FakeOut|Adamant|32,32,,,2,||||50|"
+    },
+    {
+      "team_id": "md_1285_limitless_6b08bec1e0b5cca158bbe43f_18_scottstri",
+      "family_id": "11fb1584e9df9aa164feaace1a38139cfda0277547185d4444cfa4ad6385d940",
+      "source": "limitless_vgc",
+      "source_url": "https://play.limitlesstcg.com/tournament/6b08bec1e0b5cca158bbe43f/standings",
+      "pokepaste_url": "",
+      "player": "Scottstri",
+      "tournament": "Tenki's Cart Weekly #129 - Reg M-D",
+      "date": "2026-12-03T16:10:00.000Z",
+      "ev_source": "ots_nature_sp",
+      "species": [
+        "Charizard",
+        "Whimsicott",
+        "Regidrago",
+        "Gholdengo",
+        "Terrakion",
+        "Sneasler"
+      ],
+      "packed_team": "Charizard||CharizarditeY|SolarPower|HeatWave,WeatherBall,SolarBeam,Protect|Modest|2,,,32,,32||||50|]Whimsicott||FocusSash|Prankster|Encore,Tailwind,Moonblast,Protect|Timid|32,,,,2,32||||50|]Regidrago||LifeOrb|DragonsMaw|EarthPower,DragonEnergy,Protect,DracoMeteor|Timid|2,,,32,,32|N|||50|]Gholdengo||ChoiceSpecs|GoodasGold|DazzlingGleam,MakeItRain,ShadowBall,PowerGem|Timid|2,,,32,,32|N|||50|]Terrakion||ChoiceBand|Justified|CloseCombat,RockSlide,ZenHeadbutt,Earthquake|Jolly|2,32,,,,32|N|||50|]Sneasler||WhiteHerb|Unburden|CloseCombat,RockTomb,GunkShot,Protect|Adamant|2,32,,,,32||||50|"
+    },
+    {
+      "team_id": "md_1392_limitless_6b0ccc55ada8eea1c94d5c33_55_charismaac",
+      "family_id": "b10e77a1041c7c321d49d87aae0107eb99873a68732ba4034602f307b1fd7740",
+      "source": "limitless_vgc",
+      "source_url": "https://play.limitlesstcg.com/tournament/6b0ccc55ada8eea1c94d5c33/standings",
+      "pokepaste_url": "",
+      "player": "charismaacheck",
+      "tournament": "Off Meta Fight Club #13 (No restrictions) M-D",
+      "date": "2026-12-03T01:00:00.000Z",
+      "ev_source": "ots_nature_sp",
+      "species": [
+        "Garchomp",
+        "Charizard",
+        "Venusaur",
+        "Regieleki",
+        "Farigiraf",
+        "Conkeldurr"
+      ],
+      "packed_team": "Garchomp||ChoiceScarf|RoughSkin|StompingTantrum,Earthquake,RockSlide,DragonClaw|Adamant|2,32,,,,32||||50|]Charizard||CharizarditeY|SolarPower|HeatWave,WeatherBall,ScorchingSands,Protect|Modest|2,,,32,,32||||50|]Venusaur||Venusaurite|Chlorophyll|LeechSeed,SleepPowder,GigaDrain,Protect|Calm|32,,14,,20,||||50|]Regieleki||FocusSash|Transistor|Electroweb,Thunderbolt,LightScreen,Reflect|Timid|2,,,32,,32|N|||50|]Farigiraf||SitrusBerry|ArmorTail|HelpingHand,Psychic,TrickRoom,Protect|Bold|32,,20,,14,||||50|]Conkeldurr||AssaultVest|IronFist|DrainPunch,MachPunch,IcePunch,RockSlide|Brave|32,32,2,,,||||50|"
+    },
+    {
+      "team_id": "md_1499_limitless_6aff0e979c256f7bbd23ff05_91_biskie",
+      "family_id": "2a7a8008b87bbc5782270e40335e35c8825cf00238a0997de882c3b5fdb9f39c",
+      "source": "limitless_vgc",
+      "source_url": "https://play.limitlesstcg.com/tournament/6aff0e979c256f7bbd23ff05/standings",
+      "pokepaste_url": "",
+      "player": "Biskie",
+      "tournament": "🍋Sitrus-Series🍋|Champions-MD|#85",
+      "date": "2026-12-02T23:00:00.000Z",
+      "ev_source": "ots_nature_sp",
+      "species": [
+        "Heatran",
+        "Rillaboom",
+        "Greninja",
+        "Salamence",
+        "Grimmsnarl",
+        "Terrakion"
+      ],
+      "packed_team": "Heatran||Heatranite|FlashFire|HeatWave,EarthPower,FlashCannon,Protect|Modest|2,,,32,,32||||50|]Rillaboom||AssaultVest|GrassySurge|GrassyGlide,WoodHammer,Uturn,FakeOut|Adamant|2,32,,,,32||||50|]Greninja||LifeOrb|Torrent|HydroPump,RockSlide,IceBeam,Protect|Mild|2,,,32,,32||||50|]Salamence||Salamencite|Intimidate|HyperVoice,DragonPulse,Protect,Tailwind|Timid|2,32,,,,32||||50|]Grimmsnarl||LightClay|Prankster|PartingShot,Reflect,LightScreen,SpiritBreak|Careful|32,,14,,20,|M|||50|]Terrakion||ChoiceBand|Justified|CloseCombat,RockSlide,HighHorsepower,Coaching|Jolly|2,32,,,,32|N|||50|"
+    },
+    {
+      "team_id": "md_1606_limitless_6ad8f1978a8383117e3f0c28_55_leon000",
+      "family_id": "8568b98d3f86c0d00f9e724a392ce91564fec644e6baaffcd9d7ab88dcae0663",
+      "source": "limitless_vgc",
+      "source_url": "https://play.limitlesstcg.com/tournament/6ad8f1978a8383117e3f0c28/standings",
+      "pokepaste_url": "",
+      "player": "Leon000",
+      "tournament": "Alpensee Tour (Reg M-D) #86",
+      "date": "2026-12-02T18:00:00.000Z",
+      "ev_source": "ots_nature_sp",
+      "species": [
+        "Whimsicott",
+        "Regidrago",
+        "Gholdengo",
+        "Charizard",
+        "Basculegion",
+        "Sneasler"
+      ],
+      "packed_team": "Whimsicott||FocusSash|Prankster|Tailwind,Encore,Protect,Moonblast|Timid|32,,,,2,32||||50|]Regidrago||LifeOrb|DragonsMaw|DragonEnergy,DracoMeteor,EarthPower,Protect|Timid|2,,,32,,32|N|||50|]Gholdengo||ChoiceSpecs|GoodasGold|MakeItRain,ShadowBall,PowerGem,Trick|Modest|2,,,32,,32|N|||50|]Charizard||CharizarditeY|Blaze|SolarBeam,Protect,WeatherBall,HeatWave|Modest|2,,,32,,32||||50|]Basculegion||MysticWater|Adaptability|WaveCrash,Protect,LastRespects,AquaJet|Adamant|2,32,,,,32|M|||50|]Sneasler||WhiteHerb|Unburden|CloseCombat,RockSlide,GunkShot,Protect|Adamant|2,32,,,,32||||50|"
+    }
+  ]
+}

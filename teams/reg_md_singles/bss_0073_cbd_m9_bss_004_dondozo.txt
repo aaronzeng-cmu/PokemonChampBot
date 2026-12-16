@@ -1,0 +1,59 @@
+Dondozo @ Leftovers
+Ability: unaware
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Wave Crash
+- Avalanche
+- Rest
+- Curse
+
+Latios @ Choice Scarf
+Ability: levitate
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Flip Turn
+
+Rillaboom @ Life Orb
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Careful Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Wood Hammer
+
+Garchomp @ Sitrus Berry
+Ability: roughskin
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Flamethrower
+- Scale Shot
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Magma Storm
+- Stealth Rock
+
+Salamence @ Choice Specs
+Ability: intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Naive Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Fire Blast

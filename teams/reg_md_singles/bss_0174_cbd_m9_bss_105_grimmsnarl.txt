@@ -1,0 +1,59 @@
+Grimmsnarl @ Leftovers
+Ability: prankster
+Level: 50
+EVs: 31 HP / 32 Def / 3 SpD
+Adamant Nature
+- Parting Shot
+- Reflect
+- Light Screen
+- Foul Play
+
+Gyarados @ Assault Vest
+Ability: intimidate
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Def
+Impish Nature
+- Power Whip
+- Earthquake
+- Dragon Dance
+- Ice Fang
+
+Heatran @ Heatranite
+Ability: flashfire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Magma Storm
+- Flamethrower
+
+Garchomp @ Garchompite Z
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Flamethrower
+- Outrage
+
+Latias @ Choice Specs
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 SpA / 32 Spe
+Bold Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Draco Meteor
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Hasty Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Aura Sphere

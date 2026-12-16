@@ -27,11 +27,23 @@ VGC_PASTES_KNOWN_GIDS: dict[str, str] = {
     "MB": "1458357160",
     "MC": "2001945654",
 }
-VGC_PASTES_CHAMPIONS_GID = VGC_PASTES_KNOWN_GIDS.get(REGULATION.code, "2001945654")
-VGC_PASTES_CSV_URL = (
-    f"https://docs.google.com/spreadsheets/d/{VGC_PASTES_SHEET_ID}/export"
-    f"?format=csv&gid={VGC_PASTES_CHAMPIONS_GID}"
-)
+# None until VGCPastes adds a tab for the current regulation; then it is discovered at
+# fetch time. Never fall back to another regulation's tab.
+VGC_PASTES_CHAMPIONS_GID: str | None = VGC_PASTES_KNOWN_GIDS.get(REGULATION.code)
+
+
+def vgcpastes_csv_url(gid: str) -> str:
+    return f"https://docs.google.com/spreadsheets/d/{VGC_PASTES_SHEET_ID}/export?format=csv&gid={gid}"
+
+
+def resolve_vgcpastes_gid() -> str:
+    gid = VGC_PASTES_CHAMPIONS_GID or discover_vgcpastes_tab_gid()[0]
+    if not gid:
+        raise RuntimeError(
+            f"VGCPastes has no 'Champions {REGULATION.display}' tab yet. For Regulation M-D use "
+            "scripts/fetch_md_competitive_teams.py (MetaVGC, Limitless, Pokepaste)."
+        )
+    return gid
 
 
 def discover_vgcpastes_tab_gid(regulation_code: str | None = None) -> tuple[str | None, list[dict[str, str]]]:
@@ -268,14 +280,16 @@ def _save_teams(out_dir: Path, all_teams: list[FetchedTeam]) -> list[dict]:
     return saved
 
 
-def _load_vgcpastes_csv(csv_cache: Path | None) -> str:
+def _load_vgcpastes_csv(csv_cache: Path | None) -> tuple[str, str | None]:
+    """CSV text and the sheet tab it came from (unknown for an older cache file)."""
     if csv_cache is not None and csv_cache.is_file():
-        return csv_cache.read_text(encoding="utf-8")
-    csv_text = _http_get(VGC_PASTES_CSV_URL)
+        return csv_cache.read_text(encoding="utf-8"), VGC_PASTES_CHAMPIONS_GID
+    gid = resolve_vgcpastes_gid()
+    csv_text = _http_get(vgcpastes_csv_url(gid))
     if csv_cache is not None:
         csv_cache.parent.mkdir(parents=True, exist_ok=True)
         csv_cache.write_text(csv_text, encoding="utf-8")
-    return csv_text
+    return csv_text, gid
 
 
 def fetch_opponent_teams_from_vgcpastes(
@@ -285,7 +299,7 @@ def fetch_opponent_teams_from_vgcpastes(
     csv_cache: Path | None = None,
 ) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    csv_text = _load_vgcpastes_csv(csv_cache)
+    csv_text, gid = _load_vgcpastes_csv(csv_cache)
     all_matching = parse_vgcpastes_csv(csv_text)
 
     entries: list[VGCPastesRow] = []
@@ -328,6 +342,7 @@ def fetch_opponent_teams_from_vgcpastes(
     saved = _save_teams(out_dir, all_teams)
 
     manifest = {
+        "regulation": REGULATION.code,
         "target": target,
         "saved": len(saved),
         "filter": {
@@ -338,10 +353,9 @@ def fetch_opponent_teams_from_vgcpastes(
         "discovered_rows_matching_filter": len(all_matching),
         "errors": all_errors,
         "sources": {
-            "vgcpastes_sheet": VGC_PASTES_CSV_URL,
+            "vgcpastes_sheet": vgcpastes_csv_url(gid) if gid else "",
             "sheet_page": (
-                "https://docs.google.com/spreadsheets/d/"
-                f"{VGC_PASTES_SHEET_ID}/edit#gid={VGC_PASTES_CHAMPIONS_GID}"
+                f"https://docs.google.com/spreadsheets/d/{VGC_PASTES_SHEET_ID}/edit#gid={gid}" if gid else ""
             ),
         },
         "teams": saved,

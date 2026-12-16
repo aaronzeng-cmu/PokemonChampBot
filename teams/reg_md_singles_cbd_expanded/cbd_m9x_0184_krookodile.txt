@@ -1,0 +1,59 @@
+Krookodile @ Focus Sash
+Ability: intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Earthquake
+- Knock Off
+- Stealth Rock
+- Gunk Shot
+
+Dragonite @ Dragoninite
+Ability: multiscale
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Modest Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Roost
+
+Scizor @ Rocky Helmet
+Ability: technician
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Relaxed Nature
+- Bullet Punch
+- U-turn
+- Close Combat
+- Swords Dance
+
+Basculegion @ Mystic Water
+Ability: adaptability
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Adamant Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Ice Fang
+
+Primarina @ Assault Vest
+Ability: torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Flip Turn
+
+Gyarados @ Expert Belt
+Ability: intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Impish Nature
+- Power Whip
+- Earthquake
+- Dragon Dance
+- Waterfall

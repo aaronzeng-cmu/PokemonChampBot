@@ -1,0 +1,59 @@
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Tailwind
+- Moonblast
+- Encore
+- Endeavor
+
+Starmie @ Starminite
+Ability: Natural Cure
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Liquidation
+- Aqua Jet
+- Ice Spinner
+- Flip Turn
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Shadow Ball
+- Perish Song
+- Destiny Bond
+
+Bellibolt @ Leftovers
+Ability: Electromorphosis
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Parabolic Charge
+- Soak
+- Slack Off
+- Toxic
+
+Corviknight @ Sitrus Berry
+Ability: Mirror Armor
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Roost
+- Iron Head
+- Bulk Up
+- U-turn
+
+Samurott-Hisui @ Black Glasses
+Ability: Torrent
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Sacred Sword
+- Sucker Punch
+- Ceaseless Edge
+- Aqua Cutter

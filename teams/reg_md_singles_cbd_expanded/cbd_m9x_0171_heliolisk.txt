@@ -1,0 +1,59 @@
+Heliolisk @ Choice Specs
+Ability: dryskin
+Level: 50
+EVs: 3 HP / 31 SpA / 32 Spe
+Timid Nature
+- Thunderbolt
+- Volt Switch
+- Shed Tail
+- Focus Blast
+
+Gliscor @ Toxic Orb
+Ability: poisonheal
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Earthquake
+- Protect
+- Toxic
+- Substitute
+
+Dondozo @ Rocky Helmet
+Ability: unaware
+Level: 50
+EVs: 32 HP / 2 Atk / 32 Def
+Adamant Nature
+- Wave Crash
+- Avalanche
+- Rest
+- Earthquake
+
+Salamence @ Life Orb
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 19 Atk / 14 SpA / 32 Spe
+Jolly Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Draco Meteor
+
+Golisopod @ Choice Band
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Spe
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Swords Dance
+
+Garchomp @ Garchompite Z
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Flamethrower

@@ -1,0 +1,59 @@
+Garchomp @ Focus Band
+Ability: Rough Skin
+Level: 50
+EVs: 7 Atk / 27 SpA / 32 Spe
+Naive Nature
+- Draco Meteor
+- Fire Blast
+- Earthquake
+- Scale Shot
+
+Corviknight @ Sitrus Berry
+Ability: Mirror Armor
+Level: 50
+EVs: 32 HP / 5 Def / 23 SpD / 6 Spe
+Careful Nature
+- U-turn
+- Roost
+- Taunt
+- Iron Head
+
+Typhlosion @ Choice Scarf
+Ability: Flash Fire
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Extrasensory
+- Eruption
+- Focus Blast
+- Fire Blast
+
+Hippowdon @ Leftovers
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Impish Nature
+- Ice Fang
+- Slack Off
+- Earthquake
+- Stealth Rock
+
+Chimecho @ Chimechite
+Ability: Levitate
+Level: 50
+EVs: 31 HP / 21 SpA / 12 SpD / 2 Spe
+Timid Nature
+- Psychic
+- Recover
+- Disable
+- Flash Cannon
+
+Meganium @ Meganiumite
+Ability: Overgrow
+Level: 50
+EVs: 22 HP / 32 SpA / 1 SpD / 11 Spe
+Timid Nature
+- Solar Beam
+- Weather Ball
+- Ancient Power
+- Dazzling Gleam

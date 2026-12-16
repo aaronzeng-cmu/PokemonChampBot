@@ -1,0 +1,59 @@
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- First Impression
+- Iron Head
+- Drill Run
+- Sucker Punch
+
+Appletun @ Rocky Helmet
+Ability: Thick Fat
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Apple Acid
+- Body Press
+- Leech Seed
+- Recover
+
+Primarina @ Leftovers
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 24 Def / 10 Spe
+Modest Nature
+- Sparkling Aria
+- Moonblast
+- Calm Mind
+- Rest
+
+Chandelure @ Chandelurite
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Overheat
+- Flamethrower
+- Shadow Ball
+- Energy Ball
+
+Corviknight @ Sitrus Berry
+Ability: Mirror Armor
+Level: 50
+EVs: 32 HP / 1 Atk / 26 Def / 7 SpD
+Impish Nature
+- Brave Bird
+- Bulk Up
+- Roost
+- U-turn
+
+Garchomp @ Focus Sash
+Ability: Rough Skin
+Level: 50
+EVs: 32 HP / 10 Atk / 8 Def / 16 Spe
+Adamant Nature
+- Scale Shot
+- Earthquake
+- Stealth Rock
+- Dragon Tail

@@ -1,0 +1,59 @@
+Stunfisk-Galar @ Leftovers
+Ability: mimicry
+Level: 50
+EVs: 32 HP / 2 Atk / 32 Def
+Impish Nature
+- Yawn
+- Snap Trap
+- Protect
+- Stealth Rock
+
+Medicham @ Focus Sash
+Ability: purepower
+Level: 50
+EVs: 32 Atk / 1 Def / 1 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Fake Out
+- Bullet Punch
+- Ice Punch
+
+Primarina @ Choice Specs
+Ability: torrent
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Bold Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Energy Ball
+
+Gardevoir @ Assault Vest
+Ability: trace
+Level: 50
+EVs: 32 HP / 26 Def / 5 SpA / 1 SpD / 2 Spe
+Modest Nature
+- Hyper Voice
+- Mystical Fire
+- Vacuum Wave
+- Thunderbolt
+
+Slurpuff @ Red Card
+Ability: unburden
+Level: 50
+EVs: 32 HP / 11 Def / 1 SpD / 22 Spe
+Bold Nature
+- Sticky Web
+- Yawn
+- Endeavor
+- Misty Explosion
+
+Decidueye @ Choice Band
+Ability: longreach
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Careful Nature
+- Leaf Blade
+- Spirit Shackle
+- Shadow Sneak
+- Poltergeist

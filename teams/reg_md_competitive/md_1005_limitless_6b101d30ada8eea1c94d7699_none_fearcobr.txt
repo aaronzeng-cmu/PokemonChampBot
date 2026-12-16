@@ -1,0 +1,59 @@
+Registeel @ Leftovers
+Ability: Clear Body
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Impish Nature
+- Heavy Slam
+- Body Press
+- Iron Defense
+- Protect
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Psychic
+- Helping Hand
+- Protect
+- Trick Room
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Fake Out
+- Protect
+
+Incineroar @ Life Orb
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Fake Out
+- Darkest Lariat
+- Flare Blitz
+- Stomping Tantrum
+
+Primarina @ Rindo Berry
+Ability: Liquid Voice
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Haze
+- Calm Mind
+- Hyper Voice
+- Moonblast
+
+Ceruledge @ Charcoal
+Ability: Flash Fire
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Bulk Up
+- Bitter Blade
+- Shadow Sneak
+- Poltergeist

@@ -1,0 +1,59 @@
+Tyrantrum @ Focus Sash
+Ability: rockhead
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Head Smash
+- Earthquake
+- Close Combat
+- Outrage
+
+Primarina @ Sitrus Berry
+Ability: torrent
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Quiet Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Encore
+
+Mimikyu @ Spell Tag
+Ability: disguise
+Level: 50
+EVs: 29 HP / 32 Atk / 5 Def
+Brave Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Curse
+
+Gyarados @ Expert Belt
+Ability: intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Power Whip
+- Earthquake
+- Dragon Dance
+- Ice Fang
+
+Garchomp @ Garchompite Z
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Flamethrower
+
+Meowscarada @ Choice Band
+Ability: protean
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Triple Axel
+- Flower Trick
+- U-turn
+- Low Kick

@@ -1,0 +1,59 @@
+Feraligatr @ Feraligite
+Ability: Torrent
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Waterfall
+- Body Slam
+- Facade
+- Dragon Dance
+
+Corviknight @ Leftovers
+Ability: Mirror Armor
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Body Press
+- Roost
+- Iron Head
+- U-turn
+
+Skeledirge @ Sitrus Berry
+Ability: Blaze
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Torch Song
+- Hex
+- Will-O-Wisp
+- Slack Off
+
+Meowscarada @ Choice Scarf
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Flower Trick
+- Knock Off
+- Triple Axel
+- U-turn
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Shadow Ball
+- Sludge Wave
+- Thunderbolt
+- Will-O-Wisp
+
+Gallade @ Scope Lens
+Ability: Sharpness
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Psycho Cut
+- Sacred Sword
+- Shadow Sneak
+- Leaf Blade

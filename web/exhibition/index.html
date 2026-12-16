@@ -2,174 +2,147 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#080c16" />
   <title>Pokémon Champions VGC Exhibition — Challenge the Self-Play Bot</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Play a Pokémon VGC Doubles battle against a self-play AI on the open-source Pokémon Showdown simulator." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 28 9v14l-12 7L4 23V9z' fill='%23ffc940'/%3E%3Cpath d='M9 11l5 5-5 5M23 11l-5 5 5 5' fill='none' stroke='%231b1400' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/battle.css" />
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <h1>Pokémon Champions VGC Exhibition</h1>
-      <div class="badges">
-        <span id="badge-reg" class="badge accent">Reg —</span>
-        <span id="badge-model" class="badge">Model —</span>
-        <span id="badge-fmt" class="badge muted">Format —</span>
+    <button class="brand" id="btn-home" type="button">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2 28 9v14l-12 7L4 23V9z" class="bm-hex" />
+        <path d="M9 11l5 5-5 5M23 11l-5 5 5 5" class="bm-vs" />
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title"><span class="long" data-i18n="title">Pokémon Champions VGC Exhibition</span><span class="short" data-i18n="brandShort">VGC Exhibition</span></span>
+        <span class="brand-reg" id="brand-reg"></span>
+      </span>
+    </button>
+    <nav class="topbar-actions">
+      <button class="pill record-pill" id="btn-records" type="button"><span class="dot" aria-hidden="true"></span><span id="record-text">—</span></button>
+      <button class="icon-btn" id="btn-howto" type="button" data-i18n-label="howTo">?</button>
+      <button class="icon-btn" id="btn-sound" type="button" aria-pressed="false" data-i18n-label="sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-x" d="M17 9l4 6M21 9l-4 6"/><path class="sound-waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      </button>
+      <label class="lang-select">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+        <span class="sr-only" data-i18n="language">Language</span>
+        <select id="lang"></select>
+      </label>
+      <button class="icon-btn menu-btn" id="btn-menu" type="button" aria-haspopup="true" aria-expanded="false" data-i18n-label="menu">⋯</button>
+      <div class="menu-pop hidden" id="menu-pop" role="menu">
+        <button type="button" role="menuitem" data-menu="howto" data-i18n="howTo">How to play</button>
+        <button type="button" role="menuitem" data-menu="records" data-i18n="records">Records</button>
+        <button type="button" role="menuitem" data-menu="sound" id="menu-sound"></button>
       </div>
-    </div>
-    <div class="topbar-actions">
-      <button id="btn-toggle-scoreboard" class="btn secondary">Scoreboard</button>
-      <button id="btn-home" class="btn secondary hidden">Team Picker</button>
-    </div>
+    </nav>
   </header>
 
-  <main class="container">
-    <!-- Scoreboard Drawer / Summary Strip -->
-    <section id="scoreboard-panel" class="panel">
-      <div class="panel-head">
-        <h2>Official Exhibition Scoreboard (<span id="sb-reg">—</span> · Doubles)</h2>
-        <span class="sub">Adjudicated human games only · Tests &amp; unresolved disconnects excluded</span>
-      </div>
-      <div id="sb-cards" class="stat-grid"></div>
-      <div id="sb-breakdown-wrap" class="table-wrap"></div>
-      <details class="policy-box">
-        <summary>Published Disconnect, Forfeit &amp; Scoring Rules</summary>
-        <p id="policy-text"></p>
-      </details>
-    </section>
-
-    <!-- Resume Banner -->
-    <section id="resume-banner" class="banner hidden">
-      <div>
-        <strong>Active battle found in this browser</strong>
-        <span id="resume-meta" class="sub"></span>
-      </div>
+  <main id="app">
+    <div class="alert hidden" id="alert" role="alert"><span id="alert-text"></span><button class="btn sm" id="alert-retry" type="button" data-i18n="retry">Retry</button></div>
+    <div class="banner hidden" id="resume-banner">
+      <b id="resume-text"></b>
       <div class="banner-actions">
-        <button id="btn-resume" class="btn primary">Resume Battle</button>
-        <button id="btn-discard-saved" class="btn secondary">Start Fresh</button>
+        <button class="btn primary" id="btn-resume" type="button" data-i18n="resume">Resume</button>
+        <button class="btn danger" id="btn-resume-forfeit" type="button" data-i18n="forfeitStartOver">Forfeit and start over</button>
       </div>
-    </section>
+    </div>
 
-    <!-- Error Notice -->
-    <div id="error-box" class="alert hidden"></div>
-
-    <!-- Screen 1: Pool-Team Picker -->
-    <section id="screen-picker" class="panel">
-      <div class="panel-head">
-        <h2>1. Choose a Validated Pool Team</h2>
-        <div class="sheet-toggle">
-          <label><input type="radio" name="sheet" value="ots" checked /> Open Team Sheet (OTS)</label>
-          <label><input type="radio" name="sheet" value="cts" /> Closed Team Sheet (CTS)</label>
+    <!-- Team select (landing) -->
+    <section id="screen-select" class="screen">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1 data-i18n="heroTitle">Can you beat the bot?</h1>
+          <p id="hero-sub"></p>
+          <div class="hero-actions">
+            <button class="btn primary xl" id="btn-quick" type="button"><span data-i18n="quickMatch">Quick match</span><small data-i18n="quickMatchSub"></small></button>
+            <a class="btn ghost xl" href="#teams" data-i18n="chooseTeam">Choose a team</a>
+          </div>
+        </div>
+        <div class="hero-vs" aria-hidden="true">
+          <div class="vs-col you"><div class="vs-tokens" id="hero-you"></div></div>
+          <div class="vs-mark">VS</div>
+          <div class="vs-col bot"><div class="vs-tokens" id="hero-bot"></div></div>
         </div>
       </div>
-      <p class="sub">
-        Best-of-one bring-4 doubles on the pinned Pokémon Showdown simulator against the frozen self-play policy.
-        Each side receives only its own private player channel; simultaneous orders resolve only after both choices arrive.
-      </p>
-      <div id="team-grid" class="team-grid"></div>
-      <div class="picker-footer">
-        <div id="selected-team-label" class="sub">Select a team card above to begin.</div>
-        <button id="btn-start-battle" class="btn primary lg" disabled>Start Exhibition Match</button>
+
+      <div class="settings">
+        <div class="setting">
+          <div class="setting-label" id="lbl-opp" data-i18n="opponent">Opponent</div>
+          <div class="segmented" role="radiogroup" aria-labelledby="lbl-opp" id="seg-opp">
+            <button type="button" role="radio" aria-checked="true" data-val="standard"><b data-i18n="standard"></b><small data-i18n="standardHelp"></small></button>
+            <button type="button" role="radio" aria-checked="false" data-val="expert"><b data-i18n="expert"></b><small data-i18n="expertHelp"></small></button>
+          </div>
+        </div>
+        <div class="setting">
+          <div class="setting-label" id="lbl-sheet" data-i18n="sheets">Team sheets</div>
+          <div class="segmented" role="radiogroup" aria-labelledby="lbl-sheet" id="seg-sheet">
+            <button type="button" role="radio" aria-checked="true" data-val="ots"><b data-i18n="open"></b><small data-i18n="openHelp"></small></button>
+            <button type="button" role="radio" aria-checked="false" data-val="cts"><b data-i18n="closed"></b><small data-i18n="closedHelp"></small></button>
+          </div>
+        </div>
+        <p class="setting-note hidden" id="expert-note"></p>
       </div>
+
+      <h2 class="section-title" id="teams"></h2>
+      <div class="team-grid" id="team-grid"></div>
+
+      <div class="launch-bar hidden" id="launch-bar" aria-live="polite"></div>
     </section>
 
-    <!-- Screen 2: Team Preview (Bring-4) -->
-    <section id="screen-preview" class="panel hidden">
-      <div class="panel-head">
-        <h2>2. Team Preview — Select 4 Pokémon in Order</h2>
-        <span id="preview-sheet-badge" class="badge accent">OTS</span>
-      </div>
-      <p class="sub">Click 4 of your Pokémon: <strong>1 &amp; 2 lead</strong>, <strong>3 &amp; 4 wait in reserve</strong>.</p>
-      <div class="preview-columns">
+    <!-- Team preview -->
+    <section id="screen-preview" class="screen hidden">
+      <div class="screen-head">
         <div>
-          <h3>Your Team (Click 4)</h3>
-          <div id="preview-your-team" class="mon-list"></div>
+          <h2 data-i18n="previewTitle">Team preview</h2>
+          <p data-i18n="previewHelp"></p>
         </div>
-        <div>
-          <h3>Opponent Team (<span id="preview-opp-mode">Open Sheet</span>)</h3>
-          <div id="preview-opp-team" class="mon-list"></div>
+        <button class="btn ghost sm" id="btn-change-team" type="button"></button>
+      </div>
+      <div class="preview-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-ptab="you" data-i18n="yourTeamTab"></button>
+        <button type="button" role="tab" aria-selected="false" data-ptab="bot" data-i18n="botTeamTab"></button>
+      </div>
+      <div class="faceoff" id="faceoff" data-tab="you">
+        <div class="faceoff-side you">
+          <h3><span class="side-dot you"></span><span data-i18n="you">You</span></h3>
+          <div class="pick-grid" id="pick-you"></div>
+        </div>
+        <div class="faceoff-vs" aria-hidden="true">VS</div>
+        <div class="faceoff-side bot">
+          <h3><span class="side-dot bot"></span><span data-i18n="bot">Bot</span></h3>
+          <div class="pick-grid" id="pick-bot"></div>
         </div>
       </div>
-      <div class="picker-footer">
-        <div id="preview-order-status" class="sub">Selected: 0 / 4</div>
-        <div class="btn-row">
-          <button id="btn-preview-clear" class="btn secondary">Reset Order</button>
-          <button id="btn-preview-submit" class="btn primary lg" disabled>Confirm Leads &amp; Begin</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Screen 3: Live Battle Arena + Result -->
-    <section id="screen-arena" class="hidden">
-      <div class="arena-grid">
-        <div class="arena-left">
-          <!-- Field Status & Battlers -->
-          <div class="panel field-panel">
-            <div class="field-header">
-              <div>
-                <span id="arena-turn" class="badge accent">Turn 1</span>
-                <span id="arena-sheet" class="badge">OTS</span>
-                <span id="arena-battle-id" class="sub mono"></span>
-              </div>
-              <div class="btn-row">
-                <button id="btn-refresh-sync" class="btn secondary sm">Sync State</button>
-                <button id="btn-forfeit" class="btn danger sm">Forfeit</button>
-              </div>
-            </div>
-
-            <div class="side-block opp-side">
-              <div class="side-title">
-                <span>Opponent (<span id="opp-model-name">Bot</span>)</span>
-                <span id="opp-bench-balls" class="balls"></span>
-              </div>
-              <div id="opp-actives" class="active-pair"></div>
-            </div>
-
-            <div id="field-effects" class="field-effects"></div>
-
-            <div class="side-block own-side">
-              <div class="side-title">
-                <span>Your Side</span>
-                <span id="own-bench-balls" class="balls"></span>
-              </div>
-              <div id="own-actives" class="active-pair"></div>
-            </div>
-          </div>
-
-          <!-- Action Controls OR Terminal Result Card -->
-          <div id="controls-panel" class="panel">
-            <h3 id="controls-heading">Choose Your Turn Orders</h3>
-            <div id="slot-controls" class="slot-controls"></div>
-            <div class="picker-footer">
-              <div id="chosen-command-preview" class="mono sub">No order selected</div>
-              <button id="btn-submit-turn" class="btn primary lg" disabled>Submit Orders</button>
-            </div>
-          </div>
-
-          <div id="result-panel" class="panel result-card hidden">
-            <h2 id="result-headline">Battle Complete</h2>
-            <p id="result-summary" class="sub"></p>
-            <div class="btn-row">
-              <a id="link-replay" class="btn primary" target="_blank" rel="noopener">Watch / Download Showdown Replay</a>
-              <button id="btn-play-again" class="btn secondary">Play Another Match</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column: Public Battle Log + Opponent Sheet Reference -->
-        <div class="arena-right">
-          <div class="panel log-panel">
-            <h3>Battle Log (Your Player Channel)</h3>
-            <div id="battle-log" class="battle-log"></div>
-          </div>
-          <details class="panel sheet-ref" open>
-            <summary>Opponent Sheet Reference</summary>
-            <div id="arena-opp-sheet" class="mini-sheet"></div>
-          </details>
+      <div class="order-bar">
+        <div class="order-slots" id="order-slots"></div>
+        <div class="order-actions">
+          <button class="btn ghost" id="btn-autopick" type="button" data-i18n="autoPick">Auto-pick</button>
+          <button class="btn ghost" id="btn-reset" type="button" data-i18n="reset">Reset</button>
+          <button class="btn primary lg" id="btn-go" type="button" data-i18n="battleGo" disabled>Battle!</button>
         </div>
       </div>
     </section>
+
+    <!-- Battle (rendered by js/battle.js) -->
+    <section id="screen-battle" class="screen hidden"></section>
   </main>
 
-  <script src="app.js"></script>
+  <footer class="site-footer"><span data-i18n="footer"></span></footer>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" type="button" data-i18n-label="close">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

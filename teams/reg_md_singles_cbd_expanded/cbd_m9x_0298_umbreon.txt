@@ -1,0 +1,59 @@
+Umbreon @ Sitrus Berry
+Ability: innerfocus
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Foul Play
+- Wish
+- Protect
+- Moonlight
+
+Hippowdon @ Smooth Rock
+Ability: sandstream
+Level: 50
+EVs: 32 HP / 22 Def / 12 SpD
+Impish Nature
+- Earthquake
+- Yawn
+- Stealth Rock
+- Protect
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Magma Storm
+
+Gliscor @ Choice Band
+Ability: poisonheal
+Level: 50
+EVs: 29 HP / 5 Def / 32 SpD
+Careful Nature
+- Earthquake
+- Protect
+- Toxic
+- U-turn
+
+Garchomp @ Choice Scarf
+Ability: roughskin
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Timid Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Draco Meteor
+
+Latias @ Leftovers
+Ability: levitate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Psyshock

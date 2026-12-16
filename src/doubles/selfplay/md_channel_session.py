@@ -23,6 +23,8 @@ from typing import Any
 
 import numpy as np
 
+from .public_status import PublicStatus
+
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_DEX_PATH = ROOT / "data" / "reg_md" / "showdown_dex_fa76963.json"
@@ -593,6 +595,7 @@ class ShowdownChannelSession:
 
         # Track known side ('p1' or 'p2')
         self._me: str | None = None
+        self.public_status = PublicStatus()
         self._players: dict[str, str] = {}
 
         # Protocol phase / state
@@ -818,6 +821,7 @@ class ShowdownChannelSession:
     def _dispatch(self, line: str) -> None:
         if not line.startswith("|"):
             return
+        self.public_status.feed(line)
         parts = line.split("|")
         tag = parts[1] if len(parts) > 1 else ""
 
@@ -884,26 +888,34 @@ class ShowdownChannelSession:
                         self.unknown_names += 1
                     hp, mx, status, fainted = _parse_hp_status(parts[4])
                     mon = self._find_or_add_public_mon(side, sid, nick, wildcard=wildcard)
-                    mon.nick = nick or mon.nick
-                    mon.species_id = sid
-                    mon.details_species = sid
-                    mon.wildcard = False
-                    mon.revealed = True
-                    mon.hp = hp
-                    mon.max_hp = mx if mx > 0 else (100 if not fainted else mon.max_hp or 100)
-                    mon.hp_known = True
-                    mon.status = status
-                    mon.fainted = fainted
-                    sa = self._single_ability(sid)
-                    if sa and not mon.ability_id:
-                        mon.ability_id = sa
-                    # Clear any prior slot holding this same row; revert temporary forme of outgoing occupant
+                    # The same Pokemon cannot be active in two slots, so a switch-in that names a living Pokemon
+                    # already active in the other slot is Illusion (Zoroark disguised as its active ally). Keep the
+                    # real Pokemon's slot and record; this slot points at the same row until |replace| reveals it.
+                    illusion = not fainted and any(
+                        i != slot and other.row == mon.row and other.hp > 0
+                        for i, other in enumerate(self._active_slots[side])
+                    )
+                    if not illusion:
+                        mon.nick = nick or mon.nick
+                        mon.species_id = sid
+                        mon.details_species = sid
+                        mon.wildcard = False
+                        mon.revealed = True
+                        mon.hp = hp
+                        mon.max_hp = mx if mx > 0 else (100 if not fainted else mon.max_hp or 100)
+                        mon.hp_known = True
+                        mon.status = status
+                        mon.fainted = fainted
+                        sa = self._single_ability(sid)
+                        if sa and not mon.ability_id:
+                            mon.ability_id = sa
+                    # Revert temporary forme of the outgoing occupant; clear any stale slot holding this same row
                     outgoing_av = self._active_slots[side][slot]
                     if outgoing_av.row is not None and outgoing_av.row != mon.row and outgoing_av.row < len(self._public_mons[side]):
                         out_mon = self._public_mons[side][outgoing_av.row]
                         out_mon.species_id = out_mon.details_species
                     for other_i, other_av in enumerate(self._active_slots[side]):
-                        if other_i != slot and other_av.row == mon.row:
+                        if other_i != slot and other_av.row == mon.row and not illusion:
                             self._active_slots[side][other_i] = _ActiveSlot()
                     av = _ActiveSlot(row=mon.row, hp=hp)
                     # Preserve boosts on Baton Pass if "[from] Baton Pass"
@@ -1848,6 +1860,10 @@ class ShowdownChannelSession:
         if self._dirty:
             self._rebuild()
         return self._mask
+
+    @property
+    def status_menu(self):
+        return (self._request or {}).get("active") or []
 
     @property
     def view(self) -> _BattleView:

@@ -1,0 +1,59 @@
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 2 SpD / 32 Spe
+Timid Nature
+- Moonblast
+- Tailwind
+- Beat Up
+- Protect
+
+Hydreigon @ Assault Vest
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dark Pulse
+- Draco Meteor
+- Earth Power
+- Flash Cannon
+
+Glalie @ Glalitite
+Ability: Inner Focus
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Jolly Nature
+- Body Slam
+- Ice Shard
+- Crunch
+- Protect
+
+Registeel @ Leftovers
+Ability: Clear Body
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Relaxed Nature
+- Body Press
+- Iron Head
+- Curse
+- Protect
+
+Chandelure @ Chandelurite
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Shadow Ball
+- Psychic
+- Protect
+
+Terrakion @ Life Orb
+Ability: Justified
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- High Horsepower
+- Rock Slide
+- Sacred Sword
+- Protect

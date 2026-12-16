@@ -1,0 +1,59 @@
+Ninetales @ Heat Rock
+Ability: drought
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Encore
+- Solar Beam
+- Flamethrower
+- Will-O-Wisp
+
+Latios @ Choice Scarf
+Ability: levitate
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Flip Turn
+
+Venusaur @ Leftovers
+Ability: chlorophyll
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Bold Nature
+- Earth Power
+- Synthesis
+- Sludge Bomb
+- Sludge Wave
+
+Heatran @ Heatranite
+Ability: flashfire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Flamethrower
+
+Corviknight @ Rocky Helmet
+Ability: pressure
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Roost
+- U-turn
+- Iron Defense
+- Body Press
+
+Gliscor @ Choice Band
+Ability: poisonheal
+Level: 50
+EVs: 29 HP / 5 Def / 32 SpD
+Careful Nature
+- Earthquake
+- Protect
+- Toxic
+- U-turn

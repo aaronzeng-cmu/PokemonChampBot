@@ -1,0 +1,59 @@
+Maushold @ Wide Lens
+Ability: Technician
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Jolly Nature
+- Population Bomb
+- Beat Up
+- Follow Me
+- Helping Hand
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 29 HP / 1 Atk / 4 SpD / 32 Spe
+Jolly Nature
+- Brave Bird
+- Close Combat
+- Tailwind
+- Protect
+
+Indeedee @ Focus Sash
+Ability: Psychic Surge
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Timid Nature
+- Expanding Force
+- Hyper Voice
+- Trick Room
+- Imprison
+
+Virizion @ Life Orb
+Ability: Justified
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Jolly Nature
+- Protect
+- Close Combat
+- Leaf Blade
+- Stone Edge
+
+Regidrago @ Dragon Fang
+Ability: Dragon's Maw
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Energy
+- Draco Meteor
+- Earth Power
+- Protect
+
+Camerupt @ Cameruptite
+Ability: Magma Armor
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Heat Wave
+- Earth Power
+- Ancient Power
+- Protect

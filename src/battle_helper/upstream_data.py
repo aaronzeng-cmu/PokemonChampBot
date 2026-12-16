@@ -25,6 +25,8 @@ from .stats import STAT_IDS
 API_BASE = "https://championsbattledata.com"
 USER_AGENT = "PokemonChampBot-BattleHelper/1.0"
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
+# The raw index is ~22 MB as of 2026-12 (season M9); validate_index compacts it before caching.
+MAX_INDEX_BYTES = 64 * 1024 * 1024
 DEFAULT_DELAY_S = 0.35
 MAX_ATTEMPTS = 3
 FORMATS = ("Singles", "Doubles")
@@ -160,13 +162,13 @@ class UpstreamClient:
         if self.cancel.is_set() or (seconds > 0 and self.wait(seconds)):
             raise FetchCancelled("Upstream request cancelled")
 
-    def _get(self, path: str) -> dict[str, Any]:
+    def _get(self, path: str, limit: int = MAX_RESPONSE_BYTES) -> dict[str, Any]:
         last: FetchError | None = None
         for attempt in range(self.attempts):
             self._pause(max(0.0, self.delay - (self.clock() - self._last_request)) if self._last_request is not None else 0.0)
             self._last_request = self.clock()
             try:
-                return self.transport(self.base + path, self.timeout, MAX_RESPONSE_BYTES)
+                return self.transport(self.base + path, self.timeout, limit)
             except FetchError as exc:
                 last = exc
                 # Long rate limits belong in the caller's persistent cooldown,
@@ -182,7 +184,7 @@ class UpstreamClient:
         raise last or FetchError("Upstream unavailable")
 
     def index(self) -> dict[str, Any]:
-        return validate_index(self._get("/api/index"))
+        return validate_index(self._get("/api/index", MAX_INDEX_BYTES))
 
     def battle(self, battle_format: str, species_id: str, *, route: str | None = None) -> dict[str, Any]:
         if battle_format not in FORMATS:
@@ -196,17 +198,42 @@ class UpstreamClient:
         return validate_battle(self._get(f"/api/battle/{battle_format}/{route}"), battle_format, species_id)
 
 
+_INDEX_KEYS = ("generatedAt", "dataVersion", "seasons", "defaultSeason")
+_INDEX_ROW_KEYS = ("name", "battleName", "slug", "showdownId", "showdownName")
+_DISPLAYED_STAT_FIELDS = ("hp", "attack", "defense", "sp_attack", "sp_defense", "speed")
+
+
 def validate_index(payload: Mapping[str, Any]) -> dict[str, Any]:
+    """Validate the index and keep only what the helper reads.
+
+    The upstream index grew past 20 MB in season M9 (per-species page summaries
+    plus a daily CSV list for every season). The helper needs identity fields,
+    the non-daily (``Current``) sources and the displayed base stats, so the
+    result is a few hundred kilobytes and fits the cache record limit.
+    """
     rows = payload.get("pokemon")
     if not isinstance(rows, list) or not rows or len(rows) > 5000:
         raise ValueError("Invalid upstream index")
+    compact_rows = []
     for row in rows:
         if not isinstance(row, dict) or not isinstance(row.get("name"), str):
             raise ValueError("Malformed index entry")
         sources = row.get("battleDataCsvs", [])
         if not isinstance(sources, list) or any(not isinstance(src, dict) or src.get("format") not in FORMATS or not isinstance(src.get("season"), str) for src in sources):
             raise ValueError("Malformed index sources")
-    return dict(payload)
+        compact = {key: row[key] for key in _INDEX_ROW_KEYS if key in row}
+        compact["battleDataCsvs"] = [
+            {key: src[key] for key in ("season", "format", "path", "date") if key in src}
+            for src in sources if not src.get("daily")
+        ]
+        summary = row.get("summary")
+        primary = summary.get("primary") if isinstance(summary, dict) else None
+        if isinstance(primary, dict):
+            compact["summary"] = {"primary": {field: primary[field] for field in _DISPLAYED_STAT_FIELDS if field in primary}}
+        compact_rows.append(compact)
+    result = {key: payload[key] for key in _INDEX_KEYS if key in payload}
+    result["pokemon"] = compact_rows
+    return result
 
 
 def _percent(value: Any) -> float:

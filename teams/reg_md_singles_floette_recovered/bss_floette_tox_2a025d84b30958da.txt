@@ -1,0 +1,59 @@
+Archaludon @ Sitrus Berry
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 31 SpD / 3 Spe
+Bold Nature
+- Iron Head
+- Dragon Tail
+- Thunder Wave
+- Stealth Rock
+
+Aegislash @ Spell Tag
+Ability: Stance Change
+Level: 50
+EVs: 10 HP / 32 Atk / 23 Spe
+Adamant Nature
+- Poltergeist
+- Shadow Sneak
+- Sacred Sword
+- Swords Dance
+
+Hippowdon @ Leftovers
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 15 Def / 18 SpD / 1 Spe
+Impish Nature
+- Earthquake
+- Protect
+- Yawn
+- Slack Off
+
+Starmie @ Starminite
+Ability: illuminate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Aqua Jet
+- Liquidation
+- Zen Headbutt
+- Flip Turn
+
+Meowscarada @ Choice Scarf
+Ability: Protean
+Level: 50
+EVs: 4 HP / 32 Atk / 2 Def / 1 SpD / 27 Spe
+Adamant Nature
+- Flower Trick
+- Knock Off
+- U-turn
+- Triple Axel
+
+Floette-Eternal (F) @ Floettite
+Ability: flowerveil
+Level: 50
+EVs: 6 HP / 7 Def / 32 SpA / 21 Spe
+Timid Nature
+- Moonblast
+- Draining Kiss
+- Light of Ruin
+- Calm Mind

@@ -12,6 +12,7 @@ import cv2
 import numpy as np
 from poke_env.data import to_id_str
 
+from config.regulation import REGULATION
 from src.cv_bridge.action_executor import load_ui_coordinates
 from src.cv_bridge.battle_event_pipeline import BattleTextObservation
 from src.cv_bridge.log_ocr_preprocess import LogFrameBuffer
@@ -25,7 +26,8 @@ from src.cv_bridge.ocr_utils import (
     read_text_candidate,
     read_text_lines,
 )
-from src.cv_bridge.sprite_matcher import SpriteMatcher, _norm_species, mega_forms_in_vocab
+from src.cv_bridge.sprite_matcher import SpriteMatcher, _is_battle_only_form, _norm_species, mega_forms_in_vocab
+from src.cv_bridge.type_icons import TypeIconReader, species_types
 from src.cv_bridge.template_bootstrap import ensure_templates
 
 _SPECIES_CLS_WEIGHTS = (
@@ -101,6 +103,12 @@ _HP_FRACTION_RE = re.compile(r"(\d{1,3})\s*[/I|]\s*(\d{1,3})")
 BattleFormatHint = Literal["singles", "doubles", "unknown"]
 
 _DEFAULT_TEMPLATES = Path(__file__).resolve().parent / "templates"
+_DEX_PATH = Path(__file__).resolve().parents[2] / "data" / REGULATION.slug / "showdown_dex_fa76963.json"
+_MENU_ANCHOR = Path(__file__).resolve().parent / "assets" / "menu_anchors" / "battle_info.png"
+# The X "Battle Info" pill shows on every command menu and target overlay and on no battle animation:
+# real menus 0.96-1.00 (incl. 7 benchmark frames caught only by the weak heuristic), animation /
+# "Communicating" frames that passed the weak heuristic <= 0.31 (Dec 8 B1 in rain: 11 phantom turns).
+_MENU_ANCHOR_MIN_CONF = 0.6
 
 # Search ROI keys in ui_coordinates shared.perception_regions (optional speedup).
 _TEMPLATE_SEARCH_REGIONS: dict[str, str | None] = {
@@ -484,7 +492,12 @@ class PerceptionModule:
     def _read_nameplate_species(
         self, frame: np.ndarray, name_key: str | None, *, is_enemy: bool = False
     ) -> str | None:
-        """OCR a nameplate region and fuzzy-match it to our/enemy closed set."""
+        """OCR a nameplate region and fuzzy-match it to our/enemy closed set.
+
+        The raw OCR text is kept in ``self._last_nameplate_raw``: an opponent plate shows the
+        nickname ("Mothra" over a Volcarona icon), which the state machine maps to the species.
+        """
+        self._last_nameplate_raw = None
         if not name_key:
             return None
         crop = self._crop_region(frame, name_key)
@@ -493,6 +506,7 @@ class PerceptionModule:
         raw = self._ocr_crop(crop)
         if not raw:
             return None
+        self._last_nameplate_raw = raw
         if is_enemy:
             if self.enemy_team_species:
                 matched = self._fuzzy_species_in_set(raw, self.enemy_team_species)
@@ -514,10 +528,57 @@ class PerceptionModule:
             return None
         return self._fuzzy_own_species(raw)
 
-    def parse_team_preview(self, frame: np.ndarray) -> dict[str, list[str]]:
-        """Parse ally and enemy teams from team-preview sprites (OCR fallback for ally)."""
+    def _preview_type_reader(self) -> TypeIconReader | None:
+        reader = getattr(self, "_type_icon_reader", None)
+        if reader is None:
+            try:
+                reader = TypeIconReader()
+            except Exception:  # missing assets must not break preview parsing
+                reader = False
+            self._type_icon_reader = reader
+        return reader or None
+
+    def _species_with_types(self, types: list[str]) -> set[str]:
+        """Sprite-vocabulary species (no battle-only forms) whose dex types equal ``types`` in order."""
+        cache = getattr(self, "_types_to_species", None)
+        if cache is None:
+            cache = {}
+            try:
+                dex_types = species_types(str(_DEX_PATH))
+                for sid in self.sprite_matcher.known_species_ids():
+                    if not _is_battle_only_form(sid) and sid in dex_types:
+                        cache.setdefault(dex_types[sid], set()).add(sid)
+            except (OSError, ValueError, KeyError):
+                cache = {}
+            self._types_to_species = cache
+        return set(cache.get(tuple(types), set()))
+
+    def _identify_preview_enemy(self, crop: np.ndarray | None, types: list[str] | None) -> str:
+        """Sprite read constrained by the row's type icons (shiny / animated sprites misread otherwise)."""
+        open_id = self._identify_sprite_crop(crop, exclude_forms=True)
+        if not types:
+            return open_id
+        allowed = self._species_with_types(types)
+        if not allowed or _norm_species(open_id) in allowed:
+            return open_id
+        if len(allowed) == 1:
+            return next(iter(allowed))
+        try:
+            ranked = self.sprite_matcher.rank_sprite(crop, top_n=1, exclude_forms=True, allowed=allowed)
+        except (FileNotFoundError, RuntimeError):
+            return open_id
+        return ranked.get("best_species_id") or "unknown"
+
+    def parse_team_preview(self, frame: np.ndarray) -> dict[str, list[Any]]:
+        """Parse ally and enemy teams from team-preview sprites (OCR fallback for ally).
+
+        Enemy sprites are constrained by the type icons beside them; ``enemy_types`` holds the read
+        types per row (None when unreadable, which leaves the plain sprite read).
+        """
         ally_team: list[str] = []
         enemy_team: list[str] = []
+        enemy_types: list[list[str] | None] = []
+        type_reader = self._preview_type_reader() if frame.shape[:2] == (1080, 1920) else None
 
         for slot in range(1, 7):
             # Team preview shows base forms only -- exclude Mega/Primal/Gmax candidates.
@@ -534,12 +595,14 @@ class PerceptionModule:
             ally_team.append(ally_id)
 
             enemy_crop = self._crop_teampreview_slot(frame, "enemy_sprite_slots", slot)
+            types = type_reader.read_row(frame, slot - 1)["types"] if type_reader is not None else None
+            enemy_types.append(types)
             if enemy_crop is not None and enemy_crop.size > 0:
-                enemy_team.append(self._identify_sprite_crop(enemy_crop, exclude_forms=True))
+                enemy_team.append(self._identify_preview_enemy(enemy_crop, types))
             else:
                 enemy_team.append("unknown")
 
-        return {"ally_team": ally_team, "enemy_team": enemy_team}
+        return {"ally_team": ally_team, "enemy_team": enemy_team, "enemy_types": enemy_types}
 
     def _name_region_from_hp(self, hp_region_key: str) -> list[int]:
         spec = self.regions.get(hp_region_key)
@@ -574,6 +637,21 @@ class PerceptionModule:
         result = cv2.matchTemplate(gray, template, cv2.TM_CCOEFF_NORMED)
         _, max_val, _, _ = cv2.minMaxLoc(result)
         return float(max_val)
+
+    def _menu_anchor_confidence(self, frame: np.ndarray) -> float | None:
+        """Best match of the command menu's "Battle Info" pill in its region; None without the asset."""
+        anchor = getattr(self, "_menu_anchor_tpl", None)
+        if anchor is None:
+            img = cv2.imread(str(_MENU_ANCHOR), cv2.IMREAD_GRAYSCALE)
+            anchor = img if img is not None and img.size else False
+            self._menu_anchor_tpl = anchor
+        if anchor is False:
+            return None
+        roi = self._crop_region(frame, "command_menu_battle_info")
+        if roi is None or roi.shape[0] < anchor.shape[0] or roi.shape[1] < anchor.shape[1]:
+            return None
+        gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY) if roi.ndim == 3 else roi
+        return float(cv2.matchTemplate(gray, anchor, cv2.TM_CCOEFF_NORMED).max())
 
     def _detect_turn_decision(self, frame: np.ndarray, confidence_by_name: dict[str, float]) -> bool:
         if self._is_target_overlay_match(
@@ -635,11 +713,27 @@ class PerceptionModule:
         if crop is None or crop.size == 0:
             return False
         text = (read_text_lines(crop, self._get_ocr_reader()) or "").lower()
+        return self._is_team_preview_prompt(text)
+
+    @staticmethod
+    def _is_team_preview_prompt(text: str) -> bool:
+        """True for OCR of "Select N Pokemon to send into battle.", tolerating misreads.
+
+        Live OCR joins words ("Selec4 Pokemon tosend into battle:") and garbles
+        letters ("Select 4 Polemon to send iito battle.", "Select 4Rokemon to sexd
+        into battle:"); missing one preview frame between previews started a new
+        battle on Dec 8.
+        """
+        text = (text or "").lower()
         if not text:
             return False
-        # Live OCR joins words ("Selec4 Pokemon tosend into battle:").
         compact = re.sub(r"\s+", "", text)
-        return "sendintobattle" in compact or ("select" in text and "pok" in text)
+        if "sendintobattle" in compact or ("select" in text and "pok" in text):
+            return True
+        letters = re.sub(r"[^a-z]", "", text)
+        if len(letters) < 20:
+            return False
+        return difflib.SequenceMatcher(None, letters, "selectpokemontosendintobattle").ratio() >= 0.8
 
     @staticmethod
     def _parse_intro_rank_banner(text: str) -> dict[str, Any]:
@@ -1104,7 +1198,9 @@ class PerceptionModule:
                 )
                 for sk in ("player_slot_a", "player_slot_b")
             )
-            if best_conf >= 0.78 or has_ally_hud or not self.ocr_enabled:
+            anchor = self._menu_anchor_confidence(frame)
+            weak_ok = (anchor >= _MENU_ANCHOR_MIN_CONF) if anchor is not None else (has_ally_hud or not self.ocr_enabled)
+            if best_conf >= 0.78 or weak_ok:
                 return PerceptionResult(
                     state="TURN_DECISION",
                     state_confidence=best_conf,
@@ -1280,7 +1376,27 @@ class PerceptionModule:
 
     # Max allowed discrepancy (percentage points) between OCR exact ally HP
     # fraction and a calibrated full-width visual HP bar right-edge estimate.
-    _ALLY_HP_BAR_CROSSCHECK_MAX_DIFF_PP = 30.0
+    _ALLY_HP_BAR_CROSSCHECK_MAX_DIFF_PP = 20.0
+
+    def read_missing_ally_fraction(self, frame: np.ndarray, index: int) -> tuple[int, int] | None:
+        """Retry a missing command-menu read at native scale using both sides of the fraction."""
+        crop = self._crop_region(frame, f"player_active_hp_slot_{'ab'[index]}")
+        if not self.ocr_enabled or crop is None or not crop.size:
+            return None
+        return parse_hp_text(crop, self._get_ocr_reader(), scale=1, min_conf=_HP_MIN_CONF, require_fraction=True)
+
+    def has_communication_message(self, frame: np.ndarray) -> bool:
+        """Check centered text only when the transition could contain the white banner lettering."""
+        if not self.ocr_enabled:
+            return False
+        h, w = frame.shape[:2]
+        crop = frame[299*h//1080:352*h//1080, 840*w//1920:1080*w//1920]
+        if not crop.size:
+            return False
+        bright = crop.min(axis=2) > 180
+        if not (0.35 <= bright.any(axis=0).mean() <= 0.85 and 0.3 <= bright.any(axis=1).mean() <= 0.9):
+            return False
+        return re.sub("[^a-z]", "", self._ocr_crop(crop).lower()) == "communicating"
 
     def _read_ally_hp(
         self,
@@ -1432,11 +1548,14 @@ class PerceptionModule:
         # battle-only forms excluded (the prior behavior). The nameplate is only a
         # fallback hint for our side because trainers can nickname their mons.
         name: str | None = None
+        name_text: str | None = None
         if is_enemy:
             allowed = self._enemy_team_keys or None
             mega_to_base = self._enemy_mega_to_base
             if name_key and name_key in self.regions:
+                self._last_nameplate_raw = None
                 name = self._read_nameplate_species(frame, name_key, is_enemy=True)
+                name_text = getattr(self, "_last_nameplate_raw", None)
             # Empty opponent HUD slot guard (e.g. 2v1 late-game after 3rd opponent faints):
             # Real Champions opponent cards have a saturated magenta/pink nameplate header
             # (~0.85-0.90 magenta fraction), whereas glowing orange/yellow stadium flames
@@ -1523,6 +1642,7 @@ class PerceptionModule:
             "species_margin": species_evidence.get("species_margin"),
             "species_candidates": species_candidates,
             "name": name,
+            "name_text": name_text,
             "hp_text": hp["hp_text"],
             "hp": hp["hp"],
             "max_hp": hp["max_hp"],

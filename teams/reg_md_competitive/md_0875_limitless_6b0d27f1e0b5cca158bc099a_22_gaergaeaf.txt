@@ -1,0 +1,59 @@
+Scovillain @ Scovillainite
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Overheat
+- Leech Seed
+- Rage Powder
+- Protect
+
+Swampert @ Swampertite
+Ability: Damp
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Wave Crash
+- High Horsepower
+- Ice Punch
+- Protect
+
+Pelipper @ Damp Rock
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Muddy Water
+- Hurricane
+- Tailwind
+- Wide Guard
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Calm Nature
+- Electro Shot
+- Flash Cannon
+- Roar
+- Protect
+
+Sneasler @ Psychic Seed
+Ability: Pressure
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Dire Claw
+- Close Combat
+- Rock Slide
+- Protect
+
+Indeedee-F @ Sitrus Berry
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Psychic
+- Follow Me
+- Trick Room
+- Protect

@@ -1,0 +1,59 @@
+Gyarados @ Gyaradosite
+Ability: Intimidate
+Level: 50
+EVs: 21 HP / 16 Atk / 3 Def / 26 Spe
+Adamant Nature
+- Taunt
+- Dragon Dance
+- Waterfall
+- Earthquake
+
+Clefable @ Clefablite
+Ability: Unaware
+Level: 50
+EVs: 32 HP / 29 Def / 5 Spe
+Bold Nature
+- Moonlight
+- Cosmic Power
+- Flamethrower
+- Stored Power
+
+Mimikyu @ Choice Scarf
+Ability: Disguise
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Trick
+- Curse
+- Shadow Sneak
+- Play Rough
+
+Espathra @ Lum Berry
+Ability: Speed Boost
+Level: 50
+EVs: 31 HP / 1 Def / 1 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Protect
+- Calm Mind
+- Baton Pass
+- Lumina Crash
+
+Incineroar @ Leftovers
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 24 Def / 10 SpD
+Careful Nature
+- Will-O-Wisp
+- Baton Pass
+- Parting Shot
+- Flare Blitz
+
+Palafin @ Sitrus Berry
+Ability: Zero to Hero
+Level: 50
+EVs: 32 HP / 21 Atk / 5 SpD / 8 Spe
+Adamant Nature
+- Endure
+- Jet Punch
+- Wave Crash
+- Ice Punch

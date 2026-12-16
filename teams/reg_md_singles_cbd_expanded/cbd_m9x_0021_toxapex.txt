@@ -1,0 +1,59 @@
+Toxapex @ Sitrus Berry
+Ability: regenerator
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Calm Nature
+- Recover
+- Toxic
+- Infestation
+- Baneful Bunker
+
+Corviknight @ Weakness Policy
+Ability: pressure
+Level: 50
+EVs: 32 HP / 32 Def / 2 Spe
+Careful Nature
+- Roost
+- U-turn
+- Iron Defense
+- Iron Head
+
+Salamence @ Life Orb
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Flamethrower
+
+Golisopod @ Golisopite
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 SpD
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Leech Life
+
+Archaludon @ Assault Vest
+Ability: stamina
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Bold Nature
+- Draco Meteor
+- Flash Cannon
+- Thunderbolt
+- Aura Sphere
+
+Charizard @ Rocky Helmet
+Ability: blaze
+Level: 50
+EVs: 4 HP / 30 Atk / 32 Spe
+Jolly Nature
+- Solar Beam
+- Flamethrower
+- Flare Blitz
+- Dragon Dance

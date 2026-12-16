@@ -20,7 +20,7 @@ from src.doubles.selfplay.md_channel_session import (
 )
 from src.doubles.selfplay.native_slot_policy import SlotObservation
 from src.doubles.selfplay.native_slot_policy_v2 import NativeSlotPolicyV2
-from src.doubles.selfplay.common import ROOT
+from src.doubles.selfplay.common import ROOT, showdown_engine_root
 from src.doubles.selfplay.slot_v2_search import (
     SearchBridge,
     SearchConfig,
@@ -117,6 +117,29 @@ def _run_choose(bridge: SearchBridge, tag: str, searcher: SlotV2MatrixSearcher, 
     res = searcher.choose(bridge, tag, 0, ch, list(pkt['lines']), pkt['own_team'],
                           pkt['commands'], pkt['phase'], mode='ots', seed=seed, torch_gen=gen)
     return pkt, res
+
+
+def test_search_bridge_discards_reply_that_arrives_after_timeout(caplog):
+    pool_path = ROOT / 'data' / REGULATION.slug / f'{REGULATION.compact}_dev_pool_v1.json'
+    teams = json.loads(pool_path.read_text(encoding='utf-8'))['teams']
+    with SearchBridge(showdown_engine_root()) as bridge:
+        # Warm up the process so the short timeout measures the stall, not Node startup.
+        assert bridge.call({'op': 'test_stall'}) == {'stalled': True}
+        with pytest.raises(TimeoutError, match='test_stall exceeded'):
+            bridge.call({'op': 'test_stall', 'delay_ms': 200}, timeout=0.02)
+
+        reset = bridge.call({
+            'op': 'reset', 'id': 'after-timeout',
+            'config': {
+                'format_id': REGULATION.doubles_format,
+                'teams': [team['runtime_team'] for team in teams[:2]],
+                'seed': [11, 22, 33, 44],
+                'information_mode': 'ots',
+            },
+        }, timeout=5)
+        assert [view['request']['phase'] for view in reset['views']] == ['preview', 'preview']
+        assert bridge.call({'op': 'close', 'id': 'after-timeout'}) == {'closed': True}
+    assert 'Discarding SearchBridge reply' in caplog.text
 
 
 def test_bayesian_matrix_game_matches_single_world_and_converges():

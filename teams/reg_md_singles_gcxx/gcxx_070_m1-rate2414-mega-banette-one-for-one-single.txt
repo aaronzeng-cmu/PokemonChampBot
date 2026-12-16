@@ -1,0 +1,59 @@
+Banette @ Banettite
+Ability: Frisk
+Level: 50
+EVs: 32 HP / 11 Atk / 8 SpD / 1 Spe
+Adamant Nature
+- Poltergeist
+- Shadow Sneak
+- Taunt
+- Destiny Bond
+
+Lopunny @ Lopunnite
+Ability: Limber
+Level: 50
+EVs: 1 HP / 32 Atk / 3 SpD / 30 Spe
+Adamant Nature
+- Giga Impact
+- Close Combat
+- Ice Punch
+- Fake Out
+
+Primarina @ Sitrus Berry
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 1 Def / 11 SpA / 9 Spe
+Modest Nature
+- Sparkling Aria
+- Moonblast
+- Encore
+- Aqua Jet
+
+Basculegion @ Focus Sash
+Ability: Adaptability
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Wave Crash
+- Last Respects
+- Agility
+- Aqua Jet
+
+Archaludon @ White Herb
+Ability: Sturdy
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Draco Meteor
+- Steel Beam
+- Thunderbolt
+- Aura Sphere
+
+Snorlax @ Chople Berry
+Ability: Thick Fat
+Level: 50
+EVs: 32 Atk / 32 Def / 1 SpD / 1 Spe
+Adamant Nature
+- Double-Edge
+- Heat Crash
+- Earthquake
+- Self-Destruct

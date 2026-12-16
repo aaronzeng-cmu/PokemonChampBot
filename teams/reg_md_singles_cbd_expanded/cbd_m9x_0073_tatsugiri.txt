@@ -1,0 +1,59 @@
+Tatsugiri @ Focus Sash
+Ability: stormdrain
+Level: 50
+EVs: 32 HP / 1 Def / 25 SpA / 8 Spe
+Timid Nature
+- Surf
+- Baton Pass
+- Draco Meteor
+- Dragon Pulse
+
+Garchomp @ Choice Scarf
+Ability: roughskin
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Timid Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Draco Meteor
+
+Slowking-Galar @ Sitrus Berry
+Ability: regenerator
+Level: 50
+EVs: 31 HP / 32 SpA / 3 SpD
+Modest Nature
+- Flamethrower
+- Sludge Bomb
+- Ice Beam
+- Psyshock
+
+Salamence @ Salamencite
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Roost
+
+Ceruledge @ Weakness Policy
+Ability: weakarmor
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Jolly Nature
+- Bitter Blade
+- Shadow Sneak
+- Poltergeist
+- Close Combat
+
+Clefable @ Life Orb
+Ability: unaware
+Level: 50
+EVs: 31 HP / 32 Def / 3 SpD
+Calm Nature
+- Moonlight
+- Moonblast
+- Flamethrower
+- Stored Power

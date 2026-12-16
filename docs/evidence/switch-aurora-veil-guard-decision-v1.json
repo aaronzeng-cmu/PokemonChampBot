@@ -1,0 +1,27 @@
+{
+  "schema": "switch-aurora-veil-guard-decision-v1",
+  "generated_at_utc": "2026-12-07T21:00:00+00:00",
+  "decision": "KEEP the no-Snow half of the Aurora Veil guard (its Mega exception is now fixed). The Veil-already-up half is redundant; dropping it is optional (see below).",
+  "evidence": {
+    "counterfactual": "docs/evidence/switch-aurora-veil-guard-counterfactual-v1.json (pre-fix guard; 8 Mega Froslass sessions, 40 Aurora Veil decisions, Snow on/off x guard on/off, full v2 action distributions)",
+    "field_tracking": "docs/evidence/switch-field-events-regression-v1.json",
+    "script": "python scripts/run_aurora_veil_guard_counterfactual.py (uses build/switch_obs_cache/<session>.pkl; decodes missing sessions once)"
+  },
+  "rule": "Drop if, with the guard off, a failing Aurora Veil is never top-1 and its mass stays below 0.05 mean / 0.20 max (tracked state and Snow removed), and Snow tracking is correct. Failing = own Veil already up, or no Snow when the user cannot Mega Evolve into Snow Warning that turn. The thresholds were fixed before the run; restricting them to failing Veils was decided after a 3-session preview showed that turn-1 Mega + Aurora Veil is legal and strong.",
+  "results": {
+    "snow_tracking": "Typed tracker 26/26 and legacy tracker 26/26 correct on the Aurora Veil decisions that have a label or a ticker weather reading.",
+    "policy_wants_failing_veil": "01:04 B1 T6 (Mega Froslass + Rillaboom, Snow ended at the end of T5: 'The snow stopped', ticker Grassy Terrain 5/5 only): guard off, the v2 policy puts 97.5% on Aurora Veil, which fails. With Snow removed from the observation, a failing Veil is top-1 in 2/40 decisions and has up to 0.9999 mass (10:24 B1 T3 keeps 99.99% on Veil without Snow). The policy does not reliably read Snow for this move, so the rule says keep.",
+    "veil_already_up": "11 decisions with own Veil up: Aurora Veil mass at most 0.0007 with the guard off. The policy handles this half itself.",
+    "mega_exception_bug": "Before the fix the guard compared 'snow warning' with the dex id 'snowwarning', so it also masked Aurora Veil whenever Froslass could still Mega Evolve (13/40 decisions). It replaced a winning turn-1 Mega Froslass + Aurora Veil in 2 battles (23:30 B1 T1 99.6%, 10:42 B1 T1 99.8%; 10:42 is what the player did).",
+    "guard_effect_on_top1_before_fix": {"blocked_working_aurora_veil": 2, "blocked_failing_aurora_veil": 1, "mask_side_effect": 4},
+    "guard_effect_on_top1_after_fix": {"blocked_failing_aurora_veil": 1, "mask_side_effect": 3},
+    "mask_side_effect_note": "The legal mask is a model input, so masking a ~0-probability Veil still changes the top-1 command elsewhere. After the fix all 3 such changes come from the Veil-already-up half (23:30 B1 T2, 00:31 B1 T2, 10:42 B1 T5)."
+  },
+  "applied": [
+    "src/cv_bridge/switch_live_advisor.py: Mega exception compares ability ids; SwitchPolicyAdvisor.aurora_veil_guard (default True) switches the whole guard for counterfactuals.",
+    "tests: test_aurora_veil_guard_allows_turn1_mega_veil_and_masks_failing_veil, test_aurora_veil_guard_switch_only_changes_the_mask."
+  ],
+  "benchmark_effect_of_fix": "No score change on the three replay benchmarks; 2 dev decisions change advice: 10:42 B1 T1 'move 1 1, move 1 mega' -> 'move 1 1, move 3 mega' (Mega Aurora Veil), 00:50 B1 T2 'switch 1, switch 2' -> 'switch 2, move 4'.",
+  "open_choice": "Dropping the Veil-already-up half removes 3 mask side effects whose quality is unknown; not applied.",
+  "when_to_revisit": "Drop the no-Snow half only once the policy itself avoids failing Veils (a retrained checkpoint, or test-time search) — better Snow tracking alone does not fix 01:04 B1 T6, where tracking was already right."
+}

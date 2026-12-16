@@ -1,0 +1,59 @@
+Hydrapple @ Focus Sash
+Ability: regenerator
+Level: 50
+EVs: 32 HP / 5 Def / 19 SpA / 10 SpD
+Modest Nature
+- Earth Power
+- Fickle Beam
+- Leaf Storm
+- Syrup Bomb
+
+Garchomp @ Garchompite Z
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Flamethrower
+
+Latias @ Choice Specs
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 SpA / 32 Spe
+Bold Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Draco Meteor
+
+Corviknight @ Sitrus Berry
+Ability: pressure
+Level: 50
+EVs: 32 HP / 32 Def / 2 Spe
+Careful Nature
+- Roost
+- U-turn
+- Iron Defense
+- Iron Head
+
+Porygon-Z @ Life Orb
+Ability: download
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Ice Beam
+- Volt Switch
+- Tri Attack
+- Trick
+
+Golisopod @ Golisopite
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 SpD
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Leech Life

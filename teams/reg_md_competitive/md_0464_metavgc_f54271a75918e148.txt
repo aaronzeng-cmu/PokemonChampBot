@@ -1,0 +1,59 @@
+Victreebel @ Victreebelite
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Rash Nature
+- Giga Drain
+- Sucker Punch
+- Sludge Bomb
+- Strength Sap
+
+Machamp @ Sitrus Berry
+Ability: Guts
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Impish Nature
+- Storm Throw
+- Knock Off
+- Wide Guard
+- Bullet Punch
+
+Mr. Mime @ Focus Sash
+Ability: Soundproof
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- Fake Out
+- Dazzling Gleam
+- Taunt
+- Mystical Fire
+
+Pidgeot @ Pidgeotite
+Ability: Keen Eye
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Hurricane
+- Tailwind
+- Protect
+
+Krookodile @ Choice Scarf
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Bulldoze
+- High Horsepower
+- Knock Off
+- Rock Slide
+
+Metagross @ Weakness Policy
+Ability: Clear Body
+Level: 50
+EVs: 4 HP / 30 Atk / 1 Def / 31 Spe
+Jolly Nature
+- Psychic Fangs
+- Meteor Mash
+- Ice Punch
+- Protect

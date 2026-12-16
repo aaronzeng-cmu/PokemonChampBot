@@ -72,8 +72,12 @@ def fresh_output(path):
 
 
 def parameter_hash(model):
+    return parameter_hash_from_state(model.state_dict())
+
+
+def parameter_hash_from_state(weights):
     h = hashlib.sha256()
-    for name, tensor in sorted(model.state_dict().items()):
+    for name, tensor in sorted(weights.items()):
         h.update(name.encode())
         h.update(tensor.detach().cpu().contiguous().numpy().tobytes())
     return h.hexdigest()

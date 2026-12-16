@@ -16,6 +16,7 @@ from .regulation import (
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 from .helper_paths import resource_root, standalone, user_root
+from .showdown import pinned_showdown_dir
 
 
 def _load_dotenv() -> None:
@@ -97,13 +98,10 @@ DEFAULT_TEAM_PREVIEW = "/team 3456"
 META_DIR = ROOT_DIR / "teams" / "meta"
 PIKALYTICS_META_PATH = META_DIR / REGULATION.pikalytics_filename
 DEX_CACHE_PATH = META_DIR / REGULATION.dex_filename
-SHOWDOWN_DATA_DIR = Path(
-    os.environ.get(
-        "SHOWDOWN_DATA_DIR",
-        str(ROOT_DIR.parent / "pokemon-showdown" / "data"),
-    )
-)
-SHOWDOWN_DIR = Path(os.environ.get("SHOWDOWN_DIR", str(SHOWDOWN_DATA_DIR.parent)))
+# Pinned engine from config/simulator/pokemon_showdown.json (vendor/showdown-engine).
+# SHOWDOWN_DIR overrides the whole checkout; SHOWDOWN_DATA_DIR only the data folder.
+SHOWDOWN_DIR = Path(os.environ.get("SHOWDOWN_DIR") or pinned_showdown_dir())
+SHOWDOWN_DATA_DIR = Path(os.environ.get("SHOWDOWN_DATA_DIR") or SHOWDOWN_DIR / "data")
 
 # Battle helper (manual-play companion). Generated caches live under an ignored
 # data path; only small fixtures belong in the repository.
@@ -118,6 +116,11 @@ CHAMPIONS_BATTLE_DATA_BASE = os.environ.get(
     "CHAMPIONS_BATTLE_DATA_BASE", "https://championsbattledata.com"
 )
 BATTLE_HELPER_TEAM_INDEX_PATH = BATTLE_HELPER_DIR / f"team_index_{REGULATION.slug}.sqlite"
+# Public teams the helper matches opponents' previews against: the Showdown-validated
+# competitive corpus for the current regulation (teams/<slug>_competitive, written by
+# scripts/fetch_md_competitive_teams.py) when present, else the VGCPastes pool.
+_COMPETITIVE_TEAMS_DIR = ROOT_DIR / "teams" / f"{REGULATION.slug}_competitive"
+BATTLE_HELPER_PUBLIC_TEAMS_DIR = _COMPETITIVE_TEAMS_DIR if _COMPETITIVE_TEAMS_DIR.is_dir() else OPPONENT_POOL_DIR
 BATTLE_HELPER_ENGINE_SCRIPT = ROOT_DIR / "tools" / "champions_engine" / "engine_worker.js"
 BATTLE_HELPER_NODE = os.environ.get("BATTLE_HELPER_NODE", "node")
 # Provisional budget from the plan: accepted snapshot -> rendered analysis.
@@ -140,6 +143,7 @@ if standalone():
     SHOWDOWN_DATA_DIR = SHOWDOWN_DIR / "data"
     PIKALYTICS_META_PATH = resource_root() / "teams" / "meta" / REGULATION.pikalytics_filename
     OPPONENT_POOL_DIR = resource_root() / "teams" / "opponents"
+    BATTLE_HELPER_PUBLIC_TEAMS_DIR = OPPONENT_POOL_DIR
     OPPONENT_CSV_CACHE = resource_root() / "teams" / "sources" / REGULATION.opponent_csv_filename
 
 # DeepSeek macro strategist (API key via .env; empty = heuristic fallback)

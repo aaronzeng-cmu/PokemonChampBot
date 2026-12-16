@@ -1,0 +1,59 @@
+Decidueye @ Choice Band
+Ability: longreach
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Careful Nature
+- Leaf Blade
+- Spirit Shackle
+- Shadow Sneak
+- Poltergeist
+
+Golisopod @ Life Orb
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Jolly Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Close Combat
+
+Primarina @ Choice Specs
+Ability: torrent
+Level: 50
+EVs: 32 HP / 18 Def / 16 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Calm Mind
+
+Staraptor @ Staraptite
+Ability: intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Brave Bird
+- Roost
+- Blaze Kick
+
+Archaludon @ Assault Vest
+Ability: stamina
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Bold Nature
+- Draco Meteor
+- Flash Cannon
+- Thunderbolt
+- Aura Sphere
+
+Garchomp @ Choice Scarf
+Ability: roughskin
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Timid Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Draco Meteor

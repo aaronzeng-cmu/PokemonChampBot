@@ -1,0 +1,59 @@
+Meowscarada @ Choice Scarf
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- U-turn
+- Knock Off
+- Triple Axel
+- Flower Trick
+
+Bellibolt @ Sitrus Berry
+Ability: Electromorphosis
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Light Screen
+- Soak
+- Parabolic Charge
+- Slack Off
+
+Lopunny @ Lopunnite
+Ability: Limber
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Drain Punch
+- Baton Pass
+- Cotton Guard
+- Encore
+
+Garchomp @ Focus Sash
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Swords Dance
+- Outrage
+- Stealth Rock
+- Earthquake
+
+Volcarona @ Chesto Berry
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 32 Def / 2 Spe
+Bold Nature
+- Rest
+- Fiery Dance
+- Quiver Dance
+- Giga Drain
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 22 HP / 11 Def / 1 SpA / 32 Spe
+Timid Nature
+- Draining Kiss
+- Stored Power
+- Calm Mind
+- Chilling Water

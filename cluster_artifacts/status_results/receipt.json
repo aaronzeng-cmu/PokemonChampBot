@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "e643725e63b7e0f9217c9c6c7e32400a1539deccb399a5070a8fdf15e0dc5513",
+  "bundle_sha256": "03f946fdbe6c77079e1338e4df0239cc5af199038d63c6882c053986cf02fe89",
+  "files": {
+    "protocol.json": "430bf1a38b5475fe98df09f06de4cef2c82a2e3df380a778981ef407a10d16de",
+    "runs/A_control/final.pt": "89471680484a25bcd58db5940648db8b18c2e291aad7fb6a06788287104d7b0d",
+    "runs/A_control/summary.json": "208bfa83df28efd06effc8b3c4a3c85338c804daf1721e615147c0e6c2fd0acd",
+    "runs/A_control/metrics.jsonl": "acc2c9d3aa0bad6fc4ea54efe103e2cd66f601f1809cf5b74250b03a3f632da2",
+    "runs/B_observations/final.pt": "96556b142ce91abf521b7d00d04ca08d0252fd84b2c3bffdad6b1d7f76406ca2",
+    "runs/B_observations/summary.json": "902a8a7d729155464ce60e1c8655c0d1c062fd7ce5e9480ac4a8d3781d67e3d6",
+    "runs/B_observations/metrics.jsonl": "214374b64dc0423aa884f0edd6e19f0c5dc8373d1fcc617cff84e532d523cad9",
+    "runs/C_specialists/final.pt": "094815d008c98dd7250fc1e19d90ecc920055a3f573940752700e7809b329ced",
+    "runs/C_specialists/summary.json": "b4d711aa8704765b8112589405df6c877116db0af075cc5dff02ac0a6c030077",
+    "runs/C_specialists/metrics.jsonl": "88ec44a9840e2fe12a2bfbc15fc7986f25fd4b89f6b88c7911d1051006245a34",
+    "runs/D_combined/final.pt": "6b6ea66fe720b7311dfc4d9074dd1eb7a6d65d44c5c27c07a6c7d0bd3c3cfadf",
+    "runs/D_combined/summary.json": "176a644259b3c88a2dae219fd9c4ad20ffc880bee1771cc13b2a8eff124eeb26",
+    "runs/D_combined/metrics.jsonl": "fa0caf59e6973626d6456eee0169928a478a19dde0d443bf8647fb0e9f3fef35"
+  }
+}

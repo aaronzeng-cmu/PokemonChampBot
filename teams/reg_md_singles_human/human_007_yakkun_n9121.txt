@@ -1,0 +1,59 @@
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Careful Nature
+- Leech Life
+- Iron Head
+- Sucker Punch
+- U-turn
+
+Meowscarada @ Choice Band
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Flower Trick
+- Triple Axel
+- Play Rough
+- U-turn
+
+Rotom-Heat @ Assault Vest
+Ability: Levitate
+Level: 50
+EVs: 32 HP / 21 Def / 13 SpA
+Quiet Nature
+- Overheat
+- Thunderbolt
+- Volt Switch
+- Foul Play
+
+Primarina @ Sitrus Berry
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 24 Def / 6 SpA / 4 SpD
+Bold Nature
+- Sparkling Aria
+- Aqua Jet
+- Moonblast
+- Encore
+
+Garchomp @ Focus Sash
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Outrage
+- Dragon Tail
+- Stealth Rock
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Level: 50
+EVs: 3 HP / 31 SpA / 32 Spe
+Timid Nature
+- Shadow Ball
+- Make It Rain
+- Trick
+- Recover

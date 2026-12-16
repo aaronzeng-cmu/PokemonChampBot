@@ -1,0 +1,59 @@
+Dondozo @ Leftovers
+Ability: Unaware
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Protect
+- Wave Crash
+- Order Up
+- Rock Slide
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Protect
+- Psychic Fangs
+- Steel Roller
+- Stomping Tantrum
+
+Tatsugiri @ Tatsugirinite
+Ability: Commander
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Muddy Water
+- Draco Meteor
+- Icy Wind
+
+Indeedee-F @ Sitrus Berry
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Relaxed Nature
+- Protect
+- Follow Me
+- Psychic
+- Helping Hand
+
+Regieleki @ Life Orb
+Ability: Transistor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Electroweb
+- Thunderbolt
+- Volt Switch
+
+Dragonite @ Assault Vest
+Ability: Inner Focus
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Outrage
+- Low Kick
+- Stomping Tantrum
+- Ice Punch

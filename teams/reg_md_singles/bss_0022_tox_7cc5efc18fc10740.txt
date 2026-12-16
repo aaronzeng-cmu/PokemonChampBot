@@ -1,0 +1,58 @@
+Hippowdon @ Sitrus Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 5 Def / 28 SpD / 1 Spe
+Careful Nature
+- Earthquake
+- Yawn
+- Whirlwind
+- Stealth Rock
+
+Gyarados @ Gyaradosite
+Ability: intimidate
+Level: 50
+EVs: 19 HP / 32 Atk / 15 Spe
+Adamant Nature
+- Crunch
+- Ice Fang
+- Power Whip
+- Dragon Dance
+
+Kingambit @ Lum Berry
+Ability: Supreme Overlord
+Level: 50
+EVs: 8 HP / 32 Atk / 2 Def / 24 Spe
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance
+
+Primarina @ Leftovers
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 30 Def / 4 SpA
+Quiet Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Encore
+
+Metagross @ Metagrossite
+Ability: clearbody
+Level: 50
+EVs: 32 HP / 30 Def / 4 Spe
+Impish Nature
+- Psychic Fangs
+- Body Press
+- Iron Defense
+- Bullet Punch
+
+Dragapult @ Life Orb
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Shadow Ball
+- Draco Meteor
+- Thunderbolt
+- Curse

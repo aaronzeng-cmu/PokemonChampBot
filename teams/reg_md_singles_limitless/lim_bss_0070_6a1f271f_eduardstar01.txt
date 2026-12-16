@@ -1,0 +1,59 @@
+Espathra @ Sitrus Berry
+Ability: Speed Boost
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Bold Nature
+- Lumina Crash
+- Baton Pass
+- Calm Mind
+- Protect
+
+Dragapult @ Focus Sash
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Darts
+- Sucker Punch
+- Baton Pass
+- Dragon Dance
+
+Alakazam @ Alakazite
+Ability: Inner Focus
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Psychic
+- Shadow Ball
+- Recover
+- Dazzling Gleam
+
+Beedrill @ Beedrillite
+Ability: Sniper
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Cross Poison
+- Dual Wingbeat
+- Drill Run
+- Lunge
+
+Archaludon @ Leftovers
+Ability: Sturdy
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Flash Cannon
+- Dragon Pulse
+- Dark Pulse
+- Thunderbolt
+
+Aerodactyl @ King's Rock
+Ability: Unnerve
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Earthquake
+- Dual Wingbeat
+- Thunder Fang

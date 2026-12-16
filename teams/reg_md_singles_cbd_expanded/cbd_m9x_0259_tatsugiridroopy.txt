@@ -1,0 +1,59 @@
+Tatsugiri-Droopy @ Roseli Berry
+Ability: stormdrain
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Timid Nature
+- Surf
+- Draco Meteor
+- Baton Pass
+- Mirror Coat
+
+Slowking-Galar @ Assault Vest
+Ability: regenerator
+Level: 50
+EVs: 32 HP / 20 SpA / 14 SpD
+Modest Nature
+- Flamethrower
+- Sludge Bomb
+- Ice Beam
+- Mud Shot
+
+Gliscor @ Choice Band
+Ability: poisonheal
+Level: 50
+EVs: 29 HP / 5 Def / 32 SpD
+Careful Nature
+- Earthquake
+- Protect
+- Toxic
+- U-turn
+
+Ceruledge @ Life Orb
+Ability: weakarmor
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Impish Nature
+- Bitter Blade
+- Shadow Sneak
+- Poltergeist
+- Destiny Bond
+
+Rillaboom @ Miracle Seed
+Ability: grassysurge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Superpower
+
+Garchomp @ Garchompite Z
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Flamethrower

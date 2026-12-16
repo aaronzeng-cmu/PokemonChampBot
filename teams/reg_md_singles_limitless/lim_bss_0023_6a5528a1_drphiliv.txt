@@ -1,0 +1,59 @@
+Meowscarada @ Choice Scarf
+Ability: Overgrow
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Flower Trick
+- Knock Off
+- Play Rough
+- Triple Axel
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Timid Nature
+- Dragon Pulse
+- Flamethrower
+- Ice Beam
+- Thunderbolt
+
+Gallade @ Expert Belt
+Ability: Sharpness
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Sacred Sword
+- Psycho Cut
+- Leaf Blade
+- Shadow Sneak
+
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Timid Nature
+- Earth Power
+- Stealth Rock
+- Power Gem
+- Sludge Bomb
+
+Delphox @ Delphoxite
+Ability: Blaze
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Flamethrower
+- Dazzling Gleam
+- Shadow Ball
+- Psychic
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Jolly Nature
+- Play Rough
+- Shadow Sneak
+- Wood Hammer
+- Shadow Claw

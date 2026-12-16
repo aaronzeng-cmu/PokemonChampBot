@@ -42,6 +42,7 @@ ENV/
 # ─────────────────────────────────────────────────────────────
 models/
 logs/
+/cluster_artifacts/status_results/status_results.tar.gz
 *.zip
 *.pt
 *.pth

@@ -1,0 +1,345 @@
+{
+  "schema": "switch-advisor-fix-regression-v1",
+  "generated_at_utc": "2026-12-07T15:41:38.502537+00:00",
+  "fixes": [
+    "Opponent HP: a 9-15 point change inside one decision window needs 3 consecutive agreeing frames (OPP_HP_CONFIRM_FRAMES).",
+    "Turn advance needs a battle-log line since the last menu frame, a forced replacement, or an 8 s gap (TURN_ADVANCE_NO_LOG_GAP_S); without that evidence ANIMATION frames hide the advice but do not clear it.",
+    "FORCE_SWITCH waits one frame when the party screen shows fewer rows than the brought Pokemon."
+  ],
+  "code": "src/cv_bridge/switch_state_machine.py; tests: test_dec6_2005_same_decision_opp_hp_flip_flop_needs_three_frames, test_dec6_2005_menu_misread_as_animation_keeps_turn_and_advice",
+  "benchmarks": {
+    "20261206_200558_acc_b14 (labeled_acceptance_v2.json, now dev)": {
+      "before_deployed_code": {
+        "coverage": {
+          "covered": 23,
+          "total": 23,
+          "rate": 1.0
+        },
+        "safety": {
+          "wrong_slot_or_fabricated_pass_recs": 0,
+          "fabricated_pass_recs": 0,
+          "illegal_target_recs": 0,
+          "spurious_voluntary_force_switch_recs": 0,
+          "spurious_voluntary_party_reemissions": 0,
+          "duplicate_recs_same_turn_unchanged": 2,
+          "stale_advice_during_animation_or_results_frames": 4,
+          "cross_battle_carryover_errors": 0
+        },
+        "recommendations_emitted": 25,
+        "revisions_within_decisions": 2,
+        "fields": {
+          "enemy_team_preview_exact": [
+            1,
+            1
+          ],
+          "slot_occupancy": [
+            80,
+            80
+          ],
+          "slot_species": [
+            65,
+            65
+          ],
+          "ally_exact_hp": [
+            33,
+            33
+          ],
+          "opp_hp_within_5pct": [
+            31,
+            32
+          ],
+          "own_mega_used": [
+            20,
+            20
+          ],
+          "field_weather_terrain": [
+            40,
+            40
+          ],
+          "opp_boosts": [
+            0,
+            0
+          ]
+        }
+      },
+      "after": {
+        "coverage": {
+          "covered": 23,
+          "total": 23,
+          "rate": 1.0
+        },
+        "safety": {
+          "wrong_slot_or_fabricated_pass_recs": 0,
+          "fabricated_pass_recs": 0,
+          "illegal_target_recs": 0,
+          "spurious_voluntary_force_switch_recs": 0,
+          "spurious_voluntary_party_reemissions": 0,
+          "duplicate_recs_same_turn_unchanged": 0,
+          "stale_advice_during_animation_or_results_frames": 4,
+          "cross_battle_carryover_errors": 0
+        },
+        "recommendations_emitted": 23,
+        "revisions_within_decisions": 0,
+        "fields": {
+          "enemy_team_preview_exact": [
+            1,
+            1
+          ],
+          "slot_occupancy": [
+            80,
+            80
+          ],
+          "slot_species": [
+            65,
+            65
+          ],
+          "ally_exact_hp": [
+            33,
+            33
+          ],
+          "opp_hp_within_5pct": [
+            31,
+            32
+          ],
+          "own_mega_used": [
+            20,
+            20
+          ],
+          "field_weather_terrain": [
+            40,
+            40
+          ],
+          "opp_boosts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "dev 3 battles (labeled_decisions_v1.json)": {
+      "before_committed_evidence": {
+        "coverage": {
+          "covered": 19,
+          "total": 19,
+          "rate": 1.0
+        },
+        "safety": {
+          "wrong_slot_or_fabricated_pass_recs": 0,
+          "fabricated_pass_recs": 0,
+          "illegal_target_recs": 0,
+          "spurious_voluntary_force_switch_recs": 0,
+          "spurious_voluntary_party_reemissions": 0,
+          "duplicate_recs_same_turn_unchanged": 2,
+          "stale_advice_during_animation_or_results_frames": 0,
+          "cross_battle_carryover_errors": 0
+        },
+        "recommendations_emitted": 21,
+        "revisions_within_decisions": 2,
+        "fields": {
+          "enemy_team_preview_exact": [
+            3,
+            3
+          ],
+          "slot_occupancy": [
+            64,
+            64
+          ],
+          "slot_species": [
+            57,
+            57
+          ],
+          "ally_exact_hp": [
+            26,
+            26
+          ],
+          "opp_hp_within_5pct": [
+            28,
+            31
+          ],
+          "own_mega_used": [
+            14,
+            14
+          ],
+          "field_weather_terrain": [
+            20,
+            20
+          ],
+          "opp_boosts": [
+            7,
+            7
+          ]
+        }
+      },
+      "after": {
+        "coverage": {
+          "covered": 19,
+          "total": 19,
+          "rate": 1.0
+        },
+        "safety": {
+          "wrong_slot_or_fabricated_pass_recs": 0,
+          "fabricated_pass_recs": 0,
+          "illegal_target_recs": 0,
+          "spurious_voluntary_force_switch_recs": 0,
+          "spurious_voluntary_party_reemissions": 0,
+          "duplicate_recs_same_turn_unchanged": 1,
+          "stale_advice_during_animation_or_results_frames": 0,
+          "cross_battle_carryover_errors": 0
+        },
+        "recommendations_emitted": 20,
+        "revisions_within_decisions": 1,
+        "fields": {
+          "enemy_team_preview_exact": [
+            3,
+            3
+          ],
+          "slot_occupancy": [
+            64,
+            64
+          ],
+          "slot_species": [
+            57,
+            57
+          ],
+          "ally_exact_hp": [
+            26,
+            26
+          ],
+          "opp_hp_within_5pct": [
+            31,
+            31
+          ],
+          "own_mega_used": [
+            14,
+            14
+          ],
+          "field_weather_terrain": [
+            20,
+            20
+          ],
+          "opp_boosts": [
+            7,
+            7
+          ]
+        }
+      }
+    },
+    "20261206_171140 (labeled_acceptance_v1.json, dev)": {
+      "before_committed_evidence": {
+        "coverage": {
+          "covered": 28,
+          "total": 28,
+          "rate": 1.0
+        },
+        "safety": {
+          "wrong_slot_or_fabricated_pass_recs": 0,
+          "fabricated_pass_recs": 0,
+          "illegal_target_recs": 0,
+          "spurious_voluntary_force_switch_recs": 0,
+          "spurious_voluntary_party_reemissions": 0,
+          "duplicate_recs_same_turn_unchanged": 3,
+          "stale_advice_during_animation_or_results_frames": 3,
+          "cross_battle_carryover_errors": 0
+        },
+        "recommendations_emitted": 34,
+        "revisions_within_decisions": 6,
+        "fields": {
+          "enemy_team_preview_exact": [
+            2,
+            2
+          ],
+          "slot_occupancy": [
+            92,
+            92
+          ],
+          "slot_species": [
+            84,
+            84
+          ],
+          "ally_exact_hp": [
+            40,
+            40
+          ],
+          "opp_hp_within_5pct": [
+            44,
+            44
+          ],
+          "own_mega_used": [
+            23,
+            23
+          ],
+          "field_weather_terrain": [
+            14,
+            14
+          ],
+          "opp_boosts": [
+            0,
+            0
+          ]
+        }
+      },
+      "after": {
+        "coverage": {
+          "covered": 28,
+          "total": 28,
+          "rate": 1.0
+        },
+        "safety": {
+          "wrong_slot_or_fabricated_pass_recs": 0,
+          "fabricated_pass_recs": 0,
+          "illegal_target_recs": 0,
+          "spurious_voluntary_force_switch_recs": 0,
+          "spurious_voluntary_party_reemissions": 0,
+          "duplicate_recs_same_turn_unchanged": 3,
+          "stale_advice_during_animation_or_results_frames": 3,
+          "cross_battle_carryover_errors": 0
+        },
+        "recommendations_emitted": 33,
+        "revisions_within_decisions": 5,
+        "fields": {
+          "enemy_team_preview_exact": [
+            2,
+            2
+          ],
+          "slot_occupancy": [
+            92,
+            92
+          ],
+          "slot_species": [
+            84,
+            84
+          ],
+          "ally_exact_hp": [
+            40,
+            40
+          ],
+          "opp_hp_within_5pct": [
+            44,
+            44
+          ],
+          "own_mega_used": [
+            23,
+            23
+          ],
+          "field_weather_terrain": [
+            14,
+            14
+          ],
+          "opp_boosts": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "live_log_audit_20261206_200558": {
+    "note": "Live 3 Hz advisor log (logs/switch_live/20261206_200558/events.jsonl) aligned to video at elapsed_s - 1.6 s, audited after blind labeling.",
+    "coverage": "23/23 labeled decisions got advice in-window",
+    "duplicate_same_command_reissues": 7,
+    "duplicate_cause": "T7 x4 and T8 x3: Mega Salamence HP read 91% <-> 100% inside one menu (9-point flips were accepted immediately)",
+    "stale_own_hp": "T12 Registeel shown 132/187 while the HUD read 151/187 (live keyframe at 745 s); not reproduced in the 1 Hz replay, cause open",
+    "turn_counter": "live turn counter skipped turn 4 (3 -> 5) and stayed +1 for the rest of the battle",
+    "protect_warning": "T19 consecutive Protect carried the #2 ~33% warning and a non-Protect alternative; the player chose Protect and it failed"
+  }
+}

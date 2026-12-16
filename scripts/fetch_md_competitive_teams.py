@@ -27,6 +27,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -47,12 +48,21 @@ DEV_POOL_JSON = ROOT / "data/reg_md/md_dev_pool_v1.json"
 CARRYOVER_ROSTER_JSON = ROOT / "data/reg_mc/mc_train_roster_921.json"
 VGC_PASTES_SHEET_ID = "1axlwmzPA49rYkqXh7zHvAtSP-TKbM0ijGYBPRflLSWw"
 
-# Verified Day-1 community Regulation M-D Pokepastes
+# Verified community Regulation M-D Pokepastes (all real published spreads)
 SEEDED_MD_PASTES: tuple[tuple[str, str], ...] = (
-    ("46c82c003fd7cbf0", "Community Reg M-D Pokepaste (Day 1)"),
-    ("63f94c57dcdc5a03", "Community Reg M-D Pokepaste (Day 1)"),
-    ("b0da5c7051d111c0", "Community Reg M-D Pokepaste (Day 1)"),
-    ("dec475baddfc4a1b", "Community Reg M-D Pokepaste (Day 1)"),
+    ("46c82c003fd7cbf0", "Community Reg M-D Pokepaste (Standard 222 Dondozo)"),
+    ("63f94c57dcdc5a03", "Community Reg M-D Pokepaste (Mirror Herb Trick Room)"),
+    ("b0da5c7051d111c0", "Community Reg M-D Pokepaste (Weakness Policy Armarouge)"),
+    ("dec475baddfc4a1b", "Community Reg M-D Pokepaste (Dondozo Froslass)"),
+    ("5311a8fdb289cd96", "Community Reg M-D Pokepaste (Life Orb Heatran)"),
+    ("f18313b8f67a8a9b", "Community Reg M-D Pokepaste (Magma Storm Heatran)"),
+    ("32e69c9689d4dbc8", "Community Reg M-D Pokepaste (Perish Flamigo Dozo)"),
+    ("5a6b70b26e80e82f", "Community Reg M-D Pokepaste (Regidrago Charizard)"),
+    ("d437543d05157e10", "Community Reg M-D Pokepaste (Regidrago Psyspam)"),
+    ("9b247006cd6fa522", "Community Reg M-D Pokepaste (Regidrago Glimmora)"),
+    ("199126b8041bb320", "Community Reg M-D Pokepaste (Regieleki Rain)"),
+    ("f3691b4dd0592169", "Community Reg M-D Pokepaste (Terrakion Beat Up)"),
+    ("bdb5a09fdeb3fb22", "Community Reg M-D Pokepaste (Latios Balance)"),
 )
 
 # Notable Regulation M-D newcomer species, items, and moves for coverage reporting
@@ -135,10 +145,22 @@ def _ssl_ctx() -> ssl.SSLContext:
     return ssl.create_default_context(cafile=certifi.where())
 
 
-def http_get(url: str, *, timeout: float = 30.0, accept: str = "*/*") -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept})
-    with urllib.request.urlopen(req, timeout=timeout, context=_ssl_ctx()) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+def http_get(url: str, *, timeout: float = 30.0, accept: str = "*/*", retries: int = 3) -> str:
+    last_exc: Exception | None = None
+    for attempt in range(max(1, retries)):
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": f"Mozilla/5.0 ({USER_AGENT})", "Accept": accept},
+            )
+            with urllib.request.urlopen(req, timeout=timeout, context=_ssl_ctx()) as resp:
+                return resp.read().decode("utf-8", errors="replace")
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            if attempt + 1 < retries:
+                time.sleep(1.0 * (attempt + 1))
+    assert last_exc is not None
+    raise last_exc
 
 
 def http_get_json(url: str, *, timeout: float = 30.0) -> Any:
@@ -231,10 +253,10 @@ def clean_and_enrich_export(
     dex: dict[str, dict[str, Any]],
     *,
     meta_evs_by_species: dict[str, dict[str, int]] | None = None,
-) -> tuple[str, str]:
+) -> tuple[str, str, int]:
     """Normalize Mega headers, Champions SP spreads, and missing EVs.
 
-    Returns (normalized_export, ev_source).
+    Returns (normalized_export, ev_source, exact_ev_mons).
     """
     text = convert_export_to_champions(normalize_newlines(raw_export))
     blocks = [b.strip() for b in re.split(r"\n\s*\n", text) if b.strip()]
@@ -308,16 +330,16 @@ def clean_and_enrich_export(
 
         out_blocks.append("\n".join(lines))
 
-    if inferred_count == 0 and meta_count == 0:
+    if inferred_count == 0 and meta_count == 0 and exact_count > 0:
         ev_source = "exact_pokepaste"
-    elif exact_count > 0 and inferred_count > 0:
+    elif exact_count > 0 and (inferred_count > 0 or meta_count > 0):
         ev_source = "partial_sp_completed"
     elif meta_count > 0 and inferred_count == 0:
         ev_source = "metavgc_sp"
     else:
         ev_source = "ots_nature_sp"
 
-    return "\n\n".join(out_blocks).strip() + "\n", ev_source
+    return "\n\n".join(out_blocks).strip() + "\n", ev_source, exact_count
 
 
 def cached_pokepaste(paste_id: str, cache_dir: Path, delay_s: float = 0.12) -> str:
@@ -332,10 +354,26 @@ def cached_pokepaste(paste_id: str, cache_dir: Path, delay_s: float = 0.12) -> s
     return raw
 
 
-def discover_metavgc_md(cache_dir: Path, delay_s: float = 0.12) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def discover_metavgc_md(
+    cache_dir: Path,
+    delay_s: float = 0.08,
+    max_workers: int = 4,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     candidates: list[dict[str, Any]] = []
-    meta: dict[str, Any] = {"source": "metavgc", "slugs_discovered": 0, "errors": []}
+    meta: dict[str, Any] = {"source": "metavgc", "slugs_discovered": 0, "sitemap_slugs": 0, "errors": []}
     slugs: set[str] = set()
+
+    # 1. Discover all Reg M-D team pages via sitemap.xml (covers hundreds of real-EV tournament pokepastes!)
+    try:
+        sm_xml = http_get("https://metavgc.com/sitemap.xml", timeout=60.0, retries=4)
+        sm_slugs = {
+            m.group(1)
+            for m in re.finditer(r"https?://metavgc\.com/teams/([a-z0-9][a-z0-9-]*m-?d[a-z0-9-]*)", sm_xml, re.IGNORECASE)
+        }
+        meta["sitemap_slugs"] = len(sm_slugs)
+        slugs.update(sm_slugs)
+    except Exception as exc:  # noqa: BLE001
+        meta["errors"].append(f"sitemap.xml: {exc}")
 
     for list_url in (
         "https://metavgc.com/teams?regulation=reg-md",
@@ -369,23 +407,32 @@ def discover_metavgc_md(cache_dir: Path, delay_s: float = 0.12) -> tuple[list[di
 
     sorted_slugs = sorted(slugs)
     meta["slugs_discovered"] = len(sorted_slugs)
+    meta_cache_dir = cache_dir / "_metavgc_meta"
+    meta_cache_dir.mkdir(parents=True, exist_ok=True)
 
-    for slug in sorted_slugs:
+    def _fetch_slug(slug: str) -> tuple[dict[str, Any] | None, str | None]:
         url = f"https://metavgc.com/teams/{slug}"
+        mpath = meta_cache_dir / f"{hashlib.sha1(slug.encode('utf-8')).hexdigest()[:16]}.json"
         try:
-            page = http_get(url)
+            if mpath.is_file():
+                info = json.loads(mpath.read_text(encoding="utf-8"))
+                if not info.get("paste_id"):
+                    return None, None
+                raw_export = cached_pokepaste(info["paste_id"], cache_dir, delay_s=0.0)
+                return {**info, "raw_export": raw_export}, None
+
+            page = http_get(url, timeout=25.0)
             pm = POKEPAST_RE.search(page)
             if not pm:
-                meta["errors"].append(f"{slug}: no pokepast.es link")
-                continue
+                mpath.write_text(json.dumps({"slug": slug, "paste_id": ""}), encoding="utf-8")
+                return None, None
             paste_id = pm.group(1)
             unesc = page.replace('\\"', '"')
             player_m = re.search(r'"player":"([^"]+)"', unesc)
             tour_m = re.search(r'"tournament":"([^"]+)"', unesc)
             date_m = re.search(r'"tournamentDate":"([^"]+)"', unesc)
             title_m = re.search(r'"title":"([^"]+)"', unesc)
-            raw_export = cached_pokepaste(paste_id, cache_dir, delay_s=delay_s)
-            candidates.append({
+            info = {
                 "source": "metavgc",
                 "source_id": f"metavgc_{paste_id}",
                 "source_url": url,
@@ -395,10 +442,22 @@ def discover_metavgc_md(cache_dir: Path, delay_s: float = 0.12) -> tuple[list[di
                 "tournament": tour_m.group(1) if tour_m else "MetaVGC Reg M-D",
                 "date": date_m.group(1) if date_m else "",
                 "title": title_m.group(1) if title_m else slug,
-                "raw_export": raw_export,
-            })
+            }
+            mpath.write_text(json.dumps(info), encoding="utf-8")
+            raw_export = cached_pokepaste(paste_id, cache_dir, delay_s=delay_s)
+            return {**info, "raw_export": raw_export}, None
         except Exception as exc:  # noqa: BLE001
-            meta["errors"].append(f"{slug}: {exc}")
+            return None, f"{slug}: {exc}"
+
+    with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
+        futs = [pool.submit(_fetch_slug, s) for s in sorted_slugs]
+        for fut in as_completed(futs):
+            cand, err = fut.result()
+            if cand is not None:
+                candidates.append(cand)
+            if err:
+                meta["errors"].append(err)
+    candidates.sort(key=lambda c: c["source_id"])
     return candidates, meta
 
 
@@ -743,18 +802,66 @@ def packed_family_hash(packed: str) -> str:
     return family_hash(sp)
 
 
+# ev_source (how the export got its stat points) -> how the Battle Helper may use them.
+SPREAD_BASIS = {
+    "exact_pokepaste": "published",
+    "metavgc_sp": "inferred",  # a per-species meta spread, not this team's own
+    "partial_sp_completed": "partial",
+    "ots_nature_sp": "inferred",
+}
+
+
+def write_helper_manifest(teams: list[dict[str, Any]], out_dir: Path) -> Path:
+    """Write the manifest the Battle Helper's team index reads beside the exports.
+
+    Spreads completed by ``infer_champions_sp`` are marked ``inferred``/``partial``;
+    the helper drops them rather than presenting a guess as a published spread.
+    """
+    labels = {"metavgc": "MetaVGC", "limitless_vgc": "Limitless", "pokepaste_seeded": "Pokepaste"}
+    rows = []
+    for t in teams:
+        source = str(t.get("source") or "")
+        detail = " · ".join(str(x) for x in (t.get("player"), t.get("tournament")) if x)
+        rows.append({
+            "file": t["file"],
+            "team_id": t["team_id"],
+            "paste_id": str(t.get("pokepaste_url") or "").rpartition("/")[2],
+            "source": source,
+            "source_name": f"{labels.get(source, source)} {detail}".strip(),
+            "source_url": t.get("pokepaste_url") or t.get("source_url") or "",
+            "description": t.get("title") or "",
+            "spread_basis": SPREAD_BASIS.get(str(t.get("ev_source")), "inferred"),
+        })
+    path = out_dir / "manifest.json"
+    payload = {
+        "schema": "helper-public-teams-v1",
+        "regulation": "MD",
+        "format_id": FORMAT_ID,
+        "generator": "scripts/fetch_md_competitive_teams.py",
+        "teams": rows,
+    }
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out-dir", type=Path, default=ROOT / "teams/reg_md_competitive")
     ap.add_argument("--manifest", type=Path, default=ROOT / "data/reg_md/md_competitive_teams.json")
     ap.add_argument("--roster-out", type=Path, default=ROOT / "data/reg_md/md_train_roster_v1.json")
-    ap.add_argument("--cache-dir", type=Path, default=ROOT / "tmp/md_pokepaste_cache")
+    ap.add_argument("--cache-dir", type=Path, default=ROOT / "build/md_pokepaste_cache")
     ap.add_argument("--showdown-root", type=Path, default=SHOWDOWN_ROOT,
                     help="Pinned Showdown checkout (default: from data/<reg>/showdown_*_manifest.json)")
     ap.add_argument("--extra-pastes", nargs="*", default=[])
     ap.add_argument("--limitless-limit", type=int, default=100)
     ap.add_argument("--delay", type=float, default=0.10)
+    ap.add_argument("--helper-manifest-only", action="store_true",
+                    help="only rewrite <out-dir>/manifest.json from --manifest (no network)")
     args = ap.parse_args()
+    if args.helper_manifest_only:
+        teams = json.loads(args.manifest.read_text(encoding="utf-8"))["teams"]
+        print(f"wrote {write_helper_manifest(teams, args.out_dir)} ({len(teams)} teams)")
+        return 0
     if args.showdown_root is None:
         from src.doubles.selfplay.common import showdown_engine_root
         args.showdown_root = showdown_engine_root()
@@ -791,16 +898,19 @@ def main() -> int:
     batch_inputs = []
     enriched_meta = []
     for idx, cand in enumerate(all_candidates):
-        norm_export, ev_source = clean_and_enrich_export(cand["raw_export"], dex)
+        norm_export, ev_source, exact_ev_mons = clean_and_enrich_export(cand["raw_export"], dex)
         batch_inputs.append({"idx": idx, "export": norm_export})
-        enriched_meta.append((norm_export, ev_source))
+        enriched_meta.append((norm_export, ev_source, exact_ev_mons))
 
     val_results = validate_batch_showdown(batch_inputs, args.showdown_root, FORMAT_ID)
     res_by_idx = {r["idx"]: r for r in val_results}
 
-    # Deduplicate by exact packed team (keep highest-fidelity EV source first: exact_pokepaste > partial > ots)
-    ev_rank = {"exact_pokepaste": 0, "metavgc_sp": 1, "partial_sp_completed": 2, "ots_nature_sp": 3}
-    order = sorted(range(len(all_candidates)), key=lambda i: (ev_rank.get(enriched_meta[i][1], 9), i))
+    # Deduplicate by exact packed team (keep highest-fidelity EV source & most exact EV mons first!)
+    ev_rank = {"exact_pokepaste": 0, "partial_sp_completed": 1, "metavgc_sp": 2, "ots_nature_sp": 3}
+    order = sorted(
+        range(len(all_candidates)),
+        key=lambda i: (ev_rank.get(enriched_meta[i][1], 9), -enriched_meta[i][2], i),
+    )
 
     valid_teams: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
@@ -809,7 +919,7 @@ def main() -> int:
 
     for i in order:
         cand = all_candidates[i]
-        norm_export, ev_source = enriched_meta[i]
+        norm_export, ev_source, exact_ev_mons = enriched_meta[i]
         res = res_by_idx[i]
         if not res["ok"]:
             rejected.append({
@@ -832,7 +942,7 @@ def main() -> int:
         highlights_moves = sorted(set(res["move_ids"]) & MD_NEWCOMER_MOVES)
         team_idx = len(valid_teams) + 1
         safe_id = re.sub(r"[^a-z0-9_-]+", "_", cand["source_id"].lower()).strip("_")[:48]
-        team_id = f"md_{team_idx:03d}_{safe_id}"
+        team_id = f"md_{team_idx:04d}_{safe_id}"
         seen_packed[packed] = team_id
         valid_teams.append({
             "team_id": team_id,
@@ -845,6 +955,7 @@ def main() -> int:
             "date": cand["date"],
             "title": cand["title"],
             "ev_source": ev_source,
+            "exact_ev_mons": exact_ev_mons,
             "species": res["species"],
             "md_newcomer_highlights": {
                 "species": highlights_species,
@@ -865,6 +976,7 @@ def main() -> int:
         fname = f"{t['team_id']}.txt"
         (args.out_dir / fname).write_text(t["export"], encoding="utf-8", newline="\n")
         t["file"] = fname
+    write_helper_manifest(valid_teams, args.out_dir)
 
     source_counts = dict(Counter(t["source"] for t in valid_teams))
     ev_source_counts = dict(Counter(t["ev_source"] for t in valid_teams))
