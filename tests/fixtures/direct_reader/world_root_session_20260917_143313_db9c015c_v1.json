@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "promotion": false,
+  "session": "20260917_143313_db9c015c",
+  "build": {
+    "version_name": "1.2.1",
+    "version_code": "3796"
+  },
+  "note": "Positive live result after class rediscovery. Attach missed BattleLocalUserData/WorldData/SideData/TeamData/EffectManagement. After battle UI ready, attempt 1 rediscovered all five. Owned static pointee was PKB.Battle.BattleUserData. Root locked from owned_local_user 448 ms after rediscovery (10.7 s after UI-graph ready while IL2CPP classes initialized). 633 non-partial world graphs, two sides, local team expanded, opponent opaque. Heap stayed noisy (246-257 BattleUserData, 4-13 live WorldData) but the owned lock was retained. Grassy Terrain MdId 28 on the world graph. Weather id 0 the whole match. Clean stop.request, exit_code=0, taps off. A.6 canary had 408 world-graph rows and zero world_graph_unavailable blockers; remaining blocker is stable_battle_slot_mapping_unavailable.",
+  "ready": true,
+  "failed": false,
+  "exit_code": 0,
+  "control_enabled": false,
+  "state_authority": false,
+  "taps_enabled": false,
+  "world_graph_candidates": 633,
+  "world_graph_partial": 0,
+  "world_graph_unavailable": 26,
+  "world_graph_unavailable_after_lock": 0,
+  "optional_class_unavailable": [
+    "PKB.Battle.BattleLocalUserData",
+    ".EffectManagement",
+    ".SideData",
+    ".WorldData",
+    ".TeamData"
+  ],
+  "validated_at_attach": [
+    "PKB.Battle.BattleScene",
+    "PKB.Battle.BattleUserData",
+    "PKB.Battle.CmdProductManager"
+  ],
+  "rediscovered": [
+    "PKB.Battle.BattleLocalUserData",
+    ".EffectManagement",
+    ".SideData",
+    ".WorldData",
+    ".TeamData"
+  ],
+  "rediscovery_attempt": 1,
+  "owned_pointee_events": 1,
+  "owned_pointee_type": "PKB.Battle.BattleUserData",
+  "root_locked": 1,
+  "root_source": "owned_local_user",
+  "root_partial": false,
+  "root_user": "0x720bac30d930",
+  "root_world": "0x720babe86780",
+  "lock_ms_after_ui_graph_ready": 10716,
+  "lock_ms_after_rediscovery": 448,
+  "unavailable_reasons": {
+    "owned_root_unavailable": 1,
+    "world_root_pending": 18,
+    "battle_user_data_not_found": 7
+  },
+  "heap_while_retained": {
+    "instance_count_min": 246,
+    "instance_count_max": 257,
+    "live_world_instance_count_min": 4,
+    "live_world_instance_count_max": 15,
+    "retained_events": 23,
+    "reason": "last_unique_still_alive",
+    "source": "owned_local_user"
+  },
+  "native_id_review": {
+    "world_graphs": 633,
+    "truncated_world_graphs": 0,
+    "weather_ids": [
+      {
+        "id": 0,
+        "count": 633,
+        "name": "",
+        "unknown": false,
+        "pokemon": [],
+        "first_sequence": 1816,
+        "ex_kind_ids": {}
+      }
+    ],
+    "world_effects": [
+      {
+        "md_id": 28,
+        "count": 525,
+        "name": "grassyterrain",
+        "unknown": false,
+        "pokemon": [],
+        "first_sequence": 2543,
+        "ex_kind_ids": {
+          "229": 525
+        }
+      }
+    ],
+    "side_effects": []
+  }
+}

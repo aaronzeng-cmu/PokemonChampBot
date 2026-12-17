@@ -1,0 +1,59 @@
+Indeedee-F @ Psychic Seed
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Calm Nature
+- Follow Me
+- Psychic
+- Helping Hand
+- Trick Room
+
+Primarina @ Sitrus Berry
+Ability: Liquid Voice
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Hyper Voice
+- Haze
+- Moonblast
+- Protect
+
+Armarouge @ Life Orb
+Ability: Flash Fire
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Expanding Force
+- Protect
+- Armor Cannon
+- Wide Guard
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Iron Head
+- Stomping Tantrum
+- Protect
+- Psychic Fangs
+
+Malamar @ Malamarite
+Ability: Contrary
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Superpower
+- Knock Off
+- Topsy-Turvy
+- Protect
+
+Rhyperior @ Assault Vest
+Ability: Solid Rock
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Rock Slide
+- High Horsepower
+- Ice Punch
+- Fire Punch

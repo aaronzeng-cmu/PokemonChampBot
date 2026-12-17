@@ -1,0 +1,59 @@
+Heatran @ Heatranite
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Heat Wave
+- Earth Power
+- Flash Cannon
+
+Espathra @ Grassy Seed
+Ability: Speed Boost
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Lumina Crash
+- Protect
+- Baton Pass
+- Calm Mind
+
+Milotic @ Sitrus Berry
+Ability: Competitive
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Scald
+- Ice Beam
+- Icy Wind
+
+Regidrago @ Dragon Fang
+Ability: Dragon's Maw
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dragon Energy
+- Earth Power
+- Draco Meteor
+- Protect
+
+Gliscor @ Toxic Orb
+Ability: Poison Heal
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- High Horsepower
+- Protect
+- Rock Slide
+- Dual Wingbeat
+
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Grassy Glide
+- Wood Hammer
+- Fake Out
+- U-turn

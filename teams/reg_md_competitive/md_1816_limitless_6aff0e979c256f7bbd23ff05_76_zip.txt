@@ -1,0 +1,59 @@
+Heatran @ Heatranite
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Earth Power
+- Protect
+- Flash Cannon
+
+Dragonite @ Life Orb
+Ability: Inner Focus
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Ice Spinner
+- Haze
+- Dragon Claw
+- Extreme Speed
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dazzling Gleam
+- Calm Mind
+- Moonblast
+- Protect
+
+Regieleki @ Focus Sash
+Ability: Transistor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Volt Switch
+- Thunderbolt
+- Electroweb
+- Protect
+
+Basculegion @ Choice Band
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Aqua Jet
+- Wave Crash
+- Last Respects
+- Flip Turn
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Fake Out
+- Protect
+- Dire Claw
+- Close Combat

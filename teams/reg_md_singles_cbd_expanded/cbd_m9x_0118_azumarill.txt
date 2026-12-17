@@ -1,0 +1,59 @@
+Azumarill @ Choice Band
+Ability: hugepower
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Bold Nature
+- Play Rough
+- Aqua Jet
+- Liquidation
+- Belly Drum
+
+Golisopod @ Crabominite
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Spe
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Swords Dance
+
+Meowscarada @ Choice Scarf
+Ability: protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Triple Axel
+- Flower Trick
+- U-turn
+- Knock Off
+
+Hippowdon @ Leftovers
+Ability: sandstream
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Careful Nature
+- Earthquake
+- Yawn
+- Stealth Rock
+- Whirlwind
+
+Dragonite @ Rocky Helmet
+Ability: multiscale
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Jolly Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Thunder Punch
+
+Latias @ Sitrus Berry
+Ability: levitate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Psyshock

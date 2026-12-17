@@ -1,0 +1,59 @@
+Meowscarada @ Choice Band
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Flower Trick
+- Knock Off
+- U-turn
+- Play Rough
+
+Tinkaton @ Assault Vest
+Ability: Mold Breaker
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Gigaton Hammer
+- Play Rough
+- Fake Out
+- Wood Hammer
+
+Delphox @ Delphoxite
+Ability: Blaze
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Psychic
+- Protect
+- Calm Mind
+
+Talonflame @ Expert Belt
+Ability: Gale Wings
+Level: 50
+EVs: 32 HP / 2 SpD / 32 Spe
+Jolly Nature
+- Flare Blitz
+- Dual Wingbeat
+- Tailwind
+- Protect
+
+Regidrago @ Life Orb
+Ability: Dragon's Maw
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Energy
+- Draco Meteor
+- Earth Power
+- Protect
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Moonblast
+- Dazzling Gleam
+- Protect
+- Calm Mind

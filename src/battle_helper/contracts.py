@@ -17,7 +17,7 @@ import hashlib
 import json
 from dataclasses import dataclass, field, replace
 from enum import Enum
-from typing import Generic, Iterable, Literal, Mapping, TypeVar
+from typing import Any, Generic, Iterable, Literal, Mapping, TypeVar
 
 from .stats import HpInterval, HpObservation, StatSpread, StatSystem
 
@@ -283,6 +283,131 @@ class FieldConditions:
 
 
 @dataclass(frozen=True)
+class SpeedOrderFact:
+    """Equal-priority move order as a comparison of effective Speed.
+
+    ``faster`` acted before ``slower`` after accounting for Trick Room.  That
+    proves a non-strict effective-Speed inequality by default: equal Speed can
+    win the random tie.  ``strict`` is reserved for evidence which independently
+    rules a tie out.
+
+    Boost / Tailwind / paralysis are the known modifiers on each species at
+    observation time. Later boards translate through those and the current
+    modifiers before clipping displayed ranges.
+    """
+
+    faster: str
+    slower: str
+    trick_room: bool = False
+    faster_boost: int = 0
+    slower_boost: int = 0
+    faster_tailwind: bool = False
+    slower_tailwind: bool = False
+    faster_paralyzed: bool = False
+    slower_paralyzed: bool = False
+    strict: bool = False
+    trusted: bool = True
+    evidence_id: str = ""
+    confounders: tuple[str, ...] = ()
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "faster": self.faster,
+            "slower": self.slower,
+            "trick_room": self.trick_room,
+            "faster_boost": self.faster_boost,
+            "slower_boost": self.slower_boost,
+            "faster_tailwind": self.faster_tailwind,
+            "slower_tailwind": self.slower_tailwind,
+            "faster_paralyzed": self.faster_paralyzed,
+            "slower_paralyzed": self.slower_paralyzed,
+            "strict": self.strict,
+            "trusted": self.trusted,
+            "evidence_id": self.evidence_id,
+            "confounders": list(self.confounders),
+        }
+
+
+def parse_speed_order_fact(raw: Any) -> SpeedOrderFact | None:
+    """Accept a packet dict, a SpeedOrderFact, or the older (faster, slower, tr) tuple."""
+
+    if isinstance(raw, SpeedOrderFact):
+        return raw
+
+    def _id(value: object) -> str:
+        return "".join(char for char in str(value or "").lower() if char.isalnum())
+
+    def _bool(value: object, default: bool = False) -> bool:
+        if isinstance(value, bool):
+            return value
+        if isinstance(value, (int, float)):
+            return value != 0
+        if isinstance(value, str):
+            normalized = value.strip().lower()
+            if normalized in {"true", "yes", "1", "on"}:
+                return True
+            if normalized in {"false", "no", "0", "off", ""}:
+                return False
+        return default
+
+    def _stage(value: object) -> int:
+        try:
+            return max(-6, min(6, int(value or 0)))
+        except (TypeError, ValueError, OverflowError):
+            return 0
+
+    faster = ""
+    slower = ""
+    trick_room = False
+    faster_boost = slower_boost = 0
+    faster_tailwind = slower_tailwind = False
+    faster_paralyzed = slower_paralyzed = False
+    strict = False
+    trusted = True
+    evidence_id = ""
+    confounders: tuple[str, ...] = ()
+    if isinstance(raw, Mapping):
+        faster = _id(raw.get("faster"))
+        slower = _id(raw.get("slower"))
+        trick_room = _bool(raw.get("trick_room"))
+        faster_boost = _stage(raw.get("faster_boost"))
+        slower_boost = _stage(raw.get("slower_boost"))
+        faster_tailwind = _bool(raw.get("faster_tailwind"))
+        slower_tailwind = _bool(raw.get("slower_tailwind"))
+        faster_paralyzed = _bool(raw.get("faster_paralyzed"))
+        slower_paralyzed = _bool(raw.get("slower_paralyzed"))
+        strict = _bool(raw.get("strict"))
+        trusted = _bool(raw.get("trusted"), True)
+        evidence_id = str(raw.get("evidence_id") or "")
+        raw_confounders = raw.get("confounders")
+        if isinstance(raw_confounders, (list, tuple)):
+            confounders = tuple(str(item) for item in raw_confounders if str(item))
+    elif isinstance(raw, (list, tuple)) and len(raw) >= 2:
+        faster = _id(raw[0])
+        slower = _id(raw[1])
+        trick_room = _bool(raw[2]) if len(raw) > 2 else False
+    else:
+        return None
+    if not faster or not slower or faster == slower:
+        return None
+    return SpeedOrderFact(
+        faster=faster,
+        slower=slower,
+        trick_room=trick_room,
+        faster_boost=_stage(faster_boost),
+        slower_boost=_stage(slower_boost),
+        faster_tailwind=faster_tailwind,
+        slower_tailwind=slower_tailwind,
+        faster_paralyzed=faster_paralyzed,
+        slower_paralyzed=slower_paralyzed,
+        strict=strict,
+        trusted=trusted and not confounders,
+        evidence_id=evidence_id,
+        confounders=confounders,
+    )
+
+
+@dataclass(frozen=True)
 class PokemonState:
     """One Pokémon's observed state, keyed by a stable roster identity.
 
@@ -314,7 +439,10 @@ class PokemonState:
     mega_capable: Fact[bool] = field(default_factory=unknown_fact)
     tera_type: Fact[str] = field(default_factory=unknown_fact)
     display_name: str = ""
+    species_candidates: tuple[str, ...] = ()
+    native_identity_candidate: Mapping[str, Any] | None = None
     notes: tuple[str, ...] = ()
+    gender: Fact[str] = field(default_factory=unknown_fact)
 
     @property
     def is_active(self) -> bool:
@@ -395,6 +523,11 @@ class BattleSnapshot:
     source: str = "unknown"
     state_authority: bool = False
     notes: tuple[str, ...] = ()
+    observed_speed_order: tuple[SpeedOrderFact, ...] = ()
+    match_stage: str = "waiting"
+    replacement_slots: tuple[SlotId, ...] = ()
+    fainted_species: Mapping[Side, tuple[str, ...]] = field(default_factory=dict)
+    mega_used_sides: tuple[Side, ...] = ()
 
     def active_entity(self, side: Side, slot: SlotId) -> str | None:
         return self.actives.get((side, slot))
@@ -443,13 +576,30 @@ class BattleSnapshot:
             "ruleset": self.ruleset_hash,
             "actives": sorted(f"{side}{slot}={entity}" for (side, slot), entity in self.actives.items()),
             "field": list(self.field_conditions.active_effect_ids()),
+            "fainted": {
+                side: list(self.fainted_species.get(side) or ())
+                for side in ("us", "them")
+            },
+            "mega_used_sides": list(self.mega_used_sides),
+            "speed_order": [
+                fact.as_dict()
+                for raw in self.observed_speed_order
+                if (fact := parse_speed_order_fact(raw)) is not None
+            ],
             "mons": sorted(
                 json.dumps(
                     {
                         "id": mon.entity_id,
                         "species": mon.species.value,
+                        "species_candidates": list(mon.species_candidates),
+                        "native_identity_candidate": (
+                            dict(mon.native_identity_candidate)
+                            if mon.native_identity_candidate is not None
+                            else None
+                        ),
                         "item": mon.item.value if mon.item.known else None,
                         "ability": mon.ability.value if mon.ability.known else None,
+                        **({"gender": mon.gender.value} if mon.gender.known else {}),
                         "status": mon.status.value if mon.status.known else None,
                         "boosts": dict(sorted((mon.boosts.value or {}).items())) if mon.boosts.known else None,
                         "volatiles": sorted(mon.volatiles.value or ()) if mon.volatiles.known else None,

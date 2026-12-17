@@ -1,0 +1,59 @@
+Aegislash @ Focus Sash
+Ability: stancechange
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Shadow Sneak
+- Poltergeist
+- King's Shield
+- Iron Head
+
+Latios @ Choice Specs
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Thunderbolt
+
+Heatran @ Leftovers
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 32 SpA / 3 Spe
+Calm Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Lava Plume
+
+Latias @ Rocky Helmet
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Modest Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Aura Sphere
+
+Dragonite @ Expert Belt
+Ability: multiscale
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Thunderbolt
+
+Rillaboom @ Choice Band
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Drum Beating

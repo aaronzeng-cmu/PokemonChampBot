@@ -1,0 +1,59 @@
+Feraligatr @ Life Orb
+Ability: sheerforce
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Jolly Nature
+- Liquidation
+- Dragon Dance
+- Aqua Jet
+- Earthquake
+
+Sylveon @ Fairy Feather
+Ability: pixilate
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Calm Nature
+- Hyper Voice
+- Mystical Fire
+- Yawn
+- Protect
+
+Salamence @ Rocky Helmet
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 19 Atk / 14 SpA / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Flamethrower
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Magma Storm
+- Stealth Rock
+
+Golisopod @ Choice Band
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Leech Life
+
+Meganium @ Focus Band
+Ability: overgrow
+Level: 50
+EVs: 20 HP / 32 SpA / 14 Spe
+Bold Nature
+- Weather Ball
+- Solar Beam
+- Dazzling Gleam
+- Substitute

@@ -1,0 +1,14 @@
+{
+  "_comment": "First scaled Champions Singles tranche (Dec 7, 2026): the pilot's learned-preview recipe at 16x the budget (4096 rounds x 256 = 1,048,576 games), from scratch on the frozen v1 training split. Only the budget, seed and milestone cadence differ from the evaluated pilot; LR cosine and entropy decay stretch over the longer run. Milestone weights every 256 rounds feed the preview-collapse and simple_heuristics forgetting monitor (scripts/monitor_singles_checkpoints.py).",
+  "seed": 2026120730,
+  "ppo_rounds": 4096,
+  "games_per_round": 256,
+  "critic_warmup_rounds": 4,
+  "width": 128,
+  "threads": 8,
+  "device": "cuda",
+  "preview_mode": "learned",
+  "carryover_sample_prob": 0.50,
+  "eval_checkpoint_every": 256,
+  "checkpoint_every": 32
+}

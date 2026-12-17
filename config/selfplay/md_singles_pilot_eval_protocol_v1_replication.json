@@ -1,0 +1,100 @@
+{
+  "schema": "singles-pilot-eval-protocol-v1",
+  "frozen_at_utc": "2026-12-07T15:52:00+00:00",
+  "frozen_before_results": "Replication of the SCALE decision in build/singles_pilot_eval_v1/report.json (preview arm: learned_preview). Written while the second-seed arm (seed 2026120620) was still training; identical schedule, seeds, scoring and gates as v1.",
+  "regulation": "M-D",
+  "singles_format": "gen9championsbssregmd",
+  "reference": "pinned Showdown fa76963 (vendor/showdown-engine) local server, --no-security",
+  "dev_pool": {
+    "path": "config/selfplay/md_singles_dev_pool_v1.json",
+    "sha256": "e1e4f13882a4b61db20355e614ba7ecef9ffc32bc085141142900c0de8a049fe",
+    "families": 24
+  },
+  "fixed_owner_team": {
+    "path": "teams/singles_bss_team.txt",
+    "sha256": "bd2baa9bb725363c15a4d3c0649c8d049bf2eb0f313e6f3930007ad3639d9566"
+  },
+  "sealed_final_panel": "config/selfplay/md_singles_final_panel_v1.json stays sealed; never read by this protocol.",
+  "incumbent": "max_damage (SinglesMaxDamagePlayer, selected by docs/evidence/singles-baseline-round-robin-v1.json)",
+  "independent_opponent": "pikapro.showdown built-in simple_heuristics (independent implementation from poke_env MaxDamage)",
+  "candidates": {
+    "learned_preview": {
+      "checkpoint": "build/singles_pilot_65k_learned_preview_seed1/final.pt",
+      "preview_mode": "learned"
+    }
+  },
+  "training_budget": {
+    "games_per_arm": 65536,
+    "rounds": 256,
+    "games_per_round": 256,
+    "critic_warmup_rounds": 4,
+    "width": 128,
+    "seed": 2026120620,
+    "note": "Second training seed of the selected learned_preview arm; same budget, roster and options as the seed-0 arms."
+  },
+  "schedule": {
+    "dev_pairings": "all 276 unordered pairs of the 24 dev families, sorted by panel_index (i < j)",
+    "legs": "2 per pairing: leg 0 player A pilots team i and B pilots team j; leg 1 swapped; A is the challenger (Showdown p1) in both legs",
+    "games_per_matchup": 552,
+    "team_order_shuffle": "each team's six-Pokemon order is permuted per (pairing, leg, team) with numpy default_rng([20261207, pair_idx, leg, team_panel_index]); identical across matchups so schedules are matched",
+    "policy_sampling": "native candidates sample from their own masked distribution (temperature 1) with a torch CPU generator seeded 20261207 * 1000 + 2 * game_index + seat; fixed_top3 applies the same first-legal bring-3 collapse used in training",
+    "builtin_seeds": "simple_heuristics SessionHandler seed = 20261207 + game_index; MaxDamage random team preview seeded with Python random.seed(20261207 + game_index) before each game",
+    "battle_prng": "Showdown server chooses each battle's PRNG seed; not controllable over the server protocol"
+  },
+  "matchups": [
+    {
+      "id": "learned_preview_vs_max_damage",
+      "a": "learned_preview",
+      "b": "max_damage",
+      "games": 552
+    },
+    {
+      "id": "learned_preview_vs_simple_heuristics",
+      "a": "learned_preview",
+      "b": "simple_heuristics",
+      "games": 552
+    },
+    {
+      "id": "max_damage_vs_simple_heuristics",
+      "a": "max_damage",
+      "b": "simple_heuristics",
+      "games": 552
+    }
+  ],
+  "fixed_team_arm": {
+    "pilots": [
+      "learned_preview",
+      "max_damage"
+    ],
+    "opponent": "max_damage piloting each of the 24 dev teams",
+    "repeats_per_dev_team": 4,
+    "games_per_pilot": 96,
+    "seats": "pilot challenges (p1) on even repeats, accepts (p2) on odd repeats"
+  },
+  "scoring": {
+    "score": "win = 1, draw = 0.5, loss = 0; a technical failure (unfinished game, invalid or unavailable choice, client fallback to default) counts as a loss for the native candidate and is reported separately",
+    "primary_interval": "family product-weight bootstrap: resample the 24 dev families with replacement (4000 reps, seed 20261207); each game is weighted by count(team_i) * count(team_j), so both teams in a pairing are accounted for",
+    "also_reported": [
+      "Wilson 95% on games",
+      "pairing-cluster bootstrap 95%",
+      "per-cohort (carryover / cbd_m9_synthetic / mixed) splits",
+      "preview selections",
+      "turn counts"
+    ]
+  },
+  "decision_rules": {
+    "G1_head_to_head": "candidate score vs max_damage over 552 dev games: family-bootstrap 95% lower bound > 0.50",
+    "G2_independent_non_inferiority": "paired difference (candidate score vs simple_heuristics) - (max_damage score vs simple_heuristics) on the matched 552-game schedule: family-bootstrap 95% lower bound > -0.05",
+    "G3_fixed_team": "descriptive: candidate and max_damage each piloting the owner's team vs max_damage over the same 96 games",
+    "G4_technical": "0 technical failures across all candidate games",
+    "pilot_decision": {
+      "SCALE": "some arm passes G1, G2 and G4: replicate that arm on a second training seed, then size the next tranche from measured throughput",
+      "INCONCLUSIVE": "an arm's G1 point estimate > 0.50 but its lower bound <= 0.50: run one predeclared extra block (same schedule, base seed 20261208) and pool; if still not passing, diagnose",
+      "DIAGNOSE": "no arm has a G1 point estimate > 0.50: diagnose preview, switching and battle-policy errors before any further training"
+    },
+    "replication": "The replication passes when the seed-1 learned_preview arm passes G1, G2 and G4 on its own. Then the next tranche is sized from measured throughput; otherwise report the seed variance and diagnose before scaling."
+  },
+  "parent_protocol": {
+    "path": "config/selfplay/md_singles_pilot_eval_protocol_v1.json"
+  }
+}

@@ -14,7 +14,7 @@ from typing import Any
 import numpy as np
 
 _DEFAULT_WEIGHTS = Path(__file__).resolve().parents[1] / "assets" / "species_cls.pt"
-_BATTLE_FORM_RE = re.compile(r"(mega[xy]?|primal|gmax|eternamax)$")
+_BATTLE_FORM_RE = re.compile(r"(mega[xyz]?|primal|gmax|eternamax)$")
 
 
 def _norm_species(species_id: str) -> str:

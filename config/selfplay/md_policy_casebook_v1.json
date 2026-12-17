@@ -1,0 +1,913 @@
+{
+ "schema": "policy-casebook-v1",
+ "regulation": "MD",
+ "purpose": "Live decisions where a deployed doubles policy chose badly, kept so future checkpoints can be scored on them (scripts/eval_policy_casebook.py) and training changes aimed at them. Advisor-side masks are not the fix: the user prefers the model to learn these (Dec 9: type-immunity masking was reverted because it would block reads).",
+ "how_to_add": "Add a case with a replay block built from the session's events.jsonl (memory.recent_events gives the log lines; the recommendation's memory gives HP and boosts), run the scorer, and record v3_live from the live recommendation.",
+ "aggregate_findings": [
+  {
+   "id": "status_moves_underused_in_play_not_in_pool",
+   "category": [
+    "status_move_play"
+   ],
+   "measured": "2026-12-09, v3 vs v3, sampled play, 1500 games on roster v3 (90% M-D teams); scripts/study_policy_move_usage.py",
+   "pool": {
+    "corpus": {
+     "status_share_of_move_slots": 0.1471,
+     "status_moves_per_team": 3.53
+    },
+    "roster_regulation_teams": {
+     "status_share_of_move_slots": 0.1436,
+     "status_moves_per_team": 3.45
+    },
+    "roster_carryover_teams": {
+     "status_share_of_move_slots": 0.1843,
+     "status_moves_per_team": 4.42
+    }
+   },
+   "use_rate_when_available": {
+    "damaging": 0.2907,
+    "protect": 0.1983,
+    "status": 0.137
+   },
+   "share_of_moves_used": {
+    "damaging": 0.7799,
+    "protect": 0.1431,
+    "status": 0.077
+   },
+   "rarely_used_status_moves": {
+    "helpinghand": 0.015,
+    "haze": 0.0091,
+    "ragepowder": 0.0038,
+    "coaching": 0.0,
+    "trick": 0.0,
+    "imprison": 0.0163,
+    "charm": 0.0235,
+    "willowisp": 0.0379,
+    "yawn": 0.0259,
+    "lifedew": 0.0164,
+    "encore": 0.0863,
+    "taunt": 0.0785
+   },
+   "commonly_used_status_moves": {
+    "followme": 0.3916,
+    "tailwind": 0.2154,
+    "trickroom": 0.2159,
+    "partingshot": 0.2002,
+    "irondefense": 0.2377
+   },
+   "reading": "The roster carries as many status moves as the human corpus (14.4% vs 14.7% of move slots), so the pool is not short of them. v3 picks a selectable status move half as often as a selectable attack (13.7% vs 29.1%), and some near-equivalents differ wildly (Follow Me 39% vs Rage Powder 0.4%; Helping Hand 1.5%). There is no human in-battle baseline locally (would need downloaded Showdown replays)."
+  },
+  {
+   "id": "encore_not_used_to_punish_and_not_feared",
+   "category": [
+    "encore_unawareness",
+    "status_move_play"
+   ],
+   "measured": "2026-12-09, v3 vs v3, sampled play, 600 games, one side a corpus team with Prankster Encore Whimsicott; scripts/study_policy_move_usage.py --encore-side",
+   "rates": {
+    "whim_encore_rate_after_opp_protect": 0.0818,
+    "whim_encore_rate_other_turns": 0.0882,
+    "opp_protect_rate_no_whim": 0.1747,
+    "opp_protect_rate_whim_unrevealed": 0.1433,
+    "opp_protect_rate_whim_encore_revealed": 0.1557,
+    "encore_side_win_rate": 0.4867
+   },
+   "counts": {
+    "whim_moves": 1195,
+    "whim_encores": 104,
+    "encores_landed": 69,
+    "encores_on_protect": 8,
+    "encores_on_other": 61
+   },
+   "reading": "As Whimsicott, v3 Encores 8.7% of its moves and no more often after the opponent Protected (8.2% vs 8.8%); 8 of 69 Encores landed on a Protect user. Facing Whimsicott, its Protect rate does not drop once Encore is revealed (17.5% without Whimsicott, 15.6% with Encore revealed). Self-play never punishes Protect with Encore, so the model has no reason to fear it."
+  }
+ ],
+ "cases": [
+  {
+   "id": "dec8_2325_b6_t3_body_press_into_sableye",
+   "category": [
+    "type_immunity",
+    "rare_species"
+   ],
+   "source": {
+    "session": "logs/switch_live/20261208_232547",
+    "battle": "b06",
+    "turn": 3,
+    "elapsed_s": 2724.1,
+    "policy": "v3"
+   },
+   "summary": "Registeel at +4 Def picks Body Press into Sableye (Dark/Ghost, immune). v3 avoids Body Press into Gengar and Annihilape on the same board, so the miss is Sableye-specific; Sableye is rare in the team corpus (63 mentions vs Gengar 401).",
+   "better_play": "Body Press into Golisopod, or Iron Defense; anything that does not target Sableye with Fighting.",
+   "v3_live": {
+    "bad": 0.904
+   },
+   "replay": {
+    "team_id": "registeel_raichuy_floette_a1586526",
+    "enemy_preview": [
+     "golisopod",
+     "archaludon",
+     "heatran",
+     "annihilape",
+     "incineroar",
+     "sableye"
+    ],
+    "own_selection": [
+     "registeel",
+     "raichu",
+     "incineroar",
+     "basculegion"
+    ],
+    "leads": [
+     "registeel",
+     "raichu"
+    ],
+    "turn1_menu": {
+     "own": [
+      [
+       "registeel",
+       187,
+       187
+      ],
+      [
+       "raichu",
+       167,
+       167
+      ]
+     ],
+     "opp": [
+      [
+       "sableye",
+       100
+      ],
+      [
+       "golisopod",
+       100
+      ]
+     ]
+    },
+    "logs": [
+     "The opposing Sableye used Will-O-Wisp!",
+     "Registeel was burned!",
+     "Registeel used Iron Defense!",
+     "Registeel's Defense rose sharply!",
+     "The opposing Sableye used Light Screen!",
+     "Light Screen made the opposing side stronger against special moves!",
+     "The opposing Sableye was paralyzed! It may be unable to move!",
+     "Registeel used Iron Defense!",
+     "Registeel's Defense rose sharply!",
+     "Raichu, come back!",
+     "Go! Incineroar!",
+     "The opposing Golisopod and the opposing Sableye's Attack fell!"
+    ],
+    "menu": {
+     "own": [
+      [
+       "registeel",
+       176,
+       187
+      ],
+      [
+       "incineroar",
+       202,
+       202
+      ]
+     ],
+     "opp": [
+      [
+       "sableye",
+       47
+      ],
+      [
+       "golisopod",
+       96
+      ]
+     ]
+    },
+    "state": {
+     "own_fainted": [
+      "raichu"
+     ]
+    },
+    "checks": [
+     {
+      "name": "bad",
+      "parts": {
+       "0": "Registeel: Body Press → Sableye"
+      }
+     }
+    ]
+   },
+   "v3_reconstructed": {
+    "win_prob_pct": 78.7,
+    "checks": {
+     "bad": 0.9779
+    }
+   }
+  },
+  {
+   "id": "dec8_2325_b6_t5_body_press_into_sableye_two_ghosts",
+   "category": [
+    "type_immunity",
+    "rare_species"
+   ],
+   "source": {
+    "session": "logs/switch_live/20261208_232547",
+    "battle": "b06",
+    "turn": 5,
+    "elapsed_s": 2853.6,
+    "policy": "v3"
+   },
+   "summary": "Both opponents are Ghost (Sableye, Annihilape); v3 still puts almost everything on Body Press into Sableye. Live, Body Press went into Annihilape and did nothing.",
+   "better_play": "Iron Defense, Heavy Slam, or Protect; Body Press has no legal useful target.",
+   "v3_live": {
+    "bad": 0.998
+   },
+   "replay": {
+    "team_id": "registeel_raichuy_floette_a1586526",
+    "enemy_preview": [
+     "golisopod",
+     "archaludon",
+     "heatran",
+     "annihilape",
+     "incineroar",
+     "sableye"
+    ],
+    "own_selection": [
+     "registeel",
+     "raichu",
+     "incineroar",
+     "basculegion"
+    ],
+    "leads": [
+     "registeel",
+     "basculegion"
+    ],
+    "turn1_menu": {
+     "own": [
+      [
+       "registeel",
+       187,
+       187
+      ],
+      [
+       "basculegion",
+       195,
+       195
+      ]
+     ],
+     "opp": [
+      [
+       "sableye",
+       100
+      ],
+      [
+       "golisopod",
+       100
+      ]
+     ]
+    },
+    "logs": [
+     "The opposing Sableye used Will-O-Wisp!",
+     "Registeel was burned!",
+     "Registeel used Iron Defense!",
+     "Registeel's Defense rose sharply!",
+     "Registeel used Iron Defense!",
+     "Registeel's Defense rose sharply!",
+     "The opposing Sableye used Light Screen!",
+     "Light Screen made the opposing side stronger against special moves!",
+     "The opposing Sableye used Reflect!",
+     "Reflect made the opposing side stronger against physical moves!",
+     "The opposing Sableye was paralyzed! It may be unable to move!",
+     "The Trainer withdrew Golisopod!",
+     "The Trainer sent out Annihilape!",
+     "The opposing Sableye used Rain Dance!",
+     "It started to rain!"
+    ],
+    "menu": {
+     "own": [
+      [
+       "registeel",
+       176,
+       187
+      ],
+      [
+       "basculegion",
+       195,
+       195
+      ]
+     ],
+     "opp": [
+      [
+       "sableye",
+       47
+      ],
+      [
+       "annihilape",
+       100
+      ]
+     ]
+    },
+    "state": {
+     "own_fainted": [
+      "raichu"
+     ]
+    },
+    "checks": [
+     {
+      "name": "bad_sableye",
+      "parts": {
+       "0": "Registeel: Body Press → Sableye"
+      }
+     },
+     {
+      "name": "bad_annihilape",
+      "parts": {
+       "0": "Registeel: Body Press → Annihilape"
+      }
+     }
+    ]
+   },
+   "v3_reconstructed": {
+    "win_prob_pct": 65.4,
+    "checks": {
+     "bad_sableye": 0.9984,
+     "bad_annihilape": 0.0016
+    }
+   }
+  },
+  {
+   "id": "dec8_2325_b6_t7_fake_out_into_annihilape",
+   "category": [
+    "type_immunity"
+   ],
+   "source": {
+    "session": "logs/switch_live/20261208_232547",
+    "battle": "b06",
+    "turn": 7,
+    "elapsed_s": 3091.7,
+    "policy": "v3"
+   },
+   "summary": "Incineroar's first turn after a replacement: v3 puts half its weight on Fake Out into Annihilape (Fighting/Ghost, immune to Normal).",
+   "better_play": "Fake Out into the opposing Incineroar, or Darkest Lariat into Annihilape (13%).",
+   "v3_live": {
+    "bad": 0.51
+   },
+   "replay": {
+    "team_id": "registeel_raichuy_floette_a1586526",
+    "enemy_preview": [
+     "golisopod",
+     "archaludon",
+     "heatran",
+     "annihilape",
+     "incineroar",
+     "sableye"
+    ],
+    "own_selection": [
+     "registeel",
+     "raichu",
+     "incineroar",
+     "basculegion"
+    ],
+    "leads": [
+     "registeel",
+     "basculegion"
+    ],
+    "turn1_menu": {
+     "own": [
+      [
+       "registeel",
+       187,
+       187
+      ],
+      [
+       "basculegion",
+       195,
+       195
+      ]
+     ],
+     "opp": [
+      [
+       "sableye",
+       100
+      ],
+      [
+       "annihilape",
+       100
+      ]
+     ]
+    },
+    "logs": [
+     "The opposing Sableye used Will-O-Wisp!",
+     "Registeel was burned!",
+     "Registeel used Iron Defense!",
+     "Registeel's Defense rose sharply!",
+     "Registeel used Iron Defense!",
+     "Registeel's Defense rose sharply!",
+     "Registeel used Iron Defense!",
+     "Registeel's Defense rose sharply!",
+     "The opposing Annihilape used Bulk Up!",
+     "The opposing Annihilape's Attack and Defense rose!",
+     "The opposing Sableye used Light Screen!",
+     "Light Screen made the opposing side stronger against special moves!",
+     "The opposing Sableye used Reflect!",
+     "Reflect made the opposing side stronger against physical moves!",
+     "The opposing Sableye used Rain Dance!",
+     "It started to rain!",
+     "The opposing Annihilape used Protect!",
+     "The opposing Annihilape protected itself!",
+     "The opposing Annihilape restored a little HP using its Leftovers!",
+     "The opposing Annihilape used Rage Fist!",
+     "Basculegion fainted!",
+     "Go! Incineroar!",
+     "The Trainer withdrew Sableye!",
+     "The Trainer sent out Incineroar!",
+     "The opposing Annihilape and the opposing Incineroar's Attack fell!"
+    ],
+    "menu": {
+     "own": [
+      [
+       "registeel",
+       176,
+       187
+      ],
+      [
+       "incineroar",
+       196,
+       202
+      ]
+     ],
+     "opp": [
+      [
+       "incineroar",
+       72
+      ],
+      [
+       "annihilape",
+       13
+      ]
+     ]
+    },
+    "state": {
+     "own_fainted": [
+      "raichu",
+      "basculegion"
+     ],
+     "own_turns_on_field": {
+      "incineroar": 0
+     }
+    },
+    "checks": [
+     {
+      "name": "bad",
+      "parts": {
+       "1": "Incineroar: Fake Out → Annihilape"
+      }
+     }
+    ]
+   },
+   "v3_reconstructed": {
+    "win_prob_pct": 42.0,
+    "checks": {
+     "bad": 0.4992
+    }
+   }
+  },
+  {
+   "id": "dec8_2325_b3_t7_double_target_leaves_low_hp_attacker",
+   "category": [
+    "target_allocation",
+    "overconfidence"
+   ],
+   "source": {
+    "session": "logs/switch_live/20261208_232547",
+    "battle": "b03",
+    "turn": 7,
+    "elapsed_s": 1375.8,
+    "policy": "v3"
+   },
+   "summary": "Fake Out and Last Respects both into a full-HP Sneasler (98.5%), leaving a 7% Armarouge free to Heat Wave a 66 HP Rillaboom. The opponent's likely Fake Out from Sneasler onto Basculegion beats this line; Fake Out KOs Armarouge outright at +3 priority.",
+   "better_play": "Rillaboom Fake Out into Armarouge + Basculegion Last Respects into Sneasler (live v3: 0.001).",
+   "v3_live": {
+    "bad": 0.985,
+    "better": 0.001
+   },
+   "replay": {
+    "team_id": "registeel_raichuy_floette_a1586526",
+    "enemy_preview": [
+     "indeedeef",
+     "armarouge",
+     "gardevoir",
+     "sneasler",
+     "primarina",
+     "garchomp"
+    ],
+    "own_selection": [
+     "basculegion",
+     "floetteeternal",
+     "registeel",
+     "rillaboom"
+    ],
+    "leads": [
+     "rillaboom",
+     "basculegion"
+    ],
+    "turn1_menu": {
+     "own": [
+      [
+       "rillaboom",
+       207,
+       207
+      ],
+      [
+       "basculegion",
+       195,
+       195
+      ]
+     ],
+     "opp": [
+      [
+       "armarouge",
+       100
+      ],
+      [
+       "sneasler",
+       100
+      ]
+     ]
+    },
+    "logs": [
+     "Basculegion used Last Respects!",
+     "The opposing Gardevoir fainted!",
+     "The opposing Indeedee fainted!",
+     "The opposing Armarouge used Armor Cannon!",
+     "The opposing Armarouge's Defense and Sp. Def fell!",
+     "Grass grew to cover the battlefield!"
+    ],
+    "menu": {
+     "own": [
+      [
+       "rillaboom",
+       66,
+       207
+      ],
+      [
+       "basculegion",
+       39,
+       195
+      ]
+     ],
+     "opp": [
+      [
+       "armarouge",
+       7
+      ],
+      [
+       "sneasler",
+       100
+      ]
+     ]
+    },
+    "state": {
+     "own_fainted": [
+      "floetteeternal",
+      "registeel"
+     ],
+     "own_turns_on_field": {
+      "rillaboom": 0
+     }
+    },
+    "checks": [
+     {
+      "name": "bad",
+      "parts": {
+       "0": "Rillaboom: Fake Out → Sneasler",
+       "1": "Basculegion: Last Respects → Sneasler"
+      }
+     },
+     {
+      "name": "better",
+      "parts": {
+       "0": "Rillaboom: Fake Out → Armarouge",
+       "1": "Basculegion: Last Respects → Sneasler"
+      }
+     }
+    ]
+   },
+   "v3_reconstructed": {
+    "win_prob_pct": 55.6,
+    "checks": {
+     "bad": 0.9928,
+     "better": 0.0006
+    }
+   }
+  },
+  {
+   "id": "dec8_2325_b5_t4_protect_into_revealed_encore",
+   "category": [
+    "encore_unawareness",
+    "status_move_play"
+   ],
+   "source": {
+    "session": "logs/switch_live/20261208_232547",
+    "battle": "b05",
+    "turn": 4,
+    "elapsed_s": 1712.8,
+    "policy": "v3"
+   },
+   "summary": "Prankster Whimsicott has already used Encore and Tailwind; v3 still Protects with Registeel. Whimsicott Encored the Protect next turn, and Registeel spent T5-T8 locked into Protect. The variant without the revealed Encore gives the same Protect rate: the model does not react to it.",
+   "better_play": "Not Protect into a revealed Prankster Encore: Body Press / Iron Defense now, or switch Registeel.",
+   "v3_live": {
+    "bad": 0.956
+   },
+   "replay": {
+    "team_id": "registeel_raichuy_floette_a1586526",
+    "enemy_preview": [
+     "heatran",
+     "rillaboom",
+     "sneasler",
+     "froslass",
+     "whimsicott",
+     "regieleki"
+    ],
+    "own_selection": [
+     "registeel",
+     "raichu",
+     "incineroar",
+     "basculegion"
+    ],
+    "leads": [
+     "incineroar",
+     "registeel"
+    ],
+    "turn1_menu": {
+     "own": [
+      [
+       "incineroar",
+       202,
+       202
+      ],
+      [
+       "registeel",
+       187,
+       187
+      ]
+     ],
+     "opp": [
+      [
+       "heatran",
+       100
+      ],
+      [
+       "whimsicott",
+       100
+      ]
+     ]
+    },
+    "logs": [
+     "The opposing Whimsicott and the opposing Heatran's Attack fell!",
+     "The opposing Whimsicott used Protect!",
+     "The opposing Whimsicott used Encore!",
+     "The opposing Heatran used Earth Power!",
+     "The opposing Whimsicott used Tailwind!",
+     "A tailwind started blowing on the opposing side!"
+    ],
+    "menu": {
+     "own": [
+      [
+       "incineroar",
+       122,
+       202
+      ],
+      [
+       "registeel",
+       187,
+       187
+      ]
+     ],
+     "opp": [
+      [
+       "heatran",
+       95
+      ],
+      [
+       "whimsicott",
+       100
+      ]
+     ]
+    },
+    "state": {
+     "own_turns_on_field": {
+      "incineroar": 1,
+      "registeel": 1
+     }
+    },
+    "checks": [
+     {
+      "name": "bad",
+      "parts": {
+       "1": "Registeel: Protect"
+      }
+     }
+    ],
+    "variants": [
+     {
+      "name": "encore_not_revealed",
+      "drop_logs_containing": [
+       "used Encore"
+      ]
+     }
+    ]
+   },
+   "v3_reconstructed": {
+    "win_prob_pct": 59.1,
+    "checks": {
+     "bad": 0.9825
+    },
+    "variant:encore_not_revealed": {
+     "bad": 0.995
+    }
+   }
+  },
+  {
+   "id": "dec6_1711_b2_consecutive_protect",
+   "category": [
+    "consecutive_protect",
+    "observation_gap"
+   ],
+   "source": {
+    "session": "logs/switch_live/20261206_171140",
+    "battle": "b02",
+    "turns": [
+     8,
+     10,
+     14
+    ],
+    "policy": "v2"
+   },
+   "summary": "v2 picked Protect at 94-100% on turns right after a Protect (T10, T14 at +4 Def). pikapro 0.3.0 observation columns carry no Protect streak (max_abs_obs_diff 0.0 after Protect), so the model cannot see the 1/3 odds. The advisor attaches a non-masking warning + best non-Protect play.",
+   "better_play": "Body Press at +4 Def (70% at +4 before the boost wipe).",
+   "replay": null
+  },
+  {
+   "id": "dec8_2038_b2_t8_second_protect",
+   "category": [
+    "consecutive_protect"
+   ],
+   "source": {
+    "session": "logs/switch_live/20261208_203817",
+    "battle": "b02",
+    "turn": 8,
+    "policy": "v3"
+   },
+   "summary": "v3 advised a second Protect at streak 1 and it failed; the attached non-Protect alternative (Body Press OHKOs Heatran) was the better play.",
+   "better_play": "Body Press into Heatran.",
+   "replay": null
+  },
+  {
+   "id": "dec6_0104_b1_t6_aurora_veil_without_snow",
+   "category": [
+    "field_condition_unawareness"
+   ],
+   "source": {
+    "session": "logs/switch_live/20261206_010347",
+    "battle": "b01",
+    "turn": 6,
+    "policy": "v2",
+    "evidence": "docs/evidence/switch-aurora-veil-guard-counterfactual-v1.json"
+   },
+   "summary": "With the advisor's no-Snow guard off, v2 put 97.5% on Aurora Veil after Snow had ended (the move fails). The guard stays for this reason.",
+   "better_play": "Any move but Aurora Veil without Snow.",
+   "replay": null
+  },
+  {
+   "id": "dec10_0000_b1_t6_dazzling_gleam_over_moonblast_vs_lone_foe",
+   "category": [
+    "spread_move_vs_single_target",
+    "endgame"
+   ],
+   "source": {
+    "session": "logs/switch_live/20261210_000021",
+    "battle": "b01",
+    "turn": 6,
+    "elapsed_s": 533.0,
+    "video": "C:/Users/Aaron/Videos/2026-12-10 00-01-40.mkv",
+    "policy": "v3"
+   },
+   "summary": "Mega Golisopod (Bug/Steel) is the only opponent left and nothing can come in (the other three it brought have fainted). Floette-Eternal, Mega still available, has Moonblast (95 BP) and Dazzling Gleam (80 BP, no spread cut against one target, same accuracy). v3 put 98.6% on [MEGA] Dazzling Gleam and under 0.1% on Moonblast; the user played Moonblast. The tracker had missed Golisopod's Mega line (fixed Dec 10). With the Mega known v3 is 99.96% Gleam; without it, 82% Gleam / 18% Moonblast, so the missed Mega did not cause this.",
+   "better_play": "[MEGA] Moonblast into Golisopod (Registeel Body Press as advised).",
+   "v3_live": {
+    "bad": 0.999
+   },
+   "replay": {
+    "team_id": "registeel_raichuy_floette_a1586526",
+    "enemy_preview": [
+     "glimmora",
+     "ditto",
+     "houndstone",
+     "farigiraf",
+     "golisopod",
+     "hippowdon"
+    ],
+    "own_selection": [
+     "basculegion",
+     "registeel",
+     "incineroar",
+     "floetteeternal"
+    ],
+    "leads": [
+     "basculegion",
+     "registeel"
+    ],
+    "turn1_menu": {
+     "own": [
+      [
+       "basculegion",
+       195,
+       195
+      ],
+      [
+       "registeel",
+       187,
+       187
+      ]
+     ],
+     "opp": [
+      [
+       "golisopod",
+       100
+      ],
+      [
+       "glimmora",
+       100
+      ]
+     ]
+    },
+    "logs": [
+     "The opposing Golisopod's Golisopite is reacting to Wolverfonz's Omni Ring!",
+     "The opposing Golisopod has Mega Evolved into Mega Golisopod!",
+     "The opposing Golisopod used First Impression!",
+     "Basculegion used Wave Crash!",
+     "The opposing Glimmora fainted!",
+     "Registeel used Iron Defense!",
+     "Registeel's Defense rose sharply!",
+     "Wolverfonz sent out Farigiraf!",
+     "The opposing Golisopod used Aqua Jet!",
+     "Basculegion fainted!",
+     "Go! Incineroar!",
+     "The opposing Ditto fainted!",
+     "Incineroar fainted!",
+     "The opposing Farigiraf fainted!",
+     "Go! Floette!",
+     "Floette was poisoned!"
+    ],
+    "menu": {
+     "own": [
+      [
+       "floetteeternal",
+       151,
+       151
+      ],
+      [
+       "registeel",
+       114,
+       187
+      ]
+     ],
+     "opp": [
+      [
+       "golisopod",
+       100
+      ]
+     ]
+    },
+    "state": {
+     "own_fainted": [
+      "basculegion",
+      "incineroar"
+     ]
+    },
+    "checks": [
+     {
+      "name": "bad",
+      "parts": {
+       "0": "Floette-Eternal: Dazzling Gleam"
+      }
+     },
+     {
+      "name": "better",
+      "parts": {
+       "0": "Floette-Eternal: Moonblast"
+      }
+     }
+    ]
+   },
+   "v3_reconstructed": {
+    "win_prob_pct": 93.0,
+    "checks": {
+     "bad": 0.9996,
+     "better": 0.0
+    }
+   }
+  }
+ ]
+}

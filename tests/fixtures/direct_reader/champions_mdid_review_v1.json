@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "promotion": false,
+  "note": "Screen-joined Champions master-data IDs only. Compact-log sessions may join from Team Screen TMP text plus the selected native Pokémon instead of a PNG. Accumulate here. Reviewed names may be applied to the private tracker; unknown IDs stay candidates. promotion remains false so lookup stays accumulate-only.",
+  "abilities": [
+    {
+      "md_id": 22,
+      "name": "Intimidate",
+      "session": "20260914_110618_89966d2d",
+      "frame": "frames\\000226.png",
+      "pokemon": "Incineroar"
+    },
+    {
+      "md_id": 31,
+      "name": "Lightning Rod",
+      "session": "20260913_222929_da6b9ca2",
+      "frame": "frames\\000103.png",
+      "pokemon": "Raichu"
+    },
+    {
+      "md_id": 99,
+      "name": "No Guard",
+      "session": "20260914_140140_ee586b33",
+      "frame": null,
+      "ui_graph_sequence": 3931,
+      "label_basis": "team_screen_tmp_selected",
+      "pokemon": "Raichu"
+    },
+    {
+      "md_id": 128,
+      "name": "Defiant",
+      "session": "20260913_233552_ed40e55d",
+      "frame": "frames\\000112.png",
+      "pokemon": "Kingambit"
+    },
+    {
+      "md_id": 172,
+      "name": "Competitive",
+      "session": "20260913_230154_ac4b01d4",
+      "frame": "frames\\000186.png",
+      "pokemon": "Milotic"
+    },
+    {
+      "md_id": 181,
+      "name": "Tough Claws",
+      "session": "20260913_230154_ac4b01d4",
+      "frame": "frames\\000563.png",
+      "pokemon": "Golisopod"
+    },
+    {
+      "md_id": 194,
+      "name": "Emergency Exit",
+      "session": "20260913_230154_ac4b01d4",
+      "frame": "frames\\000464.png",
+      "pokemon": "Golisopod"
+    },
+    {
+      "md_id": 229,
+      "name": "Grassy Surge",
+      "session": "20260913_222929_da6b9ca2",
+      "frame": "frames\\000176.png",
+      "pokemon": "Rillaboom"
+    }
+  ],
+  "items": [
+    {
+      "md_id": 0,
+      "name": null,
+      "empty": true,
+      "session": "20260913_154305_704ca1cb",
+      "frame": "frames\\000259.png",
+      "pokemon": "Incineroar"
+    },
+    {
+      "md_id": 158,
+      "name": "Sitrus Berry",
+      "session": "20260914_140140_ee586b33",
+      "frame": null,
+      "ui_graph_sequence": 4027,
+      "label_basis": "team_screen_tmp_selected",
+      "pokemon": "Incineroar"
+    },
+    {
+      "md_id": 234,
+      "name": "Leftovers",
+      "session": "20260913_230154_ac4b01d4",
+      "frame": "frames\\000186.png",
+      "pokemon": "Milotic"
+    },
+    {
+      "md_id": 239,
+      "name": "Miracle Seed",
+      "session": "20260913_222929_da6b9ca2",
+      "frame": "frames\\000176.png",
+      "pokemon": "Rillaboom"
+    },
+    {
+      "md_id": 270,
+      "name": "Life Orb",
+      "session": "20260913_233552_ed40e55d",
+      "frame": "frames\\000112.png",
+      "pokemon": "Kingambit"
+    },
+    {
+      "md_id": 2636,
+      "name": "Raichunite Y",
+      "session": "20260913_222929_da6b9ca2",
+      "frame": "frames\\000103.png",
+      "pokemon": "Raichu"
+    },
+    {
+      "md_id": 2645,
+      "name": "Golisopite",
+      "session": "20260913_230154_ac4b01d4",
+      "frame": "frames\\000464.png",
+      "pokemon": "Golisopod"
+    }
+  ]
+}

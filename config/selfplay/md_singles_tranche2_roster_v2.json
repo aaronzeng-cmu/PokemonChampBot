@@ -1,0 +1,15 @@
+{
+  "_comment": "Tranche 1 recipe and budget (4096 rounds x 256 = 1,048,576 games) on the v2 training roster (data/reg_md/md_singles_train_roster_v2.json: 220 families: v1 + 13 recovered Floette teams + 66 champions.gcxxblog.com player teams). Only the roster and seed differ from config/selfplay/md_singles_tranche1_1m.json, so a run compares roster v2 against v1 at matched budget. Freeze its evaluation protocol before the run starts.",
+  "seed": 2026120750,
+  "roster_path": "data/reg_md/md_singles_train_roster_v2.json",
+  "ppo_rounds": 4096,
+  "games_per_round": 256,
+  "critic_warmup_rounds": 4,
+  "width": 128,
+  "threads": 8,
+  "device": "cuda",
+  "preview_mode": "learned",
+  "carryover_sample_prob": 0.50,
+  "eval_checkpoint_every": 256,
+  "checkpoint_every": 32
+}

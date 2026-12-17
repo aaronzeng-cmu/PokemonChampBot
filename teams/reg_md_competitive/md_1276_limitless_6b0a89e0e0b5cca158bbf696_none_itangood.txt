@@ -1,0 +1,59 @@
+Froslass @ Froslassite
+Ability: Cursed Body
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- Blizzard
+- Aurora Veil
+- Protect
+- Shadow Ball
+
+Regieleki @ Life Orb
+Ability: Transistor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Electroweb
+- Thunderbolt
+- Protect
+- Volt Switch
+
+Heatran @ Heatranite
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Magma Storm
+- Heavy Slam
+- Protect
+
+Kingambit @ Assault Vest
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Low Kick
+
+Ninetales-Alola @ Focus Sash
+Ability: Snow Warning
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- Protect
+- Blizzard
+- Aurora Veil
+- Encore
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Dragon Claw
+- Stomping Tantrum
+- Rock Slide
+- Earthquake

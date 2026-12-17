@@ -1,0 +1,59 @@
+Toxapex @ Leftovers
+Ability: regenerator
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Bold Nature
+- Recover
+- Toxic
+- Infestation
+- Haze
+
+Salamence @ Choice Scarf
+Ability: intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Naive Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Fire Blast
+
+Golisopod @ Life Orb
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Jolly Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Close Combat
+
+Gliscor @ Focus Sash
+Ability: poisonheal
+Level: 50
+EVs: 27 HP / 3 Def / 21 SpD / 15 Spe
+Impish Nature
+- Earthquake
+- Protect
+- Toxic
+- Knock Off
+
+Garchomp @ Garchompite Z
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Flamethrower
+
+Heatran @ Assault Vest
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 32 SpA / 3 Spe
+Calm Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Lava Plume

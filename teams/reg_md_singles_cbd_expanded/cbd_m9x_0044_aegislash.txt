@@ -1,0 +1,59 @@
+Aegislash @ Weakness Policy
+Ability: stancechange
+Level: 50
+EVs: 32 HP / 32 Atk / 1 Def / 1 SpD
+Adamant Nature
+- Shadow Sneak
+- Poltergeist
+- King's Shield
+- Sacred Sword
+
+Dragonite @ Dragoninite
+Ability: multiscale
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Modest Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Roost
+
+Salamence @ Choice Specs
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 19 Atk / 14 SpA / 32 Spe
+Jolly Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Draco Meteor
+
+Golisopod @ Choice Band
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Spe
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Swords Dance
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Magma Storm
+
+Lucario @ Lucarionite
+Ability: innerfocus
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dark Pulse
+- Aura Sphere
+- Flash Cannon
+- Nasty Plot

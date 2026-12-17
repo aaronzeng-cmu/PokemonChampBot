@@ -1,0 +1,59 @@
+Froslass @ Choice Scarf
+Ability: cursedbody
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Hasty Nature
+- Blizzard
+- Shadow Ball
+- Aurora Veil
+- Will-O-Wisp
+
+Garchomp @ Sitrus Berry
+Ability: roughskin
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Flamethrower
+- Scale Shot
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Magma Storm
+- Stealth Rock
+
+Primarina @ Leftovers
+Ability: torrent
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Quiet Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Encore
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Hasty Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Aura Sphere
+
+Golisopod @ Assault Vest
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Spe
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Swords Dance

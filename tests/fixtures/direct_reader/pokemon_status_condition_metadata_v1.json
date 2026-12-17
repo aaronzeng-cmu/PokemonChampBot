@@ -1,0 +1,28 @@
+{
+  "type": "PKB.Battle.Pokemon.PokemonStatusCondition",
+  "source": "tmp/direct_reader/global-metadata.dat field default-value bytes",
+  "default_value_bytes": {
+    "None": 0,
+    "Paralysis": 2,
+    "Freeze": 4,
+    "Burn": 6,
+    "Poison": 8,
+    "Toxic": 10,
+    "Sleep": 12,
+    "Fainting": 14
+  },
+  "reviewed_pokemondata_statuscondition": {
+    "0": "none",
+    "1": "par",
+    "2": "frz",
+    "3": "brn",
+    "4": "psn",
+    "5": "tox",
+    "6": "slp"
+  },
+  "unmapped_pokemondata_statuscondition": ["fainting_enum_code"],
+  "fainting": "IsFainting plus hp==0. Fainted Incineroar in 20260913_230154_ac4b01d4 kept StatusCondition code 2.",
+  "post_cure_reset": "Same Kingambit object in 20260913_233552_ed40e55d went code 6 to 0 after wake. Code 0 remains none.",
+  "conflict": "IL2CPP default-value bytes are even (Freeze=4, Poison=8) and disagree with screen-reviewed PokemonData.StatusCondition prefix codes (par=1, frz=2, brn=3, psn=4, tox=5, slp=6). Do not decode the backing field with these names.",
+  "promotion": false
+}

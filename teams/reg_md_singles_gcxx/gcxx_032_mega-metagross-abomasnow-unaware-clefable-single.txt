@@ -1,0 +1,59 @@
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 26 HP / 30 Atk / 10 Spe
+Adamant Nature
+- Psychic Fangs
+- Earthquake
+- Ice Punch
+- Bullet Punch
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 8 HP / 3 Def / 24 SpA / 31 Spe
+Modest Nature
+- Zap Cannon
+- Focus Blast
+- Grass Knot
+- Substitute
+
+Abomasnow @ Light Clay
+Ability: Snow Warning
+Level: 50
+EVs: 32 HP / 7 Def / 25 SpD / 2 Spe
+Calm Nature
+- Blizzard
+- Giga Drain
+- Aurora Veil
+- Leech Seed
+
+Gyarados @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 2 Atk / 32 Def
+Impish Nature
+- Waterfall
+- Avalanche
+- Power Whip
+- Thunder Wave
+
+Hydreigon @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dark Pulse
+- Draco Meteor
+- Fire Blast
+- U-turn
+
+Clefable @ Leftovers
+Ability: Unaware
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Moonblast
+- Calm Mind
+- Wish
+- Protect

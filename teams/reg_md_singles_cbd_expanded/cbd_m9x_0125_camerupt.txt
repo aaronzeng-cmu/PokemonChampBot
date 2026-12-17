@@ -1,0 +1,59 @@
+Camerupt @ Assault Vest
+Ability: solidrock
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Earth Power
+- Ancient Power
+- Flamethrower
+- Flash Cannon
+
+Mimikyu @ Spell Tag
+Ability: disguise
+Level: 50
+EVs: 29 HP / 32 Atk / 5 Def
+Brave Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Curse
+
+Heatran @ Heatranite
+Ability: flashfire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Flamethrower
+
+Golisopod @ Golisopite
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 SpD
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Leech Life
+
+Latios @ Choice Scarf
+Ability: levitate
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Flip Turn
+
+Gardevoir @ Sitrus Berry
+Ability: trace
+Level: 50
+EVs: 32 HP / 8 SpA / 5 SpD / 21 Spe
+Bold Nature
+- Hyper Voice
+- Mystical Fire
+- Vacuum Wave
+- Psychic

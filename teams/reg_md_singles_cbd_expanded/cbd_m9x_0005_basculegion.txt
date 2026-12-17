@@ -1,0 +1,59 @@
+Basculegion @ Choice Band
+Ability: adaptability
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Agility
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Hasty Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Aura Sphere
+
+Mimikyu @ Rocky Helmet
+Ability: disguise
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Drain Punch
+
+Rillaboom @ Assault Vest
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Drum Beating
+
+Primarina @ Sitrus Berry
+Ability: torrent
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Quiet Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Encore
+
+Gliscor @ Life Orb
+Ability: poisonheal
+Level: 50
+EVs: 29 HP / 15 Def / 22 SpD
+Jolly Nature
+- Earthquake
+- Protect
+- Toxic
+- Stealth Rock

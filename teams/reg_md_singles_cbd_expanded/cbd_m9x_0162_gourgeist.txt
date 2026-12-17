@@ -1,0 +1,59 @@
+Gourgeist @ Wide Lens
+Ability: insomnia
+Level: 50
+EVs: 32 HP / 31 Def / 3 SpD
+Bold Nature
+- Poltergeist
+- Power Whip
+- Will-O-Wisp
+- Leech Seed
+
+Sharpedo @ Quick Claw
+Ability: speedboost
+Level: 50
+EVs: 32 Atk / 32 Spe
+Adamant Nature
+- Protect
+- Crunch
+- Destiny Bond
+- Avalanche
+
+Golisopod @ Golisopite
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 SpD
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Leech Life
+
+Rillaboom @ Assault Vest
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Jolly Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Knock Off
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Hasty Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Aura Sphere
+
+Heatran @ Heatranite
+Ability: flashfire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Flamethrower

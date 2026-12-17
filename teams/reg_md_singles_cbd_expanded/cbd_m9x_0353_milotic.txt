@@ -1,0 +1,59 @@
+Milotic @ Leftovers
+Ability: marvelscale
+Level: 50
+EVs: 31 HP / 32 Def / 3 SpD
+Calm Nature
+- Recover
+- Scald
+- Mirror Coat
+- Haze
+
+Latias @ Rocky Helmet
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Modest Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Aura Sphere
+
+Primarina @ Choice Specs
+Ability: torrent
+Level: 50
+EVs: 32 HP / 18 Def / 16 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Calm Mind
+
+Mawile @ Mawilite
+Ability: intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Play Rough
+- Sucker Punch
+- Fire Fang
+- Swords Dance
+
+Golisopod @ Assault Vest
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- U-turn
+
+Charizard @ Choice Scarf
+Ability: blaze
+Level: 50
+EVs: 4 HP / 30 Atk / 32 Spe
+Jolly Nature
+- Solar Beam
+- Flamethrower
+- Flare Blitz
+- Dragon Dance

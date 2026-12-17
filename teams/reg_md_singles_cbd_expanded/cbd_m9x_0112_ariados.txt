@@ -1,0 +1,59 @@
+Ariados @ Focus Sash
+Ability: insomnia
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Sticky Web
+- Toxic Thread
+- First Impression
+- Toxic Spikes
+
+Charizard @ Charizardite X
+Ability: blaze
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Solar Beam
+- Flamethrower
+- Flare Blitz
+- Roost
+
+Regieleki @ Life Orb
+Ability: transistor
+Level: 50
+EVs: 2 HP / 32 Def / 32 SpA
+Adamant Nature
+- Volt Switch
+- Thunderbolt
+- Reflect
+- Hyper Beam
+
+Meowscarada @ Expert Belt
+Ability: protean
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Triple Axel
+- Flower Trick
+- U-turn
+- Thunder Punch
+
+Primarina @ Assault Vest
+Ability: torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Flip Turn
+
+Salamence @ Choice Scarf
+Ability: intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Naive Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Fire Blast

@@ -1,0 +1,59 @@
+Heatran @ Heatranite
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Earth Power
+- Flash Cannon
+- Protect
+
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 15 Atk / 19 SpD
+Adamant Nature
+- Grassy Glide
+- Wood Hammer
+- U-turn
+- Fake Out
+
+Greninja @ Life Orb
+Ability: Torrent
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Mild Nature
+- Hydro Pump
+- Rock Slide
+- Ice Beam
+- Protect
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- Hyper Voice
+- Dragon Pulse
+- Protect
+- Tailwind
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 17 Def / 15 SpD / 2 Spe
+Careful Nature
+- Parting Shot
+- Reflect
+- Light Screen
+- Spirit Break
+
+Terrakion @ Choice Band
+Ability: Justified
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Rock Slide
+- High Horsepower
+- Coaching

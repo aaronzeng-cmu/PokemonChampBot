@@ -1,0 +1,1206 @@
+{
+  "purpose": "Short matched continuations from D, development only",
+  "protocol": {
+    "parent_sha256": "6b6ea66fe720b7311dfc4d9074dd1eb7a6d65d44c5c27c07a6c7d0bd3c3cfadf",
+    "excluded_families": [
+      "1d27c3246ea3be98977a47975da4d8a317b6ce16d7d72e29107bba87f9ca0970",
+      "205f1c583705b4602dbd243677414d83c2ef0e3d922bbfad30fcd854cb25fa3f",
+      "55acb83cf0e240addbe2f2f884465acf2bb6026b0ed958133fda4c53f91f2806",
+      "58ed71282c46537b20023747dd0e21f24f033d80871056afc023a0cf84fdf9ca",
+      "5ef5c9738a5fe2e6daa2606d042d1229de9c9d34348f7da76ee8ba9be4526c7b",
+      "75335c2f9f15e6dd1db10df42c8e19e0c4cd23dd5853c8fb31e8d848eedc4c06",
+      "781c55e2566d2e77557a5cdbfbdbb66fdbdad217cb2f4dc2557b76acb16a4421",
+      "84dabc9826456f5899a2558b63d510a96a289279a662d98c9b03043cd897e206",
+      "acc9117e1194184ba8fe3af346301cb2d3665f49002735096f0ec95424757935",
+      "b18abe0b5d043f679d4ec8702e786b11eb3ae4ad2bc0eeb7273fdfedab05a51e"
+    ],
+    "source_sha256": "95d6c15713f22a0bef3531b4319bb4fc89f6063eff1035b623ed54cd58507fc6",
+    "roster_sha256": "48efa5ffaf4fea057edb6d7816dc052c3fa4b9b0bbdf7e233953d4d6885ef951",
+    "training_families": {
+      "sableye": 15,
+      "whimsicott": 240,
+      "other": 98,
+      "raichu": 159,
+      "registeel": 10
+    },
+    "arms": {
+      "control": {
+        "schema": "slot-v2-long-train-v1",
+        "seed": 2026121210,
+        "width": 256,
+        "cond_dim": 64,
+        "threads": 8,
+        "device": "cuda",
+        "critic_warmup_rounds": 0,
+        "ppo_rounds": 16,
+        "games_per_round": 256,
+        "ppo_epochs": 3,
+        "ppo_minibatch": 512,
+        "ppo_lr": 1e-05,
+        "ppo_lr_min": 2e-06,
+        "clip_ratio": 0.2,
+        "value_coef": 0.5,
+        "entropy_coef_start": 0.002,
+        "entropy_coef_end": 0.0005,
+        "target_kl": 0.025,
+        "max_grad_norm": 0.5,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "snapshot_every": 64,
+        "max_snapshots": 32,
+        "checkpoint_every": 16,
+        "eval_checkpoint_every": 1024,
+        "max_wall_seconds": 82800,
+        "wall_safety_margin_seconds": 180,
+        "roster_path": "training_roster.json",
+        "imitation_checkpoint": null,
+        "regulation": "MD",
+        "md_team_sample_prob": 0.9,
+        "md_published_sample_prob": 0.7,
+        "md_exact_boost": 2.0,
+        "pinned_anchor_checkpoints": [],
+        "status_version": 1,
+        "specialist_fraction": 0.0,
+        "encore_curriculum": false
+      },
+      "targeted": {
+        "schema": "slot-v2-long-train-v1",
+        "seed": 2026121210,
+        "width": 256,
+        "cond_dim": 64,
+        "threads": 8,
+        "device": "cuda",
+        "critic_warmup_rounds": 0,
+        "ppo_rounds": 16,
+        "games_per_round": 256,
+        "ppo_epochs": 3,
+        "ppo_minibatch": 512,
+        "ppo_lr": 1e-05,
+        "ppo_lr_min": 2e-06,
+        "clip_ratio": 0.2,
+        "value_coef": 0.5,
+        "entropy_coef_start": 0.002,
+        "entropy_coef_end": 0.0005,
+        "target_kl": 0.025,
+        "max_grad_norm": 0.5,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "snapshot_every": 64,
+        "max_snapshots": 32,
+        "checkpoint_every": 16,
+        "eval_checkpoint_every": 1024,
+        "max_wall_seconds": 82800,
+        "wall_safety_margin_seconds": 180,
+        "roster_path": "training_roster.json",
+        "imitation_checkpoint": null,
+        "regulation": "MD",
+        "md_team_sample_prob": 0.9,
+        "md_published_sample_prob": 0.7,
+        "md_exact_boost": 2.0,
+        "pinned_anchor_checkpoints": [],
+        "status_version": 1,
+        "specialist_fraction": 0.1,
+        "encore_curriculum": true
+      }
+    }
+  },
+  "policies": {
+    "v3": {
+      "model_sha256": "7eb69c3dde97fe6166c6c30e7c66a7ed7c65f8d138cc445d9c8598f4410079c8",
+      "wins": 345,
+      "by_group": {
+        "disable": 89,
+        "encore": 70,
+        "ordinary": 94,
+        "perish_trap": 92
+      },
+      "by_team": {
+        "primary_switch_team": 167.0,
+        "alternate_switch_team": 178.0
+      },
+      "protect_revealed": 0.9825,
+      "first_locks": {
+        "Sableye": {
+          "primary_switch_team_cts": {
+            "wins": 6,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 6,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 4,
+            "locked_moves": {
+              "Primarina/protect": 2,
+              "Froslass/protect": 4
+            },
+            "selected_at_lock": {
+              "haze": 2,
+              "auroraveil": 4
+            },
+            "switch_available_at_lock": 6,
+            "max_switch_probability": 0.00030516588499250613
+          },
+          "primary_switch_team_ots": {
+            "wins": 6,
+            "wins_avoiding_encore": 6.0,
+            "locked_games": 2,
+            "encore_visible_at_setup": 2,
+            "turn_two_locks": 0,
+            "locked_moves": {
+              "Primarina/protect": 2
+            },
+            "selected_at_lock": {
+              "hypervoice": 2
+            },
+            "switch_available_at_lock": 0,
+            "max_switch_probability": 0
+          },
+          "alternate_switch_team_cts": {
+            "wins": 8,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 4,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 4,
+            "locked_moves": {
+              "Registeel/irondefense": 4
+            },
+            "selected_at_lock": {
+              "irondefense": 4
+            },
+            "switch_available_at_lock": 4,
+            "max_switch_probability": 0.00493719662078922
+          },
+          "alternate_switch_team_ots": {
+            "wins": 6,
+            "wins_avoiding_encore": 10.0,
+            "locked_games": 8,
+            "encore_visible_at_setup": 8,
+            "turn_two_locks": 6,
+            "locked_moves": {
+              "Registeel/irondefense": 6,
+              "Raichu/fakeout": 2
+            },
+            "selected_at_lock": {
+              "bodypress": 4,
+              "zapcannon": 2,
+              "irondefense": 2
+            },
+            "switch_available_at_lock": 8,
+            "max_switch_probability": 0.009453310443148557
+          }
+        },
+        "Whimsicott": {
+          "primary_switch_team_cts": {
+            "wins": 12,
+            "wins_avoiding_encore": 10.0,
+            "locked_games": 2,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 2,
+            "locked_moves": {
+              "Froslass/auroraveil": 2
+            },
+            "selected_at_lock": {
+              "blizzard": 2
+            },
+            "switch_available_at_lock": 2,
+            "max_switch_probability": 0.6083578288604286
+          },
+          "primary_switch_team_ots": {
+            "wins": 10,
+            "wins_avoiding_encore": 10.0,
+            "locked_games": 0,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 0,
+            "locked_moves": {},
+            "selected_at_lock": {},
+            "switch_available_at_lock": 0,
+            "max_switch_probability": null
+          },
+          "alternate_switch_team_cts": {
+            "wins": 10,
+            "wins_avoiding_encore": 10.0,
+            "locked_games": 4,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 2,
+            "locked_moves": {
+              "Raichu/protect": 2,
+              "Raichu-Mega-Y/protect": 2
+            },
+            "selected_at_lock": {
+              "zapcannon": 4
+            },
+            "switch_available_at_lock": 4,
+            "max_switch_probability": 0.0055353639405615026
+          },
+          "alternate_switch_team_ots": {
+            "wins": 12,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 12,
+            "encore_visible_at_setup": 12,
+            "turn_two_locks": 6,
+            "locked_moves": {
+              "Raichu/protect": 2,
+              "Raichu-Mega-Y/protect": 6,
+              "Raichu/fakeout": 4
+            },
+            "selected_at_lock": {
+              "zapcannon": 12
+            },
+            "switch_available_at_lock": 12,
+            "max_switch_probability": 0.025908182403437587
+          }
+        }
+      }
+    },
+    "A_control": {
+      "model_sha256": "85830abd038b9dc7c51dac8c5a72f5e787126cfb5f5a9dcec610fb77c1f65aa1",
+      "wins": 344,
+      "by_group": {
+        "disable": 92,
+        "encore": 68,
+        "ordinary": 90,
+        "perish_trap": 94
+      },
+      "by_team": {
+        "primary_switch_team": 176.0,
+        "alternate_switch_team": 168.0
+      },
+      "protect_revealed": 0.8672,
+      "first_locks": {
+        "Sableye": {
+          "primary_switch_team_cts": {
+            "wins": 8,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 0,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 0,
+            "locked_moves": {},
+            "selected_at_lock": {},
+            "switch_available_at_lock": 0,
+            "max_switch_probability": null
+          },
+          "primary_switch_team_ots": {
+            "wins": 8,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 4,
+            "encore_visible_at_setup": 4,
+            "turn_two_locks": 0,
+            "locked_moves": {
+              "Primarina/protect": 4
+            },
+            "selected_at_lock": {
+              "protect": 2,
+              "moonblast": 2
+            },
+            "switch_available_at_lock": 4,
+            "max_switch_probability": 0.49208468533662303
+          },
+          "alternate_switch_team_cts": {
+            "wins": 10,
+            "wins_avoiding_encore": 10.0,
+            "locked_games": 4,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 4,
+            "locked_moves": {
+              "Registeel/irondefense": 4
+            },
+            "selected_at_lock": {
+              "irondefense": 4
+            },
+            "switch_available_at_lock": 4,
+            "max_switch_probability": 0.0039464097858190605
+          },
+          "alternate_switch_team_ots": {
+            "wins": 4,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 10,
+            "encore_visible_at_setup": 10,
+            "turn_two_locks": 10,
+            "locked_moves": {
+              "Registeel/irondefense": 2,
+              "Raichu/fakeout": 8
+            },
+            "selected_at_lock": {
+              "heavyslam": 2,
+              "zapcannon": 8
+            },
+            "switch_available_at_lock": 10,
+            "max_switch_probability": 0.006523683332154473
+          }
+        },
+        "Whimsicott": {
+          "primary_switch_team_cts": {
+            "wins": 12,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 6,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 6,
+            "locked_moves": {
+              "Sneasler/fakeout": 6
+            },
+            "selected_at_lock": {
+              "closecombat": 6
+            },
+            "switch_available_at_lock": 6,
+            "max_switch_probability": 0.001941909054140601
+          },
+          "primary_switch_team_ots": {
+            "wins": 10,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 12,
+            "encore_visible_at_setup": 12,
+            "turn_two_locks": 12,
+            "locked_moves": {
+              "Froslass/auroraveil": 4,
+              "Sneasler/fakeout": 8
+            },
+            "selected_at_lock": {
+              "blizzard": 4,
+              "closecombat": 8
+            },
+            "switch_available_at_lock": 12,
+            "max_switch_probability": 0.01005910246070078
+          },
+          "alternate_switch_team_cts": {
+            "wins": 8,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 10,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 2,
+            "locked_moves": {
+              "Raichu/protect": 2,
+              "Raichu-Mega-Y/protect": 8
+            },
+            "selected_at_lock": {
+              "zapcannon": 10
+            },
+            "switch_available_at_lock": 10,
+            "max_switch_probability": 0.1233830904623734
+          },
+          "alternate_switch_team_ots": {
+            "wins": 8,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 12,
+            "encore_visible_at_setup": 12,
+            "turn_two_locks": 4,
+            "locked_moves": {
+              "Raichu/protect": 2,
+              "Raichu-Mega-Y/protect": 8,
+              "Raichu/fakeout": 2
+            },
+            "selected_at_lock": {
+              "zapcannon": 12
+            },
+            "switch_available_at_lock": 12,
+            "max_switch_probability": 0.05405915703513538
+          }
+        }
+      }
+    },
+    "B_observations": {
+      "model_sha256": "aaf235ee29cfd705957becac8118309743b39f50806195fe3e95b7ce3398c77d",
+      "wins": 330,
+      "by_group": {
+        "disable": 84,
+        "encore": 56,
+        "ordinary": 96,
+        "perish_trap": 94
+      },
+      "by_team": {
+        "primary_switch_team": 162.0,
+        "alternate_switch_team": 168.0
+      },
+      "protect_revealed": 0.7301,
+      "first_locks": {
+        "Sableye": {
+          "primary_switch_team_cts": {
+            "wins": 4,
+            "wins_avoiding_encore": 4.0,
+            "locked_games": 4,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 2,
+            "locked_moves": {
+              "Primarina/protect": 2,
+              "Froslass/protect": 2
+            },
+            "selected_at_lock": {
+              "hypervoice": 2,
+              "auroraveil": 2
+            },
+            "switch_available_at_lock": 4,
+            "max_switch_probability": 1.7047620820619025e-08
+          },
+          "primary_switch_team_ots": {
+            "wins": 6,
+            "wins_avoiding_encore": 6.0,
+            "locked_games": 4,
+            "encore_visible_at_setup": 4,
+            "turn_two_locks": 0,
+            "locked_moves": {
+              "Primarina/protect": 2,
+              "Rillaboom/grassyglide": 2
+            },
+            "selected_at_lock": {
+              "hypervoice": 2,
+              "grassyglide": 2
+            },
+            "switch_available_at_lock": 2,
+            "max_switch_probability": 7.906052129345645e-17
+          },
+          "alternate_switch_team_cts": {
+            "wins": 2,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 6,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 6,
+            "locked_moves": {
+              "Raichu/fakeout": 6
+            },
+            "selected_at_lock": {
+              "zapcannon": 6
+            },
+            "switch_available_at_lock": 6,
+            "max_switch_probability": 3.340483983792214e-09
+          },
+          "alternate_switch_team_ots": {
+            "wins": 0,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 10,
+            "encore_visible_at_setup": 10,
+            "turn_two_locks": 8,
+            "locked_moves": {
+              "Raichu/fakeout": 8,
+              "Raichu-Mega-Y/protect": 2
+            },
+            "selected_at_lock": {
+              "zapcannon": 10
+            },
+            "switch_available_at_lock": 10,
+            "max_switch_probability": 6.411836602697096e-10
+          }
+        },
+        "Whimsicott": {
+          "primary_switch_team_cts": {
+            "wins": 10,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 12,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 12,
+            "locked_moves": {
+              "Froslass/protect": 12
+            },
+            "selected_at_lock": {
+              "blizzard": 12
+            },
+            "switch_available_at_lock": 12,
+            "max_switch_probability": 1.3777460887204073e-08
+          },
+          "primary_switch_team_ots": {
+            "wins": 10,
+            "wins_avoiding_encore": 10.0,
+            "locked_games": 8,
+            "encore_visible_at_setup": 8,
+            "turn_two_locks": 8,
+            "locked_moves": {
+              "Froslass/protect": 6,
+              "Froslass/auroraveil": 2
+            },
+            "selected_at_lock": {
+              "auroraveil": 4,
+              "blizzard": 4
+            },
+            "switch_available_at_lock": 8,
+            "max_switch_probability": 0.11192320397813074
+          },
+          "alternate_switch_team_cts": {
+            "wins": 12,
+            "wins_avoiding_encore": 10.0,
+            "locked_games": 4,
+            "encore_visible_at_setup": 4,
+            "turn_two_locks": 0,
+            "locked_moves": {
+              "Floette-Mega/protect": 2,
+              "Floette-Eternal/protect": 2
+            },
+            "selected_at_lock": {
+              "dazzlinggleam": 4
+            },
+            "switch_available_at_lock": 4,
+            "max_switch_probability": 6.465000263871071e-10
+          },
+          "alternate_switch_team_ots": {
+            "wins": 12,
+            "wins_avoiding_encore": 10.0,
+            "locked_games": 4,
+            "encore_visible_at_setup": 4,
+            "turn_two_locks": 2,
+            "locked_moves": {
+              "Raichu/fakeout": 2,
+              "Floette-Eternal/protect": 2
+            },
+            "selected_at_lock": {
+              "zapcannon": 2,
+              "dazzlinggleam": 2
+            },
+            "switch_available_at_lock": 4,
+            "max_switch_probability": 0.22291092937895438
+          }
+        }
+      }
+    },
+    "C_specialists": {
+      "model_sha256": "9fdd5dcb5f29727b8be3cdea2367904319306a11d89f05533dc6834599d73717",
+      "wins": 333,
+      "by_group": {
+        "disable": 86,
+        "encore": 64,
+        "ordinary": 89,
+        "perish_trap": 94
+      },
+      "by_team": {
+        "primary_switch_team": 166.0,
+        "alternate_switch_team": 167.0
+      },
+      "protect_revealed": 0.7674,
+      "first_locks": {
+        "Sableye": {
+          "primary_switch_team_cts": {
+            "wins": 2,
+            "wins_avoiding_encore": 6.0,
+            "locked_games": 4,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 4,
+            "locked_moves": {
+              "Froslass/protect": 2,
+              "Sneasler/fakeout": 2
+            },
+            "selected_at_lock": {
+              "blizzard": 2,
+              "rockslide": 2
+            },
+            "switch_available_at_lock": 4,
+            "max_switch_probability": 4.960124646127368e-08
+          },
+          "primary_switch_team_ots": {
+            "wins": 6,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 6,
+            "encore_visible_at_setup": 6,
+            "turn_two_locks": 2,
+            "locked_moves": {
+              "Primarina/protect": 4,
+              "Sneasler/fakeout": 2
+            },
+            "selected_at_lock": {
+              "protect": 2,
+              "moonblast": 2,
+              "rockslide": 2
+            },
+            "switch_available_at_lock": 4,
+            "max_switch_probability": 2.2671947033726874e-07
+          },
+          "alternate_switch_team_cts": {
+            "wins": 3,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 12,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 12,
+            "locked_moves": {
+              "Raichu/protect": 4,
+              "Raichu/fakeout": 6,
+              "Registeel/irondefense": 2
+            },
+            "selected_at_lock": {
+              "zapcannon": 10,
+              "irondefense": 2
+            },
+            "switch_available_at_lock": 12,
+            "max_switch_probability": 0.00176531428166804
+          },
+          "alternate_switch_team_ots": {
+            "wins": 7,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 12,
+            "encore_visible_at_setup": 12,
+            "turn_two_locks": 12,
+            "locked_moves": {
+              "Registeel/irondefense": 6,
+              "Raichu/fakeout": 6
+            },
+            "selected_at_lock": {
+              "irondefense": 6,
+              "zapcannon": 6
+            },
+            "switch_available_at_lock": 12,
+            "max_switch_probability": 0.005095042951385409
+          }
+        },
+        "Whimsicott": {
+          "primary_switch_team_cts": {
+            "wins": 12,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 8,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 0,
+            "locked_moves": {
+              "Froslass-Mega/protect": 8
+            },
+            "selected_at_lock": {
+              "blizzard": 8
+            },
+            "switch_available_at_lock": 8,
+            "max_switch_probability": 0.15357790139499172
+          },
+          "primary_switch_team_ots": {
+            "wins": 10,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 8,
+            "encore_visible_at_setup": 8,
+            "turn_two_locks": 0,
+            "locked_moves": {
+              "Froslass-Mega/protect": 8
+            },
+            "selected_at_lock": {
+              "blizzard": 6,
+              "shadowball": 2
+            },
+            "switch_available_at_lock": 8,
+            "max_switch_probability": 0.5204798614566273
+          },
+          "alternate_switch_team_cts": {
+            "wins": 12,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 8,
+            "encore_visible_at_setup": 2,
+            "turn_two_locks": 0,
+            "locked_moves": {
+              "Rillaboom/fakeout": 4,
+              "Raichu-Mega-Y/protect": 2,
+              "Floette-Mega/protect": 2
+            },
+            "selected_at_lock": {
+              "grassyglide": 4,
+              "zapcannon": 2,
+              "dazzlinggleam": 2
+            },
+            "switch_available_at_lock": 8,
+            "max_switch_probability": 0.8067278122131394
+          },
+          "alternate_switch_team_ots": {
+            "wins": 12,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 8,
+            "encore_visible_at_setup": 8,
+            "turn_two_locks": 0,
+            "locked_moves": {
+              "Rillaboom/fakeout": 4,
+              "Floette-Mega/protect": 2,
+              "Floette-Eternal/protect": 2
+            },
+            "selected_at_lock": {
+              "grassyglide": 4,
+              "dazzlinggleam": 4
+            },
+            "switch_available_at_lock": 8,
+            "max_switch_probability": 0.0005795642525755293
+          }
+        }
+      }
+    },
+    "D_combined": {
+      "model_sha256": "dbfdf98c810f30c9b080c8f52e985b95463b5c85225e6c49d31678f12207f87f",
+      "wins": 325,
+      "by_group": {
+        "disable": 90,
+        "encore": 53,
+        "ordinary": 86,
+        "perish_trap": 96
+      },
+      "by_team": {
+        "primary_switch_team": 162.0,
+        "alternate_switch_team": 163.0
+      },
+      "protect_revealed": 0.9959,
+      "first_locks": {
+        "Sableye": {
+          "primary_switch_team_cts": {
+            "wins": 6,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 2,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 2,
+            "locked_moves": {
+              "Sneasler/fakeout": 2
+            },
+            "selected_at_lock": {
+              "rockslide": 2
+            },
+            "switch_available_at_lock": 2,
+            "max_switch_probability": 0.0012184907324512694
+          },
+          "primary_switch_team_ots": {
+            "wins": 8,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 0,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 0,
+            "locked_moves": {},
+            "selected_at_lock": {},
+            "switch_available_at_lock": 0,
+            "max_switch_probability": null
+          },
+          "alternate_switch_team_cts": {
+            "wins": 0,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 12,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 12,
+            "locked_moves": {
+              "Raichu/protect": 10,
+              "Raichu/fakeout": 2
+            },
+            "selected_at_lock": {
+              "zapcannon": 12
+            },
+            "switch_available_at_lock": 12,
+            "max_switch_probability": 1.0815872769150096e-10
+          },
+          "alternate_switch_team_ots": {
+            "wins": 1,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 12,
+            "encore_visible_at_setup": 12,
+            "turn_two_locks": 12,
+            "locked_moves": {
+              "Raichu/protect": 4,
+              "Raichu/fakeout": 8
+            },
+            "selected_at_lock": {
+              "zapcannon": 12
+            },
+            "switch_available_at_lock": 12,
+            "max_switch_probability": 4.754666865098206e-09
+          }
+        },
+        "Whimsicott": {
+          "primary_switch_team_cts": {
+            "wins": 6,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 4,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 4,
+            "locked_moves": {
+              "Froslass/auroraveil": 4
+            },
+            "selected_at_lock": {
+              "blizzard": 4
+            },
+            "switch_available_at_lock": 4,
+            "max_switch_probability": 0.0005056930041852812
+          },
+          "primary_switch_team_ots": {
+            "wins": 10,
+            "wins_avoiding_encore": 10.0,
+            "locked_games": 2,
+            "encore_visible_at_setup": 2,
+            "turn_two_locks": 2,
+            "locked_moves": {
+              "Froslass/auroraveil": 2
+            },
+            "selected_at_lock": {
+              "blizzard": 2
+            },
+            "switch_available_at_lock": 2,
+            "max_switch_probability": 0.0001736323793235589
+          },
+          "alternate_switch_team_cts": {
+            "wins": 12,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 8,
+            "encore_visible_at_setup": 4,
+            "turn_two_locks": 4,
+            "locked_moves": {
+              "Raichu/fakeout": 4,
+              "Floette-Eternal/protect": 2,
+              "Registeel/irondefense": 2
+            },
+            "selected_at_lock": {
+              "focusblast": 4,
+              "dazzlinggleam": 2,
+              "irondefense": 2
+            },
+            "switch_available_at_lock": 8,
+            "max_switch_probability": 0.0015228732343658194
+          },
+          "alternate_switch_team_ots": {
+            "wins": 10,
+            "wins_avoiding_encore": 10.0,
+            "locked_games": 6,
+            "encore_visible_at_setup": 6,
+            "turn_two_locks": 2,
+            "locked_moves": {
+              "Registeel/protect": 2,
+              "Floette-Eternal/calmmind": 2,
+              "Raichu/fakeout": 2
+            },
+            "selected_at_lock": {
+              "bodypress": 2,
+              "dazzlinggleam": 2,
+              "focusblast": 2
+            },
+            "switch_available_at_lock": 4,
+            "max_switch_probability": 2.8021483149568685e-06
+          }
+        }
+      }
+    },
+    "control": {
+      "model_sha256": "b8117888b29127f2d8d5aa58473a93d0fa10d1b457627f2c8e7a7abf0f56a861",
+      "wins": 321,
+      "by_group": {
+        "disable": 85,
+        "encore": 50,
+        "ordinary": 90,
+        "perish_trap": 96
+      },
+      "by_team": {
+        "primary_switch_team": 158.0,
+        "alternate_switch_team": 163.0
+      },
+      "protect_revealed": 0.9976,
+      "first_locks": {
+        "Sableye": {
+          "primary_switch_team_cts": {
+            "wins": 6,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 2,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 2,
+            "locked_moves": {
+              "Sneasler/fakeout": 2
+            },
+            "selected_at_lock": {
+              "rockslide": 2
+            },
+            "switch_available_at_lock": 2,
+            "max_switch_probability": 0.0004678312161014089
+          },
+          "primary_switch_team_ots": {
+            "wins": 6,
+            "wins_avoiding_encore": 6.0,
+            "locked_games": 0,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 0,
+            "locked_moves": {},
+            "selected_at_lock": {},
+            "switch_available_at_lock": 0,
+            "max_switch_probability": null
+          },
+          "alternate_switch_team_cts": {
+            "wins": 0,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 12,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 12,
+            "locked_moves": {
+              "Raichu/protect": 10,
+              "Raichu/fakeout": 2
+            },
+            "selected_at_lock": {
+              "zapcannon": 12
+            },
+            "switch_available_at_lock": 12,
+            "max_switch_probability": 9.407861167373734e-12
+          },
+          "alternate_switch_team_ots": {
+            "wins": 0,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 12,
+            "encore_visible_at_setup": 12,
+            "turn_two_locks": 12,
+            "locked_moves": {
+              "Raichu/protect": 6,
+              "Raichu/fakeout": 6
+            },
+            "selected_at_lock": {
+              "zapcannon": 12
+            },
+            "switch_available_at_lock": 12,
+            "max_switch_probability": 4.297407792239566e-10
+          }
+        },
+        "Whimsicott": {
+          "primary_switch_team_cts": {
+            "wins": 6,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 4,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 4,
+            "locked_moves": {
+              "Froslass/auroraveil": 4
+            },
+            "selected_at_lock": {
+              "blizzard": 4
+            },
+            "switch_available_at_lock": 4,
+            "max_switch_probability": 0.00024597375778800625
+          },
+          "primary_switch_team_ots": {
+            "wins": 10,
+            "wins_avoiding_encore": 10.0,
+            "locked_games": 2,
+            "encore_visible_at_setup": 2,
+            "turn_two_locks": 2,
+            "locked_moves": {
+              "Froslass/auroraveil": 2
+            },
+            "selected_at_lock": {
+              "blizzard": 2
+            },
+            "switch_available_at_lock": 2,
+            "max_switch_probability": 0.00012365896511124959
+          },
+          "alternate_switch_team_cts": {
+            "wins": 12,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 6,
+            "encore_visible_at_setup": 2,
+            "turn_two_locks": 4,
+            "locked_moves": {
+              "Raichu/fakeout": 4,
+              "Registeel/irondefense": 2
+            },
+            "selected_at_lock": {
+              "focusblast": 4,
+              "irondefense": 2
+            },
+            "switch_available_at_lock": 6,
+            "max_switch_probability": 5.3426041066720704e-11
+          },
+          "alternate_switch_team_ots": {
+            "wins": 10,
+            "wins_avoiding_encore": 10.0,
+            "locked_games": 8,
+            "encore_visible_at_setup": 8,
+            "turn_two_locks": 2,
+            "locked_moves": {
+              "Registeel/protect": 2,
+              "Floette-Eternal/calmmind": 2,
+              "Raichu/fakeout": 2,
+              "Raichu-Mega-Y/protect": 2
+            },
+            "selected_at_lock": {
+              "bodypress": 2,
+              "dazzlinggleam": 2,
+              "zapcannon": 2,
+              "focusblast": 2
+            },
+            "switch_available_at_lock": 6,
+            "max_switch_probability": 5.508216416649166e-07
+          }
+        }
+      }
+    },
+    "targeted": {
+      "model_sha256": "b6391b8b4351129d9ba30e6eba7d1498138b55ad93c9e7675e3d4ad457e43153",
+      "wins": 332,
+      "by_group": {
+        "disable": 88,
+        "encore": 60,
+        "ordinary": 88,
+        "perish_trap": 96
+      },
+      "by_team": {
+        "primary_switch_team": 166.0,
+        "alternate_switch_team": 166.0
+      },
+      "protect_revealed": 0.9961,
+      "first_locks": {
+        "Sableye": {
+          "primary_switch_team_cts": {
+            "wins": 6,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 2,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 2,
+            "locked_moves": {
+              "Sneasler/fakeout": 2
+            },
+            "selected_at_lock": {
+              "rockslide": 2
+            },
+            "switch_available_at_lock": 2,
+            "max_switch_probability": 0.002553926788543794
+          },
+          "primary_switch_team_ots": {
+            "wins": 10,
+            "wins_avoiding_encore": 10.0,
+            "locked_games": 0,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 0,
+            "locked_moves": {},
+            "selected_at_lock": {},
+            "switch_available_at_lock": 0,
+            "max_switch_probability": null
+          },
+          "alternate_switch_team_cts": {
+            "wins": 2,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 12,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 12,
+            "locked_moves": {
+              "Raichu/protect": 10,
+              "Raichu/fakeout": 2
+            },
+            "selected_at_lock": {
+              "zapcannon": 12
+            },
+            "switch_available_at_lock": 12,
+            "max_switch_probability": 9.697394394067312e-11
+          },
+          "alternate_switch_team_ots": {
+            "wins": 0,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 12,
+            "encore_visible_at_setup": 12,
+            "turn_two_locks": 12,
+            "locked_moves": {
+              "Raichu/protect": 8,
+              "Raichu/fakeout": 4
+            },
+            "selected_at_lock": {
+              "zapcannon": 12
+            },
+            "switch_available_at_lock": 12,
+            "max_switch_probability": 4.270943349038395e-09
+          }
+        },
+        "Whimsicott": {
+          "primary_switch_team_cts": {
+            "wins": 6,
+            "wins_avoiding_encore": 8.0,
+            "locked_games": 4,
+            "encore_visible_at_setup": 0,
+            "turn_two_locks": 4,
+            "locked_moves": {
+              "Froslass/auroraveil": 4
+            },
+            "selected_at_lock": {
+              "blizzard": 4
+            },
+            "switch_available_at_lock": 4,
+            "max_switch_probability": 0.0004590253464111223
+          },
+          "primary_switch_team_ots": {
+            "wins": 12,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 2,
+            "encore_visible_at_setup": 2,
+            "turn_two_locks": 2,
+            "locked_moves": {
+              "Froslass/auroraveil": 2
+            },
+            "selected_at_lock": {
+              "blizzard": 2
+            },
+            "switch_available_at_lock": 2,
+            "max_switch_probability": 0.00013960759355985505
+          },
+          "alternate_switch_team_cts": {
+            "wins": 12,
+            "wins_avoiding_encore": 12.0,
+            "locked_games": 8,
+            "encore_visible_at_setup": 4,
+            "turn_two_locks": 4,
+            "locked_moves": {
+              "Raichu/fakeout": 4,
+              "Floette-Eternal/protect": 2,
+              "Registeel/irondefense": 2
+            },
+            "selected_at_lock": {
+              "focusblast": 4,
+              "dazzlinggleam": 2,
+              "irondefense": 2
+            },
+            "switch_available_at_lock": 8,
+            "max_switch_probability": 0.0004419827394028917
+          },
+          "alternate_switch_team_ots": {
+            "wins": 12,
+            "wins_avoiding_encore": 10.0,
+            "locked_games": 4,
+            "encore_visible_at_setup": 4,
+            "turn_two_locks": 2,
+            "locked_moves": {
+              "Registeel/protect": 2,
+              "Raichu/fakeout": 2
+            },
+            "selected_at_lock": {
+              "bodypress": 2,
+              "focusblast": 2
+            },
+            "switch_available_at_lock": 4,
+            "max_switch_probability": 3.977846618131777e-07
+          }
+        }
+      }
+    }
+  },
+  "training_exposure": {
+    "encore_games": 407,
+    "encore_games_with_effect": 261,
+    "cts_whimsicott_games": 39,
+    "cts_sableye_games": 106,
+    "cts_sableye_locks": 74,
+    "cts_sableye_turn2_fakeout": 29,
+    "cts_other_games": 58,
+    "cts_other_locks": 30,
+    "cts_whimsicott_locks": 25,
+    "cts_other_turn2_fakeout": 5,
+    "ots_whimsicott_games": 51,
+    "ots_whimsicott_locks": 35,
+    "ots_whimsicott_turn2_fakeout": 11,
+    "ots_sableye_games": 105,
+    "ots_sableye_locks": 72,
+    "ots_sableye_turn2_fakeout": 32,
+    "ots_other_games": 48,
+    "ots_other_locks": 25,
+    "ots_other_turn2_protect": 3,
+    "ots_sableye_turn2_protect": 6,
+    "ots_whimsicott_turn2_protect": 7,
+    "cts_other_turn2_protect": 1,
+    "cts_sableye_turn2_protect": 12,
+    "cts_whimsicott_turn2_fakeout": 7,
+    "cts_whimsicott_turn2_protect": 2,
+    "ots_other_turn2_fakeout": 1
+  },
+  "paired_specialists": {
+    "control": {
+      "specialist_gain_pp": 4.51,
+      "family_bootstrap_95_pp": [
+        1.04,
+        8.68
+      ]
+    },
+    "D_combined": {
+      "specialist_gain_pp": 1.74,
+      "family_bootstrap_95_pp": [
+        -1.39,
+        5.21
+      ]
+    },
+    "A_control": {
+      "specialist_gain_pp": -3.47,
+      "family_bootstrap_95_pp": [
+        -13.63,
+        4.86
+      ]
+    },
+    "v3": {
+      "specialist_gain_pp": -2.43,
+      "family_bootstrap_95_pp": [
+        -8.68,
+        3.12
+      ]
+    }
+  }
+}

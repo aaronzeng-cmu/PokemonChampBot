@@ -1,0 +1,59 @@
+Dondozo @ Leftovers
+Ability: Unaware
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Careful Nature
+- Wave Crash
+- Order Up
+- Protect
+- Earthquake
+
+Tatsugiri @ Focus Sash
+Ability: Commander
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Draco Meteor
+- Protect
+- Muddy Water
+- Taunt
+
+Archaludon @ Assault Vest
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Calm Nature
+- Dragon Pulse
+- Flash Cannon
+- Electro Shot
+- Snarl
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Impish Nature
+- Fake Out
+- Parting Shot
+- Reflect
+- Light Screen
+
+Politoed @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Haze
+- Muddy Water
+- Icy Wind
+- Protect
+
+Glimmora @ Glimmoranite
+Ability: Toxic Debris
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Earth Power
+- Power Gem
+- Spiky Shield
+- Sludge Bomb

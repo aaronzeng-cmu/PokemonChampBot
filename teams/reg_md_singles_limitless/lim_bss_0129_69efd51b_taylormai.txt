@@ -1,0 +1,59 @@
+Azumarill @ King's Rock
+Ability: Huge Power
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Play Rough
+- Aqua Jet
+- Liquidation
+- Belly Drum
+
+Mudsdale @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Heavy Slam
+- Stealth Rock
+- Earthquake
+- Body Press
+
+Glimmora @ Quick Claw
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Timid Nature
+- Spiky Shield
+- Power Gem
+- Earth Power
+- Sludge Bomb
+
+Gardevoir @ Lum Berry
+Ability: Trace
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Psychic Noise
+- Moonblast
+- Mystical Fire
+- Vacuum Wave
+
+Corviknight @ Focus Sash
+Ability: Mirror Armor
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- U-turn
+- Iron Defense
+- Brave Bird
+- Roost
+
+Tyranitar @ Sitrus Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Crunch
+- High Horsepower
+- Rock Slide
+- Protect

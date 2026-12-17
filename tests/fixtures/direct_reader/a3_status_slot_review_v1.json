@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "session": "20260913_222929_da6b9ca2",
+  "observations": "logs/direct_reader/20260913_222929_da6b9ca2/observations_a3_v2.jsonl",
+  "direct_cases": [
+    {
+      "id": "rillaboom_paralysis_battle_screen",
+      "frame": "frames\\000177.png",
+      "checks": [
+        {"path": ["info", 0, "name"], "expected": "Rillaboom"},
+        {"path": ["info", 0, "condition_text"], "expected": "Paralyzed"},
+        {"path": ["ui", "native_pokemon", 1, "identity", "name"], "expected": "Rillaboom"},
+        {"path": ["ui", "native_pokemon", 1, "current", "status_code_candidate"], "expected": 1},
+        {"path": ["ui", "native_pokemon", 1, "current", "status"], "expected": "par"},
+        {"path": ["ui", "state_authority"], "expected": false}
+      ]
+    },
+    {
+      "id": "kingambit_burn_team_screen",
+      "frame": "frames\\000129.png",
+      "checks": [
+        {"path": ["ui", "team_screen", "selected_pokemon", "name"], "expected": "Kingambit"},
+        {"path": ["ui", "native_pokemon", 2, "identity", "name"], "expected": "Kingambit"},
+        {"path": ["ui", "native_pokemon", 2, "current", "status_code_candidate"], "expected": 3},
+        {"path": ["ui", "native_pokemon", 2, "current", "status"], "expected": "brn"}
+      ]
+    },
+    {
+      "id": "kingambit_burn_battle_screen",
+      "frame": "frames\\000276.png",
+      "checks": [
+        {"path": ["info", 0, "name"], "expected": "Kingambit"},
+        {"path": ["info", 0, "condition_text"], "expected": "Burned"},
+        {"path": ["ui", "native_pokemon", 2, "current", "status"], "expected": "brn"}
+      ]
+    },
+    {
+      "id": "golisopod_sleep_team_screen",
+      "frame": "frames\\000350.png",
+      "checks": [
+        {"path": ["ui", "team_screen", "selected_pokemon", "name"], "expected": "Golisopod"},
+        {"path": ["ui", "native_pokemon", 0, "identity", "name"], "expected": "Golisopod"},
+        {"path": ["ui", "native_pokemon", 0, "current", "status_code_candidate"], "expected": 6},
+        {"path": ["ui", "native_pokemon", 0, "current", "status"], "expected": "slp"}
+      ]
+    },
+    {
+      "id": "golisopod_sleep_battle_screen",
+      "frame": "frames\\000362.png",
+      "checks": [
+        {"path": ["info", 0, "name"], "expected": "Golisopod"},
+        {"path": ["info", 0, "condition_text"], "expected": "Asleep"},
+        {"path": ["ui", "native_pokemon", 0, "current", "status_code_candidate"], "expected": 6},
+        {"path": ["ui", "native_pokemon", 0, "current", "status"], "expected": "slp"},
+        {"path": ["ui", "battle_info_state", "pokemon", "name"], "expected": "Golisopod"}
+      ]
+    },
+    {
+      "id": "target_slots_rillaboom_kingambit",
+      "frame": "frames\\000202.png",
+      "checks": [
+        {"path": ["ui", "target_selection", "active_player_slots", "a", "name"], "expected": "Rillaboom"},
+        {"path": ["ui", "target_selection", "active_player_slots", "b", "name"], "expected": "Kingambit"},
+        {"path": ["ui", "native_pokemon", 1, "identity", "battle_slot"], "expected": "a"},
+        {"path": ["ui", "native_pokemon", 2, "identity", "battle_slot"], "expected": "b"}
+      ]
+    },
+    {
+      "id": "command_hud_same_objects_not_slots",
+      "frame": "frames\\000203.png",
+      "checks": [
+        {"path": ["ui", "command_phase_candidate"], "expected": "move"},
+        {"path": ["ui", "hud_player_pokemon_candidates", 0, "identity", "name"], "expected": "Rillaboom"},
+        {"path": ["ui", "hud_player_pokemon_candidates", 1, "identity", "name"], "expected": "Kingambit"},
+        {"path": ["ui", "hud_player_pokemon_candidates", 0, "battle_slot"], "expected": null},
+        {"path": ["ui", "hud_player_pokemon_candidates", 1, "battle_slot"], "expected": null}
+      ]
+    },
+    {
+      "id": "post_switch_target_golisopod_kingambit",
+      "frame": "frames\\000292.png",
+      "checks": [
+        {"path": ["ui", "target_selection", "active_player_slots", "a", "name"], "expected": "Golisopod"},
+        {"path": ["ui", "target_selection", "active_player_slots", "b", "name"], "expected": "Kingambit"}
+      ]
+    },
+    {
+      "id": "effect_list_items_remain_unreached",
+      "frame": "frames\\000105.png",
+      "checks": [
+        {"path": ["ui", "battle_info_state", "selected_effect_title"], "expected": null},
+        {"path": ["ui", "battle_info_state", "selected_effect_turns"], "expected": null},
+        {"path": ["ui", "field_effect_banner_candidate"], "expected": null},
+        {"path": ["ui", "battle_info_effect_item_candidates"], "expected": null}
+      ]
+    }
+  ]
+}

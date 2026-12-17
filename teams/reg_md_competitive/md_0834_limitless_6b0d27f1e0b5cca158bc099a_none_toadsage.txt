@@ -1,0 +1,59 @@
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Pulse
+- Flamethrower
+- Tailwind
+- Protect
+
+Dondozo @ Leftovers
+Ability: Unaware
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Order Up
+- Wave Crash
+- Earthquake
+- Protect
+
+Tatsugiri @ Tatsugirinite
+Ability: Commander
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Muddy Water
+- Draco Meteor
+- Icy Wind
+- Protect
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Fake Out
+- Protect
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Impish Nature
+- Fake Out
+- Flare Blitz
+- Throat Chop
+- Parting Shot
+
+Toxapex @ Rocky Helmet
+Ability: Regenerator
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Relaxed Nature
+- Toxic
+- Infestation
+- Baneful Bunker
+- Wide Guard

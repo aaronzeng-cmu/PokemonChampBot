@@ -1,0 +1,59 @@
+Corviknight @ Weakness Policy
+Ability: pressure
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Impish Nature
+- Roost
+- U-turn
+- Iron Defense
+- Taunt
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Magma Storm
+- Stealth Rock
+
+Rillaboom @ Assault Vest
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Jolly Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Knock Off
+
+Salamence @ Choice Scarf
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Jolly Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Draco Meteor
+
+Latias @ Leftovers
+Ability: levitate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Psyshock
+
+Mimikyu @ Life Orb
+Ability: disguise
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Shadow Claw

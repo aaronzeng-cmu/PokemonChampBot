@@ -1,0 +1,169 @@
+{
+  "schema": "exhibition-local-proof-v1",
+  "regulation": "MD",
+  "format_id": "gen9championsvgc2026regmd",
+  "model_version": "md_tranche_v2_5m_85md_seed0_policy",
+  "model_sha256": "dca7f21449dcd91d25ceae773049c511cfd6990813ca8a27b529ada6024fdce2",
+  "device": "cpu",
+  "hosting_benchmark": {
+    "cold_start_ms": 1109.8,
+    "turn_http_p50_ms": 65.61,
+    "turn_http_p95_ms": 128.32,
+    "turn_http_p99_ms": 168.09,
+    "n_http_turns": 45,
+    "concurrent_4_rooms_wall_seconds": 0.86,
+    "rss_before_mb": 567.9,
+    "rss_after_mb": 768.5
+  },
+  "battles": {
+    "ots_human": {
+      "battle_id": "exh-57209f203859",
+      "sheet_mode": "ots",
+      "winner": "bot",
+      "terminal_reason": "normal_ko",
+      "turns": 6,
+      "create_ms": 261.07650017365813
+    },
+    "cts_human": {
+      "battle_id": "exh-8acb87a0f720",
+      "sheet_mode": "cts",
+      "winner": "bot",
+      "terminal_reason": "normal_ko",
+      "turns": 5,
+      "create_ms": 37.8434001468122
+    },
+    "concurrent_4_test_rooms": [
+      {
+        "battle_id": "exh-91ebeaa8f93c",
+        "sheet_mode": "ots",
+        "winner": "bot",
+        "terminal_reason": "normal_ko",
+        "turns": 4,
+        "create_ms": 35.795100033283234
+      },
+      {
+        "battle_id": "exh-b3531d338cc1",
+        "sheet_mode": "cts",
+        "winner": "bot",
+        "terminal_reason": "normal_ko",
+        "turns": 4,
+        "create_ms": 59.939400060102344
+      },
+      {
+        "battle_id": "exh-45b924785ec2",
+        "sheet_mode": "ots",
+        "winner": "bot",
+        "terminal_reason": "normal_ko",
+        "turns": 4,
+        "create_ms": 77.99040013924241
+      },
+      {
+        "battle_id": "exh-f5f26b86a548",
+        "sheet_mode": "cts",
+        "winner": "bot",
+        "terminal_reason": "normal_ko",
+        "turns": 5,
+        "create_ms": 100.99990013986826
+      }
+    ]
+  },
+  "scoreboard": {
+    "regulation": "MD",
+    "battle_type": "doubles",
+    "lifetime": {
+      "bot_wins": 3,
+      "bot_losses": 0,
+      "draws": 0,
+      "adjudicated_human_games": 3,
+      "bot_win_rate": 1.0,
+      "bot_score_rate": 1.0,
+      "valid_forfeits_human": 1,
+      "valid_forfeits_bot": 0,
+      "abandoned_disconnects": 1,
+      "automated_test_games": 4,
+      "total_terminal_events": 8
+    },
+    "by_version_and_sheet": [
+      {
+        "model_version": "md_tranche_v2_5m_85md_seed0_policy",
+        "sheet_mode": "cts",
+        "bot_wins": 1,
+        "bot_losses": 0,
+        "draws": 0,
+        "adjudicated_human_games": 1,
+        "bot_win_rate": 1.0,
+        "bot_score_rate": 1.0,
+        "valid_forfeits_human": 0,
+        "valid_forfeits_bot": 0,
+        "abandoned_disconnects": 1,
+        "automated_test_games": 2,
+        "total_terminal_events": 4
+      },
+      {
+        "model_version": "md_tranche_v2_5m_85md_seed0_policy",
+        "sheet_mode": "ots",
+        "bot_wins": 2,
+        "bot_losses": 0,
+        "draws": 0,
+        "adjudicated_human_games": 2,
+        "bot_win_rate": 1.0,
+        "bot_score_rate": 1.0,
+        "valid_forfeits_human": 1,
+        "valid_forfeits_bot": 0,
+        "abandoned_disconnects": 0,
+        "automated_test_games": 2,
+        "total_terminal_events": 4
+      }
+    ],
+    "recent_matches": [
+      {
+        "battle_id": "exh-3536057d2012",
+        "model_version": "md_tranche_v2_5m_85md_seed0_policy",
+        "sheet_mode": "cts",
+        "winner": "none",
+        "terminal_reason": "abandoned_disconnect",
+        "scored": false,
+        "turns": 0,
+        "recorded_at": 1796454878.220623
+      },
+      {
+        "battle_id": "exh-46dda9f48ef3",
+        "model_version": "md_tranche_v2_5m_85md_seed0_policy",
+        "sheet_mode": "ots",
+        "winner": "bot",
+        "terminal_reason": "human_forfeit",
+        "scored": true,
+        "turns": 0,
+        "recorded_at": 1796454878.167413
+      },
+      {
+        "battle_id": "exh-8acb87a0f720",
+        "model_version": "md_tranche_v2_5m_85md_seed0_policy",
+        "sheet_mode": "cts",
+        "winner": "bot",
+        "terminal_reason": "normal_ko",
+        "scored": true,
+        "turns": 5,
+        "recorded_at": 1796454878.1039815
+      },
+      {
+        "battle_id": "exh-57209f203859",
+        "model_version": "md_tranche_v2_5m_85md_seed0_policy",
+        "sheet_mode": "ots",
+        "winner": "bot",
+        "terminal_reason": "normal_ko",
+        "scored": true,
+        "turns": 6,
+        "recorded_at": 1796454877.8166308
+      }
+    ]
+  },
+  "sqlite_reconciliation": {
+    "raw_total_events": 8,
+    "raw_distinct_battle_ids": 8,
+    "raw_scored_events": 3,
+    "exact_match": true
+  },
+  "sample_replay_html": "C:\\Projects\\Fun\\PokemonChampBot\\tmp\\exhibition-md-v2-search-proof-01\\sample_exhibition_replay.html",
+  "all_passed": true
+}

@@ -1,0 +1,890 @@
+{
+  "schema": "singles-tranche-eval-evidence-v1",
+  "generated_at_utc": "2026-12-07T19:57:53.644977+00:00",
+  "note": "Compact copy of build/singles_tranche1_eval_v1/report.json and build/singles_tranche1_monitor.json (per-game rows and checkpoints stay in build/, which git ignores). Showdown scores are for the first-named player with family product-weight bootstrap 95% intervals. Monitor scores are native pikapro trend lines vs built-in opponents, not protocol scores.",
+  "protocol": {
+    "path": "config/selfplay/md_singles_tranche1_eval_protocol_v1.json",
+    "sha256": "b70f1041b88e307fe64af31ac5536365bb45d2159120ebb5b1e3a961798a9d1d"
+  },
+  "training": {
+    "status": "complete",
+    "cursor": {
+      "rounds": 4096,
+      "games": 1048576,
+      "samples": 22161473,
+      "steps": 129801
+    },
+    "model_sha256": "6ecbe9856b65d3eca4156bf1f69a0699e3ed45150050c262ec7a6794e9c2ddd8",
+    "parameters": 315012,
+    "games_per_hour": 477926.6827809043,
+    "peak_gpu_mb": 386.953125,
+    "session_seconds": 7898.437,
+    "seed": 2026120730,
+    "config": "config/selfplay/md_singles_tranche1_1m.json",
+    "out_dir": "build/singles_tranche1_1m_learned_seed0"
+  },
+  "candidates": {
+    "pilot_learned_vs_max_damage__human_md": {
+      "pilot_learned": {
+        "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\build\\singles_pilot_65k_learned_preview_seed0\\final.pt",
+        "checkpoint_sha256": "dc755ce46aabd266ce49651758258d3d04f224ccacd8cbf46893c07b2578f12b",
+        "model_sha256": "8da5791ac23236fe06bf787124381a31db9526a04abe8ee0280cb5517e16e70d",
+        "preview_mode": "learned",
+        "cursor": {
+          "rounds": 256,
+          "games": 65536,
+          "samples": 1238234,
+          "steps": 7571
+        },
+        "training_seed": 2026120610,
+        "width": 128
+      }
+    },
+    "tranche1_vs_max_damage": {
+      "tranche1": {
+        "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\build\\singles_tranche1_1m_learned_seed0\\final.pt",
+        "checkpoint_sha256": "cd1f3dbbf9694d2426649a2e92d9e1126077f339967e4f6c8b937d35863c443c",
+        "model_sha256": "6ecbe9856b65d3eca4156bf1f69a0699e3ed45150050c262ec7a6794e9c2ddd8",
+        "preview_mode": "learned",
+        "cursor": {
+          "rounds": 4096,
+          "games": 1048576,
+          "samples": 22161473,
+          "steps": 129801
+        },
+        "training_seed": 2026120730,
+        "width": 128
+      }
+    },
+    "tranche1_vs_max_damage__human_md": {
+      "tranche1": {
+        "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\build\\singles_tranche1_1m_learned_seed0\\final.pt",
+        "checkpoint_sha256": "cd1f3dbbf9694d2426649a2e92d9e1126077f339967e4f6c8b937d35863c443c",
+        "model_sha256": "6ecbe9856b65d3eca4156bf1f69a0699e3ed45150050c262ec7a6794e9c2ddd8",
+        "preview_mode": "learned",
+        "cursor": {
+          "rounds": 4096,
+          "games": 1048576,
+          "samples": 22161473,
+          "steps": 129801
+        },
+        "training_seed": 2026120730,
+        "width": 128
+      }
+    },
+    "tranche1_vs_pilot_learned": {
+      "tranche1": {
+        "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\build\\singles_tranche1_1m_learned_seed0\\final.pt",
+        "checkpoint_sha256": "cd1f3dbbf9694d2426649a2e92d9e1126077f339967e4f6c8b937d35863c443c",
+        "model_sha256": "6ecbe9856b65d3eca4156bf1f69a0699e3ed45150050c262ec7a6794e9c2ddd8",
+        "preview_mode": "learned",
+        "cursor": {
+          "rounds": 4096,
+          "games": 1048576,
+          "samples": 22161473,
+          "steps": 129801
+        },
+        "training_seed": 2026120730,
+        "width": 128
+      },
+      "pilot_learned": {
+        "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\build\\singles_pilot_65k_learned_preview_seed0\\final.pt",
+        "checkpoint_sha256": "dc755ce46aabd266ce49651758258d3d04f224ccacd8cbf46893c07b2578f12b",
+        "model_sha256": "8da5791ac23236fe06bf787124381a31db9526a04abe8ee0280cb5517e16e70d",
+        "preview_mode": "learned",
+        "cursor": {
+          "rounds": 256,
+          "games": 65536,
+          "samples": 1238234,
+          "steps": 7571
+        },
+        "training_seed": 2026120610,
+        "width": 128
+      }
+    },
+    "tranche1_vs_pilot_learned__human_md": {
+      "tranche1": {
+        "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\build\\singles_tranche1_1m_learned_seed0\\final.pt",
+        "checkpoint_sha256": "cd1f3dbbf9694d2426649a2e92d9e1126077f339967e4f6c8b937d35863c443c",
+        "model_sha256": "6ecbe9856b65d3eca4156bf1f69a0699e3ed45150050c262ec7a6794e9c2ddd8",
+        "preview_mode": "learned",
+        "cursor": {
+          "rounds": 4096,
+          "games": 1048576,
+          "samples": 22161473,
+          "steps": 129801
+        },
+        "training_seed": 2026120730,
+        "width": 128
+      },
+      "pilot_learned": {
+        "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\build\\singles_pilot_65k_learned_preview_seed0\\final.pt",
+        "checkpoint_sha256": "dc755ce46aabd266ce49651758258d3d04f224ccacd8cbf46893c07b2578f12b",
+        "model_sha256": "8da5791ac23236fe06bf787124381a31db9526a04abe8ee0280cb5517e16e70d",
+        "preview_mode": "learned",
+        "cursor": {
+          "rounds": 256,
+          "games": 65536,
+          "samples": 1238234,
+          "steps": 7571
+        },
+        "training_seed": 2026120610,
+        "width": 128
+      }
+    },
+    "tranche1_vs_simple_heuristics": {
+      "tranche1": {
+        "checkpoint": "C:\\Projects\\Fun\\PokemonChampBot\\build\\singles_tranche1_1m_learned_seed0\\final.pt",
+        "checkpoint_sha256": "cd1f3dbbf9694d2426649a2e92d9e1126077f339967e4f6c8b937d35863c443c",
+        "model_sha256": "6ecbe9856b65d3eca4156bf1f69a0699e3ed45150050c262ec7a6794e9c2ddd8",
+        "preview_mode": "learned",
+        "cursor": {
+          "rounds": 4096,
+          "games": 1048576,
+          "samples": 22161473,
+          "steps": 129801
+        },
+        "training_seed": 2026120730,
+        "width": 128
+      }
+    }
+  },
+  "complete": true,
+  "summaries": {
+    "max_damage_vs_simple_heuristics": {
+      "games": 552,
+      "score_a": 0.2826,
+      "wins_a": 156,
+      "draws": 0,
+      "losses_a": 396,
+      "technical_failures": 0,
+      "wilson_ci95_a": [
+        0.2466,
+        0.3216
+      ],
+      "family_bootstrap_ci95_a": [
+        0.2195,
+        0.3491
+      ],
+      "pair_cluster_ci95_a": [
+        0.2482,
+        0.3188
+      ],
+      "mean_turns": 8.82,
+      "wall_seconds": 47.3,
+      "preview_a_top_leads": {
+        "Garchomp": 56,
+        "Primarina": 38,
+        "Hippowdon": 37,
+        "Golisopod": 33,
+        "Heatran": 27,
+        "Archaludon": 26,
+        "Salamence": 26,
+        "Gyarados": 24,
+        "Lucario": 23,
+        "Mimikyu": 22,
+        "Latios": 20,
+        "Rillaboom": 19
+      }
+    },
+    "pilot_learned_vs_max_damage__human_md": {
+      "games": 360,
+      "score_a": 0.7167,
+      "wins_a": 258,
+      "draws": 0,
+      "losses_a": 102,
+      "technical_failures": 0,
+      "wilson_ci95_a": [
+        0.668,
+        0.7607
+      ],
+      "family_bootstrap_ci95_a": [
+        0.5982,
+        0.8313
+      ],
+      "pair_cluster_ci95_a": [
+        0.6611,
+        0.7722
+      ],
+      "mean_turns": 8.78,
+      "wall_seconds": 39.0,
+      "preview_a_top_leads": {
+        "Golisopod": 108,
+        "Heatran": 46,
+        "Latias": 32,
+        "Floette-Eternal": 27,
+        "Salamence": 27,
+        "Cinderace": 24,
+        "Meganium": 14,
+        "Vivillon": 9,
+        "Indeedee": 8,
+        "Gliscor": 8,
+        "Regice": 8,
+        "Garchomp": 5
+      }
+    },
+    "tranche1_vs_max_damage": {
+      "games": 552,
+      "score_a": 0.8478,
+      "wins_a": 468,
+      "draws": 0,
+      "losses_a": 84,
+      "technical_failures": 0,
+      "wilson_ci95_a": [
+        0.8155,
+        0.8754
+      ],
+      "family_bootstrap_ci95_a": [
+        0.797,
+        0.8935
+      ],
+      "pair_cluster_ci95_a": [
+        0.8188,
+        0.8768
+      ],
+      "mean_turns": 9.21,
+      "wall_seconds": 63.2,
+      "preview_a_top_leads": {
+        "Hippowdon": 77,
+        "Garchomp": 68,
+        "Rillaboom": 60,
+        "Lucario": 37,
+        "Primarina": 36,
+        "Archaludon": 35,
+        "Heatran": 25,
+        "Annihilape": 23,
+        "Mimikyu": 21,
+        "Gyarados": 21,
+        "Meowscarada": 21,
+        "Glimmora": 17
+      }
+    },
+    "tranche1_vs_max_damage__human_md": {
+      "games": 360,
+      "score_a": 0.8667,
+      "wins_a": 312,
+      "draws": 0,
+      "losses_a": 48,
+      "technical_failures": 0,
+      "wilson_ci95_a": [
+        0.8277,
+        0.8979
+      ],
+      "family_bootstrap_ci95_a": [
+        0.7988,
+        0.9322
+      ],
+      "pair_cluster_ci95_a": [
+        0.8278,
+        0.9028
+      ],
+      "mean_turns": 9.56,
+      "wall_seconds": 40.0,
+      "preview_a_top_leads": {
+        "Meowscarada": 50,
+        "Heatran": 50,
+        "Meganium": 41,
+        "Sneasler": 30,
+        "Hippowdon": 28,
+        "Tyranitar": 24,
+        "Rillaboom": 24,
+        "Archaludon": 20,
+        "Golisopod": 18,
+        "Garchomp": 12,
+        "Primarina": 10,
+        "Aegislash": 9
+      }
+    },
+    "tranche1_vs_pilot_learned": {
+      "games": 552,
+      "score_a": 0.6993,
+      "wins_a": 386,
+      "draws": 0,
+      "losses_a": 166,
+      "technical_failures": 0,
+      "wilson_ci95_a": [
+        0.6598,
+        0.736
+      ],
+      "family_bootstrap_ci95_a": [
+        0.6341,
+        0.7578
+      ],
+      "pair_cluster_ci95_a": [
+        0.663,
+        0.7373
+      ],
+      "mean_turns": 9.69,
+      "wall_seconds": 72.6,
+      "preview_a_top_leads": {
+        "Hippowdon": 77,
+        "Garchomp": 68,
+        "Rillaboom": 60,
+        "Lucario": 37,
+        "Primarina": 36,
+        "Archaludon": 35,
+        "Heatran": 25,
+        "Annihilape": 23,
+        "Mimikyu": 21,
+        "Gyarados": 21,
+        "Meowscarada": 21,
+        "Glimmora": 17
+      }
+    },
+    "tranche1_vs_pilot_learned__human_md": {
+      "games": 360,
+      "score_a": 0.6722,
+      "wins_a": 242,
+      "draws": 0,
+      "losses_a": 118,
+      "technical_failures": 0,
+      "wilson_ci95_a": [
+        0.6221,
+        0.7187
+      ],
+      "family_bootstrap_ci95_a": [
+        0.5608,
+        0.7957
+      ],
+      "pair_cluster_ci95_a": [
+        0.6111,
+        0.7306
+      ],
+      "mean_turns": 10.54,
+      "wall_seconds": 49.7,
+      "preview_a_top_leads": {
+        "Meowscarada": 50,
+        "Heatran": 50,
+        "Meganium": 41,
+        "Sneasler": 30,
+        "Hippowdon": 28,
+        "Tyranitar": 24,
+        "Rillaboom": 24,
+        "Archaludon": 20,
+        "Golisopod": 18,
+        "Garchomp": 12,
+        "Primarina": 10,
+        "Aegislash": 9
+      }
+    },
+    "tranche1_vs_simple_heuristics": {
+      "games": 552,
+      "score_a": 0.6975,
+      "wins_a": 385,
+      "draws": 0,
+      "losses_a": 167,
+      "technical_failures": 0,
+      "wilson_ci95_a": [
+        0.6579,
+        0.7343
+      ],
+      "family_bootstrap_ci95_a": [
+        0.6164,
+        0.7708
+      ],
+      "pair_cluster_ci95_a": [
+        0.6594,
+        0.7337
+      ],
+      "mean_turns": 9.43,
+      "wall_seconds": 61.0,
+      "preview_a_top_leads": {
+        "Hippowdon": 77,
+        "Garchomp": 68,
+        "Rillaboom": 60,
+        "Lucario": 37,
+        "Primarina": 36,
+        "Archaludon": 35,
+        "Heatran": 25,
+        "Annihilape": 23,
+        "Mimikyu": 21,
+        "Gyarados": 21,
+        "Meowscarada": 21,
+        "Glimmora": 17
+      }
+    }
+  },
+  "gates": {
+    "tranche1": {
+      "G1_head_to_head": {
+        "score": 0.8478,
+        "family_ci95": [
+          0.797,
+          0.8935
+        ],
+        "pass": true,
+        "point_above_half": true
+      },
+      "G2_independent_non_inferiority": {
+        "matched_games": 552,
+        "mean_difference": 0.4149,
+        "family_bootstrap_ci95": [
+          0.3108,
+          0.5094
+        ],
+        "pass": true
+      },
+      "G4_technical": {
+        "technical_failures": 0,
+        "matchups": [
+          "tranche1_vs_max_damage",
+          "tranche1_vs_max_damage__human_md",
+          "tranche1_vs_pilot_learned",
+          "tranche1_vs_pilot_learned__human_md",
+          "tranche1_vs_simple_heuristics"
+        ],
+        "pass": true
+      },
+      "all_pass": true,
+      "G5_scaling_vs_pilot": {
+        "score": 0.6993,
+        "family_ci95": [
+          0.6341,
+          0.7578
+        ],
+        "pass": true,
+        "point_above_half": true
+      }
+    },
+    "pilot_learned": {
+      "G4_technical": {
+        "technical_failures": 0,
+        "matchups": [
+          "pilot_learned_vs_max_damage__human_md",
+          "tranche1_vs_pilot_learned",
+          "tranche1_vs_pilot_learned__human_md"
+        ],
+        "pass": true
+      },
+      "all_pass": false
+    }
+  },
+  "decision": {
+    "verdict": "ADVANCE",
+    "primary_candidate": "tranche1",
+    "scaling_baseline": "pilot_learned",
+    "G5_scaling_vs_pilot": {
+      "score": 0.6993,
+      "family_ci95": [
+        0.6341,
+        0.7578
+      ],
+      "pass": true,
+      "point_above_half": true
+    },
+    "human_md_panel": {
+      "pilot_learned_vs_max_damage__human_md": {
+        "score_a": 0.7167,
+        "games": 360,
+        "wilson_ci95_a": [
+          0.668,
+          0.7607
+        ],
+        "family_bootstrap_ci95_a": [
+          0.5982,
+          0.8313
+        ],
+        "technical_failures": 0
+      },
+      "tranche1_vs_max_damage__human_md": {
+        "score_a": 0.8667,
+        "games": 360,
+        "wilson_ci95_a": [
+          0.8277,
+          0.8979
+        ],
+        "family_bootstrap_ci95_a": [
+          0.7988,
+          0.9322
+        ],
+        "technical_failures": 0
+      },
+      "tranche1_vs_pilot_learned__human_md": {
+        "score_a": 0.6722,
+        "games": 360,
+        "wilson_ci95_a": [
+          0.6221,
+          0.7187
+        ],
+        "family_bootstrap_ci95_a": [
+          0.5608,
+          0.7957
+        ],
+        "technical_failures": 0
+      }
+    }
+  },
+  "monitor": {
+    "pools": {
+      "dev": "config/selfplay/md_singles_dev_pool_v1.json",
+      "human_md": "config/selfplay/md_singles_human_panel_v1.json"
+    },
+    "opponents": [
+      "simple_heuristics",
+      "max_base_power"
+    ],
+    "trend": [
+      {
+        "checkpoint": "build/singles_pilot_65k_learned_preview_seed0/final.pt",
+        "games_trained": 65536,
+        "model_sha256": "8da5791ac232",
+        "dev": {
+          "entropy_norm": 0.4724,
+          "lead_top_share": 0.6157,
+          "lead_opponent_tv": 0.0839,
+          "vs_simple_heuristics": 0.5779,
+          "vs_max_base_power": 0.7953
+        },
+        "human_md": {
+          "entropy_norm": 0.457,
+          "lead_top_share": 0.6896,
+          "lead_opponent_tv": 0.0584,
+          "vs_simple_heuristics": 0.5222,
+          "vs_max_base_power": 0.7556
+        }
+      },
+      {
+        "checkpoint": "build/singles_pilot_65k_learned_preview_seed1/final.pt",
+        "games_trained": 65536,
+        "model_sha256": "1c3788fbe93c",
+        "dev": {
+          "entropy_norm": 0.3296,
+          "lead_top_share": 0.8558,
+          "lead_opponent_tv": 0.0286,
+          "vs_simple_heuristics": 0.5779,
+          "vs_max_base_power": 0.8007
+        },
+        "human_md": {
+          "entropy_norm": 0.4192,
+          "lead_top_share": 0.6741,
+          "lead_opponent_tv": 0.0394,
+          "vs_simple_heuristics": 0.6333,
+          "vs_max_base_power": 0.7222
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-000256.pt",
+        "games_trained": 65536,
+        "model_sha256": "69b0c5612f5b",
+        "dev": {
+          "entropy_norm": 0.5163,
+          "lead_top_share": 0.7007,
+          "lead_opponent_tv": 0.0879,
+          "vs_simple_heuristics": 0.5091,
+          "vs_max_base_power": 0.7192
+        },
+        "human_md": {
+          "entropy_norm": 0.4776,
+          "lead_top_share": 0.7667,
+          "lead_opponent_tv": 0.051,
+          "vs_simple_heuristics": 0.5222,
+          "vs_max_base_power": 0.7444
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-000512.pt",
+        "games_trained": 131072,
+        "model_sha256": "4b4478eab928",
+        "dev": {
+          "entropy_norm": 0.5106,
+          "lead_top_share": 0.5769,
+          "lead_opponent_tv": 0.2401,
+          "vs_simple_heuristics": 0.5634,
+          "vs_max_base_power": 0.75
+        },
+        "human_md": {
+          "entropy_norm": 0.5473,
+          "lead_top_share": 0.5295,
+          "lead_opponent_tv": 0.1764,
+          "vs_simple_heuristics": 0.6111,
+          "vs_max_base_power": 0.8
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-000768.pt",
+        "games_trained": 196608,
+        "model_sha256": "9f98c59fb39a",
+        "dev": {
+          "entropy_norm": 0.457,
+          "lead_top_share": 0.564,
+          "lead_opponent_tv": 0.2844,
+          "vs_simple_heuristics": 0.5797,
+          "vs_max_base_power": 0.7699
+        },
+        "human_md": {
+          "entropy_norm": 0.4824,
+          "lead_top_share": 0.513,
+          "lead_opponent_tv": 0.2861,
+          "vs_simple_heuristics": 0.6333,
+          "vs_max_base_power": 0.7778
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-001024.pt",
+        "games_trained": 262144,
+        "model_sha256": "71e99d295f87",
+        "dev": {
+          "entropy_norm": 0.4875,
+          "lead_top_share": 0.592,
+          "lead_opponent_tv": 0.2402,
+          "vs_simple_heuristics": 0.5815,
+          "vs_max_base_power": 0.7862
+        },
+        "human_md": {
+          "entropy_norm": 0.5005,
+          "lead_top_share": 0.6008,
+          "lead_opponent_tv": 0.1958,
+          "vs_simple_heuristics": 0.5222,
+          "vs_max_base_power": 0.7778
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-001280.pt",
+        "games_trained": 327680,
+        "model_sha256": "130124fa065a",
+        "dev": {
+          "entropy_norm": 0.4643,
+          "lead_top_share": 0.5795,
+          "lead_opponent_tv": 0.2807,
+          "vs_simple_heuristics": 0.6141,
+          "vs_max_base_power": 0.7663
+        },
+        "human_md": {
+          "entropy_norm": 0.4971,
+          "lead_top_share": 0.5778,
+          "lead_opponent_tv": 0.2503,
+          "vs_simple_heuristics": 0.6,
+          "vs_max_base_power": 0.7556
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-001536.pt",
+        "games_trained": 393216,
+        "model_sha256": "f646d2a3d6db",
+        "dev": {
+          "entropy_norm": 0.4414,
+          "lead_top_share": 0.5695,
+          "lead_opponent_tv": 0.343,
+          "vs_simple_heuristics": 0.6377,
+          "vs_max_base_power": 0.8388
+        },
+        "human_md": {
+          "entropy_norm": 0.4195,
+          "lead_top_share": 0.5806,
+          "lead_opponent_tv": 0.3259,
+          "vs_simple_heuristics": 0.6111,
+          "vs_max_base_power": 0.8556
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-001792.pt",
+        "games_trained": 458752,
+        "model_sha256": "68ef1c4599c8",
+        "dev": {
+          "entropy_norm": 0.4074,
+          "lead_top_share": 0.6279,
+          "lead_opponent_tv": 0.3019,
+          "vs_simple_heuristics": 0.6576,
+          "vs_max_base_power": 0.8098
+        },
+        "human_md": {
+          "entropy_norm": 0.4209,
+          "lead_top_share": 0.6535,
+          "lead_opponent_tv": 0.2095,
+          "vs_simple_heuristics": 0.5889,
+          "vs_max_base_power": 0.8
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-002048.pt",
+        "games_trained": 524288,
+        "model_sha256": "96853703faf1",
+        "dev": {
+          "entropy_norm": 0.4382,
+          "lead_top_share": 0.5001,
+          "lead_opponent_tv": 0.3719,
+          "vs_simple_heuristics": 0.6286,
+          "vs_max_base_power": 0.8188
+        },
+        "human_md": {
+          "entropy_norm": 0.4512,
+          "lead_top_share": 0.613,
+          "lead_opponent_tv": 0.2323,
+          "vs_simple_heuristics": 0.6333,
+          "vs_max_base_power": 0.8444
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-002304.pt",
+        "games_trained": 589824,
+        "model_sha256": "3d826322563c",
+        "dev": {
+          "entropy_norm": 0.4152,
+          "lead_top_share": 0.4608,
+          "lead_opponent_tv": 0.4033,
+          "vs_simple_heuristics": 0.6359,
+          "vs_max_base_power": 0.8207
+        },
+        "human_md": {
+          "entropy_norm": 0.4037,
+          "lead_top_share": 0.6294,
+          "lead_opponent_tv": 0.2382,
+          "vs_simple_heuristics": 0.6778,
+          "vs_max_base_power": 0.8333
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-002560.pt",
+        "games_trained": 655360,
+        "model_sha256": "e067cb96f53b",
+        "dev": {
+          "entropy_norm": 0.4071,
+          "lead_top_share": 0.5018,
+          "lead_opponent_tv": 0.3862,
+          "vs_simple_heuristics": 0.692,
+          "vs_max_base_power": 0.8351
+        },
+        "human_md": {
+          "entropy_norm": 0.3923,
+          "lead_top_share": 0.5861,
+          "lead_opponent_tv": 0.313,
+          "vs_simple_heuristics": 0.7333,
+          "vs_max_base_power": 0.8111
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-002816.pt",
+        "games_trained": 720896,
+        "model_sha256": "1062a64be3fc",
+        "dev": {
+          "entropy_norm": 0.3736,
+          "lead_top_share": 0.5542,
+          "lead_opponent_tv": 0.3517,
+          "vs_simple_heuristics": 0.6522,
+          "vs_max_base_power": 0.8297
+        },
+        "human_md": {
+          "entropy_norm": 0.3633,
+          "lead_top_share": 0.6939,
+          "lead_opponent_tv": 0.2433,
+          "vs_simple_heuristics": 0.7111,
+          "vs_max_base_power": 0.8778
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-003072.pt",
+        "games_trained": 786432,
+        "model_sha256": "1ef3a9bd6014",
+        "dev": {
+          "entropy_norm": 0.3734,
+          "lead_top_share": 0.5906,
+          "lead_opponent_tv": 0.3068,
+          "vs_simple_heuristics": 0.692,
+          "vs_max_base_power": 0.8696
+        },
+        "human_md": {
+          "entropy_norm": 0.4394,
+          "lead_top_share": 0.5324,
+          "lead_opponent_tv": 0.2765,
+          "vs_simple_heuristics": 0.7333,
+          "vs_max_base_power": 0.8667
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-003328.pt",
+        "games_trained": 851968,
+        "model_sha256": "bbfe714110b7",
+        "dev": {
+          "entropy_norm": 0.3348,
+          "lead_top_share": 0.6036,
+          "lead_opponent_tv": 0.3408,
+          "vs_simple_heuristics": 0.6467,
+          "vs_max_base_power": 0.8533
+        },
+        "human_md": {
+          "entropy_norm": 0.3896,
+          "lead_top_share": 0.6106,
+          "lead_opponent_tv": 0.2449,
+          "vs_simple_heuristics": 0.7111,
+          "vs_max_base_power": 0.9333
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-003584.pt",
+        "games_trained": 917504,
+        "model_sha256": "c18e9d78eda8",
+        "dev": {
+          "entropy_norm": 0.3315,
+          "lead_top_share": 0.6255,
+          "lead_opponent_tv": 0.3352,
+          "vs_simple_heuristics": 0.6848,
+          "vs_max_base_power": 0.8768
+        },
+        "human_md": {
+          "entropy_norm": 0.3718,
+          "lead_top_share": 0.6885,
+          "lead_opponent_tv": 0.2158,
+          "vs_simple_heuristics": 0.6889,
+          "vs_max_base_power": 0.8889
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-003840.pt",
+        "games_trained": 983040,
+        "model_sha256": "39f9f410f68a",
+        "dev": {
+          "entropy_norm": 0.3498,
+          "lead_top_share": 0.5675,
+          "lead_opponent_tv": 0.3639,
+          "vs_simple_heuristics": 0.6975,
+          "vs_max_base_power": 0.8714
+        },
+        "human_md": {
+          "entropy_norm": 0.3735,
+          "lead_top_share": 0.6206,
+          "lead_opponent_tv": 0.2734,
+          "vs_simple_heuristics": 0.7556,
+          "vs_max_base_power": 0.8444
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/checkpoints/round-004096.pt",
+        "games_trained": 1048576,
+        "model_sha256": "6ecbe9856b65",
+        "dev": {
+          "entropy_norm": 0.3586,
+          "lead_top_share": 0.558,
+          "lead_opponent_tv": 0.3667,
+          "vs_simple_heuristics": 0.7047,
+          "vs_max_base_power": 0.8641
+        },
+        "human_md": {
+          "entropy_norm": 0.3691,
+          "lead_top_share": 0.5851,
+          "lead_opponent_tv": 0.3101,
+          "vs_simple_heuristics": 0.6778,
+          "vs_max_base_power": 0.8556
+        }
+      },
+      {
+        "checkpoint": "build/singles_tranche1_1m_learned_seed0/final.pt",
+        "games_trained": 1048576,
+        "model_sha256": "6ecbe9856b65",
+        "dev": {
+          "entropy_norm": 0.3586,
+          "lead_top_share": 0.558,
+          "lead_opponent_tv": 0.3667,
+          "vs_simple_heuristics": 0.7047,
+          "vs_max_base_power": 0.8641
+        },
+        "human_md": {
+          "entropy_norm": 0.3691,
+          "lead_top_share": 0.5851,
+          "lead_opponent_tv": 0.3101,
+          "vs_simple_heuristics": 0.6778,
+          "vs_max_base_power": 0.8556
+        }
+      }
+    ]
+  }
+}

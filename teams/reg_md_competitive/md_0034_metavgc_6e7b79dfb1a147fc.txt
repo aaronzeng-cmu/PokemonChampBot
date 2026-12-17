@@ -1,0 +1,59 @@
+Archaludon @ Assault Vest
+Ability: Stamina
+Level: 50
+EVs: 27 HP / 5 Def / 5 SpA / 10 SpD / 19 Spe
+Modest Nature
+- Flash Cannon
+- Dragon Pulse
+- Electro Shot
+- Snarl
+
+Pelipper @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 31 HP / 1 SpA / 32 SpD / 2 Spe
+Calm Nature
+- Weather Ball
+- Wide Guard
+- Hurricane
+- Tailwind
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 17 Def / 15 SpD / 2 Spe
+Careful Nature
+- Parting Shot
+- Light Screen
+- Spirit Break
+- Reflect
+
+Basculegion @ Choice Band
+Ability: Swift Swim
+Level: 50
+EVs: 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe
+Adamant Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Flip Turn
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 15 HP / 18 Def / 1 SpA / 32 Spe
+Modest Nature
+- Weather Ball
+- Heat Wave
+- Hurricane
+- Protect
+
+Sinistcha @ Colbur Berry
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Matcha Gotcha
+- Rage Powder
+- Strength Sap
+- Trick Room

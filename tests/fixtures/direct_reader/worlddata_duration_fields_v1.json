@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "promotion": false,
+  "note": "Native world/side/team fields are now recorded on a sibling focused_world_native_v1 graph. Do not treat captured scalars as tracker authority until a reviewed session joins them.",
+  "ui_battle_information_item_rows": "shelved_zero_nodes_on_saved_battle_screens",
+  "native_duration_source": {
+    "type": "WorldData",
+    "namespace": "",
+    "reachable_from_battle_ui_hub": false,
+    "owner": "PKB.Battle.BattleUserData.<World>k__BackingField",
+    "fields": [
+      "<CurrentWeatherId>k__BackingField",
+      "<CurrentWeatherIifeSpanTurn>k__BackingField",
+      "<CurrentWeatherElapsedTurn>k__BackingField",
+      "<FieldEffectManagement>k__BackingField",
+      "<GameElapsedTurns>k__BackingField",
+      "_arraySide"
+    ],
+    "related": {
+      "EffectManagement": ["EffectList"],
+      "EffectData": ["MdId", "LifeSpanTurn", "ElapsedTurn", "StepOrCount", "SourcePokemonData"],
+      "SideData": [
+        "<SideIndex>k__BackingField",
+        "<FieldEffectManagement>k__BackingField",
+        "_arrayPosition"
+      ],
+      "TeamData": [
+        "<IsLocalPlayer>k__BackingField",
+        "<TeamIndex>k__BackingField",
+        "_arrayPoke",
+        "_arrayEntryPoke"
+      ],
+      "PositionData": [
+        "<PosInf>k__BackingField",
+        "<RegistedPokemon>k__BackingField",
+        "<LastRegistedPokemon>k__BackingField",
+        "<FieldEffectManagement>k__BackingField"
+      ]
+    },
+    "capture_status": "wired_for_recording",
+    "capture_policy": "focused_world_native_v1",
+    "omitted": [
+      "timers",
+      "bgm",
+      "socket_flags",
+      "ApiResTeamParam"
+    ],
+    "source_pokemon_data": "reference_only_never_player_owned",
+    "team_list_rule": "IsLocalPlayer team PokemonData is expanded. Opponent team PokemonData stays opaque."
+  }
+}

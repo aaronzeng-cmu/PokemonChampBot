@@ -1,0 +1,59 @@
+Grapploct @ Black Belt
+Ability: Technician
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Storm Throw
+- Mach Punch
+- Sucker Punch
+- Detect
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Hyper Beam
+- Hyper Voice
+- Quick Attack
+- Detect
+
+Regidrago @ Choice Specs
+Ability: Dragon's Maw
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Energy
+- Dragon Pulse
+- Draco Meteor
+- Earth Power
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 2 SpD / 32 Spe
+Timid Nature
+- Tailwind
+- Fake Tears
+- Light Screen
+- Moonblast
+
+Blastoise @ Blastoisinite
+Ability: Rain Dish
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Shell Smash
+- Flash Cannon
+- Aura Sphere
+- Water Spout
+
+Oranguru @ Sitrus Berry
+Ability: Inner Focus
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Sassy Nature
+- Trick Room
+- Instruct
+- Reflect
+- Psychic Noise

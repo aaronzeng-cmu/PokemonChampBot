@@ -1,0 +1,59 @@
+Mabosstiff @ Black Glasses
+Ability: stakeout
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Jaw Lock
+- Destiny Bond
+- Crunch
+- Fire Fang
+
+Clefable @ Clefablite
+Ability: unaware
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Moonlight
+- Moonblast
+- Flamethrower
+- Calm Mind
+
+Latios @ Choice Scarf
+Ability: levitate
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Flip Turn
+
+Scolipede @ Sitrus Berry
+Ability: speedboost
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Baton Pass
+- Protect
+- Iron Defense
+- Leech Life
+
+Golisopod @ Choice Band
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Spe
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Swords Dance
+
+Corviknight @ Rocky Helmet
+Ability: pressure
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Roost
+- U-turn
+- Iron Defense
+- Body Press

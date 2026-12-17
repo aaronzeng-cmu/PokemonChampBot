@@ -1,0 +1,59 @@
+Metagross @ Choice Band
+Ability: clearbody
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Bullet Punch
+- Psychic Fangs
+- Ice Punch
+- Iron Defense
+
+Mimikyu @ Life Orb
+Ability: disguise
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Shadow Claw
+
+Salamence @ Choice Scarf
+Ability: intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Naive Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Fire Blast
+
+Garchomp @ Sitrus Berry
+Ability: roughskin
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Timid Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Draco Meteor
+
+Dragonite @ Rocky Helmet
+Ability: multiscale
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Thunderbolt
+
+Primarina @ Assault Vest
+Ability: torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Flip Turn

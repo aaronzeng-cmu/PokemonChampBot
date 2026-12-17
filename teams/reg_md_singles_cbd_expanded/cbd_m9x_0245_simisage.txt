@@ -1,0 +1,59 @@
+Simisage @ Life Orb
+Ability: overgrow
+Level: 50
+EVs: 17 Atk / 17 SpA / 32 Spe
+Naive Nature
+- Leaf Storm
+- Rock Slide
+- Gunk Shot
+- Taunt
+
+Simisear @ Binding Band
+Ability: blaze
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Jolly Nature
+- Flamethrower
+- Belch
+- Stuff Cheeks
+- Flare Blitz
+
+Beedrill @ Choice Scarf
+Ability: swarm
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Poison Jab
+- Drill Run
+- U-turn
+- Roost
+
+Espeon @ Focus Sash
+Ability: magicbounce
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Psychic
+- Shadow Ball
+- Power Gem
+- Alluring Voice
+
+Araquanid @ Assault Vest
+Ability: waterbubble
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Modest Nature
+- Mirror Coat
+- Sticky Web
+- Liquidation
+- Surf
+
+Scolipede @ Sitrus Berry
+Ability: speedboost
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Baton Pass
+- Protect
+- Iron Defense
+- Leech Life

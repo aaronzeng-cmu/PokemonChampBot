@@ -1,0 +1,216 @@
+{
+  "session": "20260929_174436_963af71e",
+  "frame": "frames/000031.png",
+  "frame_sha256": "c88277512191c3969d0728550f2600275d935fc6e262561b2a852fde998383b5",
+  "expected_species": [
+    "staraptor",
+    "garchomp",
+    "gengar",
+    "meowscarada",
+    "primarina",
+    "raichu"
+  ],
+  "layout": [
+    {
+      "owner": ".PokemonData",
+      "field": "UIViewData",
+      "type_code": 17,
+      "unboxed": false,
+      "offset": 160
+    },
+    {
+      "owner": ".ViewData",
+      "field": "PersonalId",
+      "type_code": 8,
+      "unboxed": true,
+      "offset": 12
+    },
+    {
+      "owner": ".ViewData",
+      "field": "FormNo",
+      "type_code": 8,
+      "unboxed": true,
+      "offset": 16
+    },
+    {
+      "owner": ".ViewData",
+      "field": "Gender",
+      "type_code": 8,
+      "unboxed": true,
+      "offset": 20
+    }
+  ],
+  "events": [
+    {
+      "schema_version": 1,
+      "sequence": 2,
+      "host_monotonic_ns": 11975906000000,
+      "host_utc": "2026-09-29T21:44:44.262472+00:00",
+      "kind": "metadata",
+      "payload": {
+        "sequence": 1,
+        "kind": "metadata",
+        "deviceWallMs": 1790718285165,
+        "sha256": "c2fc7164b5009431940fca93e6bcccca00dbb909de00f7eeb055b75a1608ab57",
+        "layout": "Unity6000_64bit_candidate",
+        "eligibleBytes": 0
+      }
+    },
+    {
+      "schema_version": 1,
+      "sequence": 593,
+      "host_monotonic_ns": 12022218000000,
+      "host_utc": "2026-09-29T21:45:30.577419+00:00",
+      "kind": "preview_identity_unavailable",
+      "payload": {
+        "sequence": 568,
+        "kind": "preview_identity_unavailable",
+        "deviceWallMs": 1790718331480,
+        "capture_policy": "preview_ui_identity_v1",
+        "generation": 0,
+        "reason": "Error: Missing BattleUIHub"
+      }
+    },
+    {
+      "schema_version": 1,
+      "sequence": 1538,
+      "host_monotonic_ns": 12028234000000,
+      "host_utc": "2026-09-29T21:45:36.589298+00:00",
+      "kind": "preview_identity_unavailable",
+      "payload": {
+        "sequence": 1510,
+        "kind": "preview_identity_unavailable",
+        "deviceWallMs": 1790718337492,
+        "capture_policy": "preview_ui_identity_v1",
+        "generation": 0,
+        "reason": "Error: Missing preview reference <BattleSelectionManager>k__BackingField"
+      }
+    },
+    {
+      "schema_version": 1,
+      "sequence": 1544,
+      "host_monotonic_ns": 12028640000000,
+      "host_utc": "2026-09-29T21:45:36.991985+00:00",
+      "kind": "preview_identity_unavailable",
+      "payload": {
+        "sequence": 1516,
+        "kind": "preview_identity_unavailable",
+        "deviceWallMs": 1790718337896,
+        "capture_policy": "preview_ui_identity_v1",
+        "generation": 0,
+        "reason": "Error: Unverified preview value type .ViewData"
+      }
+    },
+    {
+      "schema_version": 1,
+      "sequence": 1586,
+      "host_monotonic_ns": 12036734000000,
+      "host_utc": "2026-09-29T21:45:45.083977+00:00",
+      "kind": "preview_identity_opened",
+      "payload": {
+        "sequence": 1555,
+        "kind": "preview_identity_opened",
+        "deviceWallMs": 1790718345987,
+        "capture_policy": "preview_ui_identity_v1",
+        "generation": 1
+      }
+    },
+    {
+      "schema_version": 1,
+      "sequence": 1587,
+      "host_monotonic_ns": 12036734000000,
+      "host_utc": "2026-09-29T21:45:45.083977+00:00",
+      "kind": "preview_identity_opened",
+      "payload": {
+        "sequence": 1556,
+        "kind": "preview_identity_opened",
+        "deviceWallMs": 1790718345987,
+        "capture_policy": "preview_ui_identity_v1",
+        "generation": 2
+      }
+    },
+    {
+      "schema_version": 1,
+      "sequence": 1592,
+      "host_monotonic_ns": 12037140000000,
+      "host_utc": "2026-09-29T21:45:45.488892+00:00",
+      "kind": "preview_identity_candidate",
+      "payload": {
+        "sequence": 1560,
+        "kind": "preview_identity_candidate",
+        "deviceWallMs": 1790718346391,
+        "capture_policy": "preview_ui_identity_v1",
+        "generation": 2,
+        "preview_active": true,
+        "settled": true,
+        "rows": [
+          {
+            "slot": 0,
+            "personal_id": 398,
+            "form": 0,
+            "gender": 0
+          },
+          {
+            "slot": 1,
+            "personal_id": 445,
+            "form": 0,
+            "gender": 0
+          },
+          {
+            "slot": 2,
+            "personal_id": 94,
+            "form": 0,
+            "gender": 1
+          },
+          {
+            "slot": 3,
+            "personal_id": 908,
+            "form": 0,
+            "gender": 0
+          },
+          {
+            "slot": 4,
+            "personal_id": 730,
+            "form": 0,
+            "gender": 0
+          },
+          {
+            "slot": 5,
+            "personal_id": 26,
+            "form": 0,
+            "gender": 0
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": 1,
+      "sequence": 2381,
+      "host_monotonic_ns": 12103453000000,
+      "host_utc": "2026-09-29T21:46:51.803812+00:00",
+      "kind": "preview_identity_closed",
+      "payload": {
+        "sequence": 2316,
+        "kind": "preview_identity_closed",
+        "deviceWallMs": 1790718412706,
+        "capture_policy": "preview_ui_identity_v1",
+        "generation": 2
+      }
+    },
+    {
+      "schema_version": 1,
+      "sequence": 2472,
+      "host_monotonic_ns": 12119656000000,
+      "host_utc": "2026-09-29T21:47:08.000233+00:00",
+      "kind": "preview_identity_unavailable",
+      "payload": {
+        "sequence": 2399,
+        "kind": "preview_identity_unavailable",
+        "deviceWallMs": 1790718428903,
+        "capture_policy": "preview_ui_identity_v1",
+        "generation": 2,
+        "reason": "Error: Missing preview reference <BattleSelectionManager>k__BackingField"
+      }
+    }
+  ]
+}

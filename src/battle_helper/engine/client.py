@@ -12,7 +12,9 @@ invalid rather than silently recomputing against a rebuilt process.
 from __future__ import annotations
 
 import itertools
+import hashlib
 import json
+import os
 import queue
 import subprocess
 import threading
@@ -64,6 +66,7 @@ class EngineVersion:
     level_clause_mod: bool = False
     roll_count: int = 16
     showdown_dir: str = ""
+    content_sha256: str = ""
 
     @property
     def label(self) -> str:
@@ -150,9 +153,27 @@ class ChampionsEngine:
             if not (self.showdown_dir / "dist" / "sim" / "battle.js").is_file():
                 raise EngineUnavailable(
                     f"Pinned Showdown build not found under {self.showdown_dir}. "
-                    "Run `npm install && npm run build` in the checkout (see setup_showdown.md)."
+                    "Run `python scripts/setup_showdown_engine.py`."
                 )
             try:
+                popen_kwargs: dict[str, Any] = {
+                    "stdin": subprocess.PIPE,
+                    "stdout": subprocess.PIPE,
+                    "stderr": subprocess.PIPE,
+                    "text": True,
+                    "encoding": "utf-8",
+                    "bufsize": 1,
+                }
+                if os.name == "nt":
+                    startupinfo = subprocess.STARTUPINFO()
+                    startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+                    startupinfo.wShowWindow = 0
+                    popen_kwargs["startupinfo"] = startupinfo
+                    no_window = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+                    new_group = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+                    flags = int(no_window or 0) | int(new_group or 0)
+                    if flags:
+                        popen_kwargs["creationflags"] = flags
                 self._process = subprocess.Popen(
                     [
                         self.node,
@@ -162,12 +183,7 @@ class ChampionsEngine:
                         "--format",
                         self.format_id,
                     ],
-                    stdin=subprocess.PIPE,
-                    stdout=subprocess.PIPE,
-                    stderr=subprocess.PIPE,
-                    text=True,
-                    encoding="utf-8",
-                    bufsize=1,
+                    **popen_kwargs,
                 )
             except OSError as exc:
                 raise EngineUnavailable(f"Cannot start Node engine ({self.node}): {exc}") from exc
@@ -195,12 +211,28 @@ class ChampionsEngine:
                 level_clause_mod=bool(payload.get("level_clause_mod")),
                 roll_count=int(payload.get("roll_count") or 16),
                 showdown_dir=str(payload.get("showdown_dir") or ""),
+                content_sha256=self._content_hash(),
             )
             if self.version.format_id and self.version.format_id != self.format_id:
                 raise EngineUnavailable(
                     f"Engine reports format {self.version.format_id}, expected {self.format_id}"
                 )
             return self.version
+
+    def _content_hash(self) -> str:
+        """Pin the local runtime code, including uncommitted simulator changes."""
+        digest = hashlib.sha256()
+        inputs = [("worker/" + path.name, path) for path in
+                  (self.script, self.script.parent / "sim_support.js")]
+        for relative in ("dist/sim", "dist/data", "dist/config", "dist/lib"):
+            directory = self.showdown_dir / relative
+            inputs.extend((path.relative_to(self.showdown_dir).as_posix(), path)
+                          for path in directory.rglob("*.js"))
+        for label, path in sorted(inputs):
+            if path.is_file():
+                digest.update(label.encode("utf-8") + b"\0")
+                digest.update(path.read_bytes())
+        return digest.hexdigest()
 
     def close(self) -> None:
         with self._lock:

@@ -1,0 +1,58 @@
+Regieleki @ Focus Sash
+Ability: Transistor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Electroweb
+- Volt Switch
+- Protect
+- Thunder Cage
+
+Regidrago @ Life Orb
+Ability: Dragon's Maw
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Energy
+- Draco Meteor
+- Earth Power
+- Protect
+
+Whimsicott @ Fairy Feather
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 2 SpD / 32 Spe
+Timid Nature
+- Moonblast
+- Fake Tears
+- Tailwind
+- Protect
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Gunk Shot
+- Fake Out
+- Protect
+
+Heatran @ Heatranite
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Magma Storm
+- Earth Power
+- Flash Cannon
+- Protect
+
+Primarina @ Sitrus Berry
+Ability: Liquid Voice
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Hyper Voice
+- Moonblast
+- Calm Mind

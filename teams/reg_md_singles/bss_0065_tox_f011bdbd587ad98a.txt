@@ -1,0 +1,59 @@
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Timid Nature
+- Sludge Bomb
+- Mud Shot
+- Toxic Spikes
+- Stealth Rock
+
+Hippowdon @ Leftovers
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 12 Def / 21 SpD
+Impish Nature
+- Earthquake
+- Yawn
+- Slack Off
+- Protect
+
+Salamence @ Salamencite
+Ability: intimidate
+Level: 50
+EVs: 5 HP / 13 Atk / 3 Def / 20 SpA / 25 Spe
+Naive Nature
+- Draco Meteor
+- Double-Edge
+- Flamethrower
+- Roost
+
+Meowscarada @ Life Orb
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Flower Trick
+- Foul Play
+- Play Rough
+- Sucker Punch
+
+Toxapex @ Light Clay
+Ability: Regenerator
+Level: 50
+EVs: 32 HP / 6 Def / 28 SpD
+Sassy Nature
+- Infestation
+- Recover
+- Light Screen
+- Haze
+
+Lucario-Mega-Z @ Lucarionite Z
+Ability: Aura Guard
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Aura Sphere
+- Steel Beam
+- Nasty Plot
+- Dark Pulse

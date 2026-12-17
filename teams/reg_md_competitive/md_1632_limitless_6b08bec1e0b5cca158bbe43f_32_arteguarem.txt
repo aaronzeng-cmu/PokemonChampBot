@@ -1,0 +1,59 @@
+Dragapult @ Sitrus Berry
+Ability: Infiltrator
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Timid Nature
+- Shadow Ball
+- Thunder Wave
+- Will-O-Wisp
+- Light Screen
+
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- U-turn
+- Grassy Glide
+- Wood Hammer
+- Fake Out
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Aqua Jet
+- Wave Crash
+- Flip Turn
+- Last Respects
+
+Maushold @ Wide Lens
+Ability: Friend Guard
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Jolly Nature
+- Protect
+- Follow Me
+- Population Bomb
+- Super Fang
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Moonblast
+- Protect
+- Calm Mind
+- Dazzling Gleam
+
+Heatran @ Leftovers
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Earth Power
+- Protect
+- Substitute

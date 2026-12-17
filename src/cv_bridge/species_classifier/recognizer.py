@@ -76,6 +76,12 @@ class SpeciesRecognizer:
                 print(f"[recognizer] CNN unavailable ({exc!r}); using pHash matcher only")
         return self._cnn
 
+    def _cnn_covers_all(self, cnn: Any, allowed: set[str] | None) -> bool:
+        if not allowed or not hasattr(cnn, "known_species_ids"):
+            return False
+        cnn_vocab = cnn.known_species_ids()
+        return all(sp in cnn_vocab for sp in allowed)
+
     def identify_sprite(
         self,
         cropped_image: np.ndarray,
@@ -91,12 +97,13 @@ class SpeciesRecognizer:
             best = res["best_species_id"]
             prob = res["best_prob"] or 0.0
             if allowed is not None:
-                # Closed set: trust a confident CNN pick. If the crop is a species
-                # the CNN was never trained on (e.g. Kommo-o missing from the class
-                # head), confidence collapses — fall through to pHash, which indexes
-                # every downloaded menu icon (including ones absent from the CNN).
                 if best is not None and prob >= self.closed_conf_min:
                     return best
+                # If every allowed species is known to the CNN and none scored above
+                # the floor, the crop is empty / occluded / mid-animation — fail
+                # closed instead of letting loose pHash hallucinate on empty floor.
+                if self._cnn_covers_all(cnn, allowed):
+                    return "unknown"
             elif best is not None and prob >= self.conf_min:
                 # Open set: only trust a confident CNN call; else fall back to pHash.
                 return best
@@ -114,9 +121,16 @@ class SpeciesRecognizer:
     ) -> dict[str, Any]:
         cnn = self._cnn_model()
         if cnn is not None:
-            return cnn.rank_sprite(
+            res = cnn.rank_sprite(
                 cropped_image, top_n=top_n, exclude_forms=exclude_forms, allowed=allowed
             )
+            best = res.get("best_species_id")
+            prob = float(res.get("best_prob") or 0.0)
+            floor = self.closed_conf_min if allowed is not None else self.conf_min
+            if (best is not None and prob >= floor) or (
+                allowed is not None and self._cnn_covers_all(cnn, allowed)
+            ):
+                return res
         return self.matcher.rank_sprite(
             cropped_image, top_n=top_n, exclude_forms=exclude_forms, allowed=allowed
         )

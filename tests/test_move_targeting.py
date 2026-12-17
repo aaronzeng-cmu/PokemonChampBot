@@ -103,11 +103,11 @@ def test_basculegion_turn3_replay_labels_protect_not_liquidation():
     rid = "gen9championsvgc2026regma-2619782791"
     sample = next(
         s
-        for s in parse_log_file(Path("data/raw_logs") / f"{rid}.log")
+        for s in parse_log_file((Path(__file__).parent / "fixtures" / "replay_logs") / f"{rid}.log")
         if s.turn == 3 and s.side == "p1"
     )
     view = find_sample_view_state(
-        Path("data/raw_logs"),
+        (Path(__file__).parent / "fixtures" / "replay_logs"),
         replay_id=rid,
         turn=3,
         side="p1",

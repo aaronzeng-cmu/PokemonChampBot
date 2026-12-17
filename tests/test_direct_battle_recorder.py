@@ -45,7 +45,7 @@ def test_index_flags_later_integrity_failure_for_whole_recording(tmp_path):
     assert frame['hud'] is None and not frame['atomic']
 
 
-@pytest.mark.parametrize('seconds,mode', [(3601, 'memory-battle'), (901, 'memory-hud')])
+@pytest.mark.parametrize('seconds,mode', [(4 * 60 * 60 + 1, 'memory-battle'), (901, 'memory-hud')])
 def test_duration_bounds_fail_before_adb(seconds, mode):
     with pytest.raises(ValueError, match='seconds'):
         run(argparse.Namespace(seconds=seconds, mode=mode))

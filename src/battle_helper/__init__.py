@@ -14,6 +14,7 @@ Layout
     ``spec``       human-writable offline battle specifications
     ``observation_adapter``  read-only live snapshot sources
     ``service``    orchestration into one :class:`AnalysisSnapshot`
+    ``ui``         native PySide6 companion; Qt-free presentation envelope
 """
 
 from .contracts import (

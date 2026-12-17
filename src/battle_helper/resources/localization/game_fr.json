@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "language": "fr",
+  "validation": "synthetic-fixtures; live recording pending",
+  "opponent_prefixes": [],
+  "opponent_suffixes": [
+    " adverse"
+  ],
+  "mega_prefixes": [
+    "Méga-",
+    "Méga "
+  ],
+  "list_separator": " et |, ",
+  "popup_owner": "(?:Talent|Objet) de (?P<s>.+)",
+  "labels": {
+    "Empoisonné": "Poisoned",
+    "Gravement empoisonné": "Badly Poisoned",
+    "Brûlé": "Burned",
+    "Paralysé": "Paralyzed",
+    "Endormi": "Asleep",
+    "Gelé": "Frozen",
+    "Changer": "Switch in",
+    "Annuler": "Cancel",
+    "Retour": "Back",
+    "Physique": "Physical",
+    "Spéciale": "Special",
+    "Statut": "Status"
+  },
+  "fixed": {
+    "C'est super efficace": "It's super effective!",
+    "Ce n'est pas très efficace": "It's not very effective...",
+    "Un coup critique": "A critical hit!",
+    "Coup critique": "A critical hit!",
+    "Mais cela échoue": "But it failed!",
+    "Il se met à pleuvoir": "It started to rain!",
+    "La pluie s'arrête": "The rain stopped.",
+    "Le soleil brille": "The sunlight turned harsh!",
+    "Le soleil brille intensément": "The sunlight turned harsh!",
+    "Le soleil ne brille plus autant": "The harsh sunlight faded.",
+    "Une tempête de sable se prépare": "A sandstorm kicked up!",
+    "La tempête de sable se calme": "The sandstorm subsided.",
+    "Il se met à neiger": "It started to snow!",
+    "La neige s'arrête": "The snow stopped.",
+    "Le terrain se couvre d'herbe": "Grass grew to cover the battlefield!",
+    "L'herbe disparaît du terrain": "The grass disappeared from the battlefield.",
+    "Un courant électrique parcourt le terrain": "An electric current ran across the battlefield!",
+    "Le courant électrique disparaît du terrain": "The electricity disappeared from the battlefield.",
+    "Le terrain se couvre de brume": "Mist swirled around the battlefield!",
+    "La brume se dissipe": "The mist disappeared from the battlefield.",
+    "Le terrain devient étrange": "The battlefield got weird!",
+    "Le terrain redevient normal": "The weirdness disappeared from the battlefield.",
+    "Les dimensions redeviennent normales": "The twisted dimensions returned to normal!",
+    "Vous avez gagné": "You won the battle!",
+    "Vous avez perdu": "You lost the battle!",
+    "Le combat est terminé": "The battle has ended!"
+  },
+  "patterns": [
+    [
+      "(?P<s>.+?) utilise (?P<m>.+)",
+      "{s} used {m}!"
+    ],
+    [
+      ".+? envoie (?P<names>.+)",
+      "Trainer sent out {names}!"
+    ],
+    [
+      "(?P<names>.+?)[, !]+(?:à toi de jouer|go)",
+      "Go! {names}!"
+    ],
+    [
+      "(?P<s>.+?)[, !]+reviens",
+      "{s}, come back!"
+    ],
+    [
+      ".+? rappelle (?P<s>.+)",
+      "Trainer withdrew {s}!"
+    ],
+    [
+      "(?P<s>.+?) (?:est K\\.O|est mis K\\.O)",
+      "{s} fainted!"
+    ],
+    [
+      "(?P<s>.+?) se protège",
+      "{s} protected itself!"
+    ],
+    [
+      "(?P<s>.+?) est empoisonné",
+      "{s} was poisoned!"
+    ],
+    [
+      "(?P<s>.+?) est gravement empoisonné",
+      "{s} was badly poisoned!"
+    ],
+    [
+      "(?P<s>.+?) est brûlé",
+      "{s} was burned!"
+    ],
+    [
+      "(?P<s>.+?) est paralysé",
+      "{s} was paralyzed!"
+    ],
+    [
+      "(?P<s>.+?) s\\'endort",
+      "{s} fell asleep!"
+    ],
+    [
+      "(?P<s>.+?) se réveille",
+      "{s} woke up!"
+    ],
+    [
+      "(?P<s>.+?) est gelé",
+      "{s} was frozen solid!"
+    ],
+    [
+      "(?P<s>.+?) n\\'est plus gelé",
+      "{s} thawed out!"
+    ],
+    [
+      "(?P<s>.+?) devient confus",
+      "{s} became confused!"
+    ],
+    [
+      "(?P<s>.+?) n\\'est plus confus",
+      "{s} snapped out of its confusion!"
+    ],
+    [
+      "(?P<s>.+?) souffre du poison",
+      "{s} is hurt by its poisoning!"
+    ],
+    [
+      "(?P<s>.+?) souffre de sa brûlure",
+      "{s} is hurt by its burn!"
+    ],
+    [
+      "(?P<s>.+?) (?:tord|déforme) les dimensions",
+      "{s} twisted the dimensions!"
+    ],
+    [
+      "(?P<s>.+?) méga-évolue en (?P<form>.+)",
+      "{s} Mega Evolved into {form}!"
+    ],
+    [
+      ".+? abandonne le combat",
+      "The battle has ended!"
+    ],
+    [
+      "(?:L'|La )Attaque de (?P<s>.+?) augmente",
+      "{s}'s Attack rose!"
+    ],
+    [
+      "(?:L'|La )Attaque de (?P<s>.+?) augmente beaucoup",
+      "{s}'s Attack rose sharply!"
+    ],
+    [
+      "(?:L'|La )Attaque de (?P<s>.+?) augmente énormément",
+      "{s}'s Attack rose drastically!"
+    ],
+    [
+      "(?:L'|La )Attaque de (?P<s>.+?) baisse",
+      "{s}'s Attack fell!"
+    ],
+    [
+      "(?:L'|La )Attaque de (?P<s>.+?) baisse beaucoup",
+      "{s}'s Attack fell harshly!"
+    ],
+    [
+      "(?:L'|La )Attaque de (?P<s>.+?) baisse énormément",
+      "{s}'s Attack fell severely!"
+    ],
+    [
+      "(?:L'|La )Défense de (?P<s>.+?) augmente",
+      "{s}'s Defense rose!"
+    ],
+    [
+      "(?:L'|La )Défense de (?P<s>.+?) augmente beaucoup",
+      "{s}'s Defense rose sharply!"
+    ],
+    [
+      "(?:L'|La )Défense de (?P<s>.+?) augmente énormément",
+      "{s}'s Defense rose drastically!"
+    ],
+    [
+      "(?:L'|La )Défense de (?P<s>.+?) baisse",
+      "{s}'s Defense fell!"
+    ],
+    [
+      "(?:L'|La )Défense de (?P<s>.+?) baisse beaucoup",
+      "{s}'s Defense fell harshly!"
+    ],
+    [
+      "(?:L'|La )Défense de (?P<s>.+?) baisse énormément",
+      "{s}'s Defense fell severely!"
+    ],
+    [
+      "(?:L'|La )Attaque Spéciale de (?P<s>.+?) augmente",
+      "{s}'s Sp. Atk rose!"
+    ],
+    [
+      "(?:L'|La )Attaque Spéciale de (?P<s>.+?) augmente beaucoup",
+      "{s}'s Sp. Atk rose sharply!"
+    ],
+    [
+      "(?:L'|La )Attaque Spéciale de (?P<s>.+?) augmente énormément",
+      "{s}'s Sp. Atk rose drastically!"
+    ],
+    [
+      "(?:L'|La )Attaque Spéciale de (?P<s>.+?) baisse",
+      "{s}'s Sp. Atk fell!"
+    ],
+    [
+      "(?:L'|La )Attaque Spéciale de (?P<s>.+?) baisse beaucoup",
+      "{s}'s Sp. Atk fell harshly!"
+    ],
+    [
+      "(?:L'|La )Attaque Spéciale de (?P<s>.+?) baisse énormément",
+      "{s}'s Sp. Atk fell severely!"
+    ],
+    [
+      "(?:L'|La )Défense Spéciale de (?P<s>.+?) augmente",
+      "{s}'s Sp. Def rose!"
+    ],
+    [
+      "(?:L'|La )Défense Spéciale de (?P<s>.+?) augmente beaucoup",
+      "{s}'s Sp. Def rose sharply!"
+    ],
+    [
+      "(?:L'|La )Défense Spéciale de (?P<s>.+?) augmente énormément",
+      "{s}'s Sp. Def rose drastically!"
+    ],
+    [
+      "(?:L'|La )Défense Spéciale de (?P<s>.+?) baisse",
+      "{s}'s Sp. Def fell!"
+    ],
+    [
+      "(?:L'|La )Défense Spéciale de (?P<s>.+?) baisse beaucoup",
+      "{s}'s Sp. Def fell harshly!"
+    ],
+    [
+      "(?:L'|La )Défense Spéciale de (?P<s>.+?) baisse énormément",
+      "{s}'s Sp. Def fell severely!"
+    ],
+    [
+      "(?:L'|La )Vitesse de (?P<s>.+?) augmente",
+      "{s}'s Speed rose!"
+    ],
+    [
+      "(?:L'|La )Vitesse de (?P<s>.+?) augmente beaucoup",
+      "{s}'s Speed rose sharply!"
+    ],
+    [
+      "(?:L'|La )Vitesse de (?P<s>.+?) augmente énormément",
+      "{s}'s Speed rose drastically!"
+    ],
+    [
+      "(?:L'|La )Vitesse de (?P<s>.+?) baisse",
+      "{s}'s Speed fell!"
+    ],
+    [
+      "(?:L'|La )Vitesse de (?P<s>.+?) baisse beaucoup",
+      "{s}'s Speed fell harshly!"
+    ],
+    [
+      "(?:L'|La )Vitesse de (?P<s>.+?) baisse énormément",
+      "{s}'s Speed fell severely!"
+    ],
+    [
+      "(?:L'|La )Précision de (?P<s>.+?) augmente",
+      "{s}'s accuracy rose!"
+    ],
+    [
+      "(?:L'|La )Précision de (?P<s>.+?) augmente beaucoup",
+      "{s}'s accuracy rose sharply!"
+    ],
+    [
+      "(?:L'|La )Précision de (?P<s>.+?) augmente énormément",
+      "{s}'s accuracy rose drastically!"
+    ],
+    [
+      "(?:L'|La )Précision de (?P<s>.+?) baisse",
+      "{s}'s accuracy fell!"
+    ],
+    [
+      "(?:L'|La )Précision de (?P<s>.+?) baisse beaucoup",
+      "{s}'s accuracy fell harshly!"
+    ],
+    [
+      "(?:L'|La )Précision de (?P<s>.+?) baisse énormément",
+      "{s}'s accuracy fell severely!"
+    ],
+    [
+      "(?:L'|La )Esquive de (?P<s>.+?) augmente",
+      "{s}'s evasiveness rose!"
+    ],
+    [
+      "(?:L'|La )Esquive de (?P<s>.+?) augmente beaucoup",
+      "{s}'s evasiveness rose sharply!"
+    ],
+    [
+      "(?:L'|La )Esquive de (?P<s>.+?) augmente énormément",
+      "{s}'s evasiveness rose drastically!"
+    ],
+    [
+      "(?:L'|La )Esquive de (?P<s>.+?) baisse",
+      "{s}'s evasiveness fell!"
+    ],
+    [
+      "(?:L'|La )Esquive de (?P<s>.+?) baisse beaucoup",
+      "{s}'s evasiveness fell harshly!"
+    ],
+    [
+      "(?:L'|La )Esquive de (?P<s>.+?) baisse énormément",
+      "{s}'s evasiveness fell severely!"
+    ],
+    [
+      "Un vent arrière souffle derrière votre équipe",
+      "Tailwind blew from behind your team!"
+    ],
+    [
+      "Le vent arrière de votre équipe cesse de souffler",
+      "Your team's Tailwind petered out!"
+    ],
+    [
+      "Le (?P<m>Mur Lumière) de votre équipe se dissipe",
+      "Your team's {m} wore off!"
+    ],
+    [
+      "(?P<m>Mur Lumière) renforce votre équipe",
+      "{m} made your team stronger!"
+    ],
+    [
+      "Le (?P<m>Protection) de votre équipe se dissipe",
+      "Your team's {m} wore off!"
+    ],
+    [
+      "(?P<m>Protection) renforce votre équipe",
+      "{m} made your team stronger!"
+    ],
+    [
+      "Le (?P<m>Voile Aurore) de votre équipe se dissipe",
+      "Your team's {m} wore off!"
+    ],
+    [
+      "(?P<m>Voile Aurore) renforce votre équipe",
+      "{m} made your team stronger!"
+    ],
+    [
+      "Un vent arrière souffle derrière l'équipe adverse",
+      "Tailwind blew from behind the opposing team!"
+    ],
+    [
+      "Le vent arrière de l'équipe adverse cesse de souffler",
+      "The opposing team's Tailwind petered out!"
+    ],
+    [
+      "Le (?P<m>Mur Lumière) de l'équipe adverse se dissipe",
+      "The opposing team's {m} wore off!"
+    ],
+    [
+      "(?P<m>Mur Lumière) renforce l'équipe adverse",
+      "{m} made the opposing team stronger!"
+    ],
+    [
+      "Le (?P<m>Protection) de l'équipe adverse se dissipe",
+      "The opposing team's {m} wore off!"
+    ],
+    [
+      "(?P<m>Protection) renforce l'équipe adverse",
+      "{m} made the opposing team stronger!"
+    ],
+    [
+      "Le (?P<m>Voile Aurore) de l'équipe adverse se dissipe",
+      "The opposing team's {m} wore off!"
+    ],
+    [
+      "(?P<m>Voile Aurore) renforce l'équipe adverse",
+      "{m} made the opposing team stronger!"
+    ]
+  ],
+  "trainer_redactions": [
+    "^[^!?\\n]{1,80}?(?= envoie | rappelle | abandonne le combat)"
+  ],
+  "subject_articles": [
+    "Le ",
+    "La ",
+    "L'"
+  ]
+}

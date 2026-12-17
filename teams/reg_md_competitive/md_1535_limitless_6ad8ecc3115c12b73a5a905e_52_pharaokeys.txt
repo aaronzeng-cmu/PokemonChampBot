@@ -1,0 +1,59 @@
+Dondozo @ Leftovers
+Ability: Unaware
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Wave Crash
+- Protect
+- Body Press
+- Rock Slide
+
+Tatsugiri-Stretchy @ Tatsugirinite
+Ability: Commander
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Draco Meteor
+- Surf
+- Mirror Coat
+- Icy Wind
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Hyper Voice
+- Mystical Fire
+- Round
+- Protect
+
+Manectric @ Silk Scarf
+Ability: Lightning Rod
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Thunder Wave
+- Snarl
+- Round
+- Electro Ball
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Grass Knot
+- Meteor Mash
+- Ice Punch
+- Psychic Fangs
+
+Flygon @ Focus Sash
+Ability: Levitate
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Careful Nature
+- Earthquake
+- First Impression
+- Dragon Claw
+- Thunder Punch

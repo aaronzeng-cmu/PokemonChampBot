@@ -1,0 +1,59 @@
+Volcarona @ Focus Sash
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 32 Def / 2 Spe
+Bold Nature
+- Fiery Dance
+- Giga Drain
+- Quiver Dance
+- Tailwind
+
+Meowscarada @ Choice Scarf
+Ability: Overgrow
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- U-turn
+- Flower Trick
+- Knock Off
+- Triple Axel
+
+Primarina @ Mystic Water
+Ability: Liquid Voice
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Hyper Voice
+- Reflect
+- Moonblast
+- Calm Mind
+
+Hippowdon @ Leftovers
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Impish Nature
+- Earthquake
+- Stealth Rock
+- Slack Off
+- Whirlwind
+
+Glimmora @ Glimmoranite
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Timid Nature
+- Earth Power
+- Power Gem
+- Sludge Wave
+- Mortal Spin
+
+Corviknight @ Sitrus Berry
+Ability: Mirror Armor
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Brave Bird
+- Defog
+- Iron Defense
+- Body Press

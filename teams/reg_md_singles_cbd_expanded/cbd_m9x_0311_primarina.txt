@@ -1,0 +1,59 @@
+Primarina @ Choice Specs
+Ability: torrent
+Level: 50
+EVs: 32 HP / 18 Def / 16 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Calm Mind
+
+Dragonite @ Weakness Policy
+Ability: multiscale
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Flamethrower
+
+Lucario @ Lucarionite
+Ability: innerfocus
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dark Pulse
+- Aura Sphere
+- Flash Cannon
+- Nasty Plot
+
+Salamence @ Life Orb
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 19 Atk / 14 SpA / 32 Spe
+Jolly Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Draco Meteor
+
+Latios @ Focus Sash
+Ability: levitate
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Ice Beam
+
+Garchomp @ Garchompite Z
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Flamethrower

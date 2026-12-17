@@ -1,0 +1,559 @@
+{
+  "schema": "md-singles-split-manifest-v3",
+  "generated_at_utc": "2026-12-10T04:53:54.665817+00:00",
+  "regulation": "MD",
+  "format_id": "gen9championsbssregmd",
+  "parent_manifest": {
+    "path": "data/reg_md/md_singles_split_manifest_v2.json",
+    "sha256": "1ae06895e7c935a4c984b885f42cdf1ffd397279f9d05910ac358ef97aab5ea8"
+  },
+  "sources": {
+    "pokesuku": {
+      "path": "data/reg_md/md_singles_pokesuku_teams.json",
+      "sha256": "49300fb6db40635c71ff82a13e89697b87d63985cc49963a93faec2a289fa154",
+      "permission_check": "2026-12-09: robots.txt has Allow: / (disallowing only /api/, /my-pokemon, /login, /register, /admin); no anti-scraping terms found; fetched via 1 GET to listing page; each build cites its original player post (based_on)."
+    },
+    "limitless_singles": {
+      "path": "data/reg_md/md_singles_limitless_teams.json",
+      "sha256": "5bb9aa86d9c847d48db6a4cf54fba806fb9f3cee1bf705468cae37b2c169a1fc",
+      "permission_check": "Public Limitless TCG tournament API (same source already used by Doubles fetch_md_competitive_teams.py)."
+    },
+    "cbd_m9_expanded": {
+      "path": "data/reg_md/md_singles_cbd_expanded_teams.json",
+      "sha256": "e2c1e9c7e2a7377fd06af978d7f9c70d4362bcf55681f903340f69af67650d95",
+      "cbd_provenance": {
+        "source": "championsbattledata.com",
+        "format": "Singles",
+        "season": "M9",
+        "generated_at": "2026-12-09T23:39:07.614Z",
+        "fetched_at": "2026-12-10T04:50:45.873569+00:00",
+        "index_singles_species_available": 288,
+        "species_fetched": 288,
+        "errors": []
+      }
+    },
+    "excluded_sources": "yakkun.com (ai-train=no; evaluation only), crob.at (ai-train=no), op.gg, gamewith.jp, game8.jp, champs.pokedb.tokyo, pokesol.app, poke-folio.com, pokefeed.app (terms forbid scraping or bulk collection), pokechamps.com / pokechamdb.com (robots disallow AI crawlers)"
+  },
+  "splits": {
+    "train": {
+      "path": "data/reg_md/md_singles_train_roster_v3.json",
+      "sha256": "066041cbd13ac245b2cbf88cd4f6f92aa1cebce96517f4f2ce2f78236677b1c5",
+      "teams": 728,
+      "families": 728,
+      "human_teams": 279,
+      "synthetic_teams": 449,
+      "by_cohort": {
+        "carryover_legacy_bss": 54,
+        "gcxx_md_human": 8,
+        "gcxx_legacy_human": 58,
+        "pokesuku_exact_human": 20,
+        "pokesuku_ots_human": 20,
+        "limitless_singles_ots": 119,
+        "cbd_m9_synthetic": 100,
+        "cbd_m9_expanded_synthetic": 349
+      }
+    },
+    "dev": {
+      "path": "config/selfplay/md_singles_dev_pool_v1.json",
+      "sha256": "e1e4f13882a4b61db20355e614ba7ecef9ffc32bc085141142900c0de8a049fe",
+      "teams": 24,
+      "families": 24,
+      "by_cohort": {
+        "carryover_legacy_bss": 14,
+        "cbd_m9_synthetic": 10
+      }
+    },
+    "sealed_final": {
+      "path": "config/selfplay/md_singles_final_panel_v1.json",
+      "sha256": "e0f10004859eaf1a99b826af9aca8e90855e7e9eec5313d3e550d90d1b83056b",
+      "teams": 24,
+      "families": 24,
+      "by_cohort": {
+        "carryover_legacy_bss": 14,
+        "cbd_m9_synthetic": 10
+      }
+    },
+    "human_md_panel_v1": {
+      "path": "config/selfplay/md_singles_human_panel_v1.json",
+      "sha256": "3ff8934771f61bd59bd070e791f777fd7be76ec0e70dc9e13c1bb1cbe05facfe",
+      "families": 10,
+      "usage": "evaluation only"
+    },
+    "human_md_panel_v2": {
+      "path": "config/selfplay/md_singles_human_panel_v2.json",
+      "sha256": "1736d0dc8e7ff9a0d509d8ffc08479566ec994aee241ddfb85856b949a49f1c8",
+      "families": 14,
+      "usage": "evaluation only"
+    }
+  },
+  "sealed_final_handling": "families derived as all v1 families - v1 train - v1 dev; the sealed panel file is never opened",
+  "disjointness_verified": {
+    "train_vs_dev": true,
+    "train_vs_sealed_final": true,
+    "train_vs_human_md_panel_v1": true,
+    "train_vs_human_md_panel_v2": true,
+    "train_vs_fixed_owner_team": true
+  },
+  "near_duplicate_rule": "added teams sharing 5+ of 6 species with any dev, sealed-final, human_md_panel_v1 or human_md_panel_v2 team are excluded; v2 teams are kept unchanged",
+  "added": {
+    "count": 508,
+    "by_cohort": {
+      "pokesuku_exact_human": 20,
+      "pokesuku_ots_human": 20,
+      "limitless_singles_ots": 119,
+      "cbd_m9_expanded_synthetic": 349
+    }
+  },
+  "excluded": {
+    "count": 35,
+    "by_reason": {
+      "family already in the roster": 23,
+      "shares 5+ species with a dev team": 10,
+      "family in dev": 1,
+      "shares 5+ species with a sealed_final team": 1
+    },
+    "teams": [
+      {
+        "team_id": "pokesuku_035_cmp5oy9lg0006klcg5nj",
+        "cohort": "pokesuku_exact_human",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "pokesuku_036_cmp5omvko0006kfcg2ae",
+        "cohort": "pokesuku_exact_human",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "pokesuku_018_cmrcaycvp0005n5cgsf8",
+        "cohort": "pokesuku_ots_human",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "pokesuku_024_cmrc19sxk0006xecg4wh",
+        "cohort": "pokesuku_ots_human",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "pokesuku_025_cmrbxazck00040gcghbi",
+        "cohort": "pokesuku_ots_human",
+        "reason": "shares 5+ species with a dev team"
+      },
+      {
+        "team_id": "pokesuku_026_cmrbwzeeb0006adcgrox",
+        "cohort": "pokesuku_ots_human",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "pokesuku_027_cmrbwff8j00063qcgmco",
+        "cohort": "pokesuku_ots_human",
+        "reason": "family in dev"
+      },
+      {
+        "team_id": "pokesuku_031_cmrbucrzw00055lcg4iy",
+        "cohort": "pokesuku_ots_human",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "pokesuku_034_cmp684veu0006hppi2aq",
+        "cohort": "pokesuku_ots_human",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "lim_bss_0017_6a5528a1_soleprofit",
+        "cohort": "limitless_singles_ots",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "lim_bss_0046_6a4296c5_yorunoyuhi",
+        "cohort": "limitless_singles_ots",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "lim_bss_0058_6a1f271f_dieser10",
+        "cohort": "limitless_singles_ots",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "lim_bss_0061_6a1f271f_dariuspopek",
+        "cohort": "limitless_singles_ots",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "lim_bss_0062_6a1f271f_amadeus_sima",
+        "cohort": "limitless_singles_ots",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "lim_bss_0064_6a1f271f_shadowlugia",
+        "cohort": "limitless_singles_ots",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "lim_bss_0065_6a1f271f_juice_yus",
+        "cohort": "limitless_singles_ots",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "lim_bss_0068_6a1f271f_gaahzanelato",
+        "cohort": "limitless_singles_ots",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "lim_bss_0070_6a1f271f_eduardstar01",
+        "cohort": "limitless_singles_ots",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "lim_bss_0071_6a0b50e2_staraptor44",
+        "cohort": "limitless_singles_ots",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "lim_bss_0072_6a0b50e2_jahim64",
+        "cohort": "limitless_singles_ots",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "lim_bss_0082_6a0208c9_staraptor44",
+        "cohort": "limitless_singles_ots",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "lim_bss_0083_6a0208c9_puffyzero",
+        "cohort": "limitless_singles_ots",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "lim_bss_0105_69f7860e_jahim64",
+        "cohort": "limitless_singles_ots",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "lim_bss_0117_69efd51b_jahim64",
+        "cohort": "limitless_singles_ots",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "cbd_m9x_0027_heatran",
+        "cohort": "cbd_m9_expanded_synthetic",
+        "reason": "shares 5+ species with a dev team"
+      },
+      {
+        "team_id": "cbd_m9x_0029_salamence",
+        "cohort": "cbd_m9_expanded_synthetic",
+        "reason": "shares 5+ species with a dev team"
+      },
+      {
+        "team_id": "cbd_m9x_0031_hippowdon",
+        "cohort": "cbd_m9_expanded_synthetic",
+        "reason": "shares 5+ species with a dev team"
+      },
+      {
+        "team_id": "cbd_m9x_0241_scrafty",
+        "cohort": "cbd_m9_expanded_synthetic",
+        "reason": "shares 5+ species with a dev team"
+      },
+      {
+        "team_id": "cbd_m9x_0281_virizion",
+        "cohort": "cbd_m9_expanded_synthetic",
+        "reason": "shares 5+ species with a dev team"
+      },
+      {
+        "team_id": "cbd_m9x_0284_wigglytuff",
+        "cohort": "cbd_m9_expanded_synthetic",
+        "reason": "shares 5+ species with a dev team"
+      },
+      {
+        "team_id": "cbd_m9x_0301_slowkinggalar",
+        "cohort": "cbd_m9_expanded_synthetic",
+        "reason": "shares 5+ species with a dev team"
+      },
+      {
+        "team_id": "cbd_m9x_0316_salamence",
+        "cohort": "cbd_m9_expanded_synthetic",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "cbd_m9x_0324_charizard",
+        "cohort": "cbd_m9_expanded_synthetic",
+        "reason": "shares 5+ species with a sealed_final team"
+      },
+      {
+        "team_id": "cbd_m9x_0329_greninja",
+        "cohort": "cbd_m9_expanded_synthetic",
+        "reason": "shares 5+ species with a dev team"
+      },
+      {
+        "team_id": "cbd_m9x_0341_grimmsnarl",
+        "cohort": "cbd_m9_expanded_synthetic",
+        "reason": "shares 5+ species with a dev team"
+      }
+    ]
+  },
+  "coverage": {
+    "distinct_species": {
+      "v1": 80,
+      "v2": 120,
+      "v3": 288
+    },
+    "species_slots": {
+      "v1": 846,
+      "v2": 1320,
+      "v3": 4368
+    },
+    "new_species_in_v3": [
+      "aerodactyl",
+      "alcremie",
+      "altaria",
+      "ampharos",
+      "araquanid",
+      "arbok",
+      "arboliva",
+      "arcaninehisui",
+      "ariados",
+      "aromatisse",
+      "audino",
+      "aurorus",
+      "avalugg",
+      "avalugghisui",
+      "azumarill",
+      "barbaracle",
+      "basculegionf",
+      "bastiodon",
+      "beartic",
+      "beedrill",
+      "camerupt",
+      "castform",
+      "chesnaught",
+      "cofagrigus",
+      "crabominable",
+      "cryogonal",
+      "decidueye",
+      "dedenne",
+      "ditto",
+      "dragalge",
+      "drampa",
+      "eelektross",
+      "emboar",
+      "emolga",
+      "espeon",
+      "falinks",
+      "farigiraf",
+      "flamigo",
+      "flapple",
+      "flareon",
+      "florges",
+      "flygon",
+      "forretress",
+      "furfrou",
+      "garbodor",
+      "garganacl",
+      "glaceon",
+      "glalie",
+      "gliscor",
+      "gogoat",
+      "golurk",
+      "goodra",
+      "goodrahisui",
+      "gourgeist",
+      "gourgeistlarge",
+      "gourgeistsmall",
+      "gourgeistsuper",
+      "grafaiai",
+      "grapploct",
+      "greninjabond",
+      "grumpig",
+      "hawlucha",
+      "heliolisk",
+      "heracross",
+      "houndoom",
+      "hydrapple",
+      "indeedeef",
+      "infernape",
+      "jolteon",
+      "kecleon",
+      "kleavor",
+      "klefki",
+      "kommoo",
+      "krookodile",
+      "leafeon",
+      "liepard",
+      "luxray",
+      "lycanroc",
+      "lycanrocdusk",
+      "lycanrocmidnight",
+      "mabosstiff",
+      "machamp",
+      "malamar",
+      "manectric",
+      "maushold",
+      "mausholdfour",
+      "medicham",
+      "meowstic",
+      "meowsticf",
+      "morpeko",
+      "mrmime",
+      "mrrime",
+      "mudsdale",
+      "musharna",
+      "ninetales",
+      "noivern",
+      "oranguru",
+      "overqwil",
+      "pangoro",
+      "passimian",
+      "perrserker",
+      "persian",
+      "persianalola",
+      "pidgeot",
+      "pikachu",
+      "pincurchin",
+      "pinsir",
+      "politoed",
+      "porygonz",
+      "quaquaval",
+      "qwilfish",
+      "raichualola",
+      "rampardos",
+      "regice",
+      "regigigas",
+      "regirock",
+      "reuniclus",
+      "rhyperior",
+      "roserade",
+      "rotom",
+      "rotomfan",
+      "rotomfrost",
+      "rotommow",
+      "salazzle",
+      "samurott",
+      "sandaconda",
+      "serperior",
+      "seviper",
+      "sharpedo",
+      "simipour",
+      "simisage",
+      "simisear",
+      "sirfetchd",
+      "slowbrogalar",
+      "slowkinggalar",
+      "slurpuff",
+      "spiritomb",
+      "squawkabilly",
+      "squawkabillyyellow",
+      "stunfisk",
+      "stunfiskgalar",
+      "swalot",
+      "talonflame",
+      "tatsugiridroopy",
+      "tatsugiristretchy",
+      "tauros",
+      "taurospaldeaaqua",
+      "taurospaldeablaze",
+      "taurospaldeacombat",
+      "thievul",
+      "tinkaton",
+      "torkoal",
+      "torterra",
+      "toucannon",
+      "toxicroak",
+      "toxtricity",
+      "toxtricitylowkey",
+      "trevenant",
+      "tsareena",
+      "typhlosionhisui",
+      "tyrantrum",
+      "vanilluxe",
+      "vileplume",
+      "watchog",
+      "weavile",
+      "wyrdeer",
+      "zoroark",
+      "zoroarkhisui"
+    ],
+    "human_md_panel_v1_held_out": {
+      "v1": {
+        "slots": 60,
+        "covered_slots": 54,
+        "missing_species": {
+          "gliscor": 2,
+          "zangoose": 1,
+          "sharpedo": 1,
+          "vivillon": 1,
+          "regice": 1
+        },
+        "rare_species_train_slots": {
+          "cinderace": 2,
+          "floetteeternal": 4,
+          "froslass": 3,
+          "indeedee": 1,
+          "meganium": 3,
+          "rotomheat": 2,
+          "sneasler": 2,
+          "toxapex": 1
+        }
+      },
+      "v2": {
+        "slots": 60,
+        "covered_slots": 56,
+        "missing_species": {
+          "gliscor": 2,
+          "sharpedo": 1,
+          "regice": 1
+        },
+        "rare_species_train_slots": {
+          "froslass": 3,
+          "indeedee": 3,
+          "sneasler": 3,
+          "vivillon": 1,
+          "zangoose": 2
+        }
+      },
+      "v3": {
+        "slots": 60,
+        "covered_slots": 60,
+        "missing_species": {},
+        "rare_species_train_slots": {
+          "vivillon": 2
+        }
+      }
+    },
+    "human_md_panel_v2_held_out": {
+      "v2": {
+        "slots": 84,
+        "covered_slots": 76,
+        "missing_species": {
+          "gliscor": 2,
+          "regice": 1,
+          "sharpedo": 1,
+          "greninjabond": 1,
+          "mudsdale": 1,
+          "tsareena": 1,
+          "vanilluxe": 1
+        },
+        "rare_species_train_slots": {
+          "froslass": 3,
+          "incineroar": 3,
+          "indeedee": 3,
+          "polteageist": 1,
+          "skeledirge": 4,
+          "sneasler": 3,
+          "vivillon": 1,
+          "zangoose": 2
+        }
+      },
+      "v3": {
+        "slots": 84,
+        "covered_slots": 84,
+        "missing_species": {},
+        "rare_species_train_slots": {
+          "mudsdale": 4,
+          "polteageist": 4,
+          "tsareena": 1,
+          "vanilluxe": 2,
+          "vivillon": 2
+        }
+      }
+    }
+  }
+}

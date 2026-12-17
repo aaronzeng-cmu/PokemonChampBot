@@ -1,0 +1,59 @@
+Hippowdon (M) @ Sitrus Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 30 SpD / 4 Spe
+Careful Nature
+- Earthquake
+- Stealth Rock
+- Yawn
+- Whirlwind
+
+Gyarados (M) @ Gyaradosite
+Ability: Intimidate
+Level: 50
+EVs: 5 HP / 31 Atk / 30 Spe
+Adamant Nature
+- Power Whip
+- Earthquake
+- Ice Fang
+- Dragon Dance
+
+Archaludon (F) @ White Herb
+Ability: Sturdy
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Draco Meteor
+- Flash Cannon
+- Thunderbolt
+- Rock Tomb
+
+Primarina (M) @ Focus Sash
+Ability: Torrent
+Level: 50
+EVs: 2 Atk / 32 SpA / 32 Spe
+Mild Nature
+- Sparkling Aria
+- Moonblast
+- Encore
+- Aqua Jet
+
+Scizor (F) @ Scizorite
+Ability: Technician
+Level: 50
+EVs: 30 HP / 32 Atk / 3 Def / 1 Spe
+Adamant Nature
+- Bullet Punch
+- Close Combat
+- Knock Off
+- Swords Dance
+
+Garchomp (M) @ Lum Berry
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Scale Shot
+- Earthquake
+- Stealth Rock
+- Swords Dance

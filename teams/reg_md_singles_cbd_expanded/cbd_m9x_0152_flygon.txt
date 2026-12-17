@@ -1,0 +1,59 @@
+Flygon @ Focus Sash
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Earthquake
+- U-turn
+- Outrage
+- First Impression
+
+Corviknight @ Leftovers
+Ability: pressure
+Level: 50
+EVs: 32 HP / 28 Def / 6 Spe
+Relaxed Nature
+- Roost
+- U-turn
+- Iron Defense
+- Brave Bird
+
+Porygon-Z @ Life Orb
+Ability: download
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Quiet Nature
+- Ice Beam
+- Volt Switch
+- Tri Attack
+- Hyper Beam
+
+Mawile @ Assault Vest
+Ability: intimidate
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Play Rough
+- Sucker Punch
+- Fire Fang
+- Knock Off
+
+Rillaboom @ Choice Band
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Drum Beating
+
+Zangoose @ Choice Scarf
+Ability: toxicboost
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Jolly Nature
+- Facade
+- Fake Out
+- Quick Attack
+- Close Combat

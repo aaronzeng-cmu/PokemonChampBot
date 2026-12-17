@@ -30,11 +30,24 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Mapping, Protocol, Sequence
 
-from config.settings import BATTLE_HELPER_MAX_SNAPSHOT_AGE_NS
+from config.settings import BATTLE_HELPER_MAX_SNAPSHOT_AGE_NS, ROOT_DIR, SINGLES_BATTLE_FORMAT
+from config.regulation import REGULATION
 
 from .contracts import BattleSnapshot, Phase
-from .dex import ChampionsDex, to_id
-from .spec import SpecSnapshot, TeamMember, load_spec_sequence, snapshot_from_spec
+from .dex import ChampionsDex, get_dex, to_id
+from .formats import SUPPORTED
+from .own_teams import is_imported_team_path, match_recent_own_team, party_species_from_packet, recent_own_team_pastes
+from .spec import SpecSnapshot, TeamMember, load_spec_sequence, load_team_paste, snapshot_from_spec
+from .stats import final_stats
+from src.core.data.roster_profile import roster_species_key
+from src.core.data.species_forms import (
+    public_form_alternatives,
+    resolve_public_form,
+    resolve_public_form_from_types,
+)
+
+from config.helper_paths import own_team_file
+DEFAULT_HELPER_OWN_TEAM_FILE = own_team_file()
 
 # LiveBattleTracker phase strings -> helper phases.
 _UI_STATE_TO_PHASE: Mapping[str, Phase] = {
@@ -57,6 +70,46 @@ _SIDE_CONDITION_FIELDS: Mapping[str, str] = {
     "safeguard": "safeguard",
     "toxic_spikes": "toxicspikes",
 }
+_DIRECT_CRITICAL_BLOCKERS = frozenset({
+    "ocr_direct_conflict",
+    "clone_invalidated",
+    "resolver_requires_reset",
+    "integrity_failed",
+    "sequence_regression",
+    "source_time_regression",
+    "metadata_fingerprint_mismatch",
+    "transport_terminal",
+    "format_unverified",
+})
+_WORLD_CONTRACT_BLOCKERS = frozenset({
+    "world_graph_unavailable",
+})
+_FIELD_ABILITIES: Mapping[str, tuple[str, ...]] = {
+    "psychicterrain": ("psychicsurge",),
+    "electricterrain": ("electricsurge", "hadronengine"),
+    "grassyterrain": ("grassysurge",),
+    "mistyterrain": ("mistysurge",),
+    "sandstorm": ("sandstream",),
+    "snowscape": ("snowwarning",),
+    "sunnyday": ("drought", "orichalcumpulse"),
+    "raindance": ("drizzle",),
+}
+
+
+def _packet_fainted_species(raw: Any) -> dict[str, list[str]]:
+    if not isinstance(raw, Mapping):
+        return {}
+    out: dict[str, list[str]] = {}
+    for side in ("us", "them"):
+        names = raw.get(side) or ()
+        keys = [
+            roster_species_key(item) or to_id(item)
+            for item in names
+            if item
+        ]
+        if keys:
+            out[side] = list(dict.fromkeys(keys))
+    return out
 
 
 @dataclass(frozen=True)
@@ -311,12 +364,22 @@ class TrackerSnapshotAdapter:
         if getattr(mon, "mega", False):
             entry["mega"] = True
 
-        if ours or getattr(mon, "item_revealed", False):
+        if getattr(mon, "item_absent", False):
+            entry["item_absent"] = True
+        else:
             item = str(getattr(mon, "item", "") or "")
-            entry["item"] = item
+            if ours:
+                if item:
+                    entry["item"] = item
+            elif getattr(mon, "item_revealed", False):
+                if item:
+                    entry["item"] = item
+                else:
+                    entry["item_absent"] = True
         if ours or getattr(mon, "ability_revealed", False):
             ability = str(getattr(mon, "ability", "") or "")
-            entry["ability"] = ability
+            if ability:
+                entry["ability"] = ability
 
         moves = [str(move) for move in (getattr(mon, "moves", []) or []) if move]
         if moves:
@@ -401,6 +464,8 @@ class DirectStreamSnapshotAdapter:
         dex: ChampionsDex,
         *,
         members: Sequence[TeamMember] = (),
+        own_team_file: Path | str | None = None,
+        attach_default_own_team: bool = False,
         max_age_ns: int = BATTLE_HELPER_MAX_SNAPSHOT_AGE_NS,
         clock: Callable[[], int] = time.monotonic_ns,
         require_state_authority: bool = False,
@@ -408,6 +473,14 @@ class DirectStreamSnapshotAdapter:
         self.read_packet = read_packet
         self.dex = dex
         self.members = tuple(members)
+        self._search_recent_teams = bool(attach_default_own_team and own_team_file is None)
+        if own_team_file is None and attach_default_own_team and DEFAULT_HELPER_OWN_TEAM_FILE.is_file():
+            own_team_file = DEFAULT_HELPER_OWN_TEAM_FILE
+        self.own_team_file = Path(own_team_file) if own_team_file else None
+        self._matched_team_file: Path | None = self.own_team_file
+        self._party_species: set[str] = set()
+        self._party_battle: str | None = None
+        self._party_format: str | None = None
         self.max_age_ns = max_age_ns
         self.clock = clock
         self.require_state_authority = require_state_authority
@@ -443,23 +516,44 @@ class DirectStreamSnapshotAdapter:
             return None
 
         blockers = tuple(str(item) for item in (packet.get("blockers") or ()))
+        declared_format = packet.get("format_id")
+        if declared_format and declared_format not in SUPPORTED:
+            self._status = DirectStreamStatus(
+                sequence=sequence, lifecycle_epoch=epoch, integrity_ok=False, blockers=blockers,
+                detail=f"unsupported reader format {declared_format}",
+            )
+            return None
         if packet.get("integrity_failed"):
             self._status = DirectStreamStatus(
                 sequence=sequence, lifecycle_epoch=epoch, integrity_ok=False, blockers=blockers,
                 detail="reader reported integrity loss",
             )
             return None
+        # stale_active_faint is a tap/policy legality warning. The helper HUD
+        # still needs the latched board after a KO, or the later half of a
+        # battle freezes on the last pre-faint snapshot.
+        critical = tuple(code for code in blockers if code in _DIRECT_CRITICAL_BLOCKERS)
+        if critical:
+            self._status = DirectStreamStatus(
+                sequence=sequence, lifecycle_epoch=epoch, integrity_ok=False, blockers=blockers,
+                detail="direct clone is fail-closed: " + ",".join(critical[:4]),
+            )
+            return None
 
         source_time = packet.get("source_time_ns")
-        age = None
-        if isinstance(source_time, int):
-            age = max(0, self.clock() - source_time)
-            if age > self.max_age_ns:
-                self._status = DirectStreamStatus(
-                    sequence=sequence, lifecycle_epoch=epoch, blockers=blockers,
-                    source_time_ns=source_time, detail=f"packet is {age / 1e6:.0f} ms old",
-                )
-                return None
+        if not isinstance(source_time, int):
+            self._status = DirectStreamStatus(
+                sequence=sequence, lifecycle_epoch=epoch, integrity_ok=False, blockers=blockers,
+                detail="packet has no source_time_ns",
+            )
+            return None
+        age = max(0, self.clock() - source_time)
+        if age > self.max_age_ns:
+            self._status = DirectStreamStatus(
+                sequence=sequence, lifecycle_epoch=epoch, blockers=blockers,
+                source_time_ns=source_time, detail=f"packet is {age / 1e6:.0f} ms old",
+            )
+            return None
 
         authority = bool(packet.get("state_authority"))
         if self.require_state_authority and not authority:
@@ -469,20 +563,29 @@ class DirectStreamSnapshotAdapter:
             )
             return None
 
+        if declared_format and declared_format != self.dex.format_id:
+            try:
+                self.dex = get_dex(format_id=declared_format)
+            except (OSError, ValueError, RuntimeError) as exc:
+                self._status = DirectStreamStatus(
+                    sequence=sequence, lifecycle_epoch=epoch, integrity_ok=False, blockers=blockers,
+                    detail=f"cannot load reader format {declared_format}: {exc}",
+                )
+                return None
+
         spec = self._spec_from_packet(packet, sequence=sequence, epoch=epoch, source_time_ns=source_time)
         self._last_sequence = sequence
         self._last_epoch = epoch
+        world_pending = bool(spec.get("world_pending"))
         self._status = DirectStreamStatus(
             sequence=sequence,
             lifecycle_epoch=epoch,
             source_time_ns=source_time if isinstance(source_time, int) else None,
             integrity_ok=True,
-            blockers=blockers,
+            blockers=tuple(spec.get("blockers") or blockers),
             state_authority=authority,
-            detail="accepted",
+            detail="world data pending" if world_pending else "accepted",
         )
-        if not spec.get("us") and not spec.get("them"):
-            return None
         return snapshot_from_spec(spec, self.dex)
 
     def health(self) -> SourceHealth:
@@ -492,7 +595,7 @@ class DirectStreamSnapshotAdapter:
             age = max(0, self.clock() - status.source_time_ns)
         return SourceHealth(
             source="direct_reader",
-            connected=status.detail == "accepted",
+            connected=status.detail in {"accepted", "world data pending"},
             sequence=status.sequence,
             capture_time_ns=status.source_time_ns,
             age_ns=age,
@@ -511,26 +614,126 @@ class DirectStreamSnapshotAdapter:
         epoch: int,
         source_time_ns: Any,
     ) -> dict[str, Any]:
+        self._select_matched_team(packet)
         actives = packet.get("actives") or {}
+        blockers = [str(item) for item in (packet.get("blockers") or ())]
+        for item in packet.get("fail_closed") or ():
+            code = str(item)
+            if code not in blockers:
+                blockers.append(code)
+        field = dict(packet.get("field") or {})
+        world_partial = bool(packet.get("world_partial"))
+        world_pending = bool(packet.get("world_pending"))
+        slots = packet.get("world_player_slots")
+        has_player_slots = isinstance(slots, Mapping) and any(
+            isinstance(slots.get(label), Mapping)
+            and str(slots[label].get("species") or "").strip()
+            for label in ("A", "B")
+        )
+        if not has_player_slots:
+            world_pending = world_pending or any(
+                code in _WORLD_CONTRACT_BLOCKERS for code in blockers
+            )
+        if world_pending and not world_partial:
+            field = {}
+        elif world_partial or world_pending:
+            field = {
+                key: value
+                for key, value in field.items()
+                if key in {"weather", "terrain", "trick_room", "pseudo_weather"}
+            }
         spec: dict[str, Any] = {
             "battle_id": str(packet.get("battle_identity") or "direct"),
             "sequence": sequence,
             "lifecycle_epoch": epoch,
             "phase": str(packet.get("phase") or "unknown").lower(),
+            "replacement_slots": list(packet.get("replacement_slots") or ()),
             "capture_time_ns": self.clock(),
             "source_time_ns": source_time_ns if isinstance(source_time_ns, int) else None,
             "format_id": self.dex.format_id,
             "source": "direct_reader",
             "us": dict(actives.get("us") or {}),
             "them": dict(actives.get("them") or {}),
-            "them_preview": list((packet.get("preview") or {}).get("them") or ()),
-            "field": dict(packet.get("field") or {}),
-            "blockers": list(packet.get("blockers") or ()),
+            # Memory packets do not fill opponent preview. Do not invent a roster.
+            "them_preview": [],
+            "field": field,
+            "blockers": blockers,
             "integrity_ok": not packet.get("integrity_failed"),
+            "world_pending": world_pending,
+            "match_stage": str(packet.get("match_stage") or "waiting"),
+            "fainted_species": _packet_fainted_species(packet.get("fainted_species")),
+            "mega_used_sides": [side for side in (packet.get("mega_used_sides") or ())
+                                 if side in {"us", "them"}],
+            "observed_speed_order": [
+                dict(row)
+                for row in (packet.get("observed_speed_order") or ())
+                if isinstance(row, Mapping)
+            ],
         }
+        preview_forms = packet.get("preview_forms") or {}
+        if isinstance(preview_forms, Mapping) and spec["them"]:
+            for label, original in tuple(spec["them"].items()):
+                if not isinstance(original, Mapping):
+                    continue
+                species_id = to_id(original.get("species"))
+                alternatives = public_form_alternatives(species_id, dex=self.dex)
+                hinted = to_id(preview_forms.get(species_id))
+                if hinted not in alternatives:
+                    continue
+                stronger = resolve_public_form(
+                    species_id, ability=original.get("ability") or "",
+                    moves=original.get("revealed_moves") or (), candidate_forms=alternatives,
+                )
+                if stronger not in alternatives and original.get("types"):
+                    stronger = resolve_public_form_from_types(
+                        species_id, original["types"], candidate_forms=alternatives, dex=self.dex,
+                    )
+                if stronger not in alternatives:
+                    spec["them"][label] = {
+                        **original, "species": hinted, "species_candidates": [],
+                    }
+        clone_us = dict(actives.get("us") or {})
+        world_slotted = self._world_slot_entries(packet.get("world_player_slots") or {})
+        if world_slotted:
+            spec["us"] = self._join_player_slots(world_slotted, clone_us)
+        elif clone_us:
+            spec["us"] = clone_us
+        if not spec.get("them"):
+            them_slotted = self._text_opponent_slot_entries(
+                packet.get("text_opponent_slots") or {},
+                field=field,
+                preview_forms=packet.get("preview_forms") or {},
+            )
+            if them_slotted:
+                spec["them"] = them_slotted
+            else:
+                them_unslotted = self._opponent_unslotted_entries(packet.get("observed_opponent") or ())
+                if them_unslotted:
+                    spec["them_unslotted"] = them_unslotted
+        if not spec.get("us"):
+            unslotted = self._unslotted_entries(packet.get("observed_player") or ())
+            if unslotted:
+                spec["us_unslotted"] = unslotted
+        if world_pending:
+            spec.setdefault("fields_missing", [])
+            if "world_data_pending" not in spec["fields_missing"]:
+                spec["fields_missing"] = list(spec.get("fields_missing") or ()) + ["world_data_pending"]
         if isinstance(packet.get("turn"), int):
             spec["turn"] = packet["turn"]
-        if self.members:
+        team_path = self._matched_team_file if self._search_recent_teams else self.own_team_file
+        if team_path is not None and team_path.is_file():
+            spec["our_team_file"] = str(team_path)
+            spec["our_stat_system"] = "champions_points"
+            selected_format = packet.get("format_id")
+            if selected_format not in (SINGLES_BATTLE_FORMAT, REGULATION.doubles_format):
+                selected_format = REGULATION.doubles_format
+            team_name = ("current" if team_path == own_team_file(selected_format) else
+                         "imported" if is_imported_team_path(team_path) else team_path.stem[:24])
+            qualifier = " (pending party)" if not self._party_species and self._search_recent_teams else ""
+            spec["notes"] = [f"saved_team:{team_name}{qualifier}"]
+        elif self._search_recent_teams:
+            spec["notes"] = ["saved_team:unresolved" if self._party_species else "saved_team:pending party"]
+        elif self.members and not self._search_recent_teams:
             spec["our_team"] = [
                 {
                     "species": member.species,
@@ -544,10 +747,340 @@ class DirectStreamSnapshotAdapter:
                 }
                 for member in self.members
             ]
+        if not spec.get("us") and (
+            "stable_battle_slot_mapping_unavailable" in blockers
+            or "complete_player_roster_unavailable" in blockers
+        ):
+            spec.setdefault("fields_missing", [])
+            if "player_slots_unresolved" not in spec["fields_missing"]:
+                spec["fields_missing"] = list(spec.get("fields_missing") or ()) + ["player_slots_unresolved"]
         phase = spec["phase"]
         if phase not in {item.value for item in Phase}:
             spec["phase"] = _UI_STATE_TO_PHASE.get(phase.upper(), Phase.UNKNOWN).value
         return spec
+
+    def _world_slot_entries(self, slots: Any) -> dict[str, dict[str, Any]]:
+        """Player A/B from world array indices 1/2 after a unique live-team match."""
+
+        if not isinstance(slots, Mapping):
+            return {}
+        filled: dict[str, dict[str, Any]] = {}
+        seen: set[str] = set()
+        for label in ("A", "B"):
+            entries = self._unslotted_entries([slots.get(label)])
+            if len(entries) != 1:
+                continue
+            species = to_id(entries[0]["species"])
+            if not species or species in seen:
+                continue
+            seen.add(species)
+            filled[label] = entries[0]
+        return filled
+
+    def _join_player_slots(
+        self, world: Mapping[str, Mapping[str, Any]], clone: Mapping[str, Any]
+    ) -> dict[str, dict[str, Any]]:
+        clone_by: dict[str, Mapping[str, Any]] = {}
+        for payload in clone.values():
+            if not isinstance(payload, Mapping):
+                continue
+            key = roster_species_key(to_id(payload.get("species") or ""))
+            if key:
+                clone_by[key] = payload
+        filled: dict[str, dict[str, Any]] = {}
+        for label, row in world.items():
+            merged = dict(row)
+            extra = clone_by.get(roster_species_key(to_id(row.get("species") or "")))
+            if extra:
+                for key in ("item", "ability", "status"):
+                    if key == "item" and merged.get("item_absent"):
+                        continue
+                    if not merged.get(key) and extra.get(key):
+                        merged[key] = extra[key]
+                if extra.get("mega"):
+                    merged["mega"] = True
+                if not merged.get("boosts") and extra.get("boosts"):
+                    merged["boosts"] = dict(extra["boosts"])
+                if extra.get("moves") and not merged.get("moves"):
+                    merged["moves"] = list(extra["moves"])
+            filled[label] = merged
+        return filled
+
+    def _ability_name_ids(self, species: str) -> set[str]:
+        names: set[str] = set()
+        tried: set[str] = set()
+        key = roster_species_key(species)
+        candidates = [species, to_id(species), key]
+        if key:
+            candidates.extend((f"{key}m", f"{key}f"))
+        for name in candidates:
+            token = str(name or "").strip()
+            if not token or token in tried:
+                continue
+            tried.add(token)
+            names.update(to_id(item) for item in self.dex.species_ability_names(token))
+        return names
+
+    def _impute_ability(self, species: str, field: Mapping[str, Any] | None) -> str:
+        names = self._ability_name_ids(species)
+        raw = field or {}
+        terrain = raw.get("terrain")
+        weather = raw.get("weather")
+        terrain_id = to_id(terrain.get("id") if isinstance(terrain, Mapping) else terrain)
+        weather_id = to_id(weather.get("id") if isinstance(weather, Mapping) else weather)
+        for effect_id in (terrain_id, weather_id):
+            candidates = [
+                ability for ability in _FIELD_ABILITIES.get(effect_id, ()) if ability in names
+            ]
+            if len(candidates) == 1:
+                return candidates[0]
+        return ""
+
+    def _text_opponent_slot_entries(
+        self, slots: Any, *, field: Mapping[str, Any] | None = None,
+        preview_forms: Mapping[str, str] | None = None,
+    ) -> dict[str, dict[str, Any]]:
+        """Opponent A/B from native send-out order. Never matched to the live team."""
+
+        if not isinstance(slots, Mapping):
+            return {}
+        filled: dict[str, dict[str, Any]] = {}
+        seen: set[str] = set()
+        for label in ("A", "B"):
+            row = slots.get(label)
+            if not isinstance(row, Mapping):
+                continue
+            species = str(row.get("species") or "").strip()
+            if not species:
+                continue
+            try:
+                self.dex.require_species(to_id(species))
+            except KeyError:
+                continue
+            species_id = to_id(species)
+            alternatives = tuple(
+                str(item)
+                for item in (row.get("species_candidates") or public_form_alternatives(species_id, dex=self.dex))
+                if self.dex.species(item) is not None
+            )
+            resolved_form = resolve_public_form(
+                species_id,
+                ability=row.get("ability") or "",
+                moves=row.get("revealed_moves") or (),
+                candidate_forms=alternatives,
+            )
+            if resolved_form not in alternatives and row.get("types"):
+                resolved_form = resolve_public_form_from_types(
+                    species_id, row["types"], candidate_forms=alternatives, dex=self.dex
+                )
+            if resolved_form not in alternatives and alternatives:
+                hinted = to_id((preview_forms or {}).get(species_id))
+                if hinted in alternatives:
+                    resolved_form = hinted
+            if alternatives and resolved_form in alternatives:
+                species = str(resolved_form)
+                species_id = to_id(species)
+                alternatives = ()
+            roster_key = roster_species_key(species_id) or species_id
+            if not species_id or roster_key in seen:
+                continue
+            seen.add(roster_key)
+            entry: dict[str, Any] = {
+                "species": species,
+                "label": str(row.get("label") or species),
+                "fainted": bool(row.get("fainted")),
+            }
+            if alternatives:
+                entry["species_candidates"] = list(alternatives)
+            current = str(row.get("current_species") or "").strip()
+            if current:
+                try:
+                    self.dex.require_species(to_id(current))
+                    entry["current_species"] = current
+                except KeyError:
+                    pass
+            if row.get("mega"):
+                entry["mega"] = True
+            if type(row.get("hp_percent")) is int:
+                entry["hp_percent"] = row["hp_percent"]
+            elif type(row.get("hp")) is int and type(row.get("max_hp")) is int:
+                entry["hp"] = row["hp"]
+                entry["max_hp"] = row["max_hp"]
+            if row.get("types"):
+                entry["types"] = [str(item) for item in row["types"] if item]
+            if row.get("ability"):
+                entry["ability"] = str(row["ability"])
+            else:
+                imputed = self._impute_ability(species, field)
+                if not imputed and current:
+                    imputed = self._impute_ability(current, field)
+                if imputed:
+                    entry["ability"] = imputed
+            if row.get("item_absent"):
+                entry["item_absent"] = True
+            elif row.get("item"):
+                entry["item"] = str(row["item"])
+            if row.get("revealed_items"):
+                entry["revealed_items"] = [str(item) for item in row["revealed_items"] if item]
+            if row.get("volatiles"):
+                entry["volatiles"] = [str(item) for item in row["volatiles"] if item]
+            if row.get("boosts"):
+                entry["boosts"] = dict(row["boosts"])
+            if row.get("revealed_moves"):
+                entry["revealed_moves"] = [str(item) for item in row["revealed_moves"] if item]
+            native_identity = row.get("native_identity_candidate")
+            if (
+                isinstance(native_identity, Mapping)
+                and native_identity.get("identity_authority") is False
+                and native_identity.get("semantic_mapping_reviewed") is False
+            ):
+                entry["native_identity_candidate"] = dict(native_identity)
+            filled[label] = entry
+        return filled
+
+    def _opponent_unslotted_entries(self, observed: Sequence[Any]) -> list[dict[str, Any]]:
+        """HUD names and percents. Never matched against the live team paste."""
+
+        entries: list[dict[str, Any]] = []
+        for row in observed:
+            if not isinstance(row, Mapping):
+                continue
+            species = str(row.get("species") or "").strip()
+            if not species:
+                continue
+            try:
+                self.dex.require_species(to_id(species))
+            except KeyError:
+                continue
+            alternatives = tuple(
+                item
+                for item in public_form_alternatives(to_id(species), dex=self.dex)
+                if self.dex.species(item) is not None
+            )
+            resolved_form = resolve_public_form(
+                species, ability=row.get("ability") or "", candidate_forms=alternatives
+            )
+            if resolved_form not in alternatives and row.get("types"):
+                resolved_form = resolve_public_form_from_types(
+                    species, row["types"], candidate_forms=alternatives, dex=self.dex
+                )
+            if alternatives and resolved_form in alternatives:
+                species = str(resolved_form)
+                alternatives = ()
+            entry: dict[str, Any] = {
+                "species": species,
+                "label": str(row.get("label") or species),
+                "fainted": row.get("fainted"),
+            }
+            if alternatives:
+                entry["species_candidates"] = list(alternatives)
+            if type(row.get("hp_percent")) is int:
+                entry["hp_percent"] = row["hp_percent"]
+            elif type(row.get("hp")) is int and type(row.get("max_hp")) is int:
+                entry["hp"] = row["hp"]
+                entry["max_hp"] = row["max_hp"]
+            else:
+                continue
+            if row.get("types"):
+                entry["types"] = [str(item) for item in row["types"] if item]
+            if row.get("ability"):
+                entry["ability"] = str(row["ability"])
+            if row.get("item"):
+                entry["item"] = str(row["item"])
+            entries.append(entry)
+            if len(entries) == 2:
+                break
+        return entries
+
+    def _select_matched_team(self, packet: Mapping[str, Any]) -> None:
+        """Use a recent paste that contains the party. Otherwise leave sets unset."""
+
+        packet_format = str(packet.get("format_id") or "")
+        if packet_format != self._party_format:
+            self._party_format = packet_format
+            self._party_species.clear()
+            self._party_battle = None
+        identity = str(packet.get("battle_identity") or "")
+        if identity != self._party_battle:
+            self._party_battle = identity
+            self._party_species = set()
+        if not self._search_recent_teams:
+            self._matched_team_file = self.own_team_file
+            return
+        named = party_species_from_packet(packet)
+        if len(named) >= 4 or (named and self._party_species and named.isdisjoint(self._party_species)):
+            self._party_species = set(named)
+        else:
+            self._party_species.update(named)
+        selected_format = packet_format if packet_format == SINGLES_BATTLE_FORMAT else REGULATION.doubles_format
+        chosen = match_recent_own_team(
+            self._party_species, recent_own_team_pastes(format_id=selected_format),
+        )
+        self._matched_team_file = chosen.path if chosen is not None else None
+
+    def _team_members_for_match(self) -> tuple[TeamMember, ...]:
+        if self.members and not self._search_recent_teams:
+            return self.members
+        path = self._matched_team_file if self._search_recent_teams else self.own_team_file
+        if path is not None and path.is_file():
+            members, _issues = load_team_paste(path, stat_system="champions_points")
+            return members
+        return ()
+
+    def _unslotted_entries(self, observed: Sequence[Any]) -> list[dict[str, Any]]:
+        hp_index: dict[int, list[TeamMember]] = {}
+        type_index: dict[frozenset[str], list[TeamMember]] = {}
+        for member in self._team_members_for_match():
+            try:
+                species_id = to_id(member.species)
+                stats = final_stats(
+                    self.dex.base_stats(species_id),
+                    member.spread,
+                    max_hp_override=self.dex.require_species(species_id).get("max_hp_override"),
+                )
+                types = frozenset(to_id(item) for item in self.dex.types_of(species_id))
+            except Exception:
+                continue
+            hp_index.setdefault(int(stats["hp"]), []).append(member)
+            type_index.setdefault(types, []).append(member)
+        entries: list[dict[str, Any]] = []
+        for row in observed:
+            if not isinstance(row, Mapping):
+                continue
+            if type(row.get("hp")) is not int or type(row.get("max_hp")) is not int:
+                continue
+            species = str(row.get("species") or "").strip()
+            if not species:
+                hp_matches = hp_index.get(int(row["max_hp"]), [])
+                observed_types = frozenset(to_id(item) for item in (row.get("types") or ()) if item)
+                type_matches = type_index.get(observed_types, []) if observed_types else []
+                if len(hp_matches) == 1:
+                    species = hp_matches[0].species
+                elif len(type_matches) == 1:
+                    species = type_matches[0].species
+                else:
+                    continue
+            try:
+                self.dex.require_species(to_id(species))
+            except KeyError:
+                continue
+            entries.append({
+                "species": species,
+                "hp": row.get("hp"),
+                "max_hp": row.get("max_hp"),
+                "fainted": row.get("fainted"),
+                "label": species,
+                **({"types": [str(item) for item in row["types"] if item]}
+                   if isinstance(row.get("types"), (list, tuple)) and row.get("types") else {}),
+                **({"boosts": dict(row["boosts"])} if row.get("boosts") else {}),
+                **({"ability": str(row["ability"])} if row.get("ability") else {}),
+                **({"item": str(row["item"])} if row.get("item") else {}),
+                **({"item_absent": True} if row.get("item_absent") else {}),
+                **({"volatiles": [str(item) for item in row["volatiles"] if item]} if row.get("volatiles") else {}),
+                **({"status": str(row["status"])} if row.get("status") else {}),
+                **({"mega": True} if row.get("mega") else {}),
+            })
+        return entries
 
 
 @dataclass

@@ -1,0 +1,574 @@
+{
+  "schema": "switch-advisor-labeled-decisions-v1",
+  "created_at": "2026-12-06",
+  "labeling_protocol": "Blind acceptance labeling from raw OBS 1080p60 video frames (2026-12-06 17-11-45.mkv) before inspecting live advisor logs (20261206_171140/events.jsonl). Menu start_s/end_s bounds refined by 1-2s from 4s contact-sheet estimates to exact 1Hz menu appearance boundaries without altering any ground-truth slots, species, HP, or phases. Live 3Hz log audit subsequently caught B2 T5 r8 (v=1135.50s Registeel PARTY_SCREEN right_white=0.199) and B2 T9-T14 solo-Registeel pending flickers -> Step 5 NOT promoted; session retired to dev post-fix.",
+  "sessions": [
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "split": "acceptance",
+      "video_file": "logs/switch_captures/2026-12-06 17-11-45.mkv",
+      "team_file": "teams/reg_md_switch_roster/registeel_raichuy_floette_a1586526.txt",
+      "dense_probe_windows": [
+        {"name": "b1_t1_voluntary_party_switch", "start_s": 128.0, "end_s": 137.0, "hz": 2.0},
+        {"name": "b2_t13_t14_1v1_vacancies", "start_s": 1487.0, "end_s": 1520.0, "hz": 2.0}
+      ],
+      "battles": [
+        {
+          "battle_index": 1,
+          "opponent_name": "Chris",
+          "outcome": "win",
+          "vp_earned": 300,
+          "enemy_team": ["latias", "raichu", "heatran", "rillaboom", "sneasler", "ninetalesalola"],
+          "own_brought": ["basculegion", "registeel", "rillaboom", "incineroar"],
+          "results_window_s": [732.0, 754.0],
+          "decisions": [
+            {
+              "decision_id": "acc_b1_d0_preview",
+              "turn": 0,
+              "start_s": 24.0,
+              "end_s": 92.0,
+              "phase": "TEAM_PREVIEW",
+              "choice_reason": "TEAM_PREVIEW",
+              "enemy_team": ["latias", "raichu", "heatran", "rillaboom", "sneasler", "ninetalesalola"],
+              "slots": null,
+              "unscorable_fields": ["opp_sets", "opp_brought_order"],
+              "notes": "Alternate own team (Registeel/Incineroar/Rillaboom/Raichu/Basculegion/Floette-Eternal); player picks 1:Basculegion, 2:Registeel, 3:Rillaboom, 4:Incineroar."
+            },
+            {
+              "decision_id": "acc_b1_d1_turn1",
+              "turn": 1,
+              "start_s": 123.0,
+              "end_s": 139.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "voluntary_party_windows_s": [[130.5, 134.5]],
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "basculegion", "hp": 195, "max_hp": 195},
+                "ally_b": {"status": "OCCUPIED", "species_id": "registeel", "hp": 187, "max_hp": 187},
+                "opp_a": {"status": "OCCUPIED", "species_id": "sneasler", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "rillaboom", "hp_pct": 100}
+              },
+              "own_mega_used": false,
+              "field": {"terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads", "opp_moves"],
+              "notes": "Voluntary party switch menu opened at 131-134s (B Back visible, switches Basculegion -> Incineroar); must NOT emit FORCE_SWITCH."
+            },
+            {
+              "decision_id": "acc_b1_d2_turn2",
+              "turn": 2,
+              "start_s": 173.0,
+              "end_s": 180.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "incineroar", "hp": 190, "max_hp": 202},
+                "ally_b": {"status": "OCCUPIED", "species_id": "registeel", "hp": 187, "max_hp": 187},
+                "opp_a": {"status": "OCCUPIED", "species_id": "sneasler", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "rillaboom", "hp_pct": 100}
+              },
+              "own_mega_used": false,
+              "field": {"terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "acc_b1_d3_turn3",
+              "turn": 3,
+              "start_s": 230.0,
+              "end_s": 241.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "incineroar", "hp": 202, "max_hp": 202},
+                "ally_b": {"status": "OCCUPIED", "species_id": "registeel", "hp": 187, "max_hp": 187},
+                "opp_a": {"status": "OCCUPIED", "species_id": "sneasler", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "heatran", "hp_pct": 100}
+              },
+              "own_mega_used": false,
+              "field": {"terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "acc_b1_d4_turn4",
+              "turn": 4,
+              "start_s": 287.0,
+              "end_s": 302.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "basculegion", "hp": 195, "max_hp": 195},
+                "ally_b": {"status": "OCCUPIED", "species_id": "registeel", "hp": 79, "max_hp": 187},
+                "opp_a": {"status": "OCCUPIED", "species_id": "sneasler", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "heatran", "hp_pct": 16}
+              },
+              "own_mega_used": false,
+              "field": {"terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "acc_b1_d5_turn5",
+              "turn": 5,
+              "start_s": 354.0,
+              "end_s": 362.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "basculegion", "hp": 195, "max_hp": 195},
+                "ally_b": {"status": "OCCUPIED", "species_id": "registeel", "hp": 101, "max_hp": 187},
+                "opp_a": {"status": "OCCUPIED", "species_id": "rillaboom", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "heatran", "hp_pct": 22}
+              },
+              "own_mega_used": false,
+              "field": {"terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "acc_b1_d6_turn6",
+              "turn": 6,
+              "start_s": 430.0,
+              "end_s": 440.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "incineroar", "hp": 189, "max_hp": 202},
+                "ally_b": {"status": "OCCUPIED", "species_id": "registeel", "hp": 123, "max_hp": 187},
+                "opp_a": {"status": "OCCUPIED", "species_id": "rillaboom", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "ninetalesalola", "hp_pct": 48}
+              },
+              "own_mega_used": false,
+              "field": {"weather": "Snow"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "acc_b1_d7_turn7",
+              "turn": 7,
+              "start_s": 494.0,
+              "end_s": 503.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "incineroar", "hp": 94, "max_hp": 202},
+                "ally_b": {"status": "OCCUPIED", "species_id": "registeel", "hp": 134, "max_hp": 187},
+                "opp_a": {"status": "OCCUPIED", "species_id": "rillaboom", "hp_pct": 10},
+                "opp_b": {"status": "OCCUPIED", "species_id": "ninetalesalola", "hp_pct": 48}
+              },
+              "own_mega_used": false,
+              "field": {"weather": "Snow"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "acc_b1_d8_force_switch",
+              "turn": 7,
+              "start_s": 582.5,
+              "end_s": 587.0,
+              "phase": "FORCE_SWITCH",
+              "choice_reason": "FORCE_SWITCH",
+              "slots": null,
+              "required_replacements": ["rillaboom", "basculegion"],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "Incineroar fainted from Flare Blitz recoil; forced replacement between Rillaboom (207/207) and Basculegion (195/195). Player picks Basculegion."
+            },
+            {
+              "decision_id": "acc_b1_d9_turn8",
+              "turn": 8,
+              "start_s": 604.0,
+              "end_s": 614.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "basculegion", "hp": 195, "max_hp": 195},
+                "ally_b": {"status": "OCCUPIED", "species_id": "registeel", "hp": 145, "max_hp": 187},
+                "opp_a": {"status": "OCCUPIED", "species_id": "heatran", "hp_pct": 22},
+                "opp_b": {"status": "OCCUPIED", "species_id": "sneasler", "hp_pct": 100}
+              },
+              "own_mega_used": false,
+              "field": {"weather": "Snow"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "acc_b1_d10_turn9",
+              "turn": 9,
+              "start_s": 677.0,
+              "end_s": 695.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "basculegion", "hp": 132, "max_hp": 195},
+                "ally_b": {"status": "OCCUPIED", "species_id": "registeel", "hp": 156, "max_hp": 187},
+                "opp_a": {"status": "OCCUPIED", "species_id": "heatran", "hp_pct": 22},
+                "opp_b": {"status": "OCCUPIED", "species_id": "sneasler", "hp_pct": 100}
+              },
+              "own_mega_used": false,
+              "field": {"weather": "Snow"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "Opponent forfeits after T9 resolves (WIN, 300 VP)."
+            }
+          ]
+        },
+        {
+          "battle_index": 2,
+          "opponent_name": "BSQUAD",
+          "outcome": "loss",
+          "vp_earned": 132,
+          "enemy_team": ["vivillon", "decidueyehisui", "aegislash", "swampert", "armarouge", "latios"],
+          "own_brought": ["registeel", "floetteeternal", "incineroar", "rillaboom"],
+          "results_window_s": [1542.0, 1557.0],
+          "decisions": [
+            {
+              "decision_id": "acc_b2_d0_preview",
+              "turn": 0,
+              "start_s": 770.0,
+              "end_s": 808.5,
+              "phase": "TEAM_PREVIEW",
+              "choice_reason": "TEAM_PREVIEW",
+              "enemy_team": ["vivillon", "decidueyehisui", "aegislash", "swampert", "armarouge", "latios"],
+              "slots": null,
+              "unscorable_fields": ["opp_sets", "opp_brought_order"],
+              "notes": "Cross-battle reset after Battle 1 WIN; player picks 1:Registeel, 2:Floette-Eternal, 3:Incineroar, 4:Rillaboom."
+            },
+            {
+              "decision_id": "acc_b2_d1_turn1",
+              "turn": 1,
+              "start_s": 831.0,
+              "end_s": 846.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "registeel", "hp": 187, "max_hp": 187},
+                "ally_b": {"status": "OCCUPIED", "species_id": "floetteeternal", "hp": 151, "max_hp": 151},
+                "opp_a": {"status": "OCCUPIED", "species_id": "vivillon", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "swampert", "hp_pct": 100}
+              },
+              "own_mega_used": false,
+              "field": {},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads", "opp_moves"]
+            },
+            {
+              "decision_id": "acc_b2_d2_turn2",
+              "turn": 2,
+              "start_s": 892.0,
+              "end_s": 931.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "registeel", "hp": 100, "max_hp": 187},
+                "ally_b": {"status": "OCCUPIED", "species_id": "floetteeternal", "hp": 67, "max_hp": 151, "mega": true},
+                "opp_a": {"status": "OCCUPIED", "species_id": "vivillon", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "swampert", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "field": {},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "Floette Mega-Evolved on T1 and was put to Sleep by Vivillon."
+            },
+            {
+              "decision_id": "acc_b2_d3_force_switch",
+              "turn": 2,
+              "start_s": 967.0,
+              "end_s": 970.5,
+              "phase": "FORCE_SWITCH",
+              "choice_reason": "FORCE_SWITCH",
+              "slots": null,
+              "required_replacements": ["incineroar", "rillaboom"],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "Floette fainted to Swampert Earthquake; forced replacement between Incineroar (202/202) and Rillaboom (207/207)."
+            },
+            {
+              "decision_id": "acc_b2_d4_turn3",
+              "turn": 3,
+              "start_s": 979.0,
+              "end_s": 990.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "registeel", "hp": 63, "max_hp": 187},
+                "ally_b": {"status": "OCCUPIED", "species_id": "rillaboom", "hp": 207, "max_hp": 207},
+                "opp_a": {"status": "OCCUPIED", "species_id": "vivillon", "hp_pct": 27},
+                "opp_b": {"status": "OCCUPIED", "species_id": "swampert", "hp_pct": 68}
+              },
+              "own_mega_used": true,
+              "field": {"terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "acc_b2_d5_turn4",
+              "turn": 4,
+              "start_s": 1025.0,
+              "end_s": 1035.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "registeel", "hp": 85, "max_hp": 187},
+                "ally_b": {"status": "OCCUPIED", "species_id": "rillaboom", "hp": 115, "max_hp": 207},
+                "opp_a": {"status": "OCCUPIED", "species_id": "vivillon", "hp_pct": 27},
+                "opp_b": {"status": "OCCUPIED", "species_id": "swampert", "hp_pct": 75}
+              },
+              "own_mega_used": true,
+              "field": {"terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "Registeel asleep, Rillaboom frozen by Swampert Ice Punch."
+            },
+            {
+              "decision_id": "acc_b2_d6_turn5",
+              "turn": 5,
+              "start_s": 1095.0,
+              "end_s": 1106.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "registeel", "hp": 81, "max_hp": 187},
+                "ally_b": {"status": "OCCUPIED", "species_id": "rillaboom", "hp": 106, "max_hp": 207},
+                "opp_a": {"status": "OCCUPIED", "species_id": "decidueyehisui", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "swampert", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "field": {"terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "acc_b2_d7_force_switch",
+              "turn": 5,
+              "start_s": 1135.0,
+              "end_s": 1139.0,
+              "phase": "FORCE_SWITCH",
+              "choice_reason": "FORCE_SWITCH",
+              "slots": null,
+              "required_replacements": ["incineroar"],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "Rillaboom fainted; Incineroar (202/202) is sole alive bench replacement."
+            },
+            {
+              "decision_id": "acc_b2_d8_turn6",
+              "turn": 6,
+              "start_s": 1151.0,
+              "end_s": 1163.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "registeel", "hp": 47, "max_hp": 187},
+                "ally_b": {"status": "OCCUPIED", "species_id": "incineroar", "hp": 202, "max_hp": 202},
+                "opp_a": {"status": "OCCUPIED", "species_id": "decidueyehisui", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "swampert", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "field": {"terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"]
+            },
+            {
+              "decision_id": "acc_b2_d9_turn7",
+              "turn": 7,
+              "start_s": 1211.0,
+              "end_s": 1219.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "registeel", "hp": 51, "max_hp": 187},
+                "ally_b": {"status": "OCCUPIED", "species_id": "incineroar", "hp": 158, "max_hp": 202},
+                "opp_a": {"status": "OCCUPIED", "species_id": "decidueyehisui", "hp_pct": 82},
+                "opp_b": {"status": "OCCUPIED", "species_id": "swampert", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "field": {"terrain": "Grassy Terrain"},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "Registeel uses Protect (1st consecutive)."
+            },
+            {
+              "decision_id": "acc_b2_d10_turn8",
+              "turn": 8,
+              "start_s": 1281.0,
+              "end_s": 1299.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "registeel", "hp": 73, "max_hp": 187},
+                "ally_b": {"status": "OCCUPIED", "species_id": "incineroar", "hp": 125, "max_hp": 202},
+                "opp_a": {"status": "OCCUPIED", "species_id": "swampert", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "aegislash", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "field": {},
+              "requires_two_ally_actions": true,
+              "allowed_pass_slots": [],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "Continuous Protect turn 2: Registeel used Protect on T7; attempts Protect again on T8 and fails."
+            },
+            {
+              "decision_id": "acc_b2_d11_turn9",
+              "turn": 9,
+              "start_s": 1331.0,
+              "end_s": 1338.0,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "registeel", "hp": 48, "max_hp": 187},
+                "ally_b": {"status": "CONFIRMED_VACANT", "species_id": null, "hp": null, "max_hp": null},
+                "opp_a": {"status": "OCCUPIED", "species_id": "swampert", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "aegislash", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "field": {},
+              "requires_two_ally_actions": false,
+              "allowed_pass_slots": [1],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "True Slot-B vacancy (solo Registeel vs Swampert + Aegislash); Registeel uses Protect."
+            },
+            {
+              "decision_id": "acc_b2_d12_turn10",
+              "turn": 10,
+              "start_s": 1366.0,
+              "end_s": 1376.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "registeel", "hp": 59, "max_hp": 187},
+                "ally_b": {"status": "CONFIRMED_VACANT", "species_id": null, "hp": null, "max_hp": null},
+                "opp_a": {"status": "OCCUPIED", "species_id": "swampert", "hp_pct": 100},
+                "opp_b": {"status": "OCCUPIED", "species_id": "aegislash", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "field": {},
+              "requires_two_ally_actions": false,
+              "allowed_pass_slots": [1],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "Solo Registeel after T9 Protect; uses Body Press on Swampert (11%)."
+            },
+            {
+              "decision_id": "acc_b2_d13_turn11",
+              "turn": 11,
+              "start_s": 1414.0,
+              "end_s": 1418.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "registeel", "hp": 38, "max_hp": 187},
+                "ally_b": {"status": "CONFIRMED_VACANT", "species_id": null, "hp": null, "max_hp": null},
+                "opp_a": {"status": "OCCUPIED", "species_id": "swampert", "hp_pct": 11},
+                "opp_b": {"status": "OCCUPIED", "species_id": "aegislash", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "field": {},
+              "requires_two_ally_actions": false,
+              "allowed_pass_slots": [1],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "Solo Registeel uses Protect."
+            },
+            {
+              "decision_id": "acc_b2_d14_turn12",
+              "turn": 12,
+              "start_s": 1453.0,
+              "end_s": 1458.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "registeel", "hp": 49, "max_hp": 187},
+                "ally_b": {"status": "CONFIRMED_VACANT", "species_id": null, "hp": null, "max_hp": null},
+                "opp_a": {"status": "OCCUPIED", "species_id": "swampert", "hp_pct": 11},
+                "opp_b": {"status": "OCCUPIED", "species_id": "aegislash", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "field": {},
+              "requires_two_ally_actions": false,
+              "allowed_pass_slots": [1],
+              "valid_opp_target_slots": [1, 2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "Solo Registeel KOs Swampert with Body Press."
+            },
+            {
+              "decision_id": "acc_b2_d15_turn13",
+              "turn": 13,
+              "start_s": 1488.5,
+              "end_s": 1491.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "registeel", "hp": 14, "max_hp": 187},
+                "ally_b": {"status": "CONFIRMED_VACANT", "species_id": null, "hp": null, "max_hp": null},
+                "opp_a": {"status": "CONFIRMED_VACANT", "species_id": null, "hp_pct": null},
+                "opp_b": {"status": "OCCUPIED", "species_id": "aegislash", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "field": {},
+              "requires_two_ally_actions": false,
+              "allowed_pass_slots": [1],
+              "valid_opp_target_slots": [2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "1v1 with BOTH Ally Slot B AND Opp Slot A confirmed vacant; Registeel uses Protect."
+            },
+            {
+              "decision_id": "acc_b2_d16_turn14",
+              "turn": 14,
+              "start_s": 1514.5,
+              "end_s": 1518.5,
+              "phase": "TURN_DECISION",
+              "choice_reason": "TURN_DECISION",
+              "slots": {
+                "ally_a": {"status": "OCCUPIED", "species_id": "registeel", "hp": 25, "max_hp": 187},
+                "ally_b": {"status": "CONFIRMED_VACANT", "species_id": null, "hp": null, "max_hp": null},
+                "opp_a": {"status": "CONFIRMED_VACANT", "species_id": null, "hp_pct": null},
+                "opp_b": {"status": "OCCUPIED", "species_id": "aegislash", "hp_pct": 100}
+              },
+              "own_mega_used": true,
+              "field": {},
+              "requires_two_ally_actions": false,
+              "allowed_pass_slots": [1],
+              "valid_opp_target_slots": [2],
+              "unscorable_fields": ["opp_spreads"],
+              "notes": "1v1 final turn after T13 Protect; Registeel faints to Aegislash Shadow Claw (LOSS, 132 VP)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

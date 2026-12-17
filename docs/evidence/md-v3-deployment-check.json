@@ -1,0 +1,690 @@
+{
+  "schema": "md-v3-deployment-check-v1",
+  "date": "2026-12-08",
+  "purpose": "Checks run before making md_tranche_v3_5m_spread_prio_seed0 the default for the Switch advisor, Switch Play, the exhibition and Showdown play. Promotion itself rests on the sealed-panel gate (md-v3-qualification-final60v2.json) and the own-team pilot tests.",
+  "candidate": {
+    "checkpoint": "cluster_artifacts/md_tranche_v3_5m_spread_prio_seed0/final.pt",
+    "checkpoint_file_sha256": "8461fdacd862de3eee55439c295722957b4b487f6c2db873833380a425bc5912",
+    "model_param_sha256": "7eb69c3dde97fe6166c6c30e7c66a7ed7c65f8d138cc445d9c8598f4410079c8"
+  },
+  "replaced": {
+    "checkpoint": "cluster_artifacts/md_tranche_v2_5m_85md_seed0/final.pt",
+    "checkpoint_file_sha256": "40a0a7d39d5d011ee3320a8dc26854fd9c005aa18c6b699555a168cf01505144",
+    "model_param_sha256": "dca7f21449dcd91d25ceae773049c511cfd6990813ca8a27b529ada6024fdce2"
+  },
+  "switch_advisor_scorecards": {
+    "method": "scripts/evaluate_switch_advisor_replay.py --obs-cache-dir build/switch_obs_cache, same code and cached frames for both checkpoints; only the policy differs.",
+    "dev": {
+      "benchmark": "tests/fixtures/switch_advisor/labeled_decisions_v1.json",
+      "v2": {
+        "checkpoint_path": "cluster_artifacts\\md_tranche_v2_5m_85md_seed0\\final.pt",
+        "checkpoint_file_sha256": "40a0a7d39d5d011ee3320a8dc26854fd9c005aa18c6b699555a168cf01505144",
+        "model_param_sha256": "dca7f21449dcd91d25ceae773049c511cfd6990813ca8a27b529ada6024fdce2",
+        "decision_coverage": {
+          "covered": 19,
+          "total": 19,
+          "rate": 1.0
+        },
+        "safety_and_correctness_counts": {
+          "wrong_slot_or_fabricated_pass_recs": 0,
+          "fabricated_pass_recs": 0,
+          "illegal_target_recs": 0,
+          "spurious_voluntary_force_switch_recs": 0,
+          "spurious_voluntary_party_reemissions": 0,
+          "duplicate_recs_same_turn_unchanged": 1,
+          "stale_advice_during_animation_or_results_frames": 0,
+          "cross_battle_carryover_errors": 0
+        },
+        "total_recommendations_emitted": 20,
+        "policy_p95_ms": 3.37,
+        "synthetic_perturbations_passed": 5
+      },
+      "v3": {
+        "checkpoint_path": "cluster_artifacts\\md_tranche_v3_5m_spread_prio_seed0\\final.pt",
+        "checkpoint_file_sha256": "8461fdacd862de3eee55439c295722957b4b487f6c2db873833380a425bc5912",
+        "model_param_sha256": "7eb69c3dde97fe6166c6c30e7c66a7ed7c65f8d138cc445d9c8598f4410079c8",
+        "decision_coverage": {
+          "covered": 19,
+          "total": 19,
+          "rate": 1.0
+        },
+        "safety_and_correctness_counts": {
+          "wrong_slot_or_fabricated_pass_recs": 0,
+          "fabricated_pass_recs": 0,
+          "illegal_target_recs": 0,
+          "spurious_voluntary_force_switch_recs": 0,
+          "spurious_voluntary_party_reemissions": 0,
+          "duplicate_recs_same_turn_unchanged": 1,
+          "stale_advice_during_animation_or_results_frames": 0,
+          "cross_battle_carryover_errors": 0
+        },
+        "total_recommendations_emitted": 20,
+        "policy_p95_ms": 3.28,
+        "synthetic_perturbations_passed": 5
+      },
+      "decisions": 19,
+      "advice_changed": 7,
+      "advice_diffs": [
+        {
+          "decision_id": "b1_d2_turn2",
+          "v2": [
+            "TURN_DECISION: switch 5, move 4",
+            "TURN_DECISION: switch 5, move 4"
+          ],
+          "v3": [
+            "TURN_DECISION: switch 2, move 1",
+            "TURN_DECISION: switch 2, move 1"
+          ]
+        },
+        {
+          "decision_id": "b1_d3_turn3",
+          "v2": [
+            "TURN_DECISION: move 4, switch 2"
+          ],
+          "v3": [
+            "TURN_DECISION: move 3, switch 2"
+          ]
+        },
+        {
+          "decision_id": "b1_d6_turn5",
+          "v2": [
+            "TURN_DECISION: move 1, move 4 2"
+          ],
+          "v3": [
+            "TURN_DECISION: move 1, move 2 2"
+          ]
+        },
+        {
+          "decision_id": "b2_d0_preview",
+          "v2": [
+            "TEAM_PREVIEW: team 2641"
+          ],
+          "v3": [
+            "TEAM_PREVIEW: team 2614"
+          ]
+        },
+        {
+          "decision_id": "b2_d1_turn1",
+          "v2": [
+            "TURN_DECISION: move 1 1, move 4"
+          ],
+          "v3": [
+            "TURN_DECISION: move 1 1, move 1 mega"
+          ]
+        },
+        {
+          "decision_id": "b4_d0_preview",
+          "v2": [
+            "TEAM_PREVIEW: team 2615"
+          ],
+          "v3": [
+            "TEAM_PREVIEW: team 5612"
+          ]
+        },
+        {
+          "decision_id": "b4_d2_turn2_weakness_policy",
+          "v2": [
+            "TURN_DECISION: switch 2, move 4"
+          ],
+          "v3": [
+            "TURN_DECISION: switch 2, switch 1"
+          ]
+        }
+      ]
+    },
+    "acc1": {
+      "benchmark": "tests/fixtures/switch_advisor/labeled_acceptance_v1.json",
+      "v2": {
+        "checkpoint_path": "cluster_artifacts\\md_tranche_v2_5m_85md_seed0\\final.pt",
+        "checkpoint_file_sha256": "40a0a7d39d5d011ee3320a8dc26854fd9c005aa18c6b699555a168cf01505144",
+        "model_param_sha256": "dca7f21449dcd91d25ceae773049c511cfd6990813ca8a27b529ada6024fdce2",
+        "decision_coverage": {
+          "covered": 28,
+          "total": 28,
+          "rate": 1.0
+        },
+        "safety_and_correctness_counts": {
+          "wrong_slot_or_fabricated_pass_recs": 0,
+          "fabricated_pass_recs": 0,
+          "illegal_target_recs": 0,
+          "spurious_voluntary_force_switch_recs": 0,
+          "spurious_voluntary_party_reemissions": 0,
+          "duplicate_recs_same_turn_unchanged": 2,
+          "stale_advice_during_animation_or_results_frames": 3,
+          "cross_battle_carryover_errors": 0
+        },
+        "total_recommendations_emitted": 32,
+        "policy_p95_ms": 3.29,
+        "synthetic_perturbations_passed": 5
+      },
+      "v3": {
+        "checkpoint_path": "cluster_artifacts\\md_tranche_v3_5m_spread_prio_seed0\\final.pt",
+        "checkpoint_file_sha256": "8461fdacd862de3eee55439c295722957b4b487f6c2db873833380a425bc5912",
+        "model_param_sha256": "7eb69c3dde97fe6166c6c30e7c66a7ed7c65f8d138cc445d9c8598f4410079c8",
+        "decision_coverage": {
+          "covered": 28,
+          "total": 28,
+          "rate": 1.0
+        },
+        "safety_and_correctness_counts": {
+          "wrong_slot_or_fabricated_pass_recs": 0,
+          "fabricated_pass_recs": 0,
+          "illegal_target_recs": 0,
+          "spurious_voluntary_force_switch_recs": 0,
+          "spurious_voluntary_party_reemissions": 0,
+          "duplicate_recs_same_turn_unchanged": 4,
+          "stale_advice_during_animation_or_results_frames": 3,
+          "cross_battle_carryover_errors": 0
+        },
+        "total_recommendations_emitted": 32,
+        "policy_p95_ms": 3.32,
+        "synthetic_perturbations_passed": 5
+      },
+      "decisions": 28,
+      "advice_changed": 12,
+      "advice_diffs": [
+        {
+          "decision_id": "acc_b1_d0_preview",
+          "v2": [
+            "TEAM_PREVIEW: team 5132"
+          ],
+          "v3": [
+            "TEAM_PREVIEW: team 5432"
+          ]
+        },
+        {
+          "decision_id": "acc_b1_d2_turn2",
+          "v2": [
+            "TURN_DECISION: move 3 1, move 1"
+          ],
+          "v3": [
+            "TURN_DECISION: move 4 2, move 1"
+          ]
+        },
+        {
+          "decision_id": "acc_b1_d4_turn4",
+          "v2": [
+            "TURN_DECISION: move 1 2, move 2 2"
+          ],
+          "v3": [
+            "TURN_DECISION: move 4 2, move 2 2"
+          ]
+        },
+        {
+          "decision_id": "acc_b1_d6_turn6",
+          "v2": [
+            "TURN_DECISION: move 1 1, move 1"
+          ],
+          "v3": [
+            "TURN_DECISION: move 1 2, move 2 1"
+          ]
+        },
+        {
+          "decision_id": "acc_b1_d7_turn7",
+          "v2": [
+            "TURN_DECISION: move 1 1, move 2 1"
+          ],
+          "v3": [
+            "TURN_DECISION: move 1 2, move 2 1"
+          ]
+        },
+        {
+          "decision_id": "acc_b1_d8_force_switch",
+          "v2": [
+            "FORCE_SWITCH: switch 5, pass",
+            "FORCE_SWITCH: switch 3, pass",
+            "FORCE_SWITCH: switch 5, pass"
+          ],
+          "v3": [
+            "FORCE_SWITCH: switch 3, pass",
+            "FORCE_SWITCH: switch 3, pass",
+            "FORCE_SWITCH: switch 3, pass"
+          ]
+        },
+        {
+          "decision_id": "acc_b2_d0_preview",
+          "v2": [
+            "TEAM_PREVIEW: team 1623"
+          ],
+          "v3": [
+            "TEAM_PREVIEW: team 5623"
+          ]
+        },
+        {
+          "decision_id": "acc_b2_d2_turn2",
+          "v2": [
+            "TURN_DECISION: move 1, move 2"
+          ],
+          "v3": [
+            "TURN_DECISION: move 4, move 2"
+          ]
+        },
+        {
+          "decision_id": "acc_b2_d4_turn3",
+          "v2": [
+            "TURN_DECISION: move 1, move 4 1"
+          ],
+          "v3": [
+            "TURN_DECISION: move 1, move 1 1"
+          ]
+        },
+        {
+          "decision_id": "acc_b2_d6_turn5",
+          "v2": [
+            "TURN_DECISION: move 2 1, move 2 2"
+          ],
+          "v3": [
+            "TURN_DECISION: move 4, move 2 2"
+          ]
+        },
+        {
+          "decision_id": "acc_b2_d8_turn6",
+          "v2": [
+            "TURN_DECISION: move 1, move 3 1"
+          ],
+          "v3": [
+            "TURN_DECISION: move 4, move 1 1"
+          ]
+        },
+        {
+          "decision_id": "acc_b2_d14_turn12",
+          "v2": [
+            "TURN_DECISION: move 2 1, pass"
+          ],
+          "v3": [
+            "TURN_DECISION: move 4, pass"
+          ]
+        }
+      ]
+    },
+    "acc2": {
+      "benchmark": "tests/fixtures/switch_advisor/labeled_acceptance_v2.json",
+      "v2": {
+        "checkpoint_path": "cluster_artifacts\\md_tranche_v2_5m_85md_seed0\\final.pt",
+        "checkpoint_file_sha256": "40a0a7d39d5d011ee3320a8dc26854fd9c005aa18c6b699555a168cf01505144",
+        "model_param_sha256": "dca7f21449dcd91d25ceae773049c511cfd6990813ca8a27b529ada6024fdce2",
+        "decision_coverage": {
+          "covered": 23,
+          "total": 23,
+          "rate": 1.0
+        },
+        "safety_and_correctness_counts": {
+          "wrong_slot_or_fabricated_pass_recs": 0,
+          "fabricated_pass_recs": 0,
+          "illegal_target_recs": 0,
+          "spurious_voluntary_force_switch_recs": 0,
+          "spurious_voluntary_party_reemissions": 0,
+          "duplicate_recs_same_turn_unchanged": 0,
+          "stale_advice_during_animation_or_results_frames": 4,
+          "cross_battle_carryover_errors": 0
+        },
+        "total_recommendations_emitted": 23,
+        "policy_p95_ms": 31.12,
+        "synthetic_perturbations_passed": 5
+      },
+      "v3": {
+        "checkpoint_path": "cluster_artifacts\\md_tranche_v3_5m_spread_prio_seed0\\final.pt",
+        "checkpoint_file_sha256": "8461fdacd862de3eee55439c295722957b4b487f6c2db873833380a425bc5912",
+        "model_param_sha256": "7eb69c3dde97fe6166c6c30e7c66a7ed7c65f8d138cc445d9c8598f4410079c8",
+        "decision_coverage": {
+          "covered": 23,
+          "total": 23,
+          "rate": 1.0
+        },
+        "safety_and_correctness_counts": {
+          "wrong_slot_or_fabricated_pass_recs": 0,
+          "fabricated_pass_recs": 0,
+          "illegal_target_recs": 0,
+          "spurious_voluntary_force_switch_recs": 0,
+          "spurious_voluntary_party_reemissions": 0,
+          "duplicate_recs_same_turn_unchanged": 0,
+          "stale_advice_during_animation_or_results_frames": 4,
+          "cross_battle_carryover_errors": 0
+        },
+        "total_recommendations_emitted": 23,
+        "policy_p95_ms": 3.15,
+        "synthetic_perturbations_passed": 5
+      },
+      "decisions": 23,
+      "advice_changed": 6,
+      "advice_diffs": [
+        {
+          "decision_id": "acc2_b1_d0_preview",
+          "v2": [
+            "TEAM_PREVIEW: team 1623"
+          ],
+          "v3": [
+            "TEAM_PREVIEW: team 5432"
+          ]
+        },
+        {
+          "decision_id": "acc2_b1_d3_turn3",
+          "v2": [
+            "TURN_DECISION: move 2 1, switch 3"
+          ],
+          "v3": [
+            "TURN_DECISION: move 2 1, move 4 1"
+          ]
+        },
+        {
+          "decision_id": "acc2_b1_d8_turn8",
+          "v2": [
+            "TURN_DECISION: move 2 2, move 4 2"
+          ],
+          "v3": [
+            "TURN_DECISION: move 2 2, move 2 1"
+          ]
+        },
+        {
+          "decision_id": "acc2_b1_d9_turn9",
+          "v2": [
+            "TURN_DECISION: move 2 1, switch 2"
+          ],
+          "v3": [
+            "TURN_DECISION: move 4, switch 2"
+          ]
+        },
+        {
+          "decision_id": "acc2_b1_d13_turn12",
+          "v2": [
+            "TURN_DECISION: move 2 2, switch 6"
+          ],
+          "v3": [
+            "TURN_DECISION: move 2 2, move 2 2"
+          ]
+        },
+        {
+          "decision_id": "acc2_b1_d17_turn15",
+          "v2": [
+            "TURN_DECISION: move 3 2, pass"
+          ],
+          "v3": [
+            "TURN_DECISION: move 4, pass"
+          ]
+        }
+      ]
+    }
+  },
+  "aurora_veil_guard_counterfactual": {
+    "method": "scripts/run_aurora_veil_guard_counterfactual.py --checkpoint <ckpt>, 8 Mega Froslass sessions",
+    "v2": {
+      "decision": "KEEP_GUARD_FIX_MEGA_EXCEPTION",
+      "aurora_veil_decisions": 40,
+      "guard_changes_top1_as_tracked": 4,
+      "guard_effect_on_top1": {
+        "mask_side_effect": 3,
+        "blocked_failing_aurora_veil": 1
+      },
+      "variants": {
+        "snow|guard_off": {
+          "top1_aurora_veil": 5,
+          "top1_failing_aurora_veil": 0,
+          "p_failing_aurora_veil_mean": 0.0,
+          "p_failing_aurora_veil_max": 0.0007
+        },
+        "no_snow|guard_off": {
+          "top1_aurora_veil": 4,
+          "top1_failing_aurora_veil": 2,
+          "p_failing_aurora_veil_mean": 0.0499,
+          "p_failing_aurora_veil_max": 0.9999
+        },
+        "no_snow|guard_on": {
+          "top1_aurora_veil": 2,
+          "top1_failing_aurora_veil": 0,
+          "p_failing_aurora_veil_mean": 0.0,
+          "p_failing_aurora_veil_max": 0.0
+        },
+        "as_tracked|guard_off": {
+          "top1_aurora_veil": 4,
+          "top1_failing_aurora_veil": 1,
+          "p_failing_aurora_veil_mean": 0.0245,
+          "p_failing_aurora_veil_max": 0.9748
+        },
+        "as_tracked|guard_on": {
+          "top1_aurora_veil": 3,
+          "top1_failing_aurora_veil": 0,
+          "p_failing_aurora_veil_mean": 0.0,
+          "p_failing_aurora_veil_max": 0.0
+        }
+      }
+    },
+    "v3": {
+      "decision": "KEEP_GUARD_FIX_MEGA_EXCEPTION",
+      "aurora_veil_decisions": 40,
+      "guard_changes_top1_as_tracked": 1,
+      "guard_effect_on_top1": {
+        "blocked_failing_aurora_veil": 1
+      },
+      "variants": {
+        "snow|guard_off": {
+          "top1_aurora_veil": 10,
+          "top1_failing_aurora_veil": 0,
+          "p_failing_aurora_veil_mean": 0.0,
+          "p_failing_aurora_veil_max": 0.0
+        },
+        "no_snow|guard_off": {
+          "top1_aurora_veil": 9,
+          "top1_failing_aurora_veil": 2,
+          "p_failing_aurora_veil_mean": 0.0502,
+          "p_failing_aurora_veil_max": 1.0
+        },
+        "no_snow|guard_on": {
+          "top1_aurora_veil": 7,
+          "top1_failing_aurora_veil": 0,
+          "p_failing_aurora_veil_mean": 0.0,
+          "p_failing_aurora_veil_max": 0.0
+        },
+        "as_tracked|guard_off": {
+          "top1_aurora_veil": 9,
+          "top1_failing_aurora_veil": 1,
+          "p_failing_aurora_veil_mean": 0.025,
+          "p_failing_aurora_veil_max": 0.9994
+        },
+        "as_tracked|guard_on": {
+          "top1_aurora_veil": 8,
+          "top1_failing_aurora_veil": 0,
+          "p_failing_aurora_veil_mean": 0.0,
+          "p_failing_aurora_veil_max": 0.0
+        }
+      }
+    }
+  },
+  "ots_search_confirmation": {
+    "method": "scripts/qualify_md_search.py --mode final_confirm --pairs 120 --alpha 0.40 --min-row-prob 0.02 --min-value-gain 0.01 --final-panel config/selfplay/md_final_panel_v1.json (spent panel; a configuration check, not a promotion gate). v2 numbers from md-v2-search-final60-confirm.json.",
+    "results": [
+      {
+        "label": "f60_search_vs_greedy",
+        "v2": {
+          "games": 240,
+          "wins": 137,
+          "losses": 103,
+          "draws": 0,
+          "win_rate": 0.5708333333333333,
+          "ci95": [
+            0.5,
+            0.6472876868770765
+          ],
+          "elo_delta": 49.5533369804938,
+          "n_families": 60,
+          "override_rate": 0.27906976744186046,
+          "timeout_rate": 0.0,
+          "fallbacks": 1,
+          "fallback_reasons": {
+            "world_open_failed": 1
+          },
+          "rejections": 0,
+          "search_p50_ms": 838.7474999763072,
+          "search_p95_ms": 1222.3626899998635
+        },
+        "v3": {
+          "games": 240,
+          "wins": 130,
+          "losses": 110,
+          "draws": 0,
+          "win_rate": 0.5416666666666666,
+          "ci95": [
+            0.4666666666666667,
+            0.622953972257251
+          ],
+          "elo_delta": 29.020266859444664,
+          "n_families": 60,
+          "override_rate": 0.23609534619750283,
+          "timeout_rate": 0.0,
+          "fallbacks": 1,
+          "fallback_reasons": {
+            "world_open_failed": 1
+          },
+          "rejections": 0,
+          "search_p50_ms": 719.1977999755181,
+          "search_p95_ms": 1114.9593000300229
+        }
+      },
+      {
+        "label": "f60_search_vs_sample",
+        "v2": {
+          "games": 240,
+          "wins": 149,
+          "losses": 91,
+          "draws": 0,
+          "win_rate": 0.6208333333333333,
+          "ci95": [
+            0.5271231312292359,
+            0.7090182563338301
+          ],
+          "elo_delta": 85.65795043647219,
+          "n_families": 60,
+          "override_rate": 0.25636363636363635,
+          "timeout_rate": 0.0,
+          "fallbacks": 2,
+          "fallback_reasons": {
+            "world_open_failed": 2
+          },
+          "rejections": 0,
+          "search_p50_ms": 859.530649962835,
+          "search_p95_ms": 1319.555690034758
+        },
+        "v3": {
+          "games": 240,
+          "wins": 134,
+          "losses": 106,
+          "draws": 0,
+          "win_rate": 0.5583333333333333,
+          "ci95": [
+            0.46153225806451614,
+            0.65
+          ],
+          "elo_delta": 40.71957324001498,
+          "n_families": 60,
+          "override_rate": 0.23692307692307693,
+          "timeout_rate": 0.0,
+          "fallbacks": 4,
+          "fallback_reasons": {
+            "world_open_failed": 4
+          },
+          "rejections": 0,
+          "search_p50_ms": 781.6376999835484,
+          "search_p95_ms": 1190.7233599631581
+        }
+      },
+      {
+        "label": "f60_greedy_vs_heur",
+        "v2": {
+          "games": 240,
+          "wins": 187,
+          "losses": 53,
+          "draws": 0,
+          "win_rate": 0.7791666666666667,
+          "ci95": [
+            0.6880333333333334,
+            0.8695740544361965
+          ],
+          "elo_delta": 219.026294774284,
+          "n_families": 60,
+          "override_rate": 0.0,
+          "timeout_rate": 0.0,
+          "fallbacks": 0,
+          "fallback_reasons": {},
+          "rejections": 0,
+          "search_p50_ms": 0.0,
+          "search_p95_ms": 0.0
+        },
+        "v3": {
+          "games": 240,
+          "wins": 186,
+          "losses": 54,
+          "draws": 0,
+          "win_rate": 0.775,
+          "ci95": [
+            0.6869565217391305,
+            0.8571428571428571
+          ],
+          "elo_delta": 214.84767375797915,
+          "n_families": 60,
+          "override_rate": 0.0,
+          "timeout_rate": 0.0,
+          "fallbacks": 0,
+          "fallback_reasons": {},
+          "rejections": 0,
+          "search_p50_ms": 0.0,
+          "search_p95_ms": 0.0
+        }
+      },
+      {
+        "label": "f60_search_vs_heur",
+        "v2": {
+          "games": 240,
+          "wins": 186,
+          "losses": 54,
+          "draws": 0,
+          "win_rate": 0.775,
+          "ci95": [
+            0.6707216563923881,
+            0.8740157480314961
+          ],
+          "elo_delta": 214.84767375797915,
+          "n_families": 60,
+          "override_rate": 0.24287484510532836,
+          "timeout_rate": 0.0,
+          "fallbacks": 0,
+          "fallback_reasons": {},
+          "rejections": 0,
+          "search_p50_ms": 938.2549000438303,
+          "search_p95_ms": 1345.9538298891857
+        },
+        "v3": {
+          "games": 240,
+          "wins": 190,
+          "losses": 50,
+          "draws": 0,
+          "win_rate": 0.7916666666666666,
+          "ci95": [
+            0.7032327151783915,
+            0.8730934343434344
+          ],
+          "elo_delta": 231.913438646724,
+          "n_families": 60,
+          "override_rate": 0.2503293807641634,
+          "timeout_rate": 0.0,
+          "fallbacks": 0,
+          "fallback_reasons": {},
+          "rejections": 0,
+          "search_p50_ms": 829.578600008972,
+          "search_p95_ms": 1221.266639989335
+        }
+      }
+    ]
+  },
+  "illusion_channel_fix": {
+    "found_by": "first 240-game run of the search check crashed in f60_search_vs_sample game f60_samp_p85_s1 with 'Disjoint legal commands in searcher'",
+    "cause": "Zoroark switched in disguised (Illusion) as its active ally Dragapult; ShowdownChannelSession cleared the real Dragapult slot (row None) and |replace| never restored it, so single-target moves had no foe target and the mask was pass-only while Showdown offered moves",
+    "fix": "src/doubles/selfplay/md_channel_session.py: a switch-in naming a living Pokemon already active in the other slot is treated as Illusion (other slot and record kept). Searcher and exhibition policy path now rank Showdown commands on a full mask mismatch (fallback reason mask_mismatch) instead of raising.",
+    "test": "tests/selfplay/test_md_channel_session.py::test_illusion_disguised_as_active_ally_keeps_the_real_one_targetable",
+    "search_results_above": "rerun on the fixed code; 0 mask_mismatch fallbacks"
+  },
+  "exhibition_local_proof": {
+    "model_version": "md_tranche_v3_5m_spread_prio_seed0_policy",
+    "model_sha256": "7eb69c3dde97fe6166c6c30e7c66a7ed7c65f8d138cc445d9c8598f4410079c8",
+    "device": "cpu",
+    "all_passed": true
+  }
+}

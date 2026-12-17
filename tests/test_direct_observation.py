@@ -1,6 +1,14 @@
 from copy import deepcopy
 
-from src.cv_bridge.direct_observation import DirectObservationAdapter, graph_observations
+from src.cv_bridge.direct_observation import (
+    DirectObservationAdapter,
+    PopupEpisodeTracker,
+    compact_journal_payload,
+    graph_observations,
+    normalize_pokemon_icon_candidate,
+    normalize_pokemon_icon_raw_candidate,
+    world_graph_observations,
+)
 
 
 def graph():
@@ -21,6 +29,15 @@ def test_focused_label_resolution_does_not_invent_owner_or_legality():
     assert move['name'] == 'Protect' and move['index'] == 1
     assert move['owner'] is None and move['enabled'] is None
     assert move['pp_text'] is None
+
+
+def test_adapter_replays_compact_observation_payloads():
+    observed = compact_journal_payload('battle_ui_graph_candidate', graph())
+    assert observed['payload_form'] == 'observation'
+    adapter = DirectObservationAdapter()
+    adapter.consume(event(1, 100, payload=observed))
+    move = adapter.snapshot(100)['ui']['moves'][0]
+    assert move['name'] == 'Protect' and move['index'] == 1
 
 
 def test_graph_ttl_and_unavailable_barrier():
@@ -99,6 +116,116 @@ def test_popup_does_not_default_to_own_side_or_rename_holder():
     assert result['is_opponent'] is None and result['battle_slot'] is None
     assert not result['activation_verified']
     assert popup_candidate('Ability\nDefiant') is None
+
+
+def pokemon_icon_candidate(*, number=876, form=1, gender=1, shiny=False):
+    return {
+        'number': {'typeCode': 7, 'value': number},
+        'form': {'typeCode': 7, 'value': form},
+        'gender': {'typeCode': 17, 'prefixHex': gender.to_bytes(4, 'little').hex(),
+                   'prefixBytes': 4},
+        'shiny': {'typeCode': 2, 'value': shiny},
+        'evidenceBasis': 'subannounceitem_inline_pokemonicon_twice_equal',
+        'stateAuthority': False,
+    }
+
+
+def pokemon_icon_raw_candidate(prefix='6c030000010000000100000000000000'):
+    return {
+        'prefixHex': prefix,
+        'prefixBytes': 16,
+        'evidenceBasis': 'subannounceitem_inline_pokemonicon_raw_twice_equal',
+        'stateAuthority': False,
+    }
+
+
+def test_popup_pokemon_icon_is_bounded_evidence_not_identity_authority():
+    normalized = normalize_pokemon_icon_candidate(pokemon_icon_candidate())
+    assert normalized == {
+        'species_no_candidate': 876,
+        'form_id_candidate': 1,
+        'gender_code_candidate': 1,
+        'is_shiny_candidate': False,
+        'evidence_basis': 'subannounceitem_inline_pokemonicon_twice_equal',
+        'semantic_mapping_reviewed': False,
+        'identity_authority': False,
+    }
+    assert normalize_pokemon_icon_candidate(
+        pokemon_icon_candidate(number=9999)
+    ) is None
+
+
+def test_raw_popup_pokemon_icon_is_retained_without_inventing_field_layout():
+    normalized = normalize_pokemon_icon_raw_candidate(pokemon_icon_raw_candidate())
+    assert normalized == {
+        'raw_prefix_hex': '6c030000010000000100000000000000',
+        'raw_prefix_bytes': 16,
+        'evidence_basis': 'subannounceitem_inline_pokemonicon_raw_twice_equal',
+        'field_layout_reviewed': False,
+        'semantic_mapping_reviewed': False,
+        'identity_authority': False,
+    }
+    assert normalize_pokemon_icon_raw_candidate(
+        pokemon_icon_raw_candidate(prefix='abcd')) is None
+
+
+def test_popup_episode_carries_coherent_native_icon_candidate_without_promoting_it():
+    tracker = PopupEpisodeTracker()
+    initial = {'items': [{
+        'object': '0x1', 'collectionIndex': 2,
+        'description': {'text': ''}, 'afterDescription': {'text': ''},
+        'animationPlaying': False, 'animationState': 0,
+    }]}
+    assert tracker.consume(initial, sequence=1, timestamp_ns=10) == []
+    shown = {'items': [{
+        'object': '0x1', 'collectionIndex': 2,
+        'description': {'text': "Indeedee's\nPsychic Surge"},
+        'afterDescription': {'text': ''},
+        'animationPlaying': True, 'animationState': 2,
+        'pokemonIconCandidate': pokemon_icon_candidate(),
+        'pokemonIconRawCandidate': pokemon_icon_raw_candidate(),
+    }]}
+    events = tracker.consume(shown, sequence=2, timestamp_ns=20)
+    assert len(events) == 1
+    assert events[0]['side_candidate'] == 'opponent'
+    assert events[0]['native_identity_candidate']['species_no_candidate'] == 876
+    assert events[0]['native_identity_candidate']['form_id_candidate'] == 1
+    assert events[0]['native_identity_candidate']['identity_authority'] is False
+    assert events[0]['native_identity_raw_candidate']['raw_prefix_bytes'] == 16
+
+
+def test_popup_episode_keeps_raw_icon_when_value_type_decode_is_unavailable():
+    tracker = PopupEpisodeTracker()
+    tracker.consume({'items': [{
+        'object': '0x1', 'collectionIndex': 2,
+        'description': {'text': ''}, 'afterDescription': {'text': ''},
+        'animationPlaying': False, 'animationState': 0,
+    }]}, sequence=1, timestamp_ns=10)
+    events = tracker.consume({'items': [{
+        'object': '0x1', 'collectionIndex': 2,
+        'description': {'text': "Indeedee's\nPsychic Surge"},
+        'afterDescription': {'text': ''},
+        'animationPlaying': True, 'animationState': 2,
+        'pokemonIconCandidate': None,
+        'pokemonIconRawCandidate': pokemon_icon_raw_candidate(),
+    }]}, sequence=2, timestamp_ns=20)
+    assert len(events) == 1
+    assert 'native_identity_candidate' not in events[0]
+    assert events[0]['native_identity_raw_candidate']['field_layout_reviewed'] is False
+
+
+def test_bounded_ui_graph_retains_short_pokemon_icon_prefix_for_diagnostics():
+    value = {'nodes': [{
+        'object': 'popup', 'type': 'PKB.Battle.UserInterface.SubAnnounceItem',
+        'fields': {'S.PokemonIcon': {
+            'typeCode': 17, 'opaque': True, 'prefixHex': '6c030000',
+            'prefixBytes': 4,
+        }},
+    }], 'truncated': False}
+    candidate = graph_observations(value)['popups'][0]['native_identity_raw_candidate']
+    assert candidate['raw_prefix_hex'] == '6c030000'
+    assert candidate['raw_prefix_bytes'] == 4
+    assert candidate['field_layout_reviewed'] is False
 
 
 def test_move_label_array_requires_consistent_available_variants():
@@ -262,11 +389,15 @@ def test_zero_pp_is_a_negative_legality_fact_but_positive_pp_is_not_authority():
                        if k.endswith('.CurrentPowerPoint'))
     current = next(n for n in value['nodes'] if n['object'] == current_ref)
     current['text']['text'] = '0'
-    result = graph_observations(value)['moves']
+    snapshot = graph_observations(value)
+    result = snapshot['moves']
     zero = next(row for row in result if row['object'] == move['object'])
     assert zero['pp'] == 0 and zero['game_legal'] is False
     assert zero['legality_evidence'] == ['zero_pp']
     assert all(row['game_legal'] is None for row in result if row is not zero)
+    legality = snapshot['legality_snapshot']
+    assert legality['command_ready'] is False and legality['complete'] is False
+    assert any(row['reason'] == 'zero_pp' for row in legality['move_negatives'])
 
 
 def test_target_index_is_not_misread_as_legality_while_target_controller_is_active():
@@ -481,6 +612,10 @@ def test_native_history_preserves_data_order_and_raw_identity_without_replaying_
         'before': 100, 'after': 45, 'basis': 'reviewed_visible_history_percent'}
     assert history['entries_complete_candidate'] is True
     assert not history['event_authority'] and history['order_basis'] == 'native_data_list'
+    assert history['capture_diagnostic']['persistent']['status'] == 'owner_unavailable'
+    assert history['capture_diagnostic']['visible_fallback']['status'] == 'complete'
+    assert history['capture_diagnostic']['visible_fallback']['member_type_candidates'] == [
+        'PKB.Battle.UserInterface.BattleHistoryData']
 
     # Never present a shortened list as complete ordered history when one native
     # row or its content becomes unavailable.
@@ -492,6 +627,112 @@ def test_native_history_preserves_data_order_and_raw_identity_without_replaying_
     assert incomplete['order_basis'] is None and not incomplete['event_authority']
 
 
+def test_persistent_history_container_exposes_public_form_gender_and_side_candidates():
+    value = {'nodes': [
+        {'object': 'container', 'type': 'PKB.Battle.UserInterface.HistoryContainer',
+         'fields': {'H._historyData': {'reference': {'object': 'list'}},
+                    'H._lastTurnNumber': {'value': 4}}},
+        {'object': 'list', 'type': 'System.Collections.Generic.List`1',
+         'fields': {'L._size': {'value': 1}, 'L._items': {'reference': {'object': 'array'}}}},
+        {'object': 'array', 'type': 'PKB.Battle.UserInterface.BattleHistoryData[]',
+         'elements': [{'object': 'data'}]},
+        {'object': 'data', 'type': 'PKB.Battle.UserInterface.BattleHistoryData',
+         'fields': {'D._historyContent': {'reference': {'object': 'content'}}}},
+        {'object': 'content', 'type': 'PKB.Battle.UserInterface.HistoryContentMoveStart',
+         'fields': {
+             'C._playerSide': {'value': False},
+             'C._pokeNo': {'value': 876},
+             'C._form': {'value': 1},
+             'C._gender': {'value': 1},
+             'C._isShiny': {'value': False},
+         }},
+    ], 'truncated': False}
+    history = graph_observations(value)['history']
+    assert history['order_basis'] == 'persistent_history_container'
+    assert history['last_turn_number_candidate'] == 4
+    assert history['entries'][0]['subject_candidate'] == {
+        'side': 'opponent', 'species_no': 876, 'form_id': 1,
+        'gender_code': 1, 'is_shiny': False,
+    }
+    assert history['event_authority'] is False
+    assert history['capture_diagnostic']['persistent'] == {
+        'status': 'complete',
+        'reference_type_candidate': None,
+        'reference_opaque_candidate': None,
+        'reference_unavailable_reason': None,
+        'collection_type_candidate': 'System.Collections.Generic.List`1',
+        'size_candidate': 1,
+        'member_count_candidate': 1,
+        'member_type_candidates': ['PKB.Battle.UserInterface.BattleHistoryData'],
+        'dictionary_count_candidate': None,
+        'dictionary_free_count_candidate': None,
+        'dictionary_active_count_candidate': None,
+        'dictionary_entries_type_candidate': None,
+        'dictionary_entries_opaque_candidate': None,
+    }
+    assert history['capture_diagnostic']['entry_decode_complete'] is True
+
+
+def test_history_diagnostic_distinguishes_null_persistent_storage_from_empty_history():
+    missing = {'nodes': [{
+        'object': 'container', 'type': 'PKB.Battle.UserInterface.HistoryContainer',
+        'fields': {'H._historyData': {'reference': None},
+                   'H._lastTurnNumber': {'value': 1}},
+    }], 'truncated': False}
+    history = graph_observations(missing)['history']
+    assert history['entries'] is None
+    assert history['capture_diagnostic']['persistent']['status'] == 'null_reference'
+
+    opaque = deepcopy(missing)
+    opaque['nodes'][0]['fields']['H._historyData'] = {'reference': {
+        'object': 'opaque-history',
+        'type': 'UniRx.ReactiveCollection`1',
+        'opaque': True,
+    }}
+    diagnostic = graph_observations(opaque)['history']['capture_diagnostic']['persistent']
+    assert diagnostic['status'] == 'referenced_node_missing'
+    assert diagnostic['reference_type_candidate'] == 'UniRx.ReactiveCollection`1'
+    assert diagnostic['reference_opaque_candidate'] is True
+
+    dictionary = deepcopy(missing)
+    dictionary['nodes'][0]['fields']['H._historyData'] = {
+        'reference': {'object': 'dictionary'}
+    }
+    dictionary['nodes'].append({
+        'object': 'dictionary',
+        'type': 'System.Collections.Generic.Dictionary`2',
+        'fields': {
+            'D._count': {'value': 5},
+            'D._freeCount': {'value': 1},
+            'D._entries': {'reference': {
+                'object': 'entries', 'type': 'System.Collections.Generic.Entry[]',
+                'opaque': True,
+            }},
+        },
+    })
+    diagnostic = graph_observations(dictionary)['history']['capture_diagnostic']['persistent']
+    assert diagnostic['status'] == 'dictionary_entries_opaque'
+    assert diagnostic['dictionary_count_candidate'] == 5
+    assert diagnostic['dictionary_free_count_candidate'] == 1
+    assert diagnostic['dictionary_active_count_candidate'] == 4
+    assert diagnostic['dictionary_entries_type_candidate'] == 'System.Collections.Generic.Entry[]'
+    assert diagnostic['dictionary_entries_opaque_candidate'] is True
+
+    empty = deepcopy(missing)
+    empty['nodes'][0]['fields']['H._historyData'] = {'reference': {'object': 'list'}}
+    empty['nodes'].extend([
+        {'object': 'list', 'type': 'System.Collections.Generic.List`1', 'fields': {
+            'L._size': {'value': 0}, 'L._items': {'reference': {'object': 'array'}},
+        }},
+        {'object': 'array', 'type': 'PKB.Battle.UserInterface.BattleHistoryData[]',
+         'elements': []},
+    ])
+    history = graph_observations(empty)['history']
+    assert history['entries'] == []
+    assert history['entries_complete_candidate'] is True
+    assert history['capture_diagnostic']['persistent']['status'] == 'complete'
+
+
 def test_native_pokemon_fields_remain_raw_snapshot_evidence():
     value = {'nodes': [
         {'object': 'top', 'type': 'PKB.Battle.UserInterface.BattleTopManager', 'fields': {
@@ -499,6 +740,8 @@ def test_native_pokemon_fields_remain_raw_snapshot_evidence():
         {'object': 'poke', 'type': '.PokemonData', 'fields': {
         'PokemonData.<UniqueID>k__BackingField': {'value': 42},
         'PokemonData.<CanMega>k__BackingField': {'value': True},
+        'PokemonData.<IsSubstitute>k__BackingField': {'value': True},
+        'PokemonData.IsEnterField': {'value': False},
         'PokemonData.<StatusCondition>k__BackingField': {
             'opaque': True, 'prefixHex': '01000000', 'prefixBytes': 4},
     }}], 'truncated': False}
@@ -506,6 +749,8 @@ def test_native_pokemon_fields_remain_raw_snapshot_evidence():
     assert row['object'] == 'poke' and row['fields']['<UniqueID>k__BackingField']['value'] == 42
     assert row['fields']['<CanMega>k__BackingField']['value'] is True
     assert row['current']['can_mega'] is True
+    assert row['current']['substitute'] is True
+    assert row['current']['enter_field'] is False
     assert not row['state_authority'] and row['identity_scope'] == 'snapshot_only'
 
 
@@ -651,6 +896,11 @@ def test_native_player_state_and_move_scope_are_typed_but_non_authoritative():
     assert player['current']['ability_md_id_candidate'] == 117
     assert player['current']['last_ability_md_id_candidate'] == 117
     assert player['current']['item_md_id_candidate'] == 223
+    assert player['current']['ability_name_candidate'] is None
+    assert player['current']['last_ability_name_candidate'] is None
+    assert player['current']['item_name_candidate'] is None
+    assert result['legality_snapshot']['command_ready'] is False
+    assert result['legality_snapshot']['complete'] is False
     assert player['moves'][0]['target_scope_candidate'] == 'opponent_all'
     assert player['moves'][0]['selection_position_mask_candidate'] == 6
     assert player['moves'][0]['selection_side_masks_candidate'] == {'opponent': 6, 'player': 0}
@@ -670,7 +920,7 @@ def test_native_player_state_and_move_scope_are_typed_but_non_authoritative():
     assert result['target_selection']['individual_target_legality'] is None
 
 
-def test_positive_status_mapping_is_bounded_to_screen_reviewed_regular_poison():
+def test_positive_status_mapping_is_bounded_to_screen_reviewed_codes():
     value = owned_fixture()
     manager = next(n for n in value['nodes']
                    if n.get('type', '').endswith('.BattleMoveBtnManager'))
@@ -690,6 +940,22 @@ def test_positive_status_mapping_is_bounded_to_screen_reviewed_regular_poison():
     assert current['status'] == 'psn'
     assert current['status_mapping_basis'] == 'screen_reviewed_native_v4_regular_poison'
     assert not current['status_enum_complete']
+    assert 'status_enum_name_candidate' not in current
+
+    reviewed = {
+        '01000000': ('par', 'screen_reviewed_native_v4_paralysis'),
+        '02000000': ('frz', 'screen_reviewed_native_v4_freeze'),
+        '03000000': ('brn', 'screen_reviewed_native_v4_burn'),
+        '05000000': ('tox', 'screen_reviewed_native_v4_toxic'),
+        '06000000': ('slp', 'screen_reviewed_native_v4_sleep'),
+    }
+    for prefix, (status, basis) in reviewed.items():
+        owner['fields']['P.<StatusCondition>k__BackingField']['prefixHex'] = prefix
+        mapped = next(row for row in graph_observations(value)['native_pokemon']
+                      if row['object'] == owner_id)['current']
+        assert mapped['status'] == status
+        assert mapped['status_mapping_basis'] == basis
+        assert not mapped['status_enum_complete']
 
     owner['fields']['P.<StatusCondition>k__BackingField']['prefixHex'] = '7f000000'
     unknown = next(row for row in graph_observations(value)['native_pokemon']
@@ -888,3 +1154,566 @@ def test_native_ui_root_change_is_a_scene_barrier_for_prior_hud_and_info():
     assert result['ui']['snapshot_root'] == '0x200'
     assert result['info'] is None and result['popup_lifecycle'] is None
     assert result['hud']['items'] == [] and result['hud']['status'] == 'scene_transition'
+
+
+def test_metadata_status_enum_defaults_are_not_used_as_status_names():
+    import json
+    from pathlib import Path
+    fixture = json.loads((Path(__file__).parent /
+                          'fixtures/direct_reader/pokemon_status_condition_metadata_v1.json'
+                          ).read_text(encoding='utf-8'))
+    assert fixture['default_value_bytes']['Freeze'] == 4
+    assert fixture['default_value_bytes']['Poison'] == 8
+    assert fixture['reviewed_pokemondata_statuscondition'] == {
+        '0': 'none', '1': 'par', '2': 'frz', '3': 'brn',
+        '4': 'psn', '5': 'tox', '6': 'slp',
+    }
+    assert fixture['promotion'] is False
+
+
+def test_champions_mdid_review_table_is_accumulate_only():
+    import json
+    from pathlib import Path
+    table = json.loads((Path(__file__).parent /
+                        'fixtures/direct_reader/champions_mdid_review_v1.json'
+                        ).read_text(encoding='utf-8'))
+    assert table['promotion'] is False
+    ability_ids = [row['md_id'] for row in table['abilities']]
+    item_ids = [row['md_id'] for row in table['items']]
+    assert ability_ids == sorted(ability_ids)
+    assert item_ids == sorted(item_ids)
+    assert len(ability_ids) == len(set(ability_ids))
+    assert len(item_ids) == len(set(item_ids))
+    assert all(row.get('name') for row in table['abilities'])
+    empty = next(row for row in table['items'] if row['md_id'] == 0)
+    assert empty['empty'] is True and empty['name'] is None
+
+    from src.cv_bridge.direct_mdid import (
+        ability_name_candidate,
+        item_empty_reviewed,
+        item_name_candidate,
+        reviewed_mdid_table,
+    )
+    reviewed_mdid_table.cache_clear()
+    assert ability_name_candidate(229) == 'Grassy Surge'
+    assert ability_name_candidate(22) == 'Intimidate'
+    assert ability_name_candidate(99) == 'No Guard'
+    assert item_name_candidate(239) == 'Miracle Seed'
+    assert item_name_candidate(158) == 'Sitrus Berry'
+    assert item_name_candidate(0) is None
+    assert item_empty_reviewed(0) is True
+    assert ability_name_candidate(117) is None
+
+
+def test_player_hud_pokemon_is_not_promoted_to_a_battle_slot():
+    value = owned_fixture()
+    manager = next(n for n in value['nodes']
+                   if n.get('type', '').endswith('.HeadUpDisplayManager'))
+    plates = [n for n in value['nodes']
+              if n.get('type', '').endswith('.PlayerPokePlate')]
+    poke_ids = []
+    for plate in plates:
+        for name, entry in plate.get('fields', {}).items():
+            if name.endswith('.<BattlePokemon>k__BackingField'):
+                poke_ids.append(entry['reference']['object'])
+                break
+    assert len(poke_ids) >= 2
+    manager['fields']['HUD._playerheadUpDisplayItems'] = {
+        'reference': {'object': 'hud-list'}}
+    value['nodes'].extend([
+        {'object': 'hud-list', 'type': 'System.Collections.Generic.List`1',
+         'fields': {'L._size': {'value': 2},
+                    'L._items': {'reference': {'object': 'hud-array'}}}},
+        {'object': 'hud-array', 'type': 'PKB.Battle.UserInterface.HeadUpDisplayItem[]',
+         'elements': [{'object': 'hud0'}, {'object': 'hud1'}]},
+        {'object': 'hud0', 'type': 'PKB.Battle.UserInterface.HeadUpDisplayItem',
+         'fields': {
+             'I.<IsDisplay>k__BackingField': {'value': True},
+             'B._isPlaying': {'value': False},
+             'B._pokemon': {'reference': {'object': poke_ids[0]}}}},
+        {'object': 'hud1', 'type': 'PKB.Battle.UserInterface.HeadUpDisplayItem',
+         'fields': {
+             'I.<IsDisplay>k__BackingField': {'value': True},
+             'B._isPlaying': {'value': False},
+             'B._pokemon': {'reference': {'object': poke_ids[1]}}}},
+    ])
+    result = graph_observations(value)
+    rows = result['hud_player_pokemon_candidates']
+    assert len(rows) == 2
+    assert {row['pokemon_object'] for row in rows} == set(poke_ids[:2])
+    assert all(row['battle_slot'] is None and not row['state_authority'] for row in rows)
+    assert all(row['identity']['side'] == 'player' for row in rows)
+    assert result['command_ready'] is False
+
+
+def test_enemy_hud_collection_blocks_player_hud_pokemon_join():
+    value = owned_fixture()
+    manager = next(n for n in value['nodes']
+                   if n.get('type', '').endswith('.HeadUpDisplayManager'))
+    plate = next(n for n in value['nodes']
+                 if n.get('type', '').endswith('.PlayerPokePlate'))
+    poke_id = next(entry['reference']['object'] for name, entry in plate['fields'].items()
+                   if name.endswith('.<BattlePokemon>k__BackingField'))
+    manager['fields'].update({
+        'HUD._playerheadUpDisplayItems': {'reference': {'object': 'hud-list'}},
+        'HUD._enemyheadUpDisplayItems': {'reference': {'object': 'enemy-hud-list'}},
+    })
+    value['nodes'].extend([
+        {'object': 'hud-list', 'type': 'System.Collections.Generic.List`1',
+         'fields': {'L._size': {'value': 1},
+                    'L._items': {'reference': {'object': 'hud-array'}}}},
+        {'object': 'hud-array', 'type': 'PKB.Battle.UserInterface.HeadUpDisplayItem[]',
+         'elements': [{'object': 'hud0'}]},
+        {'object': 'hud0', 'type': 'PKB.Battle.UserInterface.HeadUpDisplayItem',
+         'fields': {
+             'I.<IsDisplay>k__BackingField': {'value': True},
+             'B._isPlaying': {'value': False},
+             'B._pokemon': {'reference': {'object': poke_id}}}},
+        {'object': 'enemy-hud-list', 'type': 'System.Collections.Generic.List`1',
+         'fields': {'L._size': {'value': 1},
+                    'L._items': {'reference': {'object': 'enemy-hud-array'}}}},
+        {'object': 'enemy-hud-array',
+         'type': 'PKB.Battle.UserInterface.HeadUpDisplayItem[]',
+         'elements': [{'object': 'enemy-hud0'}]},
+        {'object': 'enemy-hud0', 'type': 'PKB.Battle.UserInterface.HeadUpDisplayItem',
+         'fields': {
+             'I.<IsDisplay>k__BackingField': {'value': True},
+             'B._isPlaying': {'value': False},
+             'B._pokemon': {'reference': {'object': '0xbad'}}}},
+    ])
+    result = graph_observations(value)
+    assert result['hud_player_pokemon_candidates'] is None
+    assert all(row['object'] != '0xbad' for row in result['native_pokemon'])
+
+
+def test_field_effect_banner_and_info_items_do_not_fill_reviewed_titles():
+    value = owned_fixture()
+    announce = next(n for n in value['nodes']
+                    if n.get('type', '').endswith('.SubAnnounceManager'))
+    announce['fields']['A._infomationSub'] = {'reference': {'object': 'info-sub'}}
+    value['nodes'].extend([
+        {'object': 'info-sub', 'type': 'PKB.Battle.UserInterface.InfomationSub',
+         'fields': {
+             'S._titleText': {'reference': {'object': 'tr-title'}},
+             'S._turnText': {'reference': {'object': 'tr-turn'}},
+             'S._isWorldEffect': {'value': True},
+             'S._isPlayerEffect': {'value': False},
+             'S._isEnemyEffect': {'value': False},
+             'S._displayParam': {'value': 4},
+             'S._isOpen': {'value': True}}},
+        {'object': 'tr-title', 'type': 'PKB.MessageStudio.MSText',
+         'text': {'text': 'Trick Room'}},
+        {'object': 'tr-turn', 'type': 'PKB.MessageStudio.MSText',
+         'text': {'text': '4'}},
+        {'object': 'effect-item', 'type': 'PKB.Battle.UserInterface.BattleInfomationItem',
+         'fields': {
+             'I._titleText': {'reference': {'object': 'item-title'}},
+             'I._turnText': {'reference': {'object': 'item-turn'}},
+             'I.<Index>k__BackingField': {'value': 0},
+             'I.<Param>k__BackingField': {'value': 5},
+             'I.<EffectData>k__BackingField': {'reference': {'object': 'effect-data'}},
+             'I._pokemonData': {'reference': {'object': '0xfoe'}}}},
+        {'object': 'item-title', 'type': 'PKB.MessageStudio.MSText',
+         'text': {'text': 'Trick Room'}},
+        {'object': 'item-turn', 'type': 'PKB.MessageStudio.MSText',
+         'text': {'text': '5'}},
+        {'object': 'effect-data', 'type': '.EffectData', 'fields': {
+            'E.MdId': {'value': 1},
+            'E.LifeSpanTurn': {'value': 5},
+            'E.ElapsedTurn': {'value': 1},
+            'E.StepOrCount': {'value': 4}}},
+    ])
+    result = graph_observations(value)
+    banner = result['field_effect_banner_candidate']
+    assert banner['title'] == 'Trick Room' and banner['turn_text'] == '4'
+    assert banner['side_scope_candidate'] == 'world'
+    assert banner['duration_semantics'] is None and not banner['state_authority']
+    items = result['battle_info_effect_item_candidates']
+    assert len(items) == 1
+    assert items[0]['title'] == 'Trick Room'
+    assert items[0]['life_span_turn_candidate'] == 5
+    assert items[0]['elapsed_turn_candidate'] == 1
+    assert items[0]['pokemon_object'] == '0xfoe'
+    assert items[0]['duration_semantics'] is None
+    info = result['battle_info_state']
+    assert info is None or info['selected_effect_title'] is None
+    assert info is None or info['selected_effect_turns'] is None
+    assert all(row['object'] != '0xfoe' for row in result['native_pokemon'])
+    assert all(popup.get('holder_pokemon_object') is None for popup in result['popups'])
+
+
+def test_world_graph_records_native_clock_and_keeps_opponent_team_opaque():
+    world_graph = {
+        'capturePolicy': 'focused_world_native_v1',
+        'truncated': False,
+        'root': {'object': '0xuser'},
+        'nodes': [
+            {'object': '0xuser', 'type': 'PKB.Battle.BattleUserData', 'fields': {
+                'U.<World>k__BackingField': {'reference': {'object': '0xworld'}},
+                'U.<LocalPlayerTeamIndex>k__BackingField': {'value': 0},
+                'U.<BattleType>k__BackingField': {'value': 2},
+                'U.<BattleRule>k__BackingField': {'value': 7},
+                'U._listTeamData': {'reference': {'object': '0xteams'}},
+                'U.IsReplayMode': {'value': False},
+            }},
+            {'object': '0xworld', 'type': '.WorldData', 'fields': {
+                'W.<CurrentWeatherId>k__BackingField': {'value': 3},
+                'W.<CurrentWeatherIifeSpanTurn>k__BackingField': {'value': 5},
+                'W.<CurrentWeatherElapsedTurn>k__BackingField': {'value': 1},
+                'W.<GameElapsedTurns>k__BackingField': {'value': 4},
+                'W.<BattleRule>k__BackingField': {'value': 7},
+                'W.<FieldEffectManagement>k__BackingField': {'reference': {'object': '0xwfx'}},
+                'W._arraySide': {'reference': {'object': '0xsides'}},
+            }},
+            {'object': '0xwfx', 'type': '.EffectManagement', 'fields': {
+                'E.EffectList': {'reference': {'object': '0xwlist'}},
+            }},
+            {'object': '0xwlist', 'type': 'System.Collections.Generic.List`1', 'fields': {
+                'L._size': {'value': 1},
+                'L._items': {'reference': {'object': '0xwitems'}},
+            }},
+            {'object': '0xwitems', 'type': '.EffectData[]', 'elements': [{'object': '0xweffect'}]},
+            {'object': '0xweffect', 'type': '.EffectData', 'fields': {
+                'E.MdId': {'value': 9},
+                'E.LifeSpanTurn': {'value': 5},
+                'E.ElapsedTurn': {'value': 2},
+                'E.StepOrCount': {'value': 3},
+                'E.SourcePokemonData': {'reference': {'object': '0xfoepoke'}},
+            }},
+            {'object': '0xsides', 'type': '.SideData[]', 'elements': [{'object': '0xside0'}]},
+            {'object': '0xside0', 'type': '.SideData', 'fields': {
+                'S.<SideIndex>k__BackingField': {'value': 0},
+                'S.<FieldEffectManagement>k__BackingField': {'reference': {'object': '0xsfx'}},
+                'S._arrayPosition': {'reference': {'object': '0xpos'}},
+            }},
+            {'object': '0xsfx', 'type': '.EffectManagement', 'fields': {
+                'E.EffectList': {'reference': {'object': '0xslist'}},
+            }},
+            {'object': '0xslist', 'type': 'System.Collections.Generic.List`1', 'fields': {
+                'L._size': {'value': 0},
+                'L._items': {'reference': {'object': '0xsitems'}},
+            }},
+            {'object': '0xsitems', 'type': '.EffectData[]', 'elements': []},
+            {'object': '0xpos', 'type': '.PokemonData[]', 'elements': []},
+            {'object': '0xteams', 'type': 'System.Collections.Generic.List`1', 'fields': {
+                'L._size': {'value': 2},
+                'L._items': {'reference': {'object': '0xteamitems'}},
+            }},
+            {'object': '0xteamitems', 'type': '.TeamData[]', 'elements': [
+                {'object': '0xteam0'}, {'object': '0xteam1'},
+            ]},
+            {'object': '0xteam0', 'type': '.TeamData', 'fields': {
+                'T.<IsLocalPlayer>k__BackingField': {'value': True},
+                'T.<TeamIndex>k__BackingField': {'value': 0},
+                'T._arrayPoke': {'reference': {'object': '0xlocalarr'}},
+                'T._arrayEntryPoke': {'reference': {'object': '0xlocalentry'}},
+            }},
+            {'object': '0xteam1', 'type': '.TeamData', 'fields': {
+                'T.<IsLocalPlayer>k__BackingField': {'value': False},
+                'T.<TeamIndex>k__BackingField': {'value': 1},
+                'T._arrayPoke': {'reference': {'object': '0xfoearr'}},
+                'T._arrayEntryPoke': {'reference': {'object': '0xfoeentry'}},
+            }},
+            {'object': '0xlocalarr', 'type': '.PokemonData[]', 'elements': [{'object': '0xlocalpoke'}]},
+            {'object': '0xlocalentry', 'type': '.PokemonData[]', 'elements': []},
+            {'object': '0xfoearr', 'type': '.PokemonData[]', 'elements': [{'object': '0xfoepoke'}]},
+            {'object': '0xfoeentry', 'type': '.PokemonData[]', 'elements': []},
+            {'object': '0xlocalpoke', 'type': '.PokemonData', 'fields': {
+                'P.<UniqueID>k__BackingField': {'value': 1},
+            }},
+            {'object': '0xfoepoke', 'type': '.PokemonData', 'opaque': True,
+             'withheld': 'not_proven_player_owned', 'fields': {}},
+        ],
+    }
+    result = world_graph_observations(world_graph)
+    assert result['game_elapsed_turns_candidate'] == 4
+    assert result['battle_type_code_candidate'] == 2
+    assert result['user_battle_rule_code_candidate'] == 7
+    assert result['world_battle_rule_code_candidate'] == 7
+    assert result['weather_id_candidate'] == 3
+    assert result['weather_lifespan_turn_candidate'] == 5
+    assert result['world_effects'][0]['effect_md_id_candidate'] == 9
+    assert result['world_effects'][0]['remaining_turns_candidate'] == 3
+    assert result['weather_remaining_turns_candidate'] == 4
+    assert result['world_effects'][0]['source_pokemon_object'] == '0xfoepoke'
+    assert result['world_effects'][0]['source_pokemon_expanded'] is False
+    assert result['sides'][0]['side_index_candidate'] == 0
+    assert result['sides'][0]['positions'] == []
+    assert result['teams'][0]['local_player_candidate'] is True
+    assert result['teams'][0]['pokemon'][0]['expanded'] is True
+    assert result['teams'][0]['pokemon'][0]['volatile_effects'] == []
+    assert result['teams'][0]['pokemon'][0]['substitute_candidate'] is None
+    assert result['teams'][1]['ownership_basis'] == 'opponent_team_opaque'
+    assert result['teams'][1]['pokemon'][0]['expanded'] is False
+    assert 'volatile_effects' not in result['teams'][1]['pokemon'][0]
+    assert result['teams'][1]['pokemon'][0]['withheld'] == 'not_proven_player_owned'
+    assert result['state_authority'] is False
+
+    adapter = DirectObservationAdapter()
+    adapter.consume(event(1, 100, payload={'nodes': graph()['nodes'], 'truncated': False}))
+    adapter.consume({
+        'sequence': 2,
+        'host_monotonic_ns': 200,
+        'kind': 'battle_world_graph_candidate',
+        'payload': world_graph,
+    })
+    snap = adapter.snapshot(200)
+    assert snap['world']['game_elapsed_turns_candidate'] == 4
+    assert snap['ui']['game_elapsed_turns_candidate'] == 4
+    assert snap['ui']['native_world_candidate']['weather_id_candidate'] == 3
+    assert snap['ui']['native_world_source_time_ns'] == 200
+    legality = snap['ui']['legality_snapshot']
+    assert legality['command_ready'] is False
+    assert 'unknown_weather_id' in legality['blockers']
+    assert 'unknown_world_field_effects' in legality['blockers']
+    assert legality['unknown_native']['weather_ids'] == [3]
+    assert legality['unknown_native']['world_effect_md_ids'] == [9]
+
+
+def test_world_graph_emits_local_position_occupants_and_withholds_opponent():
+    world_graph = {
+        'capturePolicy': 'focused_world_native_v1',
+        'truncated': False,
+        'root': {'object': '0xuser'},
+        'nodes': [
+            {'object': '0xuser', 'type': 'PKB.Battle.BattleUserData', 'fields': {
+                'U.<World>k__BackingField': {'reference': {'object': '0xworld'}},
+                'U.<LocalPlayerTeamIndex>k__BackingField': {'value': 1},
+                'U._listTeamData': {'reference': {'object': '0xteams'}},
+            }},
+            {'object': '0xworld', 'type': '.WorldData', 'fields': {
+                'W.<GameElapsedTurns>k__BackingField': {'value': 1},
+                'W.<CurrentWeatherId>k__BackingField': {'value': 0},
+                'W._arraySide': {'reference': {'object': '0xsides'}},
+            }},
+            {'object': '0xsides', 'type': '.SideData[]', 'elements': [
+                {'object': '0xside0'}, {'object': '0xside1'},
+            ]},
+            {'object': '0xside0', 'type': '.SideData', 'fields': {
+                'S.<SideIndex>k__BackingField': {'value': 0},
+                'S._arrayPosition': {'reference': {'object': '0xfoepos'}},
+            }},
+            {'object': '0xside1', 'type': '.SideData', 'fields': {
+                'S.<SideIndex>k__BackingField': {'value': 1},
+                'S._arrayPosition': {'reference': {'object': '0xlocalpos'}},
+            }},
+            {'object': '0xfoepos', 'type': '.PositionData[]', 'elements': [
+                {'object': '0xfoepos0'}, {'object': '0xfoepos1'}, {'object': '0xfoepos2'},
+            ]},
+            {'object': '0xlocalpos', 'type': '.PositionData[]', 'elements': [
+                {'object': '0xlocalpos0'}, {'object': '0xlocalpos1'}, {'object': '0xlocalpos2'},
+            ]},
+            {'object': '0xfoepos0', 'type': '.PositionData', 'fields': {
+                'P.<PosInf>k__BackingField': {'opaque': True, 'prefixHex': '00000000'},
+            }},
+            {'object': '0xfoepos1', 'type': '.PositionData', 'fields': {
+                'P.<PosInf>k__BackingField': {'opaque': True, 'prefixHex': '00000000'},
+                'P.<RegistedPokemon>k__BackingField': {'reference': {
+                    'object': '0xfoepoke', 'opaque': True,
+                    'withheld': 'not_proven_player_owned',
+                }},
+                'P.<LastRegistedPokemon>k__BackingField': {'reference': {
+                    'object': '0xfoepoke', 'opaque': True,
+                    'withheld': 'not_proven_player_owned',
+                }},
+            }},
+            {'object': '0xfoepos2', 'type': '.PositionData', 'fields': {
+                'P.<PosInf>k__BackingField': {'opaque': True, 'prefixHex': '00000000'},
+                'P.<RegistedPokemon>k__BackingField': {'reference': {
+                    'object': '0xfoepoke2', 'opaque': True,
+                    'withheld': 'not_proven_player_owned',
+                }},
+            }},
+            {'object': '0xlocalpos0', 'type': '.PositionData', 'fields': {
+                'P.<PosInf>k__BackingField': {'opaque': True, 'prefixHex': '01000000'},
+            }},
+            {'object': '0xlocalpos1', 'type': '.PositionData', 'fields': {
+                'P.<PosInf>k__BackingField': {'opaque': True, 'prefixHex': '01000000'},
+                'P.<RegistedPokemon>k__BackingField': {'reference': {'object': '0xrilla'}},
+                'P.<LastRegistedPokemon>k__BackingField': {'reference': {'object': '0xrilla'}},
+            }},
+            {'object': '0xlocalpos2', 'type': '.PositionData', 'fields': {
+                'P.<PosInf>k__BackingField': {'opaque': True, 'prefixHex': '01000000'},
+                'P.<RegistedPokemon>k__BackingField': {'reference': {'object': '0xgoliso'}},
+                'P.<LastRegistedPokemon>k__BackingField': {'reference': {'object': '0xoutgoing'}},
+            }},
+            {'object': '0xteams', 'type': 'System.Collections.Generic.List`1', 'fields': {
+                'L._size': {'value': 2},
+                'L._items': {'reference': {'object': '0xteamitems'}},
+            }},
+            {'object': '0xteamitems', 'type': '.TeamData[]', 'elements': [
+                {'object': '0xteam0'}, {'object': '0xteam1'},
+            ]},
+            {'object': '0xteam0', 'type': '.TeamData', 'fields': {
+                'T.<IsLocalPlayer>k__BackingField': {'value': False},
+                'T.<TeamIndex>k__BackingField': {'value': 0},
+                'T._arrayPoke': {'reference': {'object': '0xfoearr'}},
+                'T._arrayEntryPoke': {'reference': {'object': '0xfoeentry'}},
+            }},
+            {'object': '0xteam1', 'type': '.TeamData', 'fields': {
+                'T.<IsLocalPlayer>k__BackingField': {'value': True},
+                'T.<TeamIndex>k__BackingField': {'value': 1},
+                'T._arrayPoke': {'reference': {'object': '0xlocalarr'}},
+                'T._arrayEntryPoke': {'reference': {'object': '0xlocalentry'}},
+            }},
+            {'object': '0xlocalarr', 'type': '.PokemonData[]', 'elements': [
+                {'object': '0xgoliso'}, {'object': '0xrilla'}, {'object': '0xoutgoing'},
+            ]},
+            {'object': '0xlocalentry', 'type': '.PokemonData[]', 'elements': []},
+            {'object': '0xfoearr', 'type': '.PokemonData[]', 'elements': [
+                {'object': '0xfoepoke', 'opaque': True, 'withheld': 'not_proven_player_owned'},
+            ]},
+            {'object': '0xfoeentry', 'type': '.PokemonData[]', 'elements': []},
+            {'object': '0xgoliso', 'type': '.PokemonData', 'fields': {
+                'P.<GroupIndex>k__BackingField': {'value': 0},
+                'P.<IsFainting>k__BackingField': {'value': False},
+            }},
+            {'object': '0xrilla', 'type': '.PokemonData', 'fields': {
+                'P.<GroupIndex>k__BackingField': {'value': 1},
+                'P.<IsFainting>k__BackingField': {'value': False},
+            }},
+            {'object': '0xoutgoing', 'type': '.PokemonData', 'fields': {
+                'P.<GroupIndex>k__BackingField': {'value': 2},
+                'P.<IsFainting>k__BackingField': {'value': False},
+            }},
+        ],
+    }
+    result = world_graph_observations(world_graph)
+    local = result['sides'][1]['positions']
+    foe = result['sides'][0]['positions']
+    assert [row['array_index'] for row in local] == [0, 1, 2]
+    assert local[0]['validation'] == 'empty'
+    assert local[1]['registered_pokemon_object'] == '0xrilla'
+    assert local[1]['validation'] == 'current'
+    assert local[2]['registered_pokemon_object'] == '0xgoliso'
+    assert local[2]['last_registered_pokemon_object'] == '0xoutgoing'
+    assert local[1]['posinf_prefix_hex'] == '01000000'
+    assert foe[1]['validation'] == 'withheld'
+    assert foe[1]['registered_pokemon_object'] is None
+    assert foe[1]['last_registered_pokemon_object'] is None
+    assert result['state_authority'] is False
+
+
+def test_world_graph_skips_opaque_effect_data():
+    world_graph = {
+        'capturePolicy': 'focused_world_native_v1',
+        'truncated': False,
+        'root': {'object': '0xuser'},
+        'nodes': [
+            {'object': '0xuser', 'type': 'PKB.Battle.BattleUserData', 'fields': {
+                'U.<World>k__BackingField': {'reference': {'object': '0xworld'}},
+                'U.<LocalPlayerTeamIndex>k__BackingField': {'value': 1},
+                'U._listTeamData': {'reference': {'object': '0xteams'}},
+            }},
+            {'object': '0xworld', 'type': '.WorldData', 'fields': {
+                'W.<GameElapsedTurns>k__BackingField': {'value': 2},
+                'W.<CurrentWeatherId>k__BackingField': {'value': 0},
+                'W.<FieldEffectManagement>k__BackingField': {'reference': {'object': '0xwfx'}},
+                'W._arraySide': {'reference': {'object': '0xsides'}},
+            }},
+            {'object': '0xwfx', 'type': '.EffectManagement', 'fields': {
+                'E.EffectList': {'reference': {'object': '0xwlist'}},
+            }},
+            {'object': '0xwlist', 'type': 'System.Collections.Generic.List`1', 'fields': {
+                'L._size': {'value': 1},
+                'L._items': {'reference': {'object': '0xwitems'}},
+            }},
+            {'object': '0xwitems', 'type': '.EffectData[]', 'elements': [{'object': '0xweffect'}]},
+            {'object': '0xweffect', 'type': '.EffectData', 'opaque': True, 'fields': {}},
+            {'object': '0xsides', 'type': '.SideData[]', 'elements': []},
+            {'object': '0xteams', 'type': 'System.Collections.Generic.List`1', 'fields': {
+                'L._size': {'value': 0},
+                'L._items': {'reference': {'object': '0xteamitems'}},
+            }},
+            {'object': '0xteamitems', 'type': '.TeamData[]', 'elements': []},
+        ],
+    }
+    result = world_graph_observations(world_graph)
+    assert result['world_effects'] == []
+    assert result['game_elapsed_turns_candidate'] == 2
+
+
+def test_world_graph_keeps_opponent_array_refs_opaque_without_nodes():
+    world_graph = {
+        'capturePolicy': 'focused_world_native_v1',
+        'truncated': False,
+        'root': {'object': '0xuser'},
+        'nodes': [
+            {'object': '0xuser', 'type': 'PKB.Battle.BattleUserData', 'fields': {
+                'U.<World>k__BackingField': {'reference': {'object': '0xworld'}},
+                'U.<LocalPlayerTeamIndex>k__BackingField': {'value': 1},
+                'U._listTeamData': {'reference': {'object': '0xteams'}},
+            }},
+            {'object': '0xworld', 'type': '.WorldData', 'fields': {
+                'W.<GameElapsedTurns>k__BackingField': {'value': 2},
+                'W.<CurrentWeatherId>k__BackingField': {'value': 0},
+                'W._arraySide': {'reference': {'object': '0xsides'}},
+            }},
+            {'object': '0xsides', 'type': '.SideData[]', 'elements': []},
+            {'object': '0xteams', 'type': 'System.Collections.Generic.List`1', 'fields': {
+                'L._size': {'value': 2},
+                'L._items': {'reference': {'object': '0xteamitems'}},
+            }},
+            {'object': '0xteamitems', 'type': '.TeamData[]', 'elements': [
+                {'object': '0xteam0'}, {'object': '0xteam1'},
+            ]},
+            {'object': '0xteam0', 'type': '.TeamData', 'fields': {
+                'T.<IsLocalPlayer>k__BackingField': {'value': False},
+                'T.<TeamIndex>k__BackingField': {'value': 0},
+                'T._arrayPoke': {'reference': {'object': '0xfoearr'}},
+                'T._arrayEntryPoke': {'reference': {'object': '0xfoeentry'}},
+            }},
+            {'object': '0xteam1', 'type': '.TeamData', 'fields': {
+                'T.<IsLocalPlayer>k__BackingField': {'value': True},
+                'T.<TeamIndex>k__BackingField': {'value': 1},
+                'T._arrayPoke': {'reference': {'object': '0xlocalarr'}},
+                'T._arrayEntryPoke': {'reference': {'object': '0xlocalentry'}},
+            }},
+            {'object': '0xlocalarr', 'type': '.PokemonData[]', 'elements': [{'object': '0xlocalpoke'}]},
+            {'object': '0xlocalentry', 'type': '.PokemonData[]', 'elements': []},
+            {'object': '0xfoearr', 'type': '.PokemonData[]', 'elements': [
+                {'object': '0xfoepoke', 'opaque': True, 'withheld': 'not_proven_player_owned'},
+            ]},
+            {'object': '0xfoeentry', 'type': '.PokemonData[]', 'elements': [
+                {'object': '0xfoeentrypoke', 'opaque': True, 'withheld': 'not_proven_player_owned'},
+            ]},
+            {'object': '0xlocalpoke', 'type': '.PokemonData', 'fields': {
+                'P.<GroupIndex>k__BackingField': {'value': 0},
+                'P.<IsSubstitute>k__BackingField': {'value': False},
+                'P.IsEnterField': {'value': True},
+                'P.<VolatileEffectManagement>k__BackingField': {'reference': {'object': '0xvfx'}},
+            }},
+            {'object': '0xvfx', 'type': '.EffectManagement', 'fields': {
+                'E.EffectList': {'reference': {'object': '0xvlist'}},
+            }},
+            {'object': '0xvlist', 'type': 'System.Collections.Generic.List`1', 'fields': {
+                'L._size': {'value': 1},
+                'L._items': {'reference': {'object': '0xvitems'}},
+            }},
+            {'object': '0xvitems', 'type': '.EffectData[]', 'elements': [{'object': '0xveffect'}]},
+            {'object': '0xveffect', 'type': '.EffectData', 'fields': {
+                'E.MdId': {'value': 49},
+                'E.ExKindID': {'value': 7},
+                'E.LifeSpanTurn': {'value': 0},
+                'E.ElapsedTurn': {'value': 0},
+            }},
+        ],
+    }
+    result = world_graph_observations(world_graph)
+    assert result['teams'][0]['local_player_candidate'] is False
+    assert result['teams'][0]['pokemon'][0]['expanded'] is False
+    assert result['teams'][0]['pokemon'][0]['withheld'] == 'not_proven_player_owned'
+    assert result['teams'][0]['entry_pokemon'][0]['expanded'] is False
+    assert result['teams'][1]['pokemon'][0]['expanded'] is True
+    assert result['teams'][1]['pokemon'][0]['withheld'] is None
+    assert result['teams'][1]['pokemon'][0]['enter_field_candidate'] is True
+    assert result['teams'][1]['pokemon'][0]['substitute_candidate'] is False
+    assert result['teams'][1]['pokemon'][0]['volatile_effects'][0]['effect_md_id_candidate'] == 49
+    assert result['teams'][1]['pokemon'][0]['volatile_effects'][0]['ex_kind_id_candidate'] == 7
+    compact = compact_journal_payload('battle_world_graph_candidate', world_graph)
+    assert compact['payload_form'] == 'observation'
+    assert compact['teams'][1]['pokemon'][0]['volatile_effects'][0]['effect_md_id_candidate'] == 49
+    assert compact['teams'][1]['pokemon'][0]['volatile_effects'][0]['ex_kind_id_candidate'] == 7
+    assert 'nodes' not in compact
+    assert result['teams'][1]['pokemon'][0]['volatile_effects'][0]['remaining_turns_candidate'] is None
+    assert 'volatile_effects' not in result['teams'][0]['pokemon'][0]

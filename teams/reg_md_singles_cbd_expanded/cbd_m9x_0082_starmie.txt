@@ -1,0 +1,59 @@
+Starmie @ Leftovers
+Ability: naturalcure
+Level: 50
+EVs: 6 HP / 30 Atk / 30 Spe
+Timid Nature
+- Aqua Jet
+- Ice Spinner
+- Liquidation
+- Zen Headbutt
+
+Gengar @ Choice Specs
+Ability: cursedbody
+Level: 50
+EVs: 32 HP / 8 SpA / 26 Spe
+Timid Nature
+- Sludge Wave
+- Shadow Ball
+- Destiny Bond
+- Will-O-Wisp
+
+Garchomp @ Garchompite Z
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Flamethrower
+
+Latios @ Choice Scarf
+Ability: levitate
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Flip Turn
+
+Primarina @ Chesto Berry
+Ability: torrent
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Bold Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Energy Ball
+
+Salamence @ Life Orb
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Flamethrower

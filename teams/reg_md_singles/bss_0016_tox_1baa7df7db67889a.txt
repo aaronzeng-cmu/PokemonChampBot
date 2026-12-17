@@ -1,0 +1,65 @@
+Lopunny @ Lopunnite
+Ability: cutecharm
+Level: 50
+Shiny: Yes
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Close Combat
+- Ice Punch
+- Fake Out
+- Swords Dance
+
+Gallade @ Choice Scarf
+Ability: Sharpness
+Level: 50
+Shiny: Yes
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Psycho Cut
+- Sacred Sword
+- Leaf Blade
+- Night Slash
+
+Gyarados @ Leftovers
+Ability: Intimidate
+Level: 50
+Shiny: Yes
+EVs: 31 HP / 11 Atk / 21 Def / 1 SpD / 2 Spe
+Adamant Nature
+- Waterfall
+- Avalanche
+- Power Whip
+- Taunt
+
+Aegislash @ Spell Tag
+Ability: Stance Change
+Level: 50
+Shiny: Yes
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Shadow Ball
+- Iron Head
+- Shadow Sneak
+- King's Shield
+
+Hippowdon @ Sitrus Berry
+Ability: Sand Stream
+Level: 50
+Shiny: Yes
+EVs: 32 HP / 12 Def / 22 SpD
+Impish Nature
+- Earthquake
+- Yawn
+- Stealth Rock
+- Slack Off
+
+Glimmora @ Glimmoranite
+Ability: toxicdebris
+Level: 50
+Shiny: Yes
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Modest Nature
+- Power Gem
+- Sludge Wave
+- Earth Power
+- Energy Ball

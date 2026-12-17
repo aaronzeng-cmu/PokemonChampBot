@@ -1,0 +1,59 @@
+Ceruledge @ Leftovers
+Ability: weakarmor
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Bitter Blade
+- Shadow Sneak
+- Poltergeist
+- Bulk Up
+
+Corviknight @ Rocky Helmet
+Ability: pressure
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Roost
+- U-turn
+- Iron Defense
+- Body Press
+
+Golisopod @ Assault Vest
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- U-turn
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Hasty Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Aura Sphere
+
+Garchomp @ Sitrus Berry
+Ability: roughskin
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Scale Shot
+
+Meowscarada @ Choice Scarf
+Ability: protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Triple Axel
+- Flower Trick
+- U-turn
+- Knock Off

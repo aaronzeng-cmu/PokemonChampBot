@@ -32,13 +32,16 @@ from .engine.context import BundleContext, ContextBuilder, EngineContextHandle
 from .results import (
     Assumption,
     CandidateDamage,
+    CoverageUnit,
     Feasibility,
     KoAssessment,
     MoveDamageResult,
     RollDistribution,
+    TargetScope,
     envelope,
 )
 from .stats import HpInterval, hp_interval_exact
+from .calculation_receipts import QueryCalculation, canonical
 
 
 @dataclass(frozen=True)
@@ -107,6 +110,7 @@ class ShowdownDamageCalculator:
             warnings=tuple(result.get("warnings") or ()),
             unsupported=tuple(result.get("unsupported") or ()) + tuple({"code": code} for code in unsupported),
             assumptions=assumptions,
+            payload_json=canonical(payload),
         )
 
     def close_context(self, handle: EngineContextHandle) -> None:
@@ -181,6 +185,7 @@ def _candidate_damage(
     raw: Mapping[str, Any],
     target: PokemonState | None,
     target_entity_id: str,
+    query: DamageQuery | None = None,
 ) -> CandidateDamage:
     engine_max_hp = raw.get("target_max_hp")
     hp = target_hp_interval(target, int(engine_max_hp) if engine_max_hp else None)
@@ -210,7 +215,29 @@ def _candidate_damage(
         weight=bundle.weight if bundle.has_defensible_weight else None,
         immune=bool(raw.get("immune")),
         notes=tuple(dict.fromkeys(notes)),
+        calculation=QueryCalculation(canonical({
+            "query_id": query.key, "attacker": query.attacker_id, "target": query.target_id,
+            "move": query.move, "spread_hit": query.spread_hit, "helping_hand": query.helping_hand,
+        }), canonical({**raw, "mechanic_notes": [str(entry.get("code")) for entry in raw.get("notes") or ()]})) if query is not None else None,
     )
+
+
+def _coverage_unit(bundles: Sequence[CandidateBundle]) -> CoverageUnit:
+    modeled = [bundle for bundle in bundles if not bundle.is_unknown_alternative]
+    if not modeled:
+        return "none"
+    if all(bundle.has_defensible_weight for bundle in modeled):
+        return "joint_pairs"
+    return "candidates"
+
+
+def _target_scope(dex: ChampionsDex | None, move: object, *, is_spread: bool) -> TargetScope:
+    if dex is None:
+        return "spread" if is_spread else "unknown"
+    scope = dex.target_scope_for(move)
+    if is_spread and scope in ("single", "unknown"):
+        return "spread"
+    return scope
 
 
 def _coverage_for(bundles: Sequence[CandidateBundle], target_id: str) -> float:
@@ -252,6 +279,7 @@ def _ko_assessment(
             possible=False,
             candidate_count=0,
             candidate_coverage=coverage,
+            coverage_unit=_coverage_unit(bundles),
             unknown_alternative_retained=unknown_retained,
             conditions=feasibility.caveats(),
         )
@@ -296,6 +324,7 @@ def _ko_assessment(
         probability_basis=basis,  # type: ignore[arg-type]
         candidate_count=len(modeled),
         candidate_coverage=coverage,
+        coverage_unit=_coverage_unit(bundles),
         unknown_alternative_retained=unknown_retained,
         conditions=tuple(dict.fromkeys(conditions)),
     )
@@ -448,7 +477,7 @@ class DamageService:
                 unsupported.append(f"query_failed:{error.get('code')}:{error.get('message')}")
                 continue
             head = head or raw
-            candidates.append(_candidate_damage(bundle, raw, target, query.target_id))
+            candidates.append(_candidate_damage(bundle, raw, target, query.target_id, query))
             bundles.append(bundle)
             unsupported.extend(str(entry.get("code")) for entry in raw.get("unsupported") or ())
 
@@ -460,6 +489,7 @@ class DamageService:
                 target_label=query.target_label or (target.label() if target else query.target_id),
                 move_id=to_id(query.move),
                 move_label=str(query.move),
+                target_scope=_target_scope(self.dex, query.move, is_spread=False),
                 unsupported=tuple(dict.fromkeys(unsupported)) or ("no_engine_result",),
             )
 
@@ -485,6 +515,7 @@ class DamageService:
             base_power=head.get("base_power") or head.get("static_base_power"),
             type_effectiveness=head.get("type_effectiveness"),
             is_spread=bool(head.get("is_spread")),
+            target_scope=_target_scope(self.dex, query.move, is_spread=bool(head.get("is_spread"))),
             selected=selected,
             candidates=tuple(candidates),
             envelope_percent=envelope([candidate.distribution for candidate in candidates]),

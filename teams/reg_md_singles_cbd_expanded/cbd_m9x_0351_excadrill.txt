@@ -1,0 +1,59 @@
+Excadrill @ Air Balloon
+Ability: moldbreaker
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Earthquake
+- Iron Head
+- Rock Slide
+- Rock Tomb
+
+Dragonite @ Weakness Policy
+Ability: multiscale
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Flamethrower
+
+Meowscarada @ Choice Band
+Ability: protean
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Triple Axel
+- Flower Trick
+- U-turn
+- Low Kick
+
+Charizard @ Rocky Helmet
+Ability: blaze
+Level: 50
+EVs: 4 HP / 30 Atk / 32 Spe
+Jolly Nature
+- Solar Beam
+- Flamethrower
+- Flare Blitz
+- Dragon Dance
+
+Salamence @ Life Orb
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Flamethrower
+
+Heatran @ Leftovers
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Magma Storm

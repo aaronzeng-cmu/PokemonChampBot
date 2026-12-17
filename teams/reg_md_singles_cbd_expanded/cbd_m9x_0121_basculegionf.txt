@@ -1,0 +1,59 @@
+Basculegion-F @ Assault Vest
+Ability: adaptability
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Shadow Ball
+- Ice Beam
+- Surf
+- Flip Turn
+
+Golisopod @ Life Orb
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Jolly Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Close Combat
+
+Primarina @ Choice Specs
+Ability: torrent
+Level: 50
+EVs: 32 HP / 18 Def / 16 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Calm Mind
+
+Salamence @ Salamencite
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Roost
+
+Dragonite @ Dragoninite
+Ability: multiscale
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Modest Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Roost
+
+Heatran @ Heatranite
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 30 SpA / 5 Spe
+Bold Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Power Gem

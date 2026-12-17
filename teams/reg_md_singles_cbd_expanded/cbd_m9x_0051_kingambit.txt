@@ -1,0 +1,59 @@
+Kingambit @ Life Orb
+Ability: supremeoverlord
+Level: 50
+EVs: 10 HP / 32 Atk / 24 Spe
+Adamant Nature
+- Sucker Punch
+- Kowtow Cleave
+- Iron Head
+- Brick Break
+
+Latios @ Choice Specs
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Thunderbolt
+
+Salamence @ Choice Scarf
+Ability: intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Naive Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Fire Blast
+
+Gholdengo @ Air Balloon
+Ability: goodasgold
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Calm Nature
+- Shadow Ball
+- Make It Rain
+- Thunderbolt
+- Recover
+
+Primarina @ Chesto Berry
+Ability: torrent
+Level: 50
+EVs: 32 HP / 18 Def / 16 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Calm Mind
+
+Heatran @ Leftovers
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Magma Storm

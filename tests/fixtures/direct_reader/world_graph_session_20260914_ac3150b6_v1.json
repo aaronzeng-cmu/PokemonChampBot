@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "promotion": false,
+  "session": "20260914_023045_ac3150b6",
+  "ready": true,
+  "failed": false,
+  "exit_code": 0,
+  "control_enabled": false,
+  "world_graph_candidates": 64,
+  "world_graph_unavailable": 17,
+  "world_root": "PKB.Battle.BattleUserData",
+  "stable_user_object": "0x72b77fd22e70",
+  "local_player_team_index": 1,
+  "game_elapsed_turns_observed": [-1, 0, 1, 2, 4],
+  "weather_id_observed": [0],
+  "note": "World graph recorded. Weather id 0 with Grassy Terrain and opposing Tailwind on screen: those are EffectList rows, but EffectData was opaque because two empty-namespace EffectData types existed. SideData._arrayPosition was .PositionData[] opaque. Metadata now keeps only the LifeSpanTurn battle EffectData, and PositionData is on the capture allowlist. IsEnterField marked the two on-field player Pokemon. GameElapsedTurns skipped 3 in this journal (2 then 4).",
+  "teams": {
+    "opponent_index_0": "six_pokemon_opaque_object_ids",
+    "local_index_1": "six_pokemon_expanded"
+  },
+  "visible_field_events": ["grassy_terrain", "opponent_tailwind"]
+}

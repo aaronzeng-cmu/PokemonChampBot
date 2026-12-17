@@ -2,7 +2,7 @@ param()
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $python = 'C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe'
-$toolDir = Join-Path $projectRoot 'tmp/direct_reader'
+$toolDir = Join-Path $projectRoot 'vendor/direct_reader'
 New-Item -ItemType Directory -Path $toolDir -Force | Out-Null
 & $python -m pip install --disable-pip-version-check --no-compile --only-binary=:all: --upgrade --target (Join-Path $toolDir 'python') frida==17.17.0
 if ($LASTEXITCODE -ne 0) { throw 'Frida Python dependency installation failed' }
@@ -26,4 +26,4 @@ name = 'frida-server-17.17.0-android-x86_64'
 if ($LASTEXITCODE -ne 0) { throw 'Frida server decompression failed' }
 & tar -xf (Join-Path $toolDir 'bridge-0.14.0.tgz') -C $toolDir
 if ($LASTEXITCODE -ne 0) { throw 'IL2CPP bridge extraction failed' }
-Write-Output 'Pinned reader tooling prepared under tmp/direct_reader. No emulator settings changed.'
+Write-Output 'Pinned reader tooling prepared under vendor/direct_reader. No emulator settings changed.'

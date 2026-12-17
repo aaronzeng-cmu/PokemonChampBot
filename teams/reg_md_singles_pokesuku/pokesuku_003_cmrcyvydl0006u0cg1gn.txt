@@ -1,0 +1,59 @@
+Mawile @ Mawilite
+Ability: Intimidate
+Level: 50
+EVs: 22 HP / 32 Atk / 12 Spe
+Adamant Nature
+- Play Rough
+- Ice Punch
+- Sucker Punch
+- Swords Dance
+
+Hippowdon @ Sitrus Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 12 Def / 22 SpD
+Careful Nature
+- Earthquake
+- Stealth Rock
+- Yawn
+- Slack Off
+
+Gyarados @ Leftovers
+Ability: Intimidate
+Level: 50
+EVs: 31 HP / 6 Atk / 10 Def / 19 Spe
+Impish Nature
+- Waterfall
+- Power Whip
+- Earthquake
+- Dragon Dance
+
+Rotom-Wash @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 6 HP / 32 SpA / 28 Spe
+Modest Nature
+- Hydro Pump
+- Thunderbolt
+- Volt Switch
+- Trick
+
+Ceruledge @ Spell Tag
+Ability: Flash Fire
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Jolly Nature
+- Poltergeist
+- Bitter Blade
+- Shadow Sneak
+- Swords Dance
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 50
+EVs: 29 HP / 32 Atk / 5 Def
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Curse
+- Trick Room

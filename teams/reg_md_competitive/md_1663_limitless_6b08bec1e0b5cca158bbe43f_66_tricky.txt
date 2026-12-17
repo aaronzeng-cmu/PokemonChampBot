@@ -1,0 +1,59 @@
+Latios @ Latiosite
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Ice Beam
+- Luster Purge
+- Aura Sphere
+- Protect
+
+Glimmora @ Glimmoranite
+Ability: Toxic Debris
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Power Gem
+- Sludge Wave
+- Acid Armor
+- Spiky Shield
+
+Regigigas @ Assault Vest
+Ability: Slow Start
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Thunder
+- High Horsepower
+- Knock Off
+- Heavy Slam
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Moonblast
+- Tailwind
+- Encore
+- Protect
+
+Dragonite @ Choice Band
+Ability: Inner Focus
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Extreme Speed
+- Stone Edge
+- Thunderbolt
+- Dragon Claw
+
+Incineroar @ Chople Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Impish Nature
+- Parting Shot
+- Fake Out
+- Flare Blitz
+- Darkest Lariat

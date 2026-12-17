@@ -1,0 +1,59 @@
+Gholdengo @ Choice Specs
+Ability: goodasgold
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Shadow Ball
+- Make It Rain
+- Thunderbolt
+- Trick
+
+Rillaboom @ Assault Vest
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Jolly Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Knock Off
+
+Garchomp @ Choice Scarf
+Ability: roughskin
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Timid Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Draco Meteor
+
+Mimikyu @ Rocky Helmet
+Ability: disguise
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Drain Punch
+
+Golisopod @ Golisopite
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 SpD
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Leech Life
+
+Primarina @ Sitrus Berry
+Ability: torrent
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Quiet Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Encore

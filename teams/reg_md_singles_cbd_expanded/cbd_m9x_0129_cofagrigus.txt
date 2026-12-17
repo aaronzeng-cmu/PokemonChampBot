@@ -1,0 +1,59 @@
+Cofagrigus @ Sitrus Berry
+Ability: mummy
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpA
+Relaxed Nature
+- Body Press
+- Will-O-Wisp
+- Hex
+- Shadow Ball
+
+Cinderace @ Choice Band
+Ability: libero
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Naive Nature
+- Pyro Ball
+- High Jump Kick
+- Gunk Shot
+- Will-O-Wisp
+
+Golisopod @ Crabominite
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Spe
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Swords Dance
+
+Latios @ Choice Specs
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Thunderbolt
+
+Primarina @ Leftovers
+Ability: torrent
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Quiet Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Encore
+
+Latias @ Rocky Helmet
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Modest Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Aura Sphere

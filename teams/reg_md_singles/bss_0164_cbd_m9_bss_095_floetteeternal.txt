@@ -1,0 +1,59 @@
+Floette-Eternal @ Leftovers
+Ability: flowerveil
+Level: 50
+EVs: 32 HP / 29 Def / 5 SpA
+Timid Nature
+- Moonblast
+- Calm Mind
+- Synthesis
+- Psychic
+
+Garchomp @ Garchompite Z
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Flamethrower
+- Outrage
+
+Rillaboom @ Assault Vest
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Jolly Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Knock Off
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Hasty Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Aura Sphere
+
+Heatran @ Heatranite
+Ability: flashfire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Magma Storm
+- Flamethrower
+
+Dragonite @ Weakness Policy
+Ability: multiscale
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Extreme Speed
+- Earthquake
+- Flamethrower
+- Fire Punch

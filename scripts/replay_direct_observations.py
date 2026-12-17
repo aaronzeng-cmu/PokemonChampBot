@@ -7,6 +7,7 @@ import re
 
 from scripts.summarize_direct_reader import parse_direct_event
 from src.cv_bridge.direct_text import plain_text
+from src.cv_bridge.direct_legality import legality_snapshot
 from src.cv_bridge.direct_observation import (
     DirectObservationAdapter, PopupEpisodeTracker, popup_candidate,
     reconcile_action_restriction,
@@ -15,6 +16,7 @@ from src.cv_bridge.direct_tracker_ingest import (
     DirectBattleIdentityResolver,
     DirectTrackerShadowAdapter,
 )
+from src.battle_helper.recording_archive import open_recorded_events
 
 _REPLAY_LIFECYCLE_KINDS = frozenset({
     'detached', 'finished', 'operator_stop', 'interrupted',
@@ -62,7 +64,7 @@ def _recording_metadata(session: Path) -> tuple[str | None, str | None]:
     """Return the session id and build metadata hash without retaining the journal."""
     session_id = session.name
     metadata_fingerprint = None
-    with (session / 'events.jsonl').open(encoding='utf-8') as source:
+    with open_recorded_events(session) as source:
         for line in source:
             event = json.loads(line)
             if event.get('kind') != 'metadata':
@@ -74,14 +76,15 @@ def _recording_metadata(session: Path) -> tuple[str | None, str | None]:
     return session_id, metadata_fingerprint
 
 
-def replay(session, output):
+def replay(session, output, *, apply_a3_reviewed_fields=False):
     candidates = set()
     # Two streaming passes avoid retaining gigabytes of legacy graph snapshots.
-    for line in (session/'events.jsonl').open(encoding='utf-8'):
-        e = json.loads(line)
-        p = e['payload']
-        if e['kind'] == 'ui_text_candidate' and '<voffset=' in p['text'] and re.search(r'\b(?:used|sent out|fainted)\b', plain_text(p['text'])):
-            candidates.add(p['object'])
+    with open_recorded_events(session) as source:
+        for line in source:
+            e = json.loads(line)
+            p = e['payload']
+            if e['kind'] == 'ui_text_candidate' and '<voffset=' in p['text'] and re.search(r'\b(?:used|sent out|fainted)\b', plain_text(p['text'])):
+                candidates.add(p['object'])
     adapter, popup_tracker, counts = DirectObservationAdapter(), PopupEpisodeTracker(), Counter()
     session_id, metadata_fingerprint = _recording_metadata(session)
     tracker_shadow = DirectTrackerShadowAdapter(
@@ -89,7 +92,8 @@ def replay(session, output):
             session_id=session_id,
             expected_metadata_fingerprint=metadata_fingerprint,
             clock_mode="replay",
-        )
+        ),
+        apply_a3_reviewed_fields=apply_a3_reviewed_fields,
     )
     finished = False
     journal_integrity_failed = False
@@ -107,7 +111,7 @@ def replay(session, output):
         if integrity_failure_reason is None:
             integrity_failure_reason = reason
 
-    with output.open('x', encoding='utf-8') as target, (session/'events.jsonl').open(encoding='utf-8') as source:
+    with output.open('x', encoding='utf-8') as target, open_recorded_events(session) as source:
         for line in source:
             e = json.loads(line)
             adapter_failed_before = adapter.hud.failed
@@ -223,8 +227,29 @@ def replay(session, output):
                 contract = tracker_shadow.consume(
                     packet, now_ns=e['host_monotonic_ns'], clock_mode="replay")
             packet['tracker_ingest'] = contract.as_dict()
+            packet['inferred_field_effects'] = tracker_shadow.last_inferred_field_effects
+            ui = packet.get('ui')
+            if isinstance(ui, dict):
+                restriction = None
+                if isinstance(packet_event, dict):
+                    inner = packet_event.get('candidate')
+                    restriction = inner if isinstance(inner, dict) else packet_event
+                ui['legality_snapshot'] = legality_snapshot(
+                    ui, restriction=restriction)
             if contract.shadow_tracker_applied:
                 packet['tracker_shadow'] = tracker_shadow.comparison_snapshot()
+            if tracker_shadow.apply_reviewed_native_field_effects:
+                field = tracker_shadow.shadow_tracker.state.field
+                packet['shadow_field'] = {
+                    'weather': field.weather,
+                    'terrain': field.terrain,
+                    'trick_room': field.trick_room,
+                    'tailwind_p1': field.tailwind_p1,
+                    'tailwind_p2': field.tailwind_p2,
+                }
+                counts['shadow_field_sandstorm'] += int(field.weather == 'sandstorm')
+                counts['shadow_field_grassyterrain'] += int(field.terrain == 'grassyterrain')
+                counts['shadow_field_tailwind_p2'] += int(field.tailwind_p2 > 0)
             counts['tracker_packets'] += 1
             counts['tracker_contracts_with_identity'] += int(contract.battle_identity is not None)
             counts['tracker_complete_active_slot_packets'] += int(contract.complete_active_slots)
@@ -269,6 +294,7 @@ def replay(session, output):
         'last_journal_kind': last_journal_kind,
         'tracker_apply_authorized': False,
         'tracker_shadow_only': True,
+        'apply_a3_reviewed_fields': apply_a3_reviewed_fields,
         'state_authority': False,
         'production_ready': False,
     }
@@ -278,8 +304,13 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('session', type=Path)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--apply-a3-reviewed-fields', action='store_true')
     args = parser.parse_args()
-    result = replay(args.session, args.output)
+    result = replay(
+        args.session,
+        args.output,
+        apply_a3_reviewed_fields=args.apply_a3_reviewed_fields,
+    )
     with args.output.with_suffix('.summary.json').open('x', encoding='utf-8') as f:
         json.dump(result, f, indent=2)
     print(json.dumps(result))

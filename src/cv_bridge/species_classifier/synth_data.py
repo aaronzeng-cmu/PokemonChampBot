@@ -28,7 +28,7 @@ import numpy as np
 _ICONS_DIR = Path(__file__).resolve().parents[1] / "assets" / "pokemon_icons"
 _SCREENSHOT_DIR = Path("logs/cv_bridge/screenshots")
 # Forms that never appear outside battle (team view / preview show base forms).
-_BATTLE_FORM_RE = re.compile(r"(mega[xy]?|primal|gmax|eternamax)$")
+_BATTLE_FORM_RE = re.compile(r"(mega[xyz]?|primal|gmax|eternamax)$")
 
 
 def is_battle_only_form(species_id: str) -> bool:
@@ -66,6 +66,14 @@ def load_background_pool(screenshot_dir: Path = _SCREENSHOT_DIR) -> list[np.ndar
             img = cv2.imread(str(path))
             if img is not None and img.size:
                 pool.append(img)
+    # Include Switch 1.3.0 live keyframes when present so burgundy Team Preview cards,
+    # purple HUD cards, and dark target-overlay cards are well-represented.
+    switch_live = Path("logs/switch_live")
+    if switch_live.exists():
+        for path in sorted(switch_live.glob("*/keyframes/*.jpg"))[:60]:
+            img = cv2.imread(str(path))
+            if img is not None and img.size:
+                pool.append(img)
     return pool
 
 
@@ -98,9 +106,13 @@ def _augment_sprite(
     """Geometric + photometric jitter on the sprite (keeps RGB/alpha aligned)."""
     h, w = rgb.shape[:2]
 
-    # Hue / saturation / value jitter.
+    # Hue / saturation / value jitter (20% wide hue shift to generalize to Shiny palettes
+    # such as shiny teal Latios / shiny Basculegion without sacrificing base-color precision).
     hsv = cv2.cvtColor(rgb, cv2.COLOR_BGR2HSV).astype(np.float32)
-    hsv[..., 0] = (hsv[..., 0] + rng.uniform(-8, 8)) % 180
+    if rng.random() < 0.20:
+        hsv[..., 0] = (hsv[..., 0] + rng.uniform(-90, 90)) % 180
+    else:
+        hsv[..., 0] = (hsv[..., 0] + rng.uniform(-8, 8)) % 180
     hsv[..., 1] = np.clip(hsv[..., 1] * rng.uniform(0.75, 1.2), 0, 255)
     hsv[..., 2] = np.clip(hsv[..., 2] * rng.uniform(0.6, 1.25), 0, 255)
     rgb = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)

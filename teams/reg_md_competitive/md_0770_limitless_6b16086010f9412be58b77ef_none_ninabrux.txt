@@ -1,0 +1,59 @@
+Meowscarada @ Choice Band
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Flower Trick
+- Knock Off
+- Play Rough
+- U-turn
+
+Tsareena @ Wide Lens
+Ability: Queenly Majesty
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Power Whip
+- Triple Axel
+- Protect
+- Low Kick
+
+Glimmora @ Glimmoranite
+Ability: Toxic Debris
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Sludge Bomb
+- Power Gem
+- Spiky Shield
+
+Aerodactyl @ Aerodactylite
+Ability: Unnerve
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Dual Wingbeat
+- Tailwind
+- Protect
+
+Tinkaton @ Assault Vest
+Ability: Mold Breaker
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Jolly Nature
+- Gigaton Hammer
+- Fake Out
+- Play Rough
+- Feint
+
+Raichu @ Sitrus Berry
+Ability: Lightning Rod
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Volt Switch
+- Helping Hand
+- Fake Out
+- Protect

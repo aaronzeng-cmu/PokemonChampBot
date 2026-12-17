@@ -1,0 +1,126 @@
+{
+  "schema": "singles-pilot-eval-protocol-v1",
+  "frozen_at_utc": "2026-12-08T12:19:46+00:00",
+  "frozen_before_results": "Seed-1 replication of Singles tranche 4. Written after the tranche-3 verdict (REJECT, so tranche 4 uses the additive head) and before either tranche-4 seed was trained on MIT Engaging, so no tranche-4 result exists. Same runner, pools, seeds, scoring, gates and verdicts as config/selfplay/md_singles_tranche4_scale_eval_protocol_v1.json; the seed-1 run is the primary candidate, and a head-to-head against the seed-0 run is added as a descriptive seed comparison.",
+  "regulation": "M-D",
+  "singles_format": "gen9championsbssregmd",
+  "reference": "pinned Showdown fa76963 (vendor/showdown-engine) local server, --no-security",
+  "dev_pool": {
+    "path": "config/selfplay/md_singles_dev_pool_v1.json",
+    "sha256": "e1e4f13882a4b61db20355e614ba7ecef9ffc32bc085141142900c0de8a049fe",
+    "families": 24
+  },
+  "pools": {
+    "human_md": {
+      "path": "config/selfplay/md_singles_human_panel_v1.json",
+      "sha256": "3ff8934771f61bd59bd070e791f777fd7be76ec0e70dc9e13c1bb1cbe05facfe",
+      "families": 10,
+      "blocks": 4,
+      "note": "Same human M-D panel and 4-block schedule as the tranche protocols (360 games). Evaluation only (source sets ai-train=no)."
+    }
+  },
+  "sealed_final_panel": "config/selfplay/md_singles_final_panel_v1.json stays sealed; never read by this protocol.",
+  "incumbent": "max_damage (SinglesMaxDamagePlayer, selected by docs/evidence/singles-baseline-round-robin-v1.json)",
+  "independent_opponent": "pikapro.showdown built-in simple_heuristics (independent implementation from poke_env MaxDamage)",
+  "decision_kind": "pooled",
+  "primary_candidate": "tranche4_8m_seed1",
+  "candidates": {
+    "tranche4_8m_seed1": {
+      "checkpoint": "build/singles_tranche4_8m_seed1/final.pt",
+      "preview_mode": "learned",
+      "preview_head": "additive"
+    },
+    "tranche4_8m_seed0": {
+      "checkpoint": "build/singles_tranche4_8m_seed0/final.pt",
+      "preview_mode": "learned",
+      "preview_head": "additive",
+      "note": "The seed-0 checkpoint evaluated under the tranche-4 protocol; its file hash is the one recorded in build/singles_tranche4_eval_v1/report.json."
+    },
+    "tranche2_v2": {
+      "checkpoint": "build/singles_tranche2_1m_roster_v2_seed0/final.pt",
+      "checkpoint_sha256": "c8d8064da7b6ad971a75644ce0cabb9a34c523f96d424a51a14988ba404aaf6a",
+      "preview_mode": "learned",
+      "preview_head": "additive"
+    },
+    "tranche3_matchup": {
+      "checkpoint": "build/singles_tranche3_1m_matchup_v2_seed0/final.pt",
+      "checkpoint_sha256": "4a25dc6db6805029db04ef07400aeaf50999257c5794e60e8edb70a5f3717001",
+      "preview_mode": "learned",
+      "preview_head": "matchup"
+    }
+  },
+  "training_budget": {
+    "bundle": "tmp/singles-engaging-bundle-01/singles_md_engaging_t4.tar.gz",
+    "bundle_sha256": "d9c630b3271903313177e8534a95ae10059f39842fe60fa254c6d1ed02a9387d",
+    "config": "config/selfplay/md_singles_tranche4/md_singles_tranche4_8m_additive_seed1.json (packaged as configs/md_singles_tranche4_8m_additive_seed1.json)",
+    "config_sha256": "3e7a24421d9808f84cb09d547a8dcb710983154ea6b219802a4fb91921e3e4a6",
+    "seed0_config_sha256": "f8c766a052d934f364ab3130446ea198b7b1999177eca2564cf299c120c0ecd2",
+    "trainer": "scripts/selfplay_singles_train.py",
+    "trainer_sha256": "ff0e235992183a160cbf675b0562643bc49523250bf27f89238733fec20332e8",
+    "policy_source": "src/singles/selfplay/native_singles_policy.py",
+    "policy_source_sha256": "21656ff49190d45fef23dfa417d9788f5cda49e65021f9235141a58ae349effa",
+    "roster": "data/reg_md/md_singles_train_roster_v2.json (packaged as data/roster_singles_md.json)",
+    "roster_sha256": "c555e6457db71d370b036fe96efc22575ad8efb0b76472c94d2bba79f7eaa0e5",
+    "games": 8388608,
+    "rounds": 32768,
+    "games_per_round": 256,
+    "width": 128,
+    "preview_head": "additive",
+    "seed": 2026120820,
+    "note": "Second training seed of tranche 4; identical recipe, budget, head and roster to seed 2026120810. Before evaluating, check that build/singles_tranche4_8m_seed1/summary.json says complete with 8,388,608 games and seed 2026120820; the evaluator checks the preview head and every pinned checkpoint hash."
+  },
+  "schedule": {
+    "dev_pairings": "all 276 unordered pairs of the 24 dev families, sorted by panel_index (i < j), 2 legs, 552 games; identical to the tranche protocols",
+    "human_md_pairings": "all 45 unordered pairs of the 10 human panel families, 2 legs, 4 blocks = 360 games",
+    "legs": "leg 0 player A pilots team i and B pilots team j; leg 1 swapped; A is the challenger (Showdown p1) in both legs",
+    "team_order_shuffle": "numpy default_rng([base_seed, pair_idx, leg, team_panel_index]) with base_seed 20261207 (+ block for the human panel); identical across matchups so schedules are matched",
+    "policy_sampling": "native candidates sample from their own masked distribution (temperature 1) with a torch CPU generator seeded 20261207 * 1000 + 2 * game_index + seat",
+    "builtin_seeds": "simple_heuristics SessionHandler seed = 20261207 + game_index; MaxDamage random team preview seeded with random.seed(20261207 + game_index)",
+    "battle_prng": "Showdown server chooses each battle's PRNG seed; not controllable over the server protocol"
+  },
+  "matchups": [
+    {"id": "tranche4_8m_seed1_vs_max_damage", "a": "tranche4_8m_seed1", "b": "max_damage", "games": 552},
+    {"id": "tranche4_8m_seed1_vs_simple_heuristics", "a": "tranche4_8m_seed1", "b": "simple_heuristics", "games": 552},
+    {"id": "max_damage_vs_simple_heuristics", "a": "max_damage", "b": "simple_heuristics", "games": 552},
+    {"id": "tranche4_8m_seed1_vs_tranche2_v2", "a": "tranche4_8m_seed1", "b": "tranche2_v2", "games": 552},
+    {"id": "tranche4_8m_seed1_vs_tranche2_v2__human_md", "a": "tranche4_8m_seed1", "b": "tranche2_v2", "games": 360, "pool": "human_md"},
+    {"id": "tranche4_8m_seed1_vs_max_damage__human_md", "a": "tranche4_8m_seed1", "b": "max_damage", "games": 360, "pool": "human_md"},
+    {"id": "tranche4_8m_seed1_vs_tranche3_matchup", "a": "tranche4_8m_seed1", "b": "tranche3_matchup", "games": 552},
+    {"id": "tranche4_8m_seed1_vs_tranche4_8m_seed0", "a": "tranche4_8m_seed1", "b": "tranche4_8m_seed0", "games": 552}
+  ],
+  "scoring": {
+    "score": "win = 1, draw = 0.5, loss = 0; a technical failure counts as a loss for the side that had it and is reported separately",
+    "primary_interval": "family product-weight bootstrap (4000 reps, seed 20261207); a pooled gate concatenates its matchups' games and resamples the families of both pools (24 dev + 10 human) jointly",
+    "also_reported": ["Wilson 95% on games", "pairing-cluster bootstrap 95%", "preview selections", "turn counts"]
+  },
+  "pooled_gates": {
+    "S1_vs_1m_dev_and_human": {"matchups": ["tranche4_8m_seed1_vs_tranche2_v2", "tranche4_8m_seed1_vs_tranche2_v2__human_md"], "lb": 0.50},
+    "S2_vs_1m_dev": {"matchups": ["tranche4_8m_seed1_vs_tranche2_v2"], "lb": 0.45}
+  },
+  "verdict_order": [
+    {"verdict": "SCALE_GAIN", "requires": ["G1_head_to_head", "G2_independent_non_inferiority", "G4_technical", "S1_vs_1m_dev_and_human", "S2_vs_1m_dev"]},
+    {"verdict": "NON_INFERIOR", "requires": ["G1_head_to_head", "G2_independent_non_inferiority", "G4_technical", "S2_vs_1m_dev"]},
+    {"verdict": "DIAGNOSE", "requires": []}
+  ],
+  "decision_rules": {
+    "G1_head_to_head": "tranche4_8m_seed1 vs max_damage over the 552 dev games: family-bootstrap 95% lower bound > 0.50",
+    "G2_independent_non_inferiority": "paired difference (tranche4_8m_seed1 vs simple_heuristics) - (max_damage vs simple_heuristics) on the matched dev schedule: family-bootstrap 95% lower bound > -0.05",
+    "G4_technical": "0 technical failures across all tranche4_8m_seed1 games",
+    "S1_vs_1m_dev_and_human": "tranche4_8m_seed1 vs tranche2_v2 over the 552 dev and 360 human-panel games pooled (912 games, 34 families): family-bootstrap 95% lower bound > 0.50",
+    "S2_vs_1m_dev": "tranche4_8m_seed1 vs tranche2_v2 over the 552 dev games: family-bootstrap 95% lower bound > 0.45 (non-inferiority)",
+    "scale_and_head_descriptive": "tranche4_8m_seed1 vs tranche3_matchup on the 552 dev games; tranche 4 uses the additive head, so this mixes 8x budget with the head change",
+    "seed_comparison": "descriptive: tranche4_8m_seed1 vs tranche4_8m_seed0 over the 552 dev games (family interval), and the difference between the two seeds' G1 and S1 scores; no gate",
+    "human_md_vs_max_damage": "descriptive: tranche4_8m_seed1 vs max_damage on the human panel (tranche 2: 88.6%)",
+    "verdict": {
+      "SCALE_GAIN": "G1, G2, G4, S1 and S2 pass for tranche4_8m_seed1",
+      "NON_INFERIOR": "G1, G2, G4 and S2 pass, S1 does not",
+      "DIAGNOSE": "G1, G2, G4 or S2 fails"
+    },
+    "replication": "Tranche 4 replicates when tranche4_8m_seed1 reaches the same verdict as seed 0 under the tranche-4 protocol. When the two verdicts differ, the lower one governs (SCALE_GAIN > NON_INFERIOR > DIAGNOSE) and the seed variance is reported. With a replicated SCALE_GAIN, the seed-0 model (the tranche-4 protocol's candidate) becomes the Singles development candidate.",
+    "applicability": "Applies only to a seed-1 checkpoint trained with the additive head from the pinned config. A checkpoint with another head fails the evaluator's preview-head check and needs a new protocol frozen before its results are seen."
+  },
+  "parent_protocol": {
+    "path": "config/selfplay/md_singles_tranche4_scale_eval_protocol_v1.json",
+    "sha256": "c6d7cbcc1970b66fd59ceaf9e74f9ed23889a6190304c118144b7b413fd97e09"
+  }
+}

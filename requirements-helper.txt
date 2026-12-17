@@ -1,0 +1,6 @@
+# Runtime subset for the passive native helper (Python 3.11).
+# Node, the pinned Showdown build/dex, local data caches, and the live reader's
+# reviewed emulator/Frida-server/metadata assets are still required separately.
+-r requirements-helper-core.txt
+-r requirements-ui-runtime.txt
+-r requirements-reader-runtime.txt

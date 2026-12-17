@@ -1,0 +1,59 @@
+Reuniclus @ Sitrus Berry
+Ability: magicguard
+Level: 50
+EVs: 32 HP / 26 Def / 7 SpA / 1 SpD
+Modest Nature
+- Focus Blast
+- Recover
+- Psychic Noise
+- Psychic
+
+Gliscor @ Toxic Orb
+Ability: poisonheal
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Earthquake
+- Protect
+- Toxic
+- Substitute
+
+Dondozo @ Rocky Helmet
+Ability: unaware
+Level: 50
+EVs: 32 HP / 2 Atk / 32 Def
+Adamant Nature
+- Wave Crash
+- Avalanche
+- Rest
+- Earthquake
+
+Primarina @ Leftovers
+Ability: torrent
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Bold Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Energy Ball
+
+Rillaboom @ Miracle Seed
+Ability: grassysurge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Superpower
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Magma Storm

@@ -1,0 +1,106 @@
+{
+  "source_session": "20261001_102701_7e9ff214",
+  "review_basis": "User-confirmed female Indeedee in the second battle; same exact tuple recorded in both battles.",
+  "expected_forms": {
+    "indeedee": "indeedeef"
+  },
+  "events": [
+    {
+      "schema_version": 1,
+      "sequence": 2,
+      "host_monotonic_ns": 32846750000000,
+      "host_utc": "2026-10-01T14:27:03.094520+00:00",
+      "kind": "metadata",
+      "payload": {
+        "sequence": 1,
+        "kind": "metadata",
+        "deviceWallMs": 1790864821773,
+        "sha256": "c2fc7164b5009431940fca93e6bcccca00dbb909de00f7eeb055b75a1608ab57",
+        "layout": "Unity6000_64bit_candidate",
+        "eligibleBytes": 0
+      }
+    },
+    {
+      "schema_version": 1,
+      "sequence": 8946,
+      "host_monotonic_ns": 33368000000000,
+      "host_utc": "2026-10-01T14:35:44.350340+00:00",
+      "kind": "preview_identity_opened",
+      "payload": {
+        "sequence": 8945,
+        "kind": "preview_identity_opened",
+        "deviceWallMs": 1790865343021,
+        "capture_policy": "preview_ui_identity_v1",
+        "generation": 2
+      }
+    },
+    {
+      "schema_version": 1,
+      "sequence": 8947,
+      "host_monotonic_ns": 33368390000000,
+      "host_utc": "2026-10-01T14:35:44.748194+00:00",
+      "kind": "preview_identity_candidate",
+      "payload": {
+        "sequence": 8946,
+        "kind": "preview_identity_candidate",
+        "deviceWallMs": 1790865343418,
+        "capture_policy": "preview_ui_identity_v1",
+        "generation": 2,
+        "preview_active": true,
+        "settled": true,
+        "rows": [
+          {
+            "slot": 0,
+            "personal_id": 248,
+            "form": 0,
+            "gender": 1
+          },
+          {
+            "slot": 1,
+            "personal_id": 876,
+            "form": 1,
+            "gender": 1
+          },
+          {
+            "slot": 2,
+            "personal_id": 395,
+            "form": 0,
+            "gender": 0
+          },
+          {
+            "slot": 3,
+            "personal_id": 655,
+            "form": 0,
+            "gender": 0
+          },
+          {
+            "slot": 4,
+            "personal_id": 26,
+            "form": 0,
+            "gender": 1
+          },
+          {
+            "slot": 5,
+            "personal_id": 900,
+            "form": 0,
+            "gender": 1
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": 1,
+      "sequence": 9418,
+      "host_monotonic_ns": 33421234000000,
+      "host_utc": "2026-10-01T14:36:37.587293+00:00",
+      "kind": "preview_identity_closed",
+      "payload": {
+        "sequence": 9417,
+        "kind": "preview_identity_closed",
+        "deviceWallMs": 1790865396258,
+        "capture_policy": "preview_ui_identity_v1",
+        "generation": 2
+      }
+    }
+  ]
+}

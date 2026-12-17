@@ -1,0 +1,59 @@
+Torterra @ White Herb
+Ability: Shell Armor
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Wood Hammer
+- Headlong Rush
+- Rock Slide
+- Shell Smash
+
+Skeledirge @ Leftovers
+Ability: Unaware
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Calm Nature
+- Torch Song
+- Shadow Ball
+- Yawn
+- Slack Off
+
+Meowscarada @ Choice Scarf
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Flower Trick
+- Triple Axel
+- Knock Off
+- U-turn
+
+Dragapult @ Light Clay
+Ability: Infiltrator
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Timid Nature
+- Shadow Ball
+- Reflect
+- Light Screen
+- Curse
+
+Mawile @ Mawilite
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Play Rough
+- Iron Head
+- Sucker Punch
+- Swords Dance
+
+Samurott-Hisui @ Focus Sash
+Ability: Sharpness
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Razor Shell
+- Ceaseless Edge
+- Aqua Jet
+- Taunt

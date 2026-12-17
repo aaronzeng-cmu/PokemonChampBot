@@ -1,0 +1,59 @@
+Pikachu @ Light Ball
+Ability: lightningrod
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Thunderbolt
+- Volt Tackle
+- Endeavor
+- Fake Out
+
+Primarina @ Sitrus Berry
+Ability: torrent
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Quiet Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Encore
+
+Lopunny @ Mental Herb
+Ability: limber
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Bold Nature
+- Fake Out
+- Close Combat
+- Triple Axel
+- U-turn
+
+Salamence @ Life Orb
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Flamethrower
+
+Latias @ Latiasite
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Mystical Fire
+
+Greninja-Bond @ Focus Sash
+Ability: battlebond
+Level: 50
+EVs: 2 Atk / 32 SpA / 32 Spe
+Modest Nature
+- Dark Pulse
+- Ice Beam
+- Sludge Wave
+- Water Shuriken

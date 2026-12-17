@@ -1,0 +1,57 @@
+Meowscarada @ Focus Sash
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Flower Trick
+- U-turn
+- Triple Axel
+- Knock Off
+
+Quaquaval @ Life Orb
+Ability: Moxie
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Aqua Step
+- Close Combat
+- Triple Axel
+- Upper Hand
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 22 HP / 11 Def / 1 SpA / 32 Spe
+Modest Nature
+- Light of Ruin
+- Protect
+- Chilling Water
+- Moonblast
+
+Kangaskhan @ Silk Scarf
+Ability: Scrappy
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Last Resort
+
+Rotom-Heat @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Timid Nature
+- Overheat
+- Trick
+- Thunderbolt
+- Volt Switch
+
+Garchomp @ Leftovers
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Impish Nature
+- Earthquake
+- Rock Slide
+- Scale Shot
+- Iron Head

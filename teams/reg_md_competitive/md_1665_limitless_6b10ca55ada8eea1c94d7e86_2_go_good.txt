@@ -1,0 +1,59 @@
+Dondozo @ Assault Vest
+Ability: Unaware
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Earthquake
+- Order Up
+- Rock Slide
+- Wave Crash
+
+Tatsugiri-Droopy @ Life Orb
+Ability: Commander
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Pulse
+- Icy Wind
+- Protect
+- Muddy Water
+
+Heatran @ Heatranite
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Magma Storm
+- Protect
+
+Liepard @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Jolly Nature
+- Fake Out
+- Knock Off
+- Protect
+- Charm
+
+Sneasler @ Persim Berry
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Acrobatics
+- Close Combat
+- Dire Claw
+- Protect
+
+Malamar @ Malamarite
+Ability: Contrary
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Protect
+- Psycho Cut
+- Topsy-Turvy
+- Superpower

@@ -1,0 +1,59 @@
+Roserade @ Assault Vest
+Ability: naturalcure
+Level: 50
+EVs: 32 HP / 2 SpA / 32 SpD
+Calm Nature
+- Sludge Bomb
+- Shadow Ball
+- Leaf Storm
+- Dazzling Gleam
+
+Porygon-Z @ Focus Sash
+Ability: download
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Quiet Nature
+- Ice Beam
+- Volt Switch
+- Tri Attack
+- Hyper Beam
+
+Spiritomb @ Rocky Helmet
+Ability: infiltrator
+Level: 50
+EVs: 2 HP / 32 Def / 32 SpD
+Relaxed Nature
+- Foul Play
+- Will-O-Wisp
+- Trick Room
+- Memento
+
+Primarina @ Sitrus Berry
+Ability: torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Flip Turn
+
+Milotic @ Leftovers
+Ability: marvelscale
+Level: 50
+EVs: 31 HP / 32 Def / 3 SpD
+Calm Nature
+- Recover
+- Scald
+- Mirror Coat
+- Haze
+
+Lucario @ Choice Scarf
+Ability: innerfocus
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Dark Pulse
+- Aura Sphere
+- Flash Cannon
+- Vacuum Wave

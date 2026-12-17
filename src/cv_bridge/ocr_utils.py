@@ -229,6 +229,7 @@ def parse_hp_text(
     known_max: int | None = None,
     scale: int = 3,
     min_conf: float = 0.0,
+    require_fraction: bool = False,
 ) -> tuple[int, int] | None:
     """Read a ``current/max`` HP fraction from a HUD crop.
 
@@ -247,6 +248,13 @@ def parse_hp_text(
         current, maximum = int(match.group(1)), int(match.group(2))
         if maximum > 0 and current <= maximum * _MAX_HP_SLACK:
             return current, maximum
+    if require_fraction:
+        # At native scale the tilted slash often reads as 1 or 7. Require the
+        # entire fraction and a three-digit maximum, validated against the roster.
+        joined = re.fullmatch(r"(\d{1,3})[17](\d{3})", text)
+        if joined and 0 <= int(joined[1]) <= int(joined[2]) <= 450:
+            return int(joined[1]), int(joined[2])
+        return None
 
     digits = _DIGITS_RE.findall(text)
     if not digits:
@@ -263,11 +271,23 @@ def parse_hp_text(
 
     if len(digits) >= 2:
         current, maximum = int(digits[0]), int(digits[1])
-        if maximum > 0 and current <= maximum * _MAX_HP_SLACK:
+        if 0 < maximum <= 450 and current <= maximum * _MAX_HP_SLACK:
             return current, maximum
 
-    # Single number with no reference: assume it is the current value at full HP.
+    # Recover slash misread as '1'/'7' in a run-on fraction (e.g. "1517151" ->
+    # 151/151, "1641197" -> 164/197, even with a stray prefix token like "8 1641197").
+    for tok in reversed(digits):
+        if len(tok) >= 5:
+            for sep_idx in range(1, len(tok) - 2):
+                if tok[sep_idx] not in ("1", "7"):
+                    continue
+                lhs, rhs = int(tok[:sep_idx]), int(tok[sep_idx + 1 :])
+                if 50 <= rhs <= 450 and 0 <= lhs <= rhs:
+                    return lhs, rhs
+
     value = int(digits[0])
+    if value > 450:
+        return None
     return value, value
 
 
@@ -279,19 +299,19 @@ def parse_hp_percent(
     min_conf: float = 0.0,
 ) -> float | None:
     """Read an enemy ``NN%`` HP readout. Returns percent in ``[0, 100]`` or ``None``."""
-    processed = preprocess_hp_crop(cropped_image, scale=scale)
-    if processed is None:
-        return None
-
-    text = _read_text(reader, processed, _PERCENT_ALLOWLIST, min_conf=min_conf)
-
-    match = _PERCENT_RE.search(text)
-    if match:
-        return float(min(100, max(0, int(match.group(1)))))
-
-    digits = _DIGITS_RE.findall(text)
-    if digits:
-        return float(min(100, max(0, int(digits[0]))))
+    # A different resize can separate the percent glyph from an extra OCR digit (58% -> 581%).
+    for crop_scale in (scale, 2 if scale != 2 else 3):
+        processed = preprocess_hp_crop(cropped_image, scale=crop_scale)
+        if processed is None:
+            return None
+        text = _read_text(reader, processed, _PERCENT_ALLOWLIST, min_conf=min_conf)
+        percent = _PERCENT_RE.search(text)
+        digits = _DIGITS_RE.search(text)
+        if digits is None:
+            return None
+        value = int(percent.group(1) if percent else digits.group())
+        if value <= 100:
+            return float(value)
     return None
 
 
@@ -351,3 +371,27 @@ def get_hp_percentage_from_bar(cropped_image: np.ndarray) -> float:
     height = bar_mask.shape[0]
     filled_cols = int(np.count_nonzero(col_counts > max(1, height * 0.15)))
     return float(filled_cols) / float(width)
+
+
+def get_hp_bar_right_edge(cropped_image: np.ndarray) -> float:
+    """Estimate HP bar fill from the rightmost filled bar column in ``[0.0, 1.0]``.
+
+    Unlike :func:`get_hp_percentage_from_bar`, which counts every bar-coloured
+    column and undercounts full ally bars when white ``cur/max`` digits sit on
+    top of the bar, the rightmost filled column tracks the visual bar's fill
+    edge even through overlaid white text.
+    """
+    bar_mask = _hp_bar_colour_mask(cropped_image)
+    if bar_mask is None:
+        return 0.0
+
+    width = bar_mask.shape[1]
+    if width == 0:
+        return 0.0
+
+    col_counts = bar_mask.sum(axis=0)
+    height = bar_mask.shape[0]
+    filled_indices = np.flatnonzero(col_counts > max(1, height * 0.15))
+    if filled_indices.size == 0:
+        return 0.0
+    return float(int(filled_indices[-1]) + 1) / float(width)

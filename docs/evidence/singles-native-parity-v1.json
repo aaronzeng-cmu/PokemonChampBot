@@ -1,0 +1,169 @@
+{
+  "schema": "singles-native-parity-v1",
+  "generated_at_utc": "2026-12-06T20:10:01.347249+00:00",
+  "regulation": "MD",
+  "singles_format": "gen9championsbssregmd",
+  "pikapro_version": "0.3.0",
+  "showdown_engine_dir": "C:\\Projects\\Fun\\PokemonChampBot\\vendor\\showdown-engine\\node_modules\\pokemon-showdown",
+  "observation_layout": {
+    "raw_width": 1688,
+    "encoded_size": 1858,
+    "slot_size": 15,
+    "total_actions": 135,
+    "preview_orders": 120
+  },
+  "showdown_channel_parity": [
+    {
+      "scenario": "dev_carryover_bring3_switch_terminal",
+      "ended": true,
+      "winner_showdown": "p2",
+      "winner_pikapro_channel": "p2",
+      "winner_match": true,
+      "decisions_checked": 18,
+      "unknown_lines": 0,
+      "channel_error": null,
+      "parity_ok": true,
+      "first_divergent_turn": null,
+      "divergence_detail": null,
+      "mechanics_observed": {
+        "preview": true,
+        "switch": true,
+        "mega": true,
+        "forced_switch": true,
+        "trapped_no_switch": false,
+        "disabled_move": false,
+        "last_mon_no_switch": true
+      }
+    },
+    {
+      "scenario": "dev_cbd_m9_newcomers_terminal",
+      "ended": true,
+      "winner_showdown": "p2",
+      "winner_pikapro_channel": "p2",
+      "winner_match": true,
+      "decisions_checked": 13,
+      "unknown_lines": 0,
+      "channel_error": null,
+      "parity_ok": true,
+      "first_divergent_turn": null,
+      "divergence_detail": null,
+      "mechanics_observed": {
+        "preview": true,
+        "switch": true,
+        "mega": true,
+        "forced_switch": true,
+        "trapped_no_switch": false,
+        "disabled_move": false,
+        "last_mon_no_switch": true
+      }
+    },
+    {
+      "scenario": "dev_mixed_cohort_terminal",
+      "ended": true,
+      "winner_showdown": "p2",
+      "winner_pikapro_channel": "p2",
+      "winner_match": true,
+      "decisions_checked": 12,
+      "unknown_lines": 0,
+      "channel_error": null,
+      "parity_ok": true,
+      "first_divergent_turn": null,
+      "divergence_detail": null,
+      "mechanics_observed": {
+        "preview": true,
+        "switch": true,
+        "mega": true,
+        "forced_switch": true,
+        "trapped_no_switch": false,
+        "disabled_move": false,
+        "last_mon_no_switch": true
+      }
+    },
+    {
+      "scenario": "mechanics_av_pivot_mega_terminal",
+      "ended": true,
+      "winner_showdown": "p1",
+      "winner_pikapro_channel": "p1",
+      "winner_match": true,
+      "decisions_checked": 15,
+      "unknown_lines": 0,
+      "channel_error": null,
+      "parity_ok": true,
+      "first_divergent_turn": null,
+      "divergence_detail": null,
+      "mechanics_observed": {
+        "preview": true,
+        "switch": true,
+        "mega": true,
+        "forced_switch": true,
+        "trapped_no_switch": false,
+        "disabled_move": true,
+        "last_mon_no_switch": true
+      }
+    },
+    {
+      "scenario": "mechanics_shadow_tag_trapping_terminal",
+      "ended": true,
+      "winner_showdown": "p1",
+      "winner_pikapro_channel": "p1",
+      "winner_match": true,
+      "decisions_checked": 14,
+      "unknown_lines": 0,
+      "channel_error": null,
+      "parity_ok": true,
+      "first_divergent_turn": null,
+      "divergence_detail": null,
+      "mechanics_observed": {
+        "preview": true,
+        "switch": true,
+        "mega": true,
+        "forced_switch": true,
+        "trapped_no_switch": false,
+        "disabled_move": true,
+        "last_mon_no_switch": true
+      }
+    },
+    {
+      "scenario": "mechanics_magma_storm_confirmed_trapping_terminal",
+      "ended": true,
+      "winner_showdown": "p1",
+      "winner_pikapro_channel": "p1",
+      "winner_match": true,
+      "decisions_checked": 14,
+      "unknown_lines": 0,
+      "channel_error": null,
+      "parity_ok": true,
+      "first_divergent_turn": null,
+      "divergence_detail": null,
+      "mechanics_observed": {
+        "preview": true,
+        "switch": true,
+        "mega": false,
+        "forced_switch": true,
+        "trapped_no_switch": true,
+        "disabled_move": false,
+        "last_mon_no_switch": true
+      }
+    }
+  ],
+  "native_pikapro_mechanics": {
+    "assault_vest_disabled_move_ok": true,
+    "bring3_lead_and_reserves_ok": true,
+    "pivot_uturn_forced_switch_ok": true,
+    "mega_choice_before_evo_ok": true,
+    "bench_identity_after_switch_ok": true,
+    "mega_choice_removed_after_evo_ok": true,
+    "confirmed_trapping_no_switch_ok": true,
+    "truncation_max_turns_ok": true,
+    "all_native_mechanics_ok": true
+  },
+  "unrevealed_opponent_invariance": {
+    "steps_compared": 3,
+    "max_obs_abs_diff": 0.0,
+    "max_policy_logprob_abs_diff": 0.0,
+    "max_value_abs_diff": 0.0,
+    "invariance_exact_zero": true
+  },
+  "all_passed": true,
+  "elapsed_seconds": 0.47
+}

@@ -1,0 +1,59 @@
+Blastoise @ Blastoisinite
+Ability: Rain Dish
+Level: 50
+EVs: 19 HP / 5 Def / 25 SpA / 17 Spe
+Modest Nature
+- Water Pulse
+- Dark Pulse
+- Aura Sphere
+- Aqua Jet
+
+Ceruledge @ Focus Sash
+Ability: Weak Armor
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Poltergeist
+- Bitter Blade
+- Shadow Sneak
+- Swords Dance
+
+Scizor @ Metal Coat
+Ability: Technician
+Level: 50
+EVs: 30 HP / 30 Atk / 1 Def / 5 Spe
+Adamant Nature
+- Bullet Punch
+- Close Combat
+- Knock Off
+- Swords Dance
+
+Kangaskhan @ Kangaskhanite
+Ability: Scrappy
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Double-Edge
+- Earthquake
+- Ice Punch
+- Sucker Punch
+
+Ninetales-Alola @ Never-Melt Ice
+Ability: Snow Warning
+Level: 50
+EVs: 7 HP / 1 Def / 29 SpA / 29 Spe
+Timid Nature
+- Blizzard
+- Freeze-Dry
+- Nasty Plot
+- Aurora Veil
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Wave Crash
+- Last Respects
+- Flip Turn
+- Aqua Jet

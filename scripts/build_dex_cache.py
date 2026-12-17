@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Champions dex cache from local pokemon-showdown data."""
+"""Build the Champions move/ability cache (teams/meta/dex_<reg>.json) from the pinned Showdown data."""
 
 from __future__ import annotations
 
@@ -9,12 +9,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from config.regulation import REGULATION
 from config.settings import DEX_CACHE_PATH, SHOWDOWN_DATA_DIR
 from src.core.planning.dex_cache import build_dex_cache, save_dex_cache
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build the Regulation M-C dex cache")
+    parser = argparse.ArgumentParser(description=f"Build the Regulation {REGULATION.display} dex cache")
     parser.add_argument(
         "--showdown-data",
         type=Path,
@@ -32,7 +33,7 @@ def main() -> None:
     if not args.showdown_data.is_dir():
         raise FileNotFoundError(
             f"Showdown data not found at {args.showdown_data}. "
-            "Clone pokemon-showdown or set SHOWDOWN_DATA_DIR."
+            "Run scripts/setup_showdown_engine.py or set SHOWDOWN_DATA_DIR."
         )
 
     cache = build_dex_cache(args.showdown_data)

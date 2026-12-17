@@ -1,0 +1,59 @@
+Floette-Eternal @ Floettite
+Ability: Symbiosis
+Level: 50
+EVs: 2 HP / 8 Def / 24 SpA / 32 Spe
+Timid Nature
+- Light of Ruin
+- Draining Kiss
+- Calm Mind
+- Psychic
+
+Starmie @ Starminite
+Ability: Natural Cure
+Level: 50
+EVs: 10 HP / 30 Atk / 1 Def / 25 Spe
+Jolly Nature
+- Liquidation
+- Flip Turn
+- Psycho Cut
+- Aqua Jet
+
+Hippowdon @ Leftovers
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 15 Def / 17 SpD / 2 Spe
+Impish Nature
+- Earthquake
+- Yawn
+- Stealth Rock
+- Slack Off
+
+Rotom-Heat @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Overheat
+- Volt Switch
+- Thunderbolt
+- Trick
+
+Kingambit @ Black Glasses
+Ability: Supreme Overlord
+Level: 50
+EVs: 23 HP / 32 Atk / 11 Spe
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance
+
+Scizor @ Sitrus Berry
+Ability: Technician
+Level: 50
+EVs: 32 HP / 2 Atk / 32 Def
+Impish Nature
+- Bullet Punch
+- Knock Off
+- U-turn
+- Defog

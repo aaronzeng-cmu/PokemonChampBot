@@ -1,0 +1,59 @@
+Latios @ Life Orb
+Ability: levitate
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Ice Beam
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Magma Storm
+
+Latias @ Choice Specs
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 SpA / 32 Spe
+Bold Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Draco Meteor
+
+Meowscarada @ Focus Sash
+Ability: protean
+Level: 50
+EVs: 32 Atk / 1 Def / 1 SpD / 32 Spe
+Naive Nature
+- Triple Axel
+- Flower Trick
+- U-turn
+- Sucker Punch
+
+Golisopod @ Choice Band
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Spe
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Swords Dance
+
+Salamence @ Salamencite
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Roost

@@ -14,11 +14,12 @@ declared system and flagged when they cannot be that system.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable, Mapping
+from typing import Any, Iterable, Mapping, Sequence
 
-from poke_env.teambuilder import Teambuilder
+from src.core.data.species_key import roster_species_key
 
 from .contracts import (
     BattleSnapshot,
@@ -33,10 +34,12 @@ from .contracts import (
     SLOTS,
     Side,
     SlotId,
+    SpeedOrderFact,
     from_own_team,
     known_fact,
     manual,
     observed,
+    parse_speed_order_fact,
     unknown_fact,
 )
 from .dex import ChampionsDex, to_id
@@ -59,6 +62,37 @@ SPEC_VERSION = 1
 _SIDE_KEYS: Mapping[str, Side] = {"us": "us", "them": "them", "ours": "us", "opponent": "them"}
 _TIMED_SIDE_CONDITIONS = frozenset({"tailwind", "reflect", "lightscreen", "auroraveil", "safeguard", "mist"})
 _LAYERED_SIDE_CONDITIONS = frozenset({"spikes", "toxicspikes"})
+
+
+def _speed_order_facts(raw: Any) -> tuple[SpeedOrderFact, ...]:
+    if not isinstance(raw, (list, tuple)):
+        return ()
+    out: list[SpeedOrderFact] = []
+    seen: set[tuple[Any, ...]] = set()
+    for row in raw:
+        fact = parse_speed_order_fact(row)
+        if fact is None:
+            continue
+        key = (
+            fact.faster,
+            fact.slower,
+            fact.trick_room,
+            fact.faster_boost,
+            fact.slower_boost,
+            fact.faster_tailwind,
+            fact.slower_tailwind,
+            fact.faster_paralyzed,
+            fact.slower_paralyzed,
+            fact.strict,
+            fact.trusted,
+            fact.evidence_id,
+            fact.confounders,
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(fact)
+    return tuple(out)
 
 
 class SpecError(ValueError):
@@ -88,6 +122,19 @@ class TeamMember:
         }
 
 
+def normalize_team_paste(text: str) -> str:
+    """Accept common clipboard line endings and spacing without changing sets."""
+
+    lines = str(text).lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
+    lines = lines.replace("\u00a0", " ").replace("\u202f", " ").split("\n")
+    normalized = []
+    for line in lines:
+        line = line.strip()
+        line = re.sub(r"^(?:evs?|stat\s+points?)\s*:", "EVs:", line, flags=re.IGNORECASE)
+        normalized.append(line)
+    return "\n".join(normalized).strip() + "\n"
+
+
 def parse_team_paste(
     text: str,
     *,
@@ -98,14 +145,21 @@ def parse_team_paste(
     ``stat_system="auto"`` keeps Champions stat points when the numbers fit and
     flags the record otherwise; it never rescales a spread to make it fit.
     """
+    text = normalize_team_paste(text)
+    if not text.strip():
+        raise SpecError("Paste a team before importing")
     try:
+        from poke_env.teambuilder import Teambuilder
+
         parsed = Teambuilder.parse_showdown_team(text)
     except Exception as exc:  # poke-env raises bare exceptions here
         raise SpecError(f"Invalid Showdown export: {exc}") from exc
 
     issues: list[str] = []
     members: list[TeamMember] = []
-    blocks = [block.strip() for block in text.strip().split("\n\n") if block.strip()]
+    blocks = [block.strip() for block in re.split(r"\n\s*\n+", text.strip()) if block.strip()]
+    if len(parsed) != len(blocks):
+        raise SpecError("Team entries could not be separated; leave one blank line between Pokémon")
     for index, mon in enumerate(parsed):
         species = str(mon.species or mon.nickname or "").strip()
         if not species:
@@ -220,6 +274,26 @@ def _field_effect(entry: Any, effect_id: str = "", *, provenance: Provenance) ->
     raise SpecError(f"Cannot read field effect from {entry!r}")
 
 
+def _fainted_species(raw: Any) -> dict[str, tuple[str, ...]]:
+    """Species that have fainted on each side, including ones that already left."""
+
+    if not isinstance(raw, Mapping):
+        return {}
+    out: dict[str, tuple[str, ...]] = {}
+    for side in ("us", "them"):
+        names = raw.get(side) or ()
+        if isinstance(names, str):
+            names = (names,)
+        keys = tuple(dict.fromkeys(
+            roster_species_key(item) or to_id(item)
+            for item in names
+            if item
+        ))
+        if keys:
+            out[side] = keys
+    return out
+
+
 def _field_conditions(spec: Mapping[str, Any]) -> FieldConditions:
     raw = spec.get("field") or {}
     provenance = Provenance.OBSERVED
@@ -275,6 +349,15 @@ def _boost_map(entry: Mapping[str, Any]) -> Mapping[str, int] | None:
     return {str(key): int(value) for key, value in boosts.items()}
 
 
+def _gender_fact(entry: Mapping[str, Any], entity_id: str):
+    gender = entry.get("gender")
+    if gender is None or gender == "":
+        return unknown_fact(entity_id=entity_id, field_name="gender")
+    if gender not in ("M", "F", "N"):
+        raise SpecError(f"{entity_id}: gender must be M, F or N")
+    return observed(gender, lifetime=FactLifetime.ROSTER, entity_id=entity_id, field_name="gender")
+
+
 def _pokemon_state_for_us(
     entity_id: str,
     member: TeamMember | None,
@@ -321,7 +404,29 @@ def _pokemon_state_for_us(
         if max_hp:
             hp = hp_observed_exact(max_hp, max_hp)
 
-    moves = tuple(str(move) for move in (entry.get("moves") or (member.moves if member else ())))
+    paste_moves = tuple(str(move) for move in (member.moves if member else ()) if str(move).strip())
+    observed_moves = tuple(str(move) for move in (entry.get("moves") or ()) if str(move).strip())
+    moves = paste_moves or observed_moves
+    item_absent = bool(entry.get("item_absent"))
+    paste_item = str(member.item) if member and member.item else ""
+    observed_item = str(entry.get("item") or "").strip()
+    paste_ability = str(member.ability) if member and member.ability else ""
+    observed_ability = str(entry.get("ability") or "").strip()
+    notes = ("item_absent",) if item_absent else ()
+    if item_absent:
+        item_fact = observed("", entity_id=entity_id, field_name="item")
+    elif observed_item:
+        item_fact = from_own_team(observed_item, entity_id=entity_id, field_name="item")
+    elif paste_item:
+        item_fact = from_own_team(paste_item, entity_id=entity_id, field_name="item")
+    else:
+        item_fact = unknown_fact(entity_id=entity_id, field_name="item")
+    if observed_ability:
+        ability_fact = from_own_team(observed_ability, entity_id=entity_id, field_name="ability")
+    elif paste_ability:
+        ability_fact = from_own_team(paste_ability, entity_id=entity_id, field_name="ability")
+    else:
+        ability_fact = unknown_fact(entity_id=entity_id, field_name="ability")
     return PokemonState(
         entity_id=entity_id,
         side="us",
@@ -329,19 +434,16 @@ def _pokemon_state_for_us(
         slot=slot,
         species=from_own_team(current_species or species, entity_id=entity_id, field_name="species"),
         base_species=from_own_team(species, entity_id=entity_id, field_name="base_species"),
-        types=from_own_team(dex.types_of(current_species or species), entity_id=entity_id, field_name="types"),
+        types=(
+            observed(tuple(to_id(item) for item in entry["types"] if item), entity_id=entity_id, field_name="types")
+            if isinstance(entry.get("types"), (list, tuple)) and entry.get("types")
+            else from_own_team(dex.types_of(current_species or species), entity_id=entity_id, field_name="types")
+        ),
         level=int(entry.get("level") or (member.level if member else 50)),
-        item=from_own_team(
-            str(entry["item"]) if "item" in entry else (member.item if member else ""),
-            entity_id=entity_id,
-            field_name="item",
-        ),
-        original_item=from_own_team(member.item if member else "", entity_id=entity_id, field_name="original_item"),
-        ability=from_own_team(
-            str(entry["ability"]) if "ability" in entry else (member.ability if member else ""),
-            entity_id=entity_id,
-            field_name="ability",
-        ),
+        item=item_fact,
+        original_item=from_own_team(paste_item, entity_id=entity_id, field_name="original_item"),
+        ability=ability_fact,
+        gender=_gender_fact(entry, entity_id),
         status=observed(str(entry.get("status") or ""), entity_id=entity_id, field_name="status"),
         hp=observed(hp, entity_id=entity_id, field_name="hp") if hp else unknown_fact(entity_id=entity_id, field_name="hp"),
         boosts=observed(_boost_map(entry) or {}, entity_id=entity_id, field_name="boosts"),
@@ -361,6 +463,7 @@ def _pokemon_state_for_us(
         ),
         tera_type=from_own_team(member.tera_type if member else "", entity_id=entity_id, field_name="tera_type"),
         display_name=str(entry.get("label") or (member.nickname if member else "") or species),
+        notes=notes,
     )
 
 
@@ -400,6 +503,22 @@ def _pokemon_state_for_them(
             return unknown_fact(entity_id=entity_id, field_name=field_name)
         return observed(str(entry[field_name]), entity_id=entity_id, field_name=field_name)
 
+    item_absent = bool(entry.get("item_absent"))
+    notes = ("item_absent",) if item_absent else ()
+    if item_absent:
+        item_fact = observed("", entity_id=entity_id, field_name="item")
+    else:
+        item_fact = optional("item")
+    revealed_items = tuple(str(item) for item in (entry.get("revealed_items") or ()) if item)
+    if "original_item" in entry and entry.get("original_item"):
+        original_item = optional("original_item")
+    elif revealed_items:
+        original_item = observed(revealed_items[0], entity_id=entity_id, field_name="original_item")
+    elif item_absent:
+        original_item = unknown_fact(entity_id=entity_id, field_name="original_item")
+    else:
+        original_item = optional("item")
+
     displayed = entry.get("displayed_stats")
     stats_fact = unknown_fact(entity_id=entity_id, field_name="final_stats")
     if displayed:
@@ -411,6 +530,29 @@ def _pokemon_state_for_them(
             notes=("typed_from_summary_screen",),
         )
 
+    species_candidates = tuple(
+        dict.fromkeys(
+            to_id(item)
+            for item in (entry.get("species_candidates") or ())
+            if item and dex.species(item) is not None
+        )
+    )
+    if current_species:
+        species_candidates = ()
+
+    raw_types = entry.get("types")
+    if raw_types:
+        type_ids = tuple(to_id(item) for item in raw_types if item)
+        types_fact = (
+            observed(type_ids, entity_id=entity_id, field_name="types")
+            if type_ids
+            else unknown_fact(entity_id=entity_id, field_name="types")
+        )
+    elif len({dex.types_of(item) for item in species_candidates}) > 1:
+        types_fact = unknown_fact(entity_id=entity_id, field_name="types")
+    else:
+        types_fact = observed(dex.types_of(current_species or species), entity_id=entity_id, field_name="types")
+
     return PokemonState(
         entity_id=entity_id,
         side="them",
@@ -418,11 +560,12 @@ def _pokemon_state_for_them(
         slot=slot,
         species=observed(current_species or species, entity_id=entity_id, field_name="species"),
         base_species=observed(species, entity_id=entity_id, field_name="base_species"),
-        types=observed(dex.types_of(current_species or species), entity_id=entity_id, field_name="types"),
+        types=types_fact,
         level=int(entry.get("level") or 50),
-        item=optional("item"),
-        original_item=optional("original_item") if "original_item" in entry else optional("item"),
+        item=item_fact,
+        original_item=original_item,
         ability=optional("ability"),
+        gender=_gender_fact(entry, entity_id),
         status=observed(str(entry.get("status") or ""), entity_id=entity_id, field_name="status"),
         hp=observed(hp, entity_id=entity_id, field_name="hp") if hp else unknown_fact(entity_id=entity_id, field_name="hp"),
         boosts=observed(_boost_map(entry) or {}, entity_id=entity_id, field_name="boosts"),
@@ -433,6 +576,13 @@ def _pokemon_state_for_them(
         mega_evolved=observed(mega, entity_id=entity_id, field_name="mega_evolved"),
         mega_capable=unknown_fact(entity_id=entity_id, field_name="mega_capable"),
         display_name=str(entry.get("label") or species),
+        species_candidates=species_candidates,
+        native_identity_candidate=(
+            dict(entry["native_identity_candidate"])
+            if isinstance(entry.get("native_identity_candidate"), Mapping)
+            else None
+        ),
+        notes=notes,
     )
 
 
@@ -446,10 +596,40 @@ class SpecSnapshot:
     issues: tuple[str, ...] = ()
 
 
+def _own_member_lookup(members: Sequence[TeamMember]) -> dict[str, TeamMember]:
+    lookup: dict[str, TeamMember] = {}
+    for member in members:
+        sid = to_id(member.species)
+        lookup[sid] = member
+        key = roster_species_key(sid)
+        if key:
+            lookup.setdefault(key, member)
+    return lookup
+
+
+def _own_member_for(species: str, lookup: Mapping[str, TeamMember]) -> TeamMember | None:
+    sid = to_id(species)
+    if sid in lookup:
+        return lookup[sid]
+    key = roster_species_key(sid)
+    return lookup.get(key) if key else None
+
+
+def _store_own_set(own_sets: dict[str, Mapping[str, Any]], entity_id: str, member: TeamMember) -> None:
+    payload = member.as_own_set()
+    own_sets[entity_id] = payload
+    sid = to_id(member.species)
+    if sid:
+        own_sets.setdefault(sid, payload)
+    key = roster_species_key(sid)
+    if key:
+        own_sets.setdefault(key, payload)
+
+
 def snapshot_from_spec(spec: Mapping[str, Any], dex: ChampionsDex) -> SpecSnapshot:
     """Build a :class:`BattleSnapshot` from a spec document."""
     members, issues = _members_from_spec(spec)
-    by_species = {to_id(member.species): member for member in members}
+    lookup = _own_member_lookup(members)
 
     mons: dict[str, PokemonState] = {}
     actives: dict[tuple[Side, SlotId], str] = {}
@@ -458,22 +638,40 @@ def snapshot_from_spec(spec: Mapping[str, Any], dex: ChampionsDex) -> SpecSnapsh
     us_entries = spec.get("us") or {}
     them_entries = spec.get("them") or {}
 
-    # Our roster keeps its paste order so entity ids stay stable across turns.
-    member_entity = {to_id(member.species): f"us:{index}" for index, member in enumerate(members)}
+    # Our roster keeps its paste order so entity ids stay stable across turns
+    # and mega/gender formes still resolve to the same us:N id.
     for slot in SLOTS:
         entry = us_entries.get(slot)
         if not entry:
             continue
-        species = to_id(entry.get("species") or "")
-        member = by_species.get(species)
-        entity_id = member_entity.get(species) or f"us:slot{slot}"
+        species = str(entry.get("species") or "")
+        member = _own_member_for(species, lookup)
         roster_index = members.index(member) if member is not None else None
+        entity_id = f"us:{roster_index}" if roster_index is not None else f"us:slot{slot}"
         mons[entity_id] = _pokemon_state_for_us(
             entity_id, member, entry, slot=slot, roster_index=roster_index, dex=dex
         )
         actives[("us", slot)] = entity_id
         if member is not None:
-            own_sets[entity_id] = member.as_own_set()
+            _store_own_set(own_sets, entity_id, member)
+
+    for index, entry in enumerate(spec.get("us_unslotted") or ()):
+        if not isinstance(entry, Mapping):
+            continue
+        species = str(entry.get("species") or "")
+        if not species:
+            continue
+        member = _own_member_for(species, lookup)
+        entity_id = f"us:unslotted:{index}"
+        roster_index = members.index(member) if member is not None else None
+        try:
+            mons[entity_id] = _pokemon_state_for_us(
+                entity_id, member, entry, slot=None, roster_index=roster_index, dex=dex
+            )
+        except (SpecError, KeyError):
+            continue
+        if member is not None:
+            _store_own_set(own_sets, entity_id, member)
 
     for index, member in enumerate(members):
         entity_id = f"us:{index}"
@@ -483,7 +681,7 @@ def snapshot_from_spec(spec: Mapping[str, Any], dex: ChampionsDex) -> SpecSnapsh
         mons[entity_id] = _pokemon_state_for_us(
             entity_id, member, bench_entry, slot=None, roster_index=index, dex=dex
         )
-        own_sets[entity_id] = member.as_own_set()
+        _store_own_set(own_sets, entity_id, member)
 
     preview = tuple(str(name) for name in (spec.get("them_preview") or ()))
     preview_ids = {to_id(name): f"them:{index}" for index, name in enumerate(preview)}
@@ -503,6 +701,20 @@ def snapshot_from_spec(spec: Mapping[str, Any], dex: ChampionsDex) -> SpecSnapsh
             entity_id, entry, slot=slot, roster_index=roster_index, dex=dex
         )
         actives[("them", slot)] = entity_id
+
+    for index, entry in enumerate(spec.get("them_unslotted") or ()):
+        if not isinstance(entry, Mapping):
+            continue
+        species = to_id(entry.get("species") or "")
+        if not species:
+            continue
+        entity_id = f"them:unslotted:{index}"
+        try:
+            mons[entity_id] = _pokemon_state_for_them(
+                entity_id, entry, slot=None, roster_index=None, dex=dex
+            )
+        except (SpecError, KeyError):
+            continue
 
     for entry in spec.get("them_bench") or ():
         species = to_id(entry.get("species") or "")
@@ -548,6 +760,13 @@ def snapshot_from_spec(spec: Mapping[str, Any], dex: ChampionsDex) -> SpecSnapsh
         ),
         source=str(spec.get("source") or "spec"),
         notes=tuple(spec.get("notes") or ()),
+        observed_speed_order=_speed_order_facts(spec.get("observed_speed_order")),
+        match_stage=str(spec.get("match_stage") or "waiting"),
+        replacement_slots=tuple(slot for slot in (spec.get("replacement_slots") or ())
+                                if slot in SLOTS),
+        fainted_species=_fainted_species(spec.get("fainted_species")),
+        mega_used_sides=tuple(side for side in (spec.get("mega_used_sides") or ())
+                              if side in ("us", "them")),
     )
     return SpecSnapshot(snapshot=snapshot, own_sets=own_sets, members=members, issues=issues)
 

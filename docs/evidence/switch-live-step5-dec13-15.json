@@ -1,0 +1,6220 @@
+{
+ "decisions": [
+  {
+   "id": "c01_d00",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-41-19",
+   "format": "singles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -1.0,
+   "end_s": 10.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 0.97,
+   "latency_s": 1.97,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Lead: Baxcalibur  |  Back: Salamence, Archaludon"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.834,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.64,
+   "refreshes": 0
+  },
+  {
+   "id": "c01_d01",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-41-19",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 81.0,
+   "end_s": 85.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 81.86,
+   "latency_s": 0.86,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Icicle Spear"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.995,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.42,
+   "refreshes": 0
+  },
+  {
+   "id": "c01_d02",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-41-19",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 102.0,
+   "end_s": 105.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 102.41,
+   "latency_s": 0.41,
+   "timer_left_s": 44.6,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Glaive Rush"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.568,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.0,
+   "refreshes": 0
+  },
+  {
+   "id": "c01_d03",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-41-19",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 3,
+   "start_s": 139.5,
+   "end_s": 147.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 139.99,
+   "latency_s": 0.49,
+   "timer_left_s": 44.5,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Glaive Rush"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.35,
+   "refreshes": 0
+  },
+  {
+   "id": "c01_d04",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-41-19",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 3,
+   "start_s": 185.0,
+   "end_s": 187.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 185.89,
+   "latency_s": 0.89,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Switch in: Salamence"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 8.51,
+   "refreshes": 0
+  },
+  {
+   "id": "c01_d05",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-41-19",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 4,
+   "start_s": 195.0,
+   "end_s": 197.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 195.51,
+   "latency_s": 0.51,
+   "timer_left_s": 44.5,
+   "late": false,
+   "commands": [
+    "Salamence: [MEGA] Double-Edge"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.997,
+   "stale_at_open": true,
+   "status_journal": "screen_changes_only",
+   "stale_cleared_after_s": 0.51,
+   "ready_after_close_s": 1.56,
+   "refreshes": 0
+  },
+  {
+   "id": "c01_d06",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-41-19",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 5,
+   "start_s": 237.5,
+   "end_s": 241.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 238.07,
+   "latency_s": 0.57,
+   "timer_left_s": 44.4,
+   "late": false,
+   "commands": [
+    "Salamence: Draco Meteor"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    5
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.994,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.75,
+   "refreshes": 0
+  },
+  {
+   "id": "c01_d07",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-41-19",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 6,
+   "start_s": 264.0,
+   "end_s": 266.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 265.07,
+   "latency_s": 1.07,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Salamence: Earthquake"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    6
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.571,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.61,
+   "refreshes": 0
+  },
+  {
+   "id": "c01_d08",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-41-19",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 7,
+   "start_s": 283.5,
+   "end_s": 287.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 284.11,
+   "latency_s": 0.61,
+   "timer_left_s": 44.4,
+   "late": false,
+   "commands": [
+    "Salamence: Earthquake"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    7
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.938,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.6,
+   "refreshes": 0
+  },
+  {
+   "id": "c01_d09",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-41-19",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 8,
+   "start_s": 307.5,
+   "end_s": 310.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 308.52,
+   "latency_s": 1.02,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Salamence: Double-Edge"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    8
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.9,
+   "refreshes": 0
+  },
+  {
+   "id": "c01_d10",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-41-19",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 8,
+   "start_s": 324.5,
+   "end_s": 326.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 325.61,
+   "latency_s": 1.11,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Switch in: Archaludon"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    8
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 3.55,
+   "refreshes": 0
+  },
+  {
+   "id": "c01_d11",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-41-19",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 9,
+   "start_s": 331.5,
+   "end_s": 334.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 332.21,
+   "latency_s": 0.71,
+   "timer_left_s": 44.3,
+   "late": false,
+   "commands": [
+    "Archaludon: Thunderbolt"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    9
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.996,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.34,
+   "refreshes": 0
+  },
+  {
+   "id": "c01_d12",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-41-19",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 10,
+   "start_s": 358.0,
+   "end_s": 359.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 358.74,
+   "latency_s": 0.74,
+   "timer_left_s": 44.3,
+   "late": false,
+   "commands": [
+    "Archaludon: Thunderbolt"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    10
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.995,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.73,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d00",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -2.0,
+   "end_s": 12.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 0.74,
+   "latency_s": 2.74,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Lead: Baxcalibur  |  Back: Gholdengo, Salamence"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.791,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 0.0,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d01",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 107.0,
+   "end_s": 113.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 108.32,
+   "latency_s": 1.32,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Earthquake"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.632,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.0,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d02",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 131.0,
+   "end_s": 136.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 131.91,
+   "latency_s": 0.91,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Earthquake"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.793,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.24,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d03",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 3,
+   "start_s": 150.5,
+   "end_s": 155.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 151.84,
+   "latency_s": 1.34,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Glaive Rush"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.681,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 4.39,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d04",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 4,
+   "start_s": 173.0,
+   "end_s": 178.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 173.89,
+   "latency_s": 0.89,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Ice Shard"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.648,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.91,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d05",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 5,
+   "start_s": 201.0,
+   "end_s": 204.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 202.05,
+   "latency_s": 1.05,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Earthquake"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    5
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.998,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 3.93,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d06",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 6,
+   "start_s": 224.5,
+   "end_s": 228.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 225.78,
+   "latency_s": 1.28,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Earthquake"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    6
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.927,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.72,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d07",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 7,
+   "start_s": 246.5,
+   "end_s": 251.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 247.37,
+   "latency_s": 0.87,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Switch → Gholdengo"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    7
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.788,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.14,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d08",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 8,
+   "start_s": 273.5,
+   "end_s": 276.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 274.22,
+   "latency_s": 0.72,
+   "timer_left_s": 44.3,
+   "late": false,
+   "commands": [
+    "Gholdengo: Shadow Ball"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    8
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.931,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.61,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d09",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 9,
+   "start_s": 296.0,
+   "end_s": 298.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 296.95,
+   "latency_s": 0.95,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Gholdengo: Shadow Ball"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    9
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.998,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 4.64,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d10",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 10,
+   "start_s": 323.0,
+   "end_s": 326.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 323.86,
+   "latency_s": 0.86,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Gholdengo: Make It Rain"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    10
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.323,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.68,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d11",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 10,
+   "start_s": 338.5,
+   "end_s": 341.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 339.43,
+   "latency_s": 0.93,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Switch in: Salamence"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    10
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.627,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 3.28,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d12",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 11,
+   "start_s": 349.0,
+   "end_s": 351.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 349.95,
+   "latency_s": 0.95,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Salamence: [MEGA] Draco Meteor"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    11
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.998,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 4.44,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d13",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 12,
+   "start_s": 393.0,
+   "end_s": 394.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 393.8,
+   "latency_s": 0.8,
+   "timer_left_s": 44.2,
+   "late": false,
+   "commands": [
+    "Salamence: Draco Meteor"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    12
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.731,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 4.68,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d14",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 12,
+   "start_s": 422.0,
+   "end_s": 424.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 423.0,
+   "latency_s": 1.0,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Switch in: Baxcalibur"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    12
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 4.01,
+   "refreshes": 0
+  },
+  {
+   "id": "c02_d15",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 13,
+   "start_s": 430.0,
+   "end_s": 431.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 431.56,
+   "latency_s": 1.56,
+   "timer_left_s": 43.4,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Ice Shard"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    13
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.01,
+   "refreshes": 0
+  },
+  {
+   "id": "c03_d00",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-55-56",
+   "format": "singles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -2.0,
+   "end_s": 36.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 0.58,
+   "latency_s": 2.58,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Lead: Gholdengo  |  Back: Primarina, Salamence"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 0.648,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 0.0,
+   "refreshes": 0
+  },
+  {
+   "id": "c03_d01",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-55-56",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 78.0,
+   "end_s": 105.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 78.79,
+   "latency_s": 0.79,
+   "timer_left_s": 44.2,
+   "late": false,
+   "commands": [
+    "Gholdengo: Thunderbolt"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 0.779,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.07,
+   "refreshes": 0
+  },
+  {
+   "id": "c03_d02",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-55-56",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 123.5,
+   "end_s": 129.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 124.38,
+   "latency_s": 0.88,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Gholdengo: Thunderbolt"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.96,
+   "refreshes": 0
+  },
+  {
+   "id": "c03_d03",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-55-56",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 3,
+   "start_s": 152.0,
+   "end_s": 157.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 153.31,
+   "latency_s": 1.31,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Gholdengo: Shadow Ball"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 0.976,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.85,
+   "refreshes": 0
+  },
+  {
+   "id": "c03_d04",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-55-56",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 4,
+   "start_s": 187.5,
+   "end_s": 196.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 188.28,
+   "latency_s": 0.78,
+   "timer_left_s": 44.2,
+   "late": false,
+   "commands": [
+    "Gholdengo: Thunderbolt"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 0.691,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.02,
+   "refreshes": 0
+  },
+  {
+   "id": "c03_d05",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-55-56",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 4,
+   "start_s": 208.0,
+   "end_s": 210.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 209.25,
+   "latency_s": 1.25,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Switch in: Primarina"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 0.876,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 4.6,
+   "refreshes": 0
+  },
+  {
+   "id": "c03_d06",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-55-56",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 5,
+   "start_s": 216.0,
+   "end_s": 217.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 216.6,
+   "latency_s": 0.6,
+   "timer_left_s": 44.4,
+   "late": false,
+   "commands": [
+    "Primarina: Moonblast"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    5
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.18,
+   "refreshes": 0
+  },
+  {
+   "id": "c03_d07",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-55-56",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 6,
+   "start_s": 238.5,
+   "end_s": 240.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 239.44,
+   "latency_s": 0.94,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Primarina: Moonblast"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    6
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.94,
+   "refreshes": 0
+  },
+  {
+   "id": "c03_d08",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-55-56",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 7,
+   "start_s": 262.5,
+   "end_s": 266.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 263.62,
+   "latency_s": 1.12,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Primarina: Moonblast"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    7
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.6,
+   "refreshes": 0
+  },
+  {
+   "id": "c04_d00",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-01-22",
+   "format": "singles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -2.0,
+   "end_s": 38.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 0.51,
+   "latency_s": 2.51,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Lead: Baxcalibur  |  Back: Salamence, Primarina"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    4
+   ],
+   "top_prob": 0.44,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 0.0,
+   "refreshes": 0
+  },
+  {
+   "id": "c04_d01",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-01-22",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 70.0,
+   "end_s": 90.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 70.67,
+   "latency_s": 0.67,
+   "timer_left_s": 44.3,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Earthquake"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    4
+   ],
+   "top_prob": 0.526,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 3.74,
+   "refreshes": 0
+  },
+  {
+   "id": "c04_d02",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-01-22",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 111.0,
+   "end_s": 121.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 111.88,
+   "latency_s": 0.88,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Earthquake"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    4
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.62,
+   "refreshes": 0
+  },
+  {
+   "id": "c04_d03",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-01-22",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 2,
+   "start_s": 145.5,
+   "end_s": 147.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 146.5,
+   "latency_s": 1.0,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Switch in: Salamence"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    4
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.95,
+   "refreshes": 0
+  },
+  {
+   "id": "c04_d04",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-01-22",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 3,
+   "start_s": 155.5,
+   "end_s": 158.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 156.46,
+   "latency_s": 0.96,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Salamence: [MEGA] Double-Edge"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    4
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.46,
+   "refreshes": 0
+  },
+  {
+   "id": "c04_d05",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-01-22",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 4,
+   "start_s": 194.0,
+   "end_s": 196.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 194.82,
+   "latency_s": 0.82,
+   "timer_left_s": 44.2,
+   "late": false,
+   "commands": [
+    "Salamence: Double-Edge"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    4
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 0.0,
+   "refreshes": 0
+  },
+  {
+   "id": "c04_d06",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-01-22",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 5,
+   "start_s": 237.0,
+   "end_s": 238.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 237.85,
+   "latency_s": 0.85,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Salamence: Double-Edge"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    5
+   ],
+   "content_errors": [],
+   "battle_index": [
+    4
+   ],
+   "top_prob": 0.922,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.86,
+   "refreshes": 0
+  },
+  {
+   "id": "c04_d07",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-01-22",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 6,
+   "start_s": 262.0,
+   "end_s": 265.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 262.84,
+   "latency_s": 0.84,
+   "timer_left_s": 44.2,
+   "late": false,
+   "commands": [
+    "Salamence: Double-Edge"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    6
+   ],
+   "content_errors": [],
+   "battle_index": [
+    4
+   ],
+   "top_prob": 0.995,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.78,
+   "refreshes": 0
+  },
+  {
+   "id": "c05_d00",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -1.0,
+   "end_s": 26.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 0.92,
+   "latency_s": 1.92,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Lead: Primarina  |  Back: Salamence, Archaludon"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.483,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 7.31,
+   "refreshes": 0
+  },
+  {
+   "id": "c05_d01",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 79.5,
+   "end_s": 89.5,
+   "publications": 2,
+   "covered": true,
+   "first_advice_s": 80.96,
+   "latency_s": 1.46,
+   "timer_left_s": 43.5,
+   "late": false,
+   "commands": [
+    "Primarina: Sparkling Aria",
+    "Primarina: Sparkling Aria"
+   ],
+   "reissued_same_command": 1,
+   "revised_command": 0,
+   "advisor_turns": [
+    1,
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.921,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.75,
+   "refreshes": 0
+  },
+  {
+   "id": "c05_d02",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 109.5,
+   "end_s": 115.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 110.55,
+   "latency_s": 1.05,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Primarina: Moonblast"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.951,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.11,
+   "refreshes": 0
+  },
+  {
+   "id": "c05_d03",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 3,
+   "start_s": 133.0,
+   "end_s": 135.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 134.3,
+   "latency_s": 1.3,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Primarina: Moonblast"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.724,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.95,
+   "refreshes": 0
+  },
+  {
+   "id": "c05_d04",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 4,
+   "start_s": 153.0,
+   "end_s": 154.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 154.32,
+   "latency_s": 1.32,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Primarina: Moonblast"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    5
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.713,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 3.48,
+   "refreshes": 0
+  },
+  {
+   "id": "c05_d05",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 5,
+   "start_s": 166.0,
+   "end_s": 167.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 167.22,
+   "latency_s": 1.22,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Primarina: Moonblast"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    6
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.955,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.85,
+   "refreshes": 0
+  },
+  {
+   "id": "c05_d06",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 6,
+   "start_s": 188.0,
+   "end_s": 190.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 188.79,
+   "latency_s": 0.79,
+   "timer_left_s": 44.2,
+   "late": false,
+   "commands": [
+    "Primarina: Moonblast"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    7
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.865,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.07,
+   "refreshes": 0
+  },
+  {
+   "id": "c05_d07",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 7,
+   "start_s": 207.0,
+   "end_s": 227.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 208.2,
+   "latency_s": 1.2,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Primarina: Aqua Jet"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    8
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.943,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.71,
+   "refreshes": 0
+  },
+  {
+   "id": "c05_d08",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": "pivot_flip_turn",
+   "turn": 7,
+   "start_s": 237.5,
+   "end_s": 244.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 238.73,
+   "latency_s": 1.23,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Switch in: Archaludon"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    8
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.999,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 5.34,
+   "refreshes": 0
+  },
+  {
+   "id": "c05_d09",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 8,
+   "start_s": 281.5,
+   "end_s": 283.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 282.59,
+   "latency_s": 1.09,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Archaludon: Stealth Rock"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    9
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.948,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.8,
+   "refreshes": 0
+  },
+  {
+   "id": "c05_d10",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 9,
+   "start_s": 308.0,
+   "end_s": 320.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 308.86,
+   "latency_s": 0.86,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Archaludon: Switch → Salamence"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    10
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.962,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.81,
+   "refreshes": 0
+  },
+  {
+   "id": "c05_d11",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 10,
+   "start_s": 337.5,
+   "end_s": 340.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 338.93,
+   "latency_s": 1.43,
+   "timer_left_s": 43.6,
+   "late": false,
+   "commands": [
+    "Salamence: [MEGA] Draco Meteor"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    11
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.965,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.73,
+   "refreshes": 0
+  },
+  {
+   "id": "c05_d12",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 11,
+   "start_s": 390.5,
+   "end_s": 395.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 391.41,
+   "latency_s": 0.91,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Salamence: Draco Meteor"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    12
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.855,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.95,
+   "refreshes": 0
+  },
+  {
+   "id": "c05_d13",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 11,
+   "start_s": 409.0,
+   "end_s": 412.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 410.18,
+   "latency_s": 1.18,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Switch in: Archaludon"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    12
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.876,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 3.96,
+   "refreshes": 0
+  },
+  {
+   "id": "c05_d14",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 12,
+   "start_s": 419.5,
+   "end_s": 429.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 420.74,
+   "latency_s": 1.24,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Archaludon: Draco Meteor"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    13
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.82,
+   "refreshes": 0
+  },
+  {
+   "id": "c06_d00",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-15-14",
+   "format": "singles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -2.0,
+   "end_s": 26.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 1.01,
+   "latency_s": 3.01,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Lead: Golisopod  |  Back: Salamence, Archaludon"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.728,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 0.0,
+   "refreshes": 0
+  },
+  {
+   "id": "c06_d01",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-15-14",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 47.0,
+   "end_s": 51.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 48.37,
+   "latency_s": 1.37,
+   "timer_left_s": 43.6,
+   "late": false,
+   "commands": [
+    "Golisopod: [MEGA] U-turn"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.992,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.03,
+   "refreshes": 0
+  },
+  {
+   "id": "c06_d02",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-15-14",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": "pivot_u_turn",
+   "turn": 1,
+   "start_s": 93.5,
+   "end_s": 95.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 94.55,
+   "latency_s": 1.05,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Switch in: Salamence"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.75,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 4.78,
+   "refreshes": 0
+  },
+  {
+   "id": "c06_d03",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-15-14",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 103.0,
+   "end_s": 109.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 104.14,
+   "latency_s": 1.14,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Salamence: Earthquake"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.522,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.38,
+   "refreshes": 0
+  },
+  {
+   "id": "c06_d04",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-15-14",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 3,
+   "start_s": 122.5,
+   "end_s": 133.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 123.67,
+   "latency_s": 1.17,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Salamence: Earthquake"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.959,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.94,
+   "refreshes": 0
+  },
+  {
+   "id": "c06_d05",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-15-14",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 3,
+   "start_s": 149.5,
+   "end_s": 151.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 150.84,
+   "latency_s": 1.34,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Switch in: Golisopod"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.36,
+   "refreshes": 0
+  },
+  {
+   "id": "c06_d06",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-15-14",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 4,
+   "start_s": 162.5,
+   "end_s": 167.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 163.28,
+   "latency_s": 0.78,
+   "timer_left_s": 44.2,
+   "late": false,
+   "commands": [
+    "Golisopod: First Impression"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.996,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 5.11,
+   "refreshes": 0
+  },
+  {
+   "id": "c06_d07",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-15-14",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 5,
+   "start_s": 188.0,
+   "end_s": 191.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 188.96,
+   "latency_s": 0.96,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Golisopod: Close Combat"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    5
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.599,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.96,
+   "refreshes": 0
+  },
+  {
+   "id": "c06_d08",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-15-14",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 6,
+   "start_s": 254.0,
+   "end_s": 257.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 254.74,
+   "latency_s": 0.74,
+   "timer_left_s": 44.3,
+   "late": false,
+   "commands": [
+    "Golisopod: Switch → Archaludon"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    6
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.01,
+   "refreshes": 0
+  },
+  {
+   "id": "c06_d09",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-15-14",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 7,
+   "start_s": 278.5,
+   "end_s": 314.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 280.03,
+   "latency_s": 1.53,
+   "timer_left_s": 43.5,
+   "late": false,
+   "commands": [
+    "Archaludon: Foul Play"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    7
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.987,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.73,
+   "refreshes": 0
+  },
+  {
+   "id": "c06_d10",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-15-14",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 8,
+   "start_s": 330.0,
+   "end_s": 337.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 331.02,
+   "latency_s": 1.02,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Golisopod: Switch → Archaludon"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    8
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.64,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.19,
+   "refreshes": 0
+  },
+  {
+   "id": "c06_d11",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-15-14",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 8,
+   "start_s": 354.5,
+   "end_s": 356.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 356.31,
+   "latency_s": 1.81,
+   "timer_left_s": 43.2,
+   "late": false,
+   "commands": [
+    "Switch in: Archaludon"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    8
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.89,
+   "refreshes": 0
+  },
+  {
+   "id": "c06_d12",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-15-14",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 9,
+   "start_s": 367.0,
+   "end_s": 372.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 368.01,
+   "latency_s": 1.01,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Archaludon: Foul Play"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    9
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.849,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.09,
+   "refreshes": 0
+  },
+  {
+   "id": "c07_d00",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -2.0,
+   "end_s": 27.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 0.12,
+   "latency_s": 2.12,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Lead: Primarina  |  Back: Salamence, Gholdengo"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    7
+   ],
+   "top_prob": 0.492,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 0.0,
+   "refreshes": 0
+  },
+  {
+   "id": "c07_d01",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 55.5,
+   "end_s": 60.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 56.47,
+   "latency_s": 0.97,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Primarina: Switch → Gholdengo"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    7
+   ],
+   "top_prob": 0.992,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.48,
+   "refreshes": 0
+  },
+  {
+   "id": "c07_d02",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 115.5,
+   "end_s": 118.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 116.08,
+   "latency_s": 0.58,
+   "timer_left_s": 44.4,
+   "late": false,
+   "commands": [
+    "Gholdengo: Shadow Ball"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    7
+   ],
+   "top_prob": 0.997,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.52,
+   "refreshes": 0
+  },
+  {
+   "id": "c07_d03",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 3,
+   "start_s": 144.5,
+   "end_s": 149.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 144.82,
+   "latency_s": 0.32,
+   "timer_left_s": 44.7,
+   "late": false,
+   "commands": [
+    "Gholdengo: Switch → Primarina"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    7
+   ],
+   "top_prob": 0.919,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 7.58,
+   "refreshes": 0
+  },
+  {
+   "id": "c07_d04",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 4,
+   "start_s": 173.5,
+   "end_s": 178.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 173.99,
+   "latency_s": 0.49,
+   "timer_left_s": 44.5,
+   "late": false,
+   "commands": [
+    "Primarina: Sparkling Aria"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    7
+   ],
+   "top_prob": 0.998,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.55,
+   "refreshes": 0
+  },
+  {
+   "id": "c07_d05",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 5,
+   "start_s": 198.5,
+   "end_s": 210.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 199.01,
+   "latency_s": 0.51,
+   "timer_left_s": 44.5,
+   "late": false,
+   "commands": [
+    "Primarina: Sparkling Aria"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    5
+   ],
+   "content_errors": [],
+   "battle_index": [
+    7
+   ],
+   "top_prob": 0.467,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.37,
+   "refreshes": 0
+  },
+  {
+   "id": "c07_d06",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 6,
+   "start_s": 225.5,
+   "end_s": 229.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 225.74,
+   "latency_s": 0.24,
+   "timer_left_s": 44.8,
+   "late": false,
+   "commands": [
+    "Primarina: Switch → Salamence"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    6
+   ],
+   "content_errors": [],
+   "battle_index": [
+    7
+   ],
+   "top_prob": 0.811,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.23,
+   "refreshes": 0
+  },
+  {
+   "id": "c07_d07",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 7,
+   "start_s": 254.5,
+   "end_s": 257.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 255.55,
+   "latency_s": 1.05,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Salamence: [MEGA] Double-Edge"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    7
+   ],
+   "content_errors": [],
+   "battle_index": [
+    7
+   ],
+   "top_prob": 0.842,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.37,
+   "refreshes": 0
+  },
+  {
+   "id": "c07_d08",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 8,
+   "start_s": 316.5,
+   "end_s": 320.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 317.36,
+   "latency_s": 0.86,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Salamence: Earthquake"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    8
+   ],
+   "content_errors": [],
+   "battle_index": [
+    7
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.21,
+   "refreshes": 0
+  },
+  {
+   "id": "c07_d09",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 9,
+   "start_s": 338.5,
+   "end_s": 342.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 338.98,
+   "latency_s": 0.48,
+   "timer_left_s": 44.5,
+   "late": false,
+   "commands": [
+    "Salamence: Double-Edge"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    9
+   ],
+   "content_errors": [],
+   "battle_index": [
+    7
+   ],
+   "top_prob": 0.832,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.97,
+   "refreshes": 0
+  },
+  {
+   "id": "c07_d10",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 9,
+   "start_s": 357.5,
+   "end_s": 360.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 358.02,
+   "latency_s": 0.52,
+   "timer_left_s": 44.5,
+   "late": false,
+   "commands": [
+    "Switch in: Gholdengo"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    9
+   ],
+   "content_errors": [],
+   "battle_index": [
+    7
+   ],
+   "top_prob": 0.738,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 5.29,
+   "refreshes": 0
+  },
+  {
+   "id": "c07_d11",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 10,
+   "start_s": 364.5,
+   "end_s": 386.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 365.29,
+   "latency_s": 0.79,
+   "timer_left_s": 44.2,
+   "late": false,
+   "commands": [
+    "Gholdengo: Make It Rain"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    10
+   ],
+   "content_errors": [],
+   "battle_index": [
+    7
+   ],
+   "top_prob": 0.561,
+   "stale_at_open": true,
+   "status_journal": "screen_changes_only",
+   "stale_cleared_after_s": 0.79,
+   "ready_after_close_s": 1.37,
+   "refreshes": 0
+  },
+  {
+   "id": "c07_d12",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 11,
+   "start_s": 411.0,
+   "end_s": 413.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 411.49,
+   "latency_s": 0.49,
+   "timer_left_s": 44.5,
+   "late": false,
+   "commands": [
+    "Gholdengo: Make It Rain"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    11
+   ],
+   "content_errors": [],
+   "battle_index": [
+    7
+   ],
+   "top_prob": 0.961,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.37,
+   "refreshes": 0
+  },
+  {
+   "id": "c07_d13",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 11,
+   "start_s": 428.0,
+   "end_s": 429.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 428.54,
+   "latency_s": 0.54,
+   "timer_left_s": 44.5,
+   "late": false,
+   "commands": [
+    "Switch in: Primarina"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    11
+   ],
+   "content_errors": [],
+   "battle_index": [
+    7
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 5.63,
+   "refreshes": 0
+  },
+  {
+   "id": "c07_d14",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 12,
+   "start_s": 435.0,
+   "end_s": 437.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 435.42,
+   "latency_s": 0.42,
+   "timer_left_s": 44.6,
+   "late": false,
+   "commands": [
+    "Primarina: Moonblast"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    12
+   ],
+   "content_errors": [],
+   "battle_index": [
+    7
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": true,
+   "status_journal": "screen_changes_only",
+   "stale_cleared_after_s": 0.13,
+   "ready_after_close_s": 1.49,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d00",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -2.0,
+   "end_s": 28.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 1.44,
+   "latency_s": 3.44,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Lead: Baxcalibur  |  Back: Salamence, Archaludon"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 0.497,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 0.0,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d01",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 109.5,
+   "end_s": 114.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 110.66,
+   "latency_s": 1.16,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Earthquake"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.98,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d02",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 161.0,
+   "end_s": 166.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 162.13,
+   "latency_s": 1.13,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Switch → Archaludon"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 0.863,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 7.4,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d03",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 3,
+   "start_s": 184.0,
+   "end_s": 188.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 184.96,
+   "latency_s": 0.96,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Archaludon: Thunderbolt"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 0.866,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 4.74,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d04",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 4,
+   "start_s": 209.5,
+   "end_s": 211.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 210.94,
+   "latency_s": 1.44,
+   "timer_left_s": 43.6,
+   "late": false,
+   "commands": [
+    "Archaludon: Thunderbolt"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 0.58,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.12,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d05",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 5,
+   "start_s": 238.0,
+   "end_s": 241.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 239.07,
+   "latency_s": 1.07,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Archaludon: Draco Meteor"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    5
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.9,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d06",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 6,
+   "start_s": 269.0,
+   "end_s": 271.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 270.24,
+   "latency_s": 1.24,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Archaludon: Draco Meteor"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    6
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.97,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d07",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 7,
+   "start_s": 298.0,
+   "end_s": 300.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 299.28,
+   "latency_s": 1.28,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Archaludon: Draco Meteor"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    7
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 0.754,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.01,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d08",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 8,
+   "start_s": 327.0,
+   "end_s": 361.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 328.29,
+   "latency_s": 1.29,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Archaludon: Switch → Baxcalibur"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    8
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 0.997,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.81,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d09",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 9,
+   "start_s": 386.0,
+   "end_s": 388.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 387.62,
+   "latency_s": 1.62,
+   "timer_left_s": 43.4,
+   "late": false,
+   "commands": [
+    "Archaludon: Switch → Baxcalibur"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    9
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 0.993,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.0,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d10",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 10,
+   "start_s": 413.5,
+   "end_s": 419.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 414.92,
+   "latency_s": 1.42,
+   "timer_left_s": 43.6,
+   "late": false,
+   "commands": [
+    "Archaludon: Switch → Baxcalibur"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    10
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 0.978,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.3,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d11",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 10,
+   "start_s": 435.0,
+   "end_s": 437.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 436.03,
+   "latency_s": 1.03,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Switch in: Baxcalibur"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    10
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 6.59,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d12",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 11,
+   "start_s": 442.5,
+   "end_s": 445.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 443.59,
+   "latency_s": 1.09,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Ice Shard"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    11
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": true,
+   "status_journal": "screen_changes_only",
+   "stale_cleared_after_s": 1.09,
+   "ready_after_close_s": 2.06,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d13",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 12,
+   "start_s": 473.0,
+   "end_s": 476.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 474.42,
+   "latency_s": 1.42,
+   "timer_left_s": 43.6,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Icicle Spear"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    12
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 0.507,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.99,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d14",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 12,
+   "start_s": 491.5,
+   "end_s": 493.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 492.96,
+   "latency_s": 1.46,
+   "timer_left_s": 43.5,
+   "late": false,
+   "commands": [
+    "Switch in: Salamence"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    12
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 6.96,
+   "refreshes": 0
+  },
+  {
+   "id": "c08_d15",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 13,
+   "start_s": 502.0,
+   "end_s": 508.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 503.13,
+   "latency_s": 1.13,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Salamence: [MEGA] Double-Edge"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    13
+   ],
+   "content_errors": [],
+   "battle_index": [
+    8
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.11,
+   "refreshes": 0
+  },
+  {
+   "id": "c09_d00",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-39-49",
+   "format": "singles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -2.0,
+   "end_s": 38.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 0.22,
+   "latency_s": 2.22,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Lead: Baxcalibur  |  Back: Salamence, Gholdengo"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    9
+   ],
+   "top_prob": 0.495,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.05,
+   "refreshes": 0
+  },
+  {
+   "id": "c09_d01",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-39-49",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 98.0,
+   "end_s": 108.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 98.99,
+   "latency_s": 0.99,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Earthquake"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    9
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.55,
+   "refreshes": 0
+  },
+  {
+   "id": "c09_d02",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-39-49",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 159.5,
+   "end_s": 163.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 160.12,
+   "latency_s": 0.62,
+   "timer_left_s": 44.4,
+   "late": false,
+   "commands": [
+    "Baxcalibur: Earthquake"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    9
+   ],
+   "top_prob": 0.449,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.52,
+   "refreshes": 0
+  },
+  {
+   "id": "c09_d03",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-39-49",
+   "format": "singles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 2,
+   "start_s": 174.0,
+   "end_s": 184.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 174.65,
+   "latency_s": 0.65,
+   "timer_left_s": 44.3,
+   "late": false,
+   "commands": [
+    "Switch in: Gholdengo"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    9
+   ],
+   "top_prob": 0.981,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.9,
+   "refreshes": 0
+  },
+  {
+   "id": "c09_d04",
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-39-49",
+   "format": "singles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 3,
+   "start_s": 194.0,
+   "end_s": 196.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 194.4,
+   "latency_s": 0.4,
+   "timer_left_s": 44.6,
+   "late": false,
+   "commands": [
+    "Salamence: [MEGA] Double-Edge"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    9
+   ],
+   "top_prob": 0.993,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 4.47,
+   "refreshes": 0
+  },
+  {
+   "id": "c10_d00",
+   "session": "20261214_215001",
+   "clip": "2026-12-14 21-51-18",
+   "format": "doubles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -2.0,
+   "end_s": 30.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 0.68,
+   "latency_s": 2.68,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Leads: Basculegion + Registeel  |  Back: Rillaboom, Incineroar"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.585,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 4.42,
+   "refreshes": 0
+  },
+  {
+   "id": "c10_d01",
+   "session": "20261214_215001",
+   "clip": "2026-12-14 21-51-18",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 60.0,
+   "end_s": 73.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 61.48,
+   "latency_s": 1.48,
+   "timer_left_s": 43.5,
+   "late": false,
+   "commands": [
+    "Basculegion: Wave Crash → Sneasler  |  Registeel: Protect"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.934,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.0,
+   "refreshes": 0
+  },
+  {
+   "id": "c10_d02",
+   "session": "20261214_215001",
+   "clip": "2026-12-14 21-51-18",
+   "format": "doubles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 1,
+   "start_s": 104.0,
+   "end_s": 108.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 105.35,
+   "latency_s": 1.35,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Switch in: Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.997,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 3.84,
+   "refreshes": 0
+  },
+  {
+   "id": "c10_d03",
+   "session": "20261214_215001",
+   "clip": "2026-12-14 21-51-18",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 116.5,
+   "end_s": 123.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 117.84,
+   "latency_s": 1.34,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Rillaboom: Fake Out → Incineroar  |  Registeel: Iron Defense"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.73,
+   "refreshes": 0
+  },
+  {
+   "id": "c10_d04",
+   "session": "20261214_215001",
+   "clip": "2026-12-14 21-51-18",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 3,
+   "start_s": 149.0,
+   "end_s": 157.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 150.51,
+   "latency_s": 1.51,
+   "timer_left_s": 43.5,
+   "late": false,
+   "commands": [
+    "Rillaboom: Grassy Glide → Sneasler  |  Registeel: Body Press → Incineroar"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.64,
+   "refreshes": 0
+  },
+  {
+   "id": "c10_d05",
+   "session": "20261214_215001",
+   "clip": "2026-12-14 21-51-18",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 4,
+   "start_s": 213.0,
+   "end_s": 220.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 214.38,
+   "latency_s": 1.38,
+   "timer_left_s": 43.6,
+   "late": false,
+   "commands": [
+    "Rillaboom: Switch → Incineroar  |  Registeel: Body Press → Tyranitar"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.928,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.9,
+   "refreshes": 0
+  },
+  {
+   "id": "c11_d00",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-03-13",
+   "format": "doubles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -2.0,
+   "end_s": 30.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 0.58,
+   "latency_s": 2.58,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Leads: Registeel + Floette-Eternal  |  Back: Rillaboom, Incineroar"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.252,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 6.34,
+   "refreshes": 0
+  },
+  {
+   "id": "c11_d01",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-03-13",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 67.5,
+   "end_s": 78.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 68.95,
+   "latency_s": 1.45,
+   "timer_left_s": 43.6,
+   "late": false,
+   "commands": [
+    "Registeel: Iron Defense  |  Floette-Eternal: [MEGA] Dazzling Gleam"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.835,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.52,
+   "refreshes": 0
+  },
+  {
+   "id": "c11_d02",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-03-13",
+   "format": "doubles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 1,
+   "start_s": 138.5,
+   "end_s": 141.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 139.64,
+   "latency_s": 1.14,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Switch in: Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.98,
+   "refreshes": 0
+  },
+  {
+   "id": "c11_d03",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-03-13",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 150.0,
+   "end_s": 157.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 151.28,
+   "latency_s": 1.28,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Registeel: Iron Defense  |  Rillaboom: Fake Out → Pelipper"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.658,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.59,
+   "refreshes": 0
+  },
+  {
+   "id": "c11_d04",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-03-13",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 3,
+   "start_s": 195.5,
+   "end_s": 202.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 197.12,
+   "latency_s": 1.62,
+   "timer_left_s": 43.4,
+   "late": false,
+   "commands": [
+    "Registeel: Body Press → Incineroar  |  Rillaboom: Switch → Incineroar"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.944,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.78,
+   "refreshes": 0
+  },
+  {
+   "id": "c11_d05",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-03-13",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 4,
+   "start_s": 256.5,
+   "end_s": 265.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 257.52,
+   "latency_s": 1.02,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Registeel: Body Press → Pelipper  |  Incineroar: Fake Out → Pelipper"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.491,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.86,
+   "refreshes": 0
+  },
+  {
+   "id": "c11_d06",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-03-13",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 5,
+   "start_s": 318.0,
+   "end_s": 325.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 319.16,
+   "latency_s": 1.16,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Registeel: Protect  |  Incineroar: Switch → Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    5
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.995,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.38,
+   "refreshes": 0
+  },
+  {
+   "id": "c11_d07",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-03-13",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 6,
+   "start_s": 362.0,
+   "end_s": 372.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 363.42,
+   "latency_s": 1.42,
+   "timer_left_s": 43.6,
+   "late": false,
+   "commands": [
+    "Registeel: Body Press → Pelipper  |  Rillaboom: Wood Hammer → Pelipper"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    6
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.882,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.71,
+   "refreshes": 0
+  },
+  {
+   "id": "c11_d08",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-03-13",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 7,
+   "start_s": 441.5,
+   "end_s": 470.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 442.38,
+   "latency_s": 0.88,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Registeel: Body Press → Archaludon  |  Rillaboom: Wood Hammer → Swampert"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    7
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.84,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.02,
+   "refreshes": 0
+  },
+  {
+   "id": "c11_d09",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-03-13",
+   "format": "doubles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 7,
+   "start_s": 514.0,
+   "end_s": 516.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 514.99,
+   "latency_s": 0.99,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Switch in: Incineroar"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    7
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.56,
+   "refreshes": 0
+  },
+  {
+   "id": "c11_d10",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-03-13",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 8,
+   "start_s": 532.5,
+   "end_s": 542.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 533.53,
+   "latency_s": 1.03,
+   "timer_left_s": 44.0,
+   "late": false,
+   "commands": [
+    "Incineroar: Fake Out → Archaludon  |  Rillaboom: Wood Hammer → Swampert"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    8
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.63,
+   "refreshes": 0
+  },
+  {
+   "id": "c11_d11",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-03-13",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 9,
+   "start_s": 568.5,
+   "end_s": 575.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 569.37,
+   "latency_s": 0.87,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Incineroar: Darkest Lariat → Archaludon  |  Rillaboom: Wood Hammer → Swampert"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    9
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 0.985,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.9,
+   "refreshes": 0
+  },
+  {
+   "id": "c11_d12",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-03-13",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 10,
+   "start_s": 619.0,
+   "end_s": 623.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 620.2,
+   "latency_s": 1.2,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Slot 1: Pass  |  Rillaboom: High Horsepower → Archaludon"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    10
+   ],
+   "content_errors": [],
+   "battle_index": [
+    1
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.5,
+   "refreshes": 0
+  },
+  {
+   "id": "c12_d00",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-14-18",
+   "format": "doubles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -3.0,
+   "end_s": 30.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 0.34,
+   "latency_s": 3.34,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Leads: Basculegion + Floette-Eternal  |  Back: Incineroar, Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.486,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 3.2,
+   "refreshes": 0
+  },
+  {
+   "id": "c12_d01",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-14-18",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 54.0,
+   "end_s": 65.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 54.73,
+   "latency_s": 0.73,
+   "timer_left_s": 44.3,
+   "late": false,
+   "commands": [
+    "Basculegion: Switch → Incineroar  |  Floette-Eternal: Protect"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.415,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 14.1,
+   "refreshes": 0
+  },
+  {
+   "id": "c12_d02",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-14-18",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 117.5,
+   "end_s": 125.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 118.61,
+   "latency_s": 1.11,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Incineroar: Flare Blitz → Metagross  |  Floette-Eternal: Switch → Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.929,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.55,
+   "refreshes": 0
+  },
+  {
+   "id": "c12_d03",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-14-18",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 3,
+   "start_s": 192.0,
+   "end_s": 202.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 193.24,
+   "latency_s": 1.24,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Incineroar: Switch → Basculegion  |  Rillaboom: High Horsepower → Sneasler"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.993,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.92,
+   "refreshes": 0
+  },
+  {
+   "id": "c12_d04",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-14-18",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 4,
+   "start_s": 240.0,
+   "end_s": 247.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 241.53,
+   "latency_s": 1.53,
+   "timer_left_s": 43.5,
+   "late": false,
+   "commands": [
+    "Basculegion: Wave Crash → Sneasler  |  Rillaboom: Grassy Glide → Basculegion"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.805,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.71,
+   "refreshes": 0
+  },
+  {
+   "id": "c12_d05",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-14-18",
+   "format": "doubles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 4,
+   "start_s": 287.0,
+   "end_s": 293.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 287.86,
+   "latency_s": 0.86,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Switch in: Floette-Eternal"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.999,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 8.5,
+   "refreshes": 0
+  },
+  {
+   "id": "c12_d06",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-14-18",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 5,
+   "start_s": 306.5,
+   "end_s": 315.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 307.73,
+   "latency_s": 1.23,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Floette-Eternal: [MEGA] Dazzling Gleam  |  Rillaboom: Grassy Glide → Basculegion"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    5
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.995,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.61,
+   "refreshes": 0
+  },
+  {
+   "id": "c12_d07",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-14-18",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 6,
+   "start_s": 448.0,
+   "end_s": 455.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 448.7,
+   "latency_s": 0.7,
+   "timer_left_s": 44.3,
+   "late": false,
+   "commands": [
+    "Floette-Eternal: Switch → Incineroar  |  Rillaboom: High Horsepower → Metagross"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    6
+   ],
+   "content_errors": [],
+   "battle_index": [
+    2
+   ],
+   "top_prob": 0.583,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.83,
+   "refreshes": 0
+  },
+  {
+   "id": "c13_d00",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-23-36",
+   "format": "doubles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -2.0,
+   "end_s": 30.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 0.15,
+   "latency_s": 2.15,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Leads: Basculegion + Registeel  |  Back: Incineroar, Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 0.703,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 5.55,
+   "refreshes": 0
+  },
+  {
+   "id": "c13_d01",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-23-36",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 56.0,
+   "end_s": 63.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 56.77,
+   "latency_s": 0.77,
+   "timer_left_s": 44.2,
+   "late": false,
+   "commands": [
+    "Basculegion: Switch → Incineroar  |  Registeel: Iron Defense"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 0.982,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 12.57,
+   "refreshes": 0
+  },
+  {
+   "id": "c13_d02",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-23-36",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 116.0,
+   "end_s": 124.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 117.25,
+   "latency_s": 1.25,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Incineroar: Switch → Rillaboom  |  Registeel: Protect"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 0.943,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.45,
+   "refreshes": 0
+  },
+  {
+   "id": "c13_d03",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-23-36",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 3,
+   "start_s": 165.0,
+   "end_s": 176.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 165.66,
+   "latency_s": 0.66,
+   "timer_left_s": 44.3,
+   "late": false,
+   "commands": [
+    "Rillaboom: Fake Out → Regieleki  |  Registeel: Body Press → Regieleki"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 0.985,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.45,
+   "refreshes": 0
+  },
+  {
+   "id": "c13_d04",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-23-36",
+   "format": "doubles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 3,
+   "start_s": 200.0,
+   "end_s": 203.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 200.65,
+   "latency_s": 0.65,
+   "timer_left_s": 44.3,
+   "late": false,
+   "commands": [
+    "Switch in: Basculegion"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 0.979,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 6.34,
+   "refreshes": 0
+  },
+  {
+   "id": "c13_d05",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-23-36",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 4,
+   "start_s": 208.5,
+   "end_s": 216.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 209.34,
+   "latency_s": 0.84,
+   "timer_left_s": 44.2,
+   "late": false,
+   "commands": [
+    "Rillaboom: Grassy Glide → Regieleki  |  Basculegion: Switch → Incineroar"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 0.998,
+   "stale_at_open": true,
+   "status_journal": "screen_changes_only",
+   "stale_cleared_after_s": 0.84,
+   "ready_after_close_s": 1.76,
+   "refreshes": 0
+  },
+  {
+   "id": "c13_d06",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-23-36",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 5,
+   "start_s": 258.5,
+   "end_s": 268.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 259.75,
+   "latency_s": 1.25,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Rillaboom: Switch → Basculegion  |  Incineroar: Parting Shot → Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    5
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 0.994,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.9,
+   "refreshes": 0
+  },
+  {
+   "id": "c13_d07",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-23-36",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 6,
+   "start_s": 301.0,
+   "end_s": 309.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 301.59,
+   "latency_s": 0.59,
+   "timer_left_s": 44.4,
+   "late": false,
+   "commands": [
+    "Basculegion: Switch → Rillaboom  |  Incineroar: Parting Shot → Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    6
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 0.999,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.62,
+   "refreshes": 1
+  },
+  {
+   "id": "c13_d08",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-23-36",
+   "format": "doubles",
+   "phase": "FORCE_SWITCH",
+   "reason": "pivot_parting_shot",
+   "turn": 6,
+   "start_s": 346.5,
+   "end_s": 350.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 347.31,
+   "latency_s": 0.81,
+   "timer_left_s": 44.2,
+   "late": false,
+   "commands": [
+    "Switch in: Basculegion"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    6
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.77,
+   "refreshes": 0
+  },
+  {
+   "id": "c13_d09",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-23-36",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 7,
+   "start_s": 369.0,
+   "end_s": 376.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 369.7,
+   "latency_s": 0.7,
+   "timer_left_s": 44.3,
+   "late": false,
+   "commands": [
+    "Rillaboom: Fake Out → Rillaboom  |  Basculegion: Last Respects → Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    7
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 0.616,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.9,
+   "refreshes": 0
+  },
+  {
+   "id": "c13_d10",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-23-36",
+   "format": "doubles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 7,
+   "start_s": 403.5,
+   "end_s": 406.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 404.32,
+   "latency_s": 0.82,
+   "timer_left_s": 44.2,
+   "late": false,
+   "commands": [
+    "Switch in: Incineroar"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    7
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 9.89,
+   "refreshes": 0
+  },
+  {
+   "id": "c13_d11",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-23-36",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 8,
+   "start_s": 415.0,
+   "end_s": 421.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 415.89,
+   "latency_s": 0.89,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Incineroar: Parting Shot → Rillaboom  |  Basculegion: Last Respects → Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    8
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 0.944,
+   "stale_at_open": true,
+   "status_journal": "screen_changes_only",
+   "stale_cleared_after_s": 0.89,
+   "ready_after_close_s": 1.6,
+   "refreshes": 0
+  },
+  {
+   "id": "c13_d12",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-23-36",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 9,
+   "start_s": 475.0,
+   "end_s": 480.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 475.62,
+   "latency_s": 0.62,
+   "timer_left_s": 44.4,
+   "late": false,
+   "commands": [
+    "Incineroar: Flare Blitz → Rillaboom  |  Basculegion: Last Respects → Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    9
+   ],
+   "content_errors": [],
+   "battle_index": [
+    3
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.44,
+   "refreshes": 0
+  },
+  {
+   "id": "c14_d00",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-33-09",
+   "format": "doubles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -2.0,
+   "end_s": 30.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 1.3,
+   "latency_s": 3.3,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Leads: Basculegion + Registeel  |  Back: Incineroar, Floette-Eternal"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    4
+   ],
+   "top_prob": 0.211,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 6.63,
+   "refreshes": 0
+  },
+  {
+   "id": "c14_d01",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-33-09",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 57.0,
+   "end_s": 65.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 58.83,
+   "latency_s": 1.83,
+   "timer_left_s": 43.2,
+   "late": false,
+   "commands": [
+    "Basculegion: Wave Crash → Toxtricity-Low-Key  |  Registeel: Iron Defense"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    4
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 12.04,
+   "refreshes": 0
+  },
+  {
+   "id": "c14_d02",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-33-09",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 110.0,
+   "end_s": 117.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 111.15,
+   "latency_s": 1.15,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Basculegion: Wave Crash → Camerupt  |  Registeel: Protect"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    4
+   ],
+   "top_prob": 0.605,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.88,
+   "refreshes": 0
+  },
+  {
+   "id": "c15_d00",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-36-42",
+   "format": "doubles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -2.0,
+   "end_s": 30.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 0.15,
+   "latency_s": 2.15,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Leads: Registeel + Floette-Eternal  |  Back: Basculegion, Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.559,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 8.75,
+   "refreshes": 0
+  },
+  {
+   "id": "c15_d01",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-36-42",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 106.0,
+   "end_s": 115.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 107.16,
+   "latency_s": 1.16,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Registeel: Iron Defense  |  Floette-Eternal: [MEGA] Dazzling Gleam"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.999,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.9,
+   "refreshes": 0
+  },
+  {
+   "id": "c15_d02",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-36-42",
+   "format": "doubles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 1,
+   "start_s": 171.5,
+   "end_s": 174.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 172.82,
+   "latency_s": 1.32,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Switch in: Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.987,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 3.3,
+   "refreshes": 0
+  },
+  {
+   "id": "c15_d03",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-36-42",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 184.0,
+   "end_s": 200.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 184.88,
+   "latency_s": 0.88,
+   "timer_left_s": 44.1,
+   "late": false,
+   "commands": [
+    "Registeel: Protect  |  Rillaboom: Wood Hammer → Annihilape"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.779,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.75,
+   "refreshes": 0
+  },
+  {
+   "id": "c15_d04",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-36-42",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 3,
+   "start_s": 244.0,
+   "end_s": 276.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 245.23,
+   "latency_s": 1.23,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Registeel: Protect  |  Rillaboom: Grassy Glide → Annihilape"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.93,
+   "refreshes": 0
+  },
+  {
+   "id": "c15_d05",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-36-42",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 4,
+   "start_s": 318.5,
+   "end_s": 326.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 319.7,
+   "latency_s": 1.2,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Registeel: Body Press → Garchomp  |  Rillaboom: Wood Hammer → Sylveon"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.618,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.35,
+   "refreshes": 0
+  },
+  {
+   "id": "c15_d06",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-36-42",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 5,
+   "start_s": 382.0,
+   "end_s": 388.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 383.28,
+   "latency_s": 1.28,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Registeel: Protect  |  Rillaboom: Wood Hammer → Garchomp"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    5
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 0.795,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.62,
+   "refreshes": 0
+  },
+  {
+   "id": "c15_d07",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-36-42",
+   "format": "doubles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 5,
+   "start_s": 433.0,
+   "end_s": 435.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 433.81,
+   "latency_s": 0.81,
+   "timer_left_s": 44.2,
+   "late": false,
+   "commands": [
+    "Switch in: Basculegion"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    5
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 6.7,
+   "refreshes": 0
+  },
+  {
+   "id": "c15_d08",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-36-42",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 6,
+   "start_s": 441.5,
+   "end_s": 449.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 442.83,
+   "latency_s": 1.33,
+   "timer_left_s": 43.7,
+   "late": false,
+   "commands": [
+    "Registeel: Body Press → Regieleki  |  Basculegion: Last Respects → Regieleki"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    6
+   ],
+   "content_errors": [],
+   "battle_index": [
+    5
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": true,
+   "status_journal": "screen_changes_only",
+   "stale_cleared_after_s": 0.7,
+   "ready_after_close_s": 1.81,
+   "refreshes": 0
+  },
+  {
+   "id": "c16_d00",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-45-10",
+   "format": "doubles",
+   "phase": "TEAM_PREVIEW",
+   "reason": null,
+   "turn": 0,
+   "start_s": -3.0,
+   "end_s": 30.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 0.62,
+   "latency_s": 3.62,
+   "timer_left_s": null,
+   "late": false,
+   "commands": [
+    "Leads: Basculegion + Raichu  |  Back: Rillaboom, Incineroar"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    0
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.725,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 7.96,
+   "refreshes": 0
+  },
+  {
+   "id": "c16_d01",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-45-10",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 1,
+   "start_s": 70.5,
+   "end_s": 112.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 72.05,
+   "latency_s": 1.55,
+   "timer_left_s": 43.5,
+   "late": false,
+   "commands": [
+    "Basculegion: Wave Crash → Floette-Eternal  |  Raichu: [MEGA] Fake Out → Floette-Eternal"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    1
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.882,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.51,
+   "refreshes": 0
+  },
+  {
+   "id": "c16_d02",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-45-10",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 2,
+   "start_s": 151.5,
+   "end_s": 159.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 152.66,
+   "latency_s": 1.16,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Basculegion: Switch → Incineroar  |  Raichu: Switch → Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    2
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.972,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.76,
+   "refreshes": 1
+  },
+  {
+   "id": "c16_d03",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-45-10",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 3,
+   "start_s": 214.0,
+   "end_s": 227.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 215.41,
+   "latency_s": 1.41,
+   "timer_left_s": 43.6,
+   "late": false,
+   "commands": [
+    "Incineroar: Parting Shot → Floette-Eternal  |  Rillaboom: Switch → Raichu"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    3
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.674,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.42,
+   "refreshes": 0
+  },
+  {
+   "id": "c16_d04",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-45-10",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 4,
+   "start_s": 259.0,
+   "end_s": 271.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 260.55,
+   "latency_s": 1.55,
+   "timer_left_s": 43.4,
+   "late": false,
+   "commands": [
+    "Incineroar: Switch → Rillaboom  |  Raichu: Protect"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    4
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.532,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.79,
+   "refreshes": 0
+  },
+  {
+   "id": "c16_d05",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-45-10",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 5,
+   "start_s": 337.0,
+   "end_s": 348.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 338.79,
+   "latency_s": 1.79,
+   "timer_left_s": 43.2,
+   "late": false,
+   "commands": [
+    "Rillaboom: Wood Hammer → Floette-Eternal  |  Raichu: Zap Cannon → Floette-Eternal"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    5
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.832,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.82,
+   "refreshes": 0
+  },
+  {
+   "id": "c16_d06",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-45-10",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 6,
+   "start_s": 385.0,
+   "end_s": 391.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 386.19,
+   "latency_s": 1.19,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Rillaboom: Wood Hammer → Floette-Eternal  |  Raichu: Zap Cannon → Floette-Eternal"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    6
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.11,
+   "refreshes": 0
+  },
+  {
+   "id": "c16_d07",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-45-10",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 7,
+   "start_s": 442.5,
+   "end_s": 462.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 443.64,
+   "latency_s": 1.14,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Rillaboom: Grassy Glide → Floette-Eternal  |  Raichu: Switch → Incineroar"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    7
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.59,
+   "refreshes": 0
+  },
+  {
+   "id": "c16_d08",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-45-10",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 8,
+   "start_s": 499.0,
+   "end_s": 510.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 500.42,
+   "latency_s": 1.42,
+   "timer_left_s": 43.6,
+   "late": false,
+   "commands": [
+    "Rillaboom: Grassy Glide → Floette-Eternal  |  Incineroar: Fake Out → Floette-Eternal"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    8
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.999,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 2.01,
+   "refreshes": 0
+  },
+  {
+   "id": "c16_d09",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-45-10",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 9,
+   "start_s": 581.0,
+   "end_s": 589.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 582.07,
+   "latency_s": 1.07,
+   "timer_left_s": 43.9,
+   "late": false,
+   "commands": [
+    "Rillaboom: Switch → Raichu  |  Incineroar: Flare Blitz → Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    9
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.992,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.72,
+   "refreshes": 1
+  },
+  {
+   "id": "c16_d10",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-45-10",
+   "format": "doubles",
+   "phase": "FORCE_SWITCH",
+   "reason": null,
+   "turn": 9,
+   "start_s": 636.5,
+   "end_s": 643.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 637.69,
+   "latency_s": 1.19,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Switch in: Basculegion  |  Switch in: Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    9
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 4.48,
+   "refreshes": 0
+  },
+  {
+   "id": "c16_d11",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-45-10",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 10,
+   "start_s": 653.5,
+   "end_s": 661.0,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 655.19,
+   "latency_s": 1.69,
+   "timer_left_s": 43.3,
+   "late": false,
+   "commands": [
+    "Basculegion: Last Respects → Rillaboom  |  Rillaboom: Fake Out → Rillaboom"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    10
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 0.972,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.58,
+   "refreshes": 0
+  },
+  {
+   "id": "c16_d12",
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-45-10",
+   "format": "doubles",
+   "phase": "TURN_DECISION",
+   "reason": null,
+   "turn": 11,
+   "start_s": 746.0,
+   "end_s": 749.5,
+   "publications": 1,
+   "covered": true,
+   "first_advice_s": 747.21,
+   "latency_s": 1.21,
+   "timer_left_s": 43.8,
+   "late": false,
+   "commands": [
+    "Basculegion: Last Respects → Rillaboom  |  Slot 2: Pass"
+   ],
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "advisor_turns": [
+    11
+   ],
+   "content_errors": [],
+   "battle_index": [
+    6
+   ],
+   "top_prob": 1.0,
+   "stale_at_open": false,
+   "status_journal": "screen_changes_only",
+   "ready_after_close_s": 1.81,
+   "refreshes": 0
+  }
+ ],
+ "unmatched": [],
+ "clips": [
+  {
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-41-19",
+   "format": "singles",
+   "outcome": "win",
+   "battle_indices": [
+    1
+   ],
+   "cross_battle": false
+  },
+  {
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-47-57",
+   "format": "singles",
+   "outcome": "win",
+   "battle_indices": [
+    2
+   ],
+   "cross_battle": false
+  },
+  {
+   "session": "20261213_223814",
+   "clip": "2026-12-13 22-55-56",
+   "format": "singles",
+   "outcome": "win",
+   "battle_indices": [
+    3
+   ],
+   "cross_battle": false
+  },
+  {
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-01-22",
+   "format": "singles",
+   "outcome": "win",
+   "battle_indices": [
+    4
+   ],
+   "cross_battle": false
+  },
+  {
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-06-44",
+   "format": "singles",
+   "outcome": "win",
+   "battle_indices": [
+    5
+   ],
+   "cross_battle": false
+  },
+  {
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-15-14",
+   "format": "singles",
+   "outcome": "loss",
+   "battle_indices": [
+    6
+   ],
+   "cross_battle": false
+  },
+  {
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-22-07",
+   "format": "singles",
+   "outcome": "win",
+   "battle_indices": [
+    7
+   ],
+   "cross_battle": false
+  },
+  {
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-30-41",
+   "format": "singles",
+   "outcome": "win",
+   "battle_indices": [
+    8
+   ],
+   "cross_battle": false
+  },
+  {
+   "session": "20261213_223814",
+   "clip": "2026-12-13 23-39-49",
+   "format": "singles",
+   "outcome": "win",
+   "battle_indices": [
+    9
+   ],
+   "cross_battle": false
+  },
+  {
+   "session": "20261214_215001",
+   "clip": "2026-12-14 21-51-18",
+   "format": "doubles",
+   "outcome": "win",
+   "battle_indices": [
+    1
+   ],
+   "cross_battle": false
+  },
+  {
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-03-13",
+   "format": "doubles",
+   "outcome": "loss",
+   "battle_indices": [
+    1
+   ],
+   "cross_battle": false
+  },
+  {
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-14-18",
+   "format": "doubles",
+   "outcome": "win",
+   "battle_indices": [
+    2
+   ],
+   "cross_battle": false
+  },
+  {
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-23-36",
+   "format": "doubles",
+   "outcome": "loss",
+   "battle_indices": [
+    3
+   ],
+   "cross_battle": false
+  },
+  {
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-33-09",
+   "format": "doubles",
+   "outcome": "win",
+   "battle_indices": [
+    4
+   ],
+   "cross_battle": false
+  },
+  {
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-36-42",
+   "format": "doubles",
+   "outcome": "loss",
+   "battle_indices": [
+    5
+   ],
+   "cross_battle": false
+  },
+  {
+   "session": "20261215_200104",
+   "clip": "2026-12-15 20-45-10",
+   "format": "doubles",
+   "outcome": "loss",
+   "battle_indices": [
+    6
+   ],
+   "cross_battle": false
+  }
+ ],
+ "summary": {
+  "singles": {
+   "labeled": 110,
+   "covered": 110,
+   "late": 0,
+   "reissued_same_command": 1,
+   "revised_command": 0,
+   "content_errors": 0,
+   "stale_at_open": 4,
+   "stale_measure": "upper_bound_from_screen_changes",
+   "by_phase": {
+    "TEAM_PREVIEW": {
+     "labeled": 9,
+     "covered": 9,
+     "latency_p50_s": 2.51,
+     "latency_p95_s": 3.44,
+     "latency_max_s": 3.44,
+     "timer_left_min_s": null,
+     "stale_at_open": 0,
+     "ready_after_close_p50_s": 0.0,
+     "ready_after_close_max_s": 7.31
+    },
+    "TURN_DECISION": {
+     "labeled": 85,
+     "covered": 85,
+     "latency_p50_s": 0.95,
+     "latency_p95_s": 1.44,
+     "latency_max_s": 1.62,
+     "timer_left_min_s": 43.4,
+     "stale_at_open": 4,
+     "ready_after_close_p50_s": 1.94,
+     "ready_after_close_max_s": 7.58
+    },
+    "FORCE_SWITCH": {
+     "labeled": 16,
+     "covered": 16,
+     "latency_p50_s": 1.05,
+     "latency_p95_s": 1.46,
+     "latency_max_s": 1.81,
+     "timer_left_min_s": 43.2,
+     "stale_at_open": 0,
+     "ready_after_close_p50_s": 4.6,
+     "ready_after_close_max_s": 8.51
+    }
+   }
+  },
+  "doubles": {
+   "labeled": 65,
+   "covered": 65,
+   "late": 0,
+   "reissued_same_command": 0,
+   "revised_command": 0,
+   "content_errors": 0,
+   "stale_at_open": 3,
+   "stale_measure": "upper_bound_from_screen_changes",
+   "by_phase": {
+    "TEAM_PREVIEW": {
+     "labeled": 7,
+     "covered": 7,
+     "latency_p50_s": 2.68,
+     "latency_p95_s": 3.62,
+     "latency_max_s": 3.62,
+     "timer_left_min_s": null,
+     "stale_at_open": 0,
+     "ready_after_close_p50_s": 6.34,
+     "ready_after_close_max_s": 8.75
+    },
+    "TURN_DECISION": {
+     "labeled": 48,
+     "covered": 48,
+     "latency_p50_s": 1.21,
+     "latency_p95_s": 1.69,
+     "latency_max_s": 1.83,
+     "timer_left_min_s": 43.2,
+     "stale_at_open": 3,
+     "ready_after_close_p50_s": 1.76,
+     "ready_after_close_max_s": 14.1
+    },
+    "FORCE_SWITCH": {
+     "labeled": 10,
+     "covered": 10,
+     "latency_p50_s": 0.86,
+     "latency_p95_s": 1.35,
+     "latency_max_s": 1.35,
+     "timer_left_min_s": 43.7,
+     "stale_at_open": 0,
+     "ready_after_close_p50_s": 3.84,
+     "ready_after_close_max_s": 9.89
+    }
+   }
+  },
+  "unmatched_publications": 0,
+  "cross_battle_clips": 0
+ }
+}

@@ -1,0 +1,59 @@
+Garchomp @ Yache Berry
+Ability: Rough Skin
+Level: 50
+EVs: 16 HP / 1 Atk / 1 Def / 16 SpD / 32 Spe
+Jolly Nature
+- Earthquake
+- Rock Tomb
+- Dragon Tail
+- Stealth Rock
+
+Scizor @ Scizorite
+Ability: Technician
+Level: 50
+EVs: 32 HP / 20 Atk / 1 Def / 11 SpD / 2 Spe
+Adamant Nature
+- Bullet Punch
+- Dual Wingbeat
+- Knock Off
+- Swords Dance
+
+Vaporeon @ Leftovers
+Ability: Water Absorb
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Quiet Nature
+- Flip Turn
+- Yawn
+- Wish
+- Protect
+
+Hydreigon @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 10 Def / 25 SpA / 29 Spe
+Modest Nature
+- Draco Meteor
+- Dark Pulse
+- Flamethrower
+- Focus Blast
+
+Gardevoir @ Gardevoirite
+Ability: Trace
+Level: 50
+EVs: 32 HP / 26 Def / 3 SpA / 5 SpD
+Modest Nature
+- Hyper Voice
+- Psychic
+- Thunderbolt
+- Substitute
+
+Aegislash @ Spell Tag
+Ability: Stance Change
+Level: 50
+EVs: 32 HP / 30 Atk / 1 Def / 1 SpD / 2 Spe
+Adamant Nature
+- Shadow Ball
+- Shadow Sneak
+- Close Combat
+- Swords Dance

@@ -335,16 +335,16 @@
         45
       ],
       "command_menu_fight_button": [
-        1678,
-        546,
-        215,
-        202
+        1660,
+        540,
+        240,
+        300
       ],
       "move_panel": [
         1356,
         462,
         546,
-        510
+        580
       ],
       "target_overlay_panel": [
         362,
@@ -365,10 +365,10 @@
         140
       ],
       "move_select_marker": [
-        1630,
+        1560,
         385,
-        300,
-        55
+        350,
+        145
       ],
       "force_switch_hp_1": [
         120,
@@ -408,15 +408,15 @@
       ],
       "ability_item_popup_left": [
         0,
-        480,
+        340,
         560,
-        160
+        300
       ],
       "ability_item_popup_right": [
         1280,
-        480,
+        340,
         640,
-        160
+        300
       ],
       "teampreview_selection_counter": [
         80,
@@ -603,6 +603,138 @@
         867,
         119,
         107
+      ],
+      "command_menu_pokemon_button": [
+        1570,
+        770,
+        250,
+        270
+      ],
+      "target_overlay_close_switch_roi": [
+        1180,
+        965,
+        380,
+        80
+      ],
+      "teampreview_done_switch_roi": [
+        260,
+        905,
+        310,
+        85
+      ],
+      "force_switch_player_banner": [
+        155,
+        155,
+        300,
+        48
+      ],
+      "party_battle_info_switch_roi": [
+        1090,
+        975,
+        400,
+        85
+      ],
+      "opp_active_name_slot_a": [
+        1200,
+        52,
+        235,
+        44
+      ],
+      "opp_active_name_slot_b": [
+        1600,
+        52,
+        235,
+        44
+      ],
+      "target_overlay_player_hp_slot_a": [
+        715,
+        728,
+        152,
+        52
+      ],
+      "target_overlay_player_bar_slot_a": [
+        670,
+        718,
+        200,
+        36
+      ],
+      "target_overlay_player_name_slot_a": [
+        665,
+        665,
+        220,
+        48
+      ],
+      "target_overlay_player_sprite_slot_a": [
+        505,
+        665,
+        160,
+        155
+      ],
+      "target_overlay_player_hp_slot_b": [
+        1215,
+        728,
+        152,
+        52
+      ],
+      "target_overlay_player_bar_slot_b": [
+        1170,
+        718,
+        200,
+        36
+      ],
+      "target_overlay_player_name_slot_b": [
+        1165,
+        665,
+        220,
+        48
+      ],
+      "target_overlay_player_sprite_slot_b": [
+        1005,
+        665,
+        160,
+        155
+      ],
+      "target_overlay_opp_hp_slot_a": [
+        665,
+        358,
+        205,
+        62
+      ],
+      "target_overlay_opp_name_slot_a": [
+        665,
+        305,
+        220,
+        48
+      ],
+      "target_overlay_opp_sprite_slot_a": [
+        505,
+        305,
+        160,
+        155
+      ],
+      "target_overlay_opp_hp_slot_b": [
+        1165,
+        358,
+        205,
+        62
+      ],
+      "target_overlay_opp_name_slot_b": [
+        1165,
+        305,
+        220,
+        48
+      ],
+      "target_overlay_opp_sprite_slot_b": [
+        1005,
+        305,
+        160,
+        155
+      ],
+      "command_menu_battle_info": [
+        1592,
+        358,
+        286,
+        72
       ]
     }
   },

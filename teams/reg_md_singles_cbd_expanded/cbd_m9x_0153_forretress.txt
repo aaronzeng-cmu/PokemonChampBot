@@ -1,0 +1,59 @@
+Forretress @ Red Card
+Ability: sturdy
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Impish Nature
+- Stealth Rock
+- Volt Switch
+- Body Press
+- Explosion
+
+Latias @ Rocky Helmet
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Modest Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Aura Sphere
+
+Heatran @ Heatranite
+Ability: flashfire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Flamethrower
+
+Araquanid @ Sitrus Berry
+Ability: waterbubble
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Mirror Coat
+- Sticky Web
+- Liquidation
+- Leech Life
+
+Golisopod @ Assault Vest
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- U-turn
+
+Rillaboom @ Life Orb
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Careful Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Wood Hammer

@@ -1,0 +1,59 @@
+Charizard @ Charizardite X
+Ability: blaze
+Level: 50
+EVs: 12 HP / 32 Atk / 22 Spe
+Jolly Nature
+- Flare Blitz
+- Dragon Claw
+- Thunder Punch
+- Dragon Dance
+
+Samurott-Hisui @ Leftovers
+Ability: Sharpness
+Level: 50
+EVs: 28 HP / 1 Atk / 4 Def / 25 SpD / 8 Spe
+Careful Nature
+- Ceaseless Edge
+- Ice Beam
+- Sucker Punch
+- Encore
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Timid Nature
+- Make It Rain
+- Shadow Ball
+- Thunderbolt
+- Trick
+
+Hippowdon @ Rocky Helmet
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 22 Def / 12 SpD
+Impish Nature
+- Earthquake
+- Stealth Rock
+- Yawn
+- Slack Off
+
+Golisopod @ Golisopite
+Ability: emergencyexit
+Level: 50
+EVs: 13 HP / 21 Atk / 32 Spe
+Adamant Nature
+- Leech Life
+- Close Combat
+- Sucker Punch
+- Swords Dance
+
+Floette-Eternal (F) @ Floettite
+Ability: flowerveil
+Level: 50
+EVs: 24 HP / 10 Def / 32 Spe
+Modest Nature
+- Moonblast
+- Draining Kiss
+- Calm Mind
+- Synthesis

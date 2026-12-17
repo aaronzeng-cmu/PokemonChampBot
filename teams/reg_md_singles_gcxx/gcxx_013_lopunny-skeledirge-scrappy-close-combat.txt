@@ -1,0 +1,59 @@
+Lopunny @ Lopunnite
+Ability: Limber
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Jolly Nature
+- Close Combat
+- Triple Axel
+- Mach Punch
+- Swords Dance
+
+Primarina @ Chesto Berry
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 24 Def / 10 Spe
+Modest Nature
+- Sparkling Aria
+- Moonblast
+- Calm Mind
+- Rest
+
+Gholdengo @ Air Balloon
+Ability: Good as Gold
+Level: 50
+EVs: 31 HP / 29 Def / 6 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Nasty Plot
+- Recover
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Double-Edge
+- Earthquake
+- Roost
+- Dragon Dance
+
+Skeledirge @ Sitrus Berry
+Ability: Unaware
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Torch Song
+- Shadow Ball
+- Yawn
+- Protect
+
+Mamoswine @ Focus Sash
+Ability: Oblivious
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Ice Shard
+- Icicle Crash
+- Earthquake
+- Stealth Rock

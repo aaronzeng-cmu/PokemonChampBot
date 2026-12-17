@@ -70,6 +70,10 @@ function captureMonState(mon) {
 		statusState: Object.assign({}, mon.statusState),
 		ability: mon.ability,
 		abilityState: Object.assign({}, mon.abilityState),
+		types: [...mon.types],
+		addedType: mon.addedType,
+		knownType: mon.knownType,
+		apparentType: mon.apparentType,
 		speciesId: mon.species.id,
 		boosts: Object.assign({}, mon.boosts),
 		volatiles,
@@ -92,6 +96,10 @@ function restoreMonState(saved) {
 	mon.statusState = Object.assign({}, saved.statusState);
 	mon.ability = saved.ability;
 	mon.abilityState = Object.assign({}, saved.abilityState);
+	mon.types = [...saved.types];
+	mon.addedType = saved.addedType;
+	mon.knownType = saved.knownType;
+	mon.apparentType = saved.apparentType;
 	mon.boosts = Object.assign({}, saved.boosts);
 	mon.timesAttacked = saved.timesAttacked;
 	mon.hurtThisTurn = saved.hurtThisTurn;
@@ -114,6 +122,51 @@ function restoreBoard(saved) {
 }
 
 /**
+ * Apply the same type/move modifiers `useMoveInner` runs before `getDamage`.
+ *
+ * `getDamage` itself never fires ModifyType / ModifyMove. Without this, Aerilate,
+ * Pixilate, Weather Ball, Liquid Voice and the rest leave the move as published.
+ */
+function prepareCalcMove(battle, attacker, target, moveName, options) {
+	options = options || {};
+	const move = battle.dex.getActiveMove(moveName);
+	move.willCrit = !!options.crit;
+	if (options.spreadHit) move.spreadHit = true;
+	if (typeof options.basePowerOverride === 'number') move.basePower = options.basePowerOverride;
+	if (typeof battle.setActiveMove === 'function') {
+		battle.setActiveMove(move, attacker, target);
+	} else {
+		battle.activeMove = move;
+	}
+	battle.singleEvent('ModifyType', move, null, attacker, target, move, move);
+	battle.singleEvent('ModifyMove', move, null, attacker, target, move, move);
+	let resolved = battle.runEvent('ModifyType', attacker, target, move, move);
+	if (!resolved || typeof resolved !== 'object') resolved = move;
+	resolved = battle.runEvent('ModifyMove', attacker, target, resolved, resolved);
+	if (!resolved || typeof resolved !== 'object') resolved = move;
+	if (options.spreadHit) resolved.spreadHit = true;
+	battle.activeMove = resolved;
+	// Direct getDamage skips the move's PrepareHit phase. Libero/Protean change
+	// the user's type there, before STAB is evaluated, once per switch-in.
+	if (attacker.ability === 'libero' || attacker.ability === 'protean') {
+		battle.runEvent('PrepareHit', attacker, target, resolved);
+	}
+	return resolved;
+}
+
+function reportedBasePower(battle, attacker, target, move) {
+	if (typeof move.basePowerCallback === 'function') {
+		try {
+			const dynamic = move.basePowerCallback.call(battle, attacker, target, move);
+			if (typeof dynamic === 'number' && Number.isFinite(dynamic)) return dynamic;
+		} catch (err) {
+			// A callback that cannot run off-turn keeps the published power.
+		}
+	}
+	return move.basePower;
+}
+
+/**
  * The 16 published damage rolls of one connecting hit.
  *
  * The simulator's randomizer consumes exactly one `random(16)`, so forcing that
@@ -127,17 +180,15 @@ function rollLadder(battle, attacker, target, moveName, options) {
 	const rolls = [];
 	const originalRandom = battle.random;
 	let basePowerUsed = null;
+	let moveType = null;
 	try {
 		for (let i = 0; i < ROLL_COUNT; i++) {
 			restoreBoard(saved);
 			battle.random = (m, n) => ((m === ROLL_COUNT && n === undefined) ? i : 0);
-			const move = battle.dex.getActiveMove(moveName);
-			move.willCrit = !!options.crit;
-			if (options.spreadHit) move.spreadHit = true;
-			if (typeof options.basePowerOverride === 'number') move.basePower = options.basePowerOverride;
-			battle.activeMove = move;
+			const move = prepareCalcMove(battle, attacker, target, moveName, options);
+			if (moveType === null) moveType = move.type;
+			if (basePowerUsed === null) basePowerUsed = reportedBasePower(battle, attacker, target, move);
 			const damage = battle.actions.getDamage(attacker, target, move, true);
-			if (basePowerUsed === null) basePowerUsed = move.basePower;
 			rolls.push(typeof damage === 'number' ? damage : null);
 		}
 	} finally {
@@ -146,7 +197,47 @@ function rollLadder(battle, attacker, target, moveName, options) {
 		restoreBoard(saved);
 		battle.log.length = 0;
 	}
-	return {rolls, basePower: basePowerUsed};
+	return {rolls, basePower: basePowerUsed, moveType};
+}
+
+/*
+ * Callers (src/battle_helper/engine/client.py, scripts/refresh_battle_helper_data.py)
+ * always pass the pinned engine and the CURRENT_REGULATION format, so neither has
+ * a default here that could silently target another regulation.
+ */
+function requiredArg(args, key, script) {
+	const value = args[key];
+	if (!value) throw new Error(`${script}: --${key} is required`);
+	return value;
+}
+
+/*
+ * Commit of a Showdown build. A checkout answers with git HEAD; the vendored pin
+ * (vendor/showdown-engine/node_modules/pokemon-showdown) is not a git checkout and
+ * sits inside this repository, so `git -C` there would report the wrong repo.
+ * npm records the resolved commit of the git dependency in .package-lock.json.
+ */
+function showdownCommit(showdownDir) {
+	const fs = require('fs');
+	const path = require('path');
+	if (fs.existsSync(path.join(showdownDir, '.git'))) {
+		try {
+			const {execFileSync} = require('child_process');
+			return execFileSync('git', ['-C', showdownDir, 'rev-parse', 'HEAD'], {
+				encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+			}).trim();
+		} catch (err) {
+			return null;
+		}
+	}
+	try {
+		const lock = JSON.parse(fs.readFileSync(path.join(showdownDir, '..', '.package-lock.json'), 'utf8'));
+		const resolved = lock.packages['node_modules/pokemon-showdown'].resolved;
+		const commit = String(resolved).split('#').pop();
+		return /^[0-9a-f]{40}$/.test(commit) ? commit : null;
+	} catch (err) {
+		return null;
+	}
 }
 
 module.exports = {
@@ -156,8 +247,11 @@ module.exports = {
 	captureMonState,
 	displayedPercent,
 	hpFromPercent,
+	prepareCalcMove,
 	restoreBoard,
+	requiredArg,
 	restoreMonState,
 	rollLadder,
+	showdownCommit,
 	zeroStats,
 };

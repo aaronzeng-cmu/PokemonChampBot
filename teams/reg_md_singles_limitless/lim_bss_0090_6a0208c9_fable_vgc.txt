@@ -1,0 +1,59 @@
+Lopunny @ Lopunnite
+Ability: Limber
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Facade
+- Swords Dance
+- Encore
+
+Slowking-Galar @ Leftovers
+Ability: Regenerator
+Level: 50
+EVs: 32 HP / 20 SpA / 14 SpD
+Modest Nature
+- Flamethrower
+- Sludge Bomb
+- Chilly Reception
+- Future Sight
+
+Corviknight @ Mental Herb
+Ability: Pressure
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Bulk Up
+- Brave Bird
+- Roost
+- Taunt
+
+Primarina @ Chesto Berry
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Sparkling Aria
+- Moonblast
+- Aqua Jet
+- Psychic Noise
+
+Ceruledge @ Focus Sash
+Ability: Weak Armor
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Bitter Blade
+- Shadow Sneak
+- Close Combat
+- Swords Dance
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Draco Meteor
+- Thunderbolt
+- Ice Beam
+- Extreme Speed

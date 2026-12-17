@@ -1,0 +1,22 @@
+PokemonChampBot battle history — synthetic example
+Created: 2026-09-18 20:00:00 UTC
+Format: Doubles; regulation and game build unknown
+View: Player 1, including private recommendation notes
+Outcome: Unknown; capture not finalized
+Coverage: Partial — recording starts mid-battle and ends with a source disconnect
+Source archive: example-archive-1 | As known through record 9
+Rendering: English | design-fixture-v1
+
+[Capture gap] Earlier battle history was not recorded.
+[Observed position] Your Incineroar is in p1a.
+[Observed position] The opposing Rillaboom is in p2a.
+
+Turn 3
+  [Recommendation; private] Incineroar: use Fake Out on the opposing Rillaboom.
+    No submission recorded. This example covers one actor's recommendation.
+  Incineroar used Fake Out on the opposing Rillaboom.
+  The opposing Rillaboom's HP is now 88%.
+  [Candidate] Subtitle: "It couldn't move!" — subject unresolved.
+  [Capture gap] The source disconnected; subsequent events are unavailable.
+
+This is an illustrative excerpt, not a complete battle replay.

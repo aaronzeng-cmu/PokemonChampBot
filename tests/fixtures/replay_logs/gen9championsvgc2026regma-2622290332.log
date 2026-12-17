@@ -1,0 +1,111 @@
+|j|☆thegreatestgalar
+|j|☆Bunt Chugula
+|t:|1780273778
+|gametype|doubles
+|player|p1|thegreatestgalar|emmet|1491
+|player|p2|Bunt Chugula|1|1437
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-A
+|rated|
+|rule|Species Clause: Limit one of each Pokémon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Absol, L50, F|
+|poke|p1|Sneasler, L50, F, shiny|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Meganium, L50, F|
+|poke|p1|Zoroark-Hisui, L50, M, shiny|
+|poke|p1|Whimsicott, L50, M, shiny|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rotom-Wash, L50|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|inactive|Battle timer is ON: inactive players will automatically lose when time's up. (requested by Bunt Chugula)
+|inactive|thegreatestgalar has 60 seconds left.
+|
+|t:|1780273821
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Absol|Absol, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F, shiny|100/100
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|switch|p2b: Rotom|Rotom-Wash, L50|100/100
+|-ability|p1a: Absol|Pressure
+|turn|1
+|
+|t:|1780273838
+|detailschange|p1a: Absol|Absol-Mega, L50, F
+|-mega|p1a: Absol|Absol|Absolite
+|move|p2a: Garchomp|Earthquake|p1a: Absol|[spread] p1a,p1b
+|-immune|p2b: Rotom|[from] ability: Levitate
+|-supereffective|p1b: Sneasler|1
+|-damage|p1a: Absol|11/100
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Absol|Knock Off|p2b: Rotom
+|-damage|p2b: Rotom|53/100
+|-enditem|p2b: Rotom|Leftovers|[from] move: Knock Off|[of] p1a: Absol
+|move|p2b: Rotom|Will-O-Wisp|p1a: Absol
+|move|p1a: Absol|Will-O-Wisp|p2b: Rotom|[from] ability: Magic Bounce
+|-status|p2b: Rotom|brn
+|
+|-damage|p2b: Rotom|47/100 brn|[from] brn
+|upkeep
+|
+|t:|1780273852
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|100/100
+|turn|2
+|
+|t:|1780273860
+|move|p1a: Absol|Detect|p1a: Absol
+|-singleturn|p1a: Absol|Protect
+|move|p2a: Garchomp|Earthquake|p1a: Absol|[spread] p1b
+|-activate|p1a: Absol|move: Protect
+|-immune|p2b: Rotom|[from] ability: Levitate
+|-damage|p1b: Arcanine|32/100
+|replace|p1b: Zoroark|Zoroark-Hisui, L50, M, shiny
+|-end|p1b: Zoroark|Illusion
+|move|p1b: Zoroark|Hyper Voice|p2b: Rotom|[spread] p2a,p2b
+|-damage|p2a: Garchomp|70/100
+|-damage|p2b: Rotom|18/100 brn
+|move|p2b: Rotom|Hydro Pump|p1b: Zoroark
+|-damage|p1b: Zoroark|0 fnt
+|faint|p1b: Zoroark
+|
+|-damage|p2b: Rotom|12/100 brn|[from] brn
+|upkeep
+|
+|t:|1780273875
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|100/100
+|turn|3
+|
+|t:|1780273880
+|move|p1a: Absol|Sucker Punch|p2a: Garchomp
+|-damage|p2a: Garchomp|28/100
+|-damage|p1a: Absol|0 fnt|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p1a: Absol
+|move|p2a: Garchomp|Earthquake|p1b: Arcanine|[spread] p1b
+|-immune|p2b: Rotom|[from] ability: Levitate
+|-supereffective|p1b: Arcanine|2
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/100
+|move|p1b: Arcanine|Rock Slide|p2b: Rotom|[spread] p2a,p2b
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|15/100
+|-damage|p2b: Rotom|0 fnt
+|faint|p2b: Rotom
+|
+|upkeep
+|-message|thegreatestgalar forfeited.
+|
+|win|Bunt Chugula
+|raw|thegreatestgalar's rating: 1491 &rarr; <strong>1468</strong><br />(-23 for losing)
+|raw|Bunt Chugula's rating: 1437 &rarr; <strong>1460</strong><br />(+23 for winning)
+|l|☆thegreatestgalar
+|player|p1|
+|l|☆Bunt Chugula
+|player|p2|

@@ -1,0 +1,59 @@
+Rotom-Wash @ Sitrus Berry
+Ability: Levitate
+Level: 50
+EVs: 32 HP / 32 Def / 1 SpA / 1 SpD
+Bold Nature
+- Hydro Pump
+- Volt Switch
+- Thunderbolt
+- Will-O-Wisp
+
+Scizor @ Scizorite
+Ability: Technician
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Bullet Punch
+- Close Combat
+- Knock Off
+- Swords Dance
+
+Garchomp @ Focus Sash
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Rock Tomb
+- Stealth Rock
+- Swords Dance
+
+Greninja @ Choice Scarf
+Ability: Protean
+Level: 50
+EVs: 20 HP / 1 Def / 32 SpA / 13 Spe
+Timid Nature
+- Hydro Pump
+- Ice Beam
+- Toxic Spikes
+- Switcheroo
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 31 HP / 1 Def / 32 SpA / 2 Spe
+Modest Nature
+- Draco Meteor
+- Flamethrower
+- Ice Beam
+- Thunderbolt
+
+Mimikyu @ Lum Berry
+Ability: Disguise
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Curse
+- Swords Dance

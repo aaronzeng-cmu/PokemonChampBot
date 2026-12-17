@@ -1,0 +1,59 @@
+Swampert @ Leftovers
+Ability: torrent
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Impish Nature
+- Earthquake
+- Flip Turn
+- Ice Punch
+- Yawn
+
+Primarina @ Choice Specs
+Ability: torrent
+Level: 50
+EVs: 32 HP / 18 Def / 16 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Calm Mind
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Magma Storm
+
+Garchomp @ Focus Sash
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Earth Power
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Hasty Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Aura Sphere
+
+Archaludon @ Red Card
+Ability: stamina
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Draco Meteor
+- Flash Cannon
+- Thunderbolt
+- Roar

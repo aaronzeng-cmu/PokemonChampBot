@@ -1,0 +1,59 @@
+Dondozo @ Leftovers
+Ability: Oblivious
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Careful Nature
+- Protect
+- Order Up
+- Wave Crash
+- Body Press
+
+Tatsugiri @ Tatsugirinite
+Ability: Commander
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Draco Meteor
+- Muddy Water
+- Dragon Pulse
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Jolly Nature
+- Fake Out
+- Volt Switch
+- Volt Tackle
+- Rain Dance
+
+Sneasler @ Electric Seed
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Protect
+- Dire Claw
+- Close Combat
+- Swords Dance
+
+Archaludon @ Sitrus Berry
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Electro Shot
+- Dragon Pulse
+- Aura Sphere
+- Snarl
+
+Volcarona @ Rocky Helmet
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Rage Powder
+- Overheat
+- Struggle Bug
+- Tailwind

@@ -1,0 +1,59 @@
+Garchomp @ Focus Sash
+Ability: Rough Skin
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Stealth Rock
+- Outrage
+- Earthquake
+- Rock Tomb
+
+Indeedee @ Sitrus Berry
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpA
+Bold Nature
+- Expanding Force
+- Dazzling Gleam
+- Mystical Fire
+- Encore
+
+Regieleki @ Light Clay
+Ability: Transistor
+Level: 50
+EVs: 32 HP / 18 Def / 16 Spe
+Timid Nature
+- Reflect
+- Light Screen
+- Thunder Cage
+- Explosion
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Leech Life
+- Iron Head
+- Payback
+- Close Combat
+
+Heatran @ Air Balloon
+Ability: Flash Fire
+Level: 50
+EVs: 31 HP / 2 Def / 2 SpA / 28 SpD / 3 Spe
+Bold Nature
+- Magma Storm
+- Flash Cannon
+- Earth Power
+- Dark Pulse
+
+Meowscarada @ Choice Scarf
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Flower Trick
+- Triple Axel
+- Play Rough
+- Trick

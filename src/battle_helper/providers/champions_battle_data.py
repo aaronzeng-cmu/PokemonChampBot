@@ -19,18 +19,19 @@ Three properties of the upstream data shape the code:
 * Only the top ten spreads are published, which for a popular Pokémon can be a
   third of the population. The remainder is real and is reported as coverage
   rather than normalised away.
-* The season the data describes (``M4``/``M5``/``M6``) is not the regulation
-  code (``M-A``/``M-B``/``M-C``). The correspondence is recorded, never assumed.
+* Season ``M6`` is Regulation M-C: the cache includes Rillaboom and Baxcalibur,
+  both newly legal in M-C and absent from earlier M-series seasons. The fetcher
+  still records that correspondence explicitly rather than inferring it from the
+  season code alone.
 """
 
 from __future__ import annotations
 
 import json
+import hashlib
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Sequence
-
-from config.settings import BATTLE_HELPER_BATTLE_DATA_PATH
 
 from ..contracts import CandidateSource, SetCandidate
 from ..dex import ChampionsDex, to_id
@@ -38,6 +39,9 @@ from ..stats import STAT_IDS, StatId, champions_points_spread, validate_spread
 
 SCHEMA_VERSION = 1
 MAX_MOVES = 4
+# A Mega stone this common is treated as a real set, not flavour text. Stones
+# below the threshold stay as ordinary item noise (Rillaboom's 1.1% Lucarionite).
+MEGA_STONE_USAGE_THRESHOLD = 10.0
 
 # Upstream rows for a handful of forms carry no Showdown id. These are the only
 # ones observed in the index; anything else unmapped is reported, not guessed.
@@ -157,6 +161,29 @@ class SpeciesBattleData:
     def top_ability(self) -> str | None:
         return self.abilities[0].name if self.abilities else None
 
+    def item_share(self, name: object) -> UsageShare | None:
+        key = to_id(name)
+        for item in self.items:
+            if to_id(item.name) == key:
+                return item
+        return None
+
+    def mega_stones(
+        self,
+        dex: ChampionsDex,
+        *,
+        threshold: float = MEGA_STONE_USAGE_THRESHOLD,
+    ) -> tuple[tuple[UsageShare, str], ...]:
+        """Mega stones used at least ``threshold`` percent, with their forme."""
+        out: list[tuple[UsageShare, str]] = []
+        for item in self.items:
+            if item.percent + 1e-9 < threshold:
+                continue
+            mega = dex.mega_species_for(self.species, item.name)
+            if mega:
+                out.append((item, mega))
+        return tuple(out)
+
     def nature_for(self, spread: SpreadShare) -> tuple[str, str]:
         """Pick a nature consistent with the spread, and say how it was chosen.
 
@@ -235,6 +262,7 @@ class ChampionsBattleDataProvider:
 
     def __init__(self, payload: Mapping[str, Any], *, path: Path | None = None):
         self.path = path
+        self.content_sha256 = hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
         provenance = payload.get("provenance") or {}
         self.source_name = str(provenance.get("source") or "championsbattledata.com")
         self.api_base = str(provenance.get("api_base") or "")
@@ -291,7 +319,9 @@ class ChampionsBattleDataProvider:
             f"format={self.format}",
             "categories_are_independent_marginals",
         ]
-        if not self.regulation_confirmed:
+        if self.regulation_confirmed:
+            notes.append(f"season_confirmed_as_regulation:{self.regulation_confirmed}")
+        else:
             # The season code is not the regulation code; saying so is cheaper
             # than a silently mismatched metagame.
             notes.append("season_to_regulation_correspondence_unverified")
@@ -313,46 +343,74 @@ class ChampionsBattleDataProvider:
         item: str | None = None,
         ability: str | None = None,
         moves: Sequence[str] | None = None,
+        mega_stone_threshold: float = MEGA_STONE_USAGE_THRESHOLD,
     ) -> tuple[SetCandidate, ...]:
-        """Candidates for the most-used spreads, each carrying its real frequency."""
+        """Candidates for the most-used spreads, each carrying their real frequency.
+
+        An unrevealed Mega stone used at least ``mega_stone_threshold`` percent
+        is emitted as its own item variant so the engine can calculate the Mega
+        forme, not just the base species holding the stone.
+        """
         entry = self.get(species)
         if entry is None or not entry.has_spreads:
             return ()
         source = self.source_for(entry)
+        dex_entry = dex.require_species(entry.showdown_id)
+        candidate_species = str(dex_entry.get("name") or entry.showdown_id)
         resolved_item = item if item is not None else entry.top_item()
         resolved_ability = ability if ability is not None else entry.top_ability()
         resolved_moves = tuple(moves) if moves is not None else entry.top_moves()
 
+        items: list[str | None] = [resolved_item]
+        extra_stones = () if item is not None else entry.mega_stones(dex, threshold=mega_stone_threshold)
+        for stone, _mega in extra_stones:
+            if resolved_item is None or to_id(stone.name) != to_id(resolved_item):
+                items.append(stone.name)
+
         out: list[SetCandidate] = []
-        for index, share in enumerate(entry.spreads[:limit]):
-            nature, nature_note = entry.nature_for(share)
-            spread = champions_points_spread(
-                share.points, nature=nature, raw_text=share.describe()
+        for item_name in items:
+            stone = entry.item_share(item_name) if item_name else None
+            mega_species = dex.mega_species_for(entry.species, item_name) if item_name else None
+            assume_mega = bool(mega_species) and (
+                item is not None
+                or (stone is not None and stone.percent + 1e-9 >= mega_stone_threshold)
             )
-            notes = [
-                f"observed_spread_share={share.percent:g}%",
-                nature_note,
-                f"published_spreads_cover={100.0 * entry.spread_coverage(limit):.0f}%_of_this_population",
-            ]
-            if resolved_item is not None:
-                notes.append("item_from_marginal")
-            out.append(
-                SetCandidate(
-                    candidate_id=f"ingame_spread:{entry.showdown_id}:{index}",
-                    species=entry.species,
-                    spread=spread,
-                    item=resolved_item,
-                    ability=resolved_ability,
-                    moves=resolved_moves,
-                    mega_species=dex.mega_species_for(entry.species, resolved_item)
-                    if resolved_item
-                    else None,
-                    source=source,
-                    weight=share.fraction,
-                    weight_basis="usage_frequency",
-                    notes=tuple(notes),
+            extra_mega = assume_mega and item is None and item_name != resolved_item
+            suffix = f":mega:{to_id(item_name)}" if extra_mega else ""
+            for index, share in enumerate(entry.spreads[:limit]):
+                nature, nature_note = entry.nature_for(share)
+                spread = champions_points_spread(
+                    share.points, nature=nature, raw_text=share.describe()
                 )
-            )
+                notes = [
+                    f"observed_spread_share={share.percent:g}%",
+                    nature_note,
+                    f"published_spreads_cover={100.0 * entry.spread_coverage(limit):.0f}%_of_this_population",
+                ]
+                if item is None and item_name is not None:
+                    notes.append("item_from_marginal")
+                if assume_mega and stone is not None:
+                    notes.append(f"mega_assumed:{mega_species}")
+                    notes.append(f"mega_stone_usage={stone.percent:g}%")
+                weight = share.fraction
+                if extra_mega and stone is not None:
+                    weight = share.fraction * stone.fraction
+                    notes.append("weight_includes_mega_stone_share")
+                out.append(
+                    SetCandidate(
+                        candidate_id=f"ingame_spread:{entry.showdown_id}:{index}{suffix}",
+                        species=candidate_species,
+                        spread=spread,
+                        item=item_name,
+                        ability=resolved_ability,
+                        moves=resolved_moves,
+                        mega_species=mega_species if assume_mega else None,
+                        source=source,
+                        weight=weight,
+                        weight_basis="usage_frequency",
+                        notes=tuple(notes),
+                    )
+                )
         return tuple(out)
 
     def summary(self) -> dict[str, Any]:
@@ -374,9 +432,18 @@ class ChampionsBattleDataProvider:
 
 def load_champions_battle_data(
     path: Path | str | None = None,
+    *, battle_format: str = "Doubles",
 ) -> ChampionsBattleDataProvider | None:
-    """Load the cached in-game snapshot, or ``None`` when it is unavailable."""
-    resolved = Path(path or BATTLE_HELPER_BATTLE_DATA_PATH)
+    """Load direct local records, or an explicitly selected legacy JSON file."""
+    if path is None:
+        from ..meta_cache import MetaCache, provider_payload
+        cache = MetaCache()
+        ids = cache.cached_species(battle_format)
+        if not ids:
+            return None
+        payload = provider_payload(cache, battle_format, ids)
+        return ChampionsBattleDataProvider(payload) if payload["species"] else None
+    resolved = Path(path)
     if not resolved.is_file():
         return None
     try:

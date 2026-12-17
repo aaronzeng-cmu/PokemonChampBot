@@ -1,0 +1,59 @@
+Milotic @ Leftovers
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Calm Nature
+- Muddy Water
+- Ice Beam
+- Haze
+- Protect
+
+Meganium @ Meganiumite
+Ability: Overgrow
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Solar Beam
+- Dazzling Gleam
+- Earth Power
+
+Gliscor @ Toxic Orb
+Ability: Poison Heal
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- High Horsepower
+- Protect
+- Dual Wingbeat
+- Tailwind
+
+Pelipper @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Weather Ball
+- Hurricane
+- Tailwind
+- Wide Guard
+
+Gholdengo @ Life Orb
+Ability: Good as Gold
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Nasty Plot
+- Power Gem
+- Shadow Ball
+- Make It Rain
+
+Regieleki @ Focus Sash
+Ability: Transistor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Thunderbolt
+- Electroweb
+- Acrobatics

@@ -1,0 +1,59 @@
+Clawitzer @ Life Orb
+Ability: megalauncher
+Level: 50
+EVs: 31 HP / 3 Def / 32 SpA
+Timid Nature
+- Aura Sphere
+- Water Pulse
+- Dark Pulse
+- Aqua Jet
+
+Rillaboom @ Miracle Seed
+Ability: grassysurge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Superpower
+
+Latias @ Latiasite
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Mystical Fire
+
+Salamence @ Choice Specs
+Ability: intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Naive Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Fire Blast
+
+Archaludon @ Red Card
+Ability: stamina
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Timid Nature
+- Draco Meteor
+- Flash Cannon
+- Thunderbolt
+- Steel Beam
+
+Gholdengo @ Leftovers
+Ability: goodasgold
+Level: 50
+EVs: 31 HP / 13 SpA / 12 SpD / 10 Spe
+Modest Nature
+- Shadow Ball
+- Make It Rain
+- Thunderbolt
+- Focus Blast

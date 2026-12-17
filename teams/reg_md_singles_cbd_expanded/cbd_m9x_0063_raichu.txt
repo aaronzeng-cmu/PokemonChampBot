@@ -1,0 +1,59 @@
+Raichu @ Light Clay
+Ability: lightningrod
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Grass Knot
+- Encore
+
+Corviknight @ Rocky Helmet
+Ability: pressure
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Roost
+- U-turn
+- Iron Defense
+- Body Press
+
+Dragonite @ Dragoninite
+Ability: multiscale
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Modest Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Roost
+
+Golisopod @ Life Orb
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Jolly Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Close Combat
+
+Heatran @ Heatranite
+Ability: flashfire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Flamethrower
+
+Garchomp @ Garchompite Z
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Flamethrower

@@ -1,0 +1,59 @@
+Grimmsnarl @ Choice Band
+Ability: prankster
+Level: 50
+EVs: 31 HP / 32 Def / 3 SpD
+Careful Nature
+- Parting Shot
+- Reflect
+- Light Screen
+- Taunt
+
+Gholdengo @ Leftovers
+Ability: goodasgold
+Level: 50
+EVs: 31 HP / 13 SpA / 12 SpD / 10 Spe
+Modest Nature
+- Shadow Ball
+- Make It Rain
+- Thunderbolt
+- Focus Blast
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Magma Storm
+
+Salamence @ Choice Scarf
+Ability: intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Naive Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Fire Blast
+
+Gyarados @ Assault Vest
+Ability: intimidate
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Def
+Jolly Nature
+- Power Whip
+- Earthquake
+- Dragon Dance
+- Avalanche
+
+Primarina @ Choice Specs
+Ability: torrent
+Level: 50
+EVs: 32 HP / 18 Def / 16 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Calm Mind

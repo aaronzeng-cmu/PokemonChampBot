@@ -7,6 +7,7 @@ import json
 import logging
 import re
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -23,7 +24,7 @@ _CATEGORY_NORMAL = "Category:Champions_menu_sprites"
 _CATEGORY_SHINY = "Category:Champions_Shiny_menu_sprites"
 
 _FILE_TITLE_RE = re.compile(
-    r"^File:Menu CP (\d{4})(?:-(.+?))?(?: shiny)?\.png$",
+    r"^File:Menu (?:CP|Champs) (\d{4})(?:-(.+?))?(?: shiny)?\.png$",
     re.IGNORECASE,
 )
 
@@ -62,7 +63,8 @@ def _fetch_bytes(url: str) -> bytes:
 def _normalize_suffix(value: str | None) -> str:
     if not value:
         return ""
-    return re.sub(r"[\s_\-]+", "", value.lower())
+    ascii_value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", "", ascii_value.lower())
 
 
 def _form_suffix_from_showdown_name(name: str) -> str:
@@ -92,10 +94,41 @@ def _build_species_lookup() -> dict[tuple[int, str], str]:
         # mis-keyed as form suffix "o" / "z" / "oh" and never match Menu CP NNNN.png.
         forme = entry.get("forme") or entry.get("form") or ""
         suffix = _normalize_suffix(str(forme)) if forme else ""
-        key = (num, suffix)
-        if key in lookup:
-            logger.debug("Duplicate lookup key %s: %s vs %s", key, lookup[key], species_id)
-        lookup[key] = str(species_id)
+        if suffix:
+            lookup[(num, suffix)] = str(species_id)
+        else:
+            base_id = _normalize_suffix(str(entry.get("baseSpecies") or entry.get("name") or ""))
+            current_id = _normalize_suffix(str(species_id))
+            if current_id == base_id:
+                lookup[(num, "")] = str(species_id)
+            elif base_id and current_id.startswith(base_id):
+                # Some named variants omit ``forme`` in poke-env; recover their
+                # suffix from the id without replacing the base icon mapping.
+                lookup[(num, current_id[len(base_id):])] = str(species_id)
+
+    # The active Champions dex has form names that poke-env's Gen 9 vocabulary
+    # omits (notably Vivillon patterns and Alcremie sweets).
+    from config.settings import BATTLE_HELPER_DEX_PATH
+
+    if BATTLE_HELPER_DEX_PATH.is_file():
+        species = json.loads(BATTLE_HELPER_DEX_PATH.read_text(encoding="utf-8")).get("species", {})
+        for species_id, entry in species.items():
+            num = entry.get("num")
+            if not isinstance(num, int) or num <= 0:
+                continue
+            forme = _normalize_suffix(str(entry.get("forme") or ""))
+            if forme:
+                lookup[(num, forme)] = species_id
+            elif _normalize_suffix(str(entry.get("name") or "")) == _normalize_suffix(
+                str(entry.get("base_species") or "")
+            ):
+                lookup[(num, "")] = species_id
+
+    # Bulbagarden labels these menu variants differently from Showdown's ids.
+    # The unsuffixed Maushold image is Family of Four; "Three" is the base id.
+    if lookup.get((925, "four")) == "mausholdfour":
+        lookup[(925, "")] = "mausholdfour"
+        lookup[(925, "three")] = "maushold"
     return lookup
 
 
@@ -124,7 +157,7 @@ def list_category_files(category: str) -> list[str]:
         members = payload.get("query", {}).get("categorymembers", [])
         for member in members:
             title = str(member.get("title", ""))
-            if title.startswith("File:Menu CP "):
+            if title.startswith(("File:Menu CP ", "File:Menu Champs ")):
                 titles.append(title)
         continue_token = payload.get("continue", {}).get("cmcontinue")
         if not continue_token:
@@ -144,7 +177,23 @@ def resolve_species_id(title: str, lookup: dict[tuple[int, str], str]) -> str | 
     if parsed is None:
         return None
     num, suffix, _is_shiny = parsed
-    return lookup.get((num, suffix))
+    species = lookup.get((num, suffix))
+    if species:
+        return species
+    suffix = {"female": "f", "jumbo": "super"}.get(suffix, suffix)
+    species = lookup.get((num, suffix))
+    if species:
+        return species
+    if suffix == "mega":
+        species = lookup.get((num, "mmega"))
+        if species:
+            return species
+    # Some archives label Mega X/Y as a bare "X"/"Y" suffix.
+    if suffix in {"x", "y"}:
+        return lookup.get((num, f"mega{suffix}"))
+    if suffix.startswith("mega") and suffix[4:] in {"x", "y"}:
+        return lookup.get((num, suffix))
+    return None
 
 
 def fetch_image_urls(titles: list[str]) -> dict[str, str]:
@@ -198,10 +247,13 @@ def discover_downloads(
             planned.append((title, species_id, is_shiny))
 
     if unmapped:
+        mega_unmapped = [title for title in unmapped if "mega" in title.lower()]
         logger.info(
             "Skipped %d Bulbagarden files with no Gen 9 vocabulary match (e.g. Vivillon patterns).",
             len(unmapped),
         )
+        if mega_unmapped:
+            logger.info("Unmapped Mega sprites: %s", ", ".join(mega_unmapped[:12]))
         for title in unmapped[:5]:
             logger.debug("Unmapped: %s", title)
 
@@ -267,13 +319,12 @@ def download_icons(
                 path.unlink()
                 logger.info("Removed stale icon %s", path.name)
 
-    titles = [title for title, _, _ in planned]
-    url_map = fetch_image_urls(titles)
-
+    pending = [row for row in planned if overwrite or not (out / f"{row[1]}.png").exists()]
+    url_map = fetch_image_urls([title for title, _, _ in pending])
     downloaded = 0
-    skipped = 0
+    skipped = len(planned) - len(pending)
     failed = 0
-    for index, (title, species_id, is_shiny) in enumerate(planned, start=1):
+    for index, (title, species_id, is_shiny) in enumerate(pending, start=1):
         label = f"{species_id}{' (shiny)' if is_shiny else ''}"
         try:
             if download_icon(
@@ -293,7 +344,7 @@ def download_icons(
             failed += 1
             logger.warning("Failed %s: %s", label, exc)
 
-        if delay_s > 0 and index < len(planned):
+        if delay_s > 0 and index < len(pending):
             time.sleep(delay_s)
 
     return {

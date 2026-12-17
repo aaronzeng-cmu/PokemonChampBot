@@ -1,0 +1,59 @@
+Scovillain @ Scovillainite
+Ability: Insomnia
+Level: 50
+EVs: 31 HP / 3 Def / 32 SpD
+Careful Nature
+- Flare Blitz
+- Leaf Storm
+- Leech Seed
+- Protect
+
+Tyranitar @ Smooth Rock
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Rock Tomb
+- Knock Off
+- Roar
+- Stealth Rock
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 13 HP / 21 SpA / 32 Spe
+Modest Nature
+- Draco Meteor
+- Air Slash
+- Thunderbolt
+- Roost
+
+Houndstone @ Spell Tag
+Ability: Sand Rush
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Last Respects
+- Shadow Sneak
+- Play Rough
+- Howl
+
+Hippowdon @ Sitrus Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Earthquake
+- Whirlwind
+- Slack Off
+- Stealth Rock
+
+Excadrill @ Life Orb
+Ability: Sand Rush
+Level: 50
+EVs: 32 Atk / 9 Def / 25 Spe
+Adamant Nature
+- Earthquake
+- Rock Slide
+- Iron Head
+- Swords Dance

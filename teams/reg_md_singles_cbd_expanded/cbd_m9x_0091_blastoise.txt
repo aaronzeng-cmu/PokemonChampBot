@@ -1,0 +1,59 @@
+Blastoise @ Lum Berry
+Ability: torrent
+Level: 50
+EVs: 5 HP / 32 SpA / 29 Spe
+Modest Nature
+- Shell Smash
+- Aura Sphere
+- Dark Pulse
+- Surf
+
+Sneasler @ Normal Gem
+Ability: unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Fake Out
+- Throat Chop
+
+Basculegion @ Choice Band
+Ability: adaptability
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Agility
+
+Lucario @ Focus Sash
+Ability: innerfocus
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Dark Pulse
+- Aura Sphere
+- Flash Cannon
+- Vacuum Wave
+
+Dragonite @ Rocky Helmet
+Ability: multiscale
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Thunderbolt
+
+Rillaboom @ Assault Vest
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Drum Beating

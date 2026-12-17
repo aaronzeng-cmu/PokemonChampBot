@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "session": "20260913_233552_ed40e55d",
+  "observations": "logs/direct_reader/20260913_233552_ed40e55d/observations_a3_v1.jsonl",
+  "direct_cases": [
+    {
+      "id": "kingambit_sleep_team_screen",
+      "frame": "frames\\000109.png",
+      "checks": [
+        {"path": ["ui", "team_screen", "selected_pokemon", "name"], "expected": "Kingambit"},
+        {"path": ["ui", "native_pokemon", 2, "identity", "name"], "expected": "Kingambit"},
+        {"path": ["ui", "native_pokemon", 2, "identity", "pokemon_object"], "expected": "0x70a163f2e6c0"},
+        {"path": ["ui", "native_pokemon", 2, "current", "status_code_candidate"], "expected": 6},
+        {"path": ["ui", "native_pokemon", 2, "current", "status"], "expected": "slp"}
+      ]
+    },
+    {
+      "id": "kingambit_sleep_battle_screen",
+      "frame": "frames\\000118.png",
+      "checks": [
+        {"path": ["info", 0, "name"], "expected": "Kingambit"},
+        {"path": ["info", 0, "condition_text"], "expected": "Asleep"},
+        {"path": ["ui", "native_pokemon", 2, "identity", "pokemon_object"], "expected": "0x70a163f2e6c0"},
+        {"path": ["ui", "native_pokemon", 2, "current", "status"], "expected": "slp"}
+      ]
+    },
+    {
+      "id": "kingambit_cured_team_screen",
+      "frame": "frames\\000189.png",
+      "checks": [
+        {"path": ["ui", "team_screen", "selected_pokemon", "name"], "expected": "Kingambit"},
+        {"path": ["ui", "native_pokemon", 2, "identity", "pokemon_object"], "expected": "0x70a163f2e6c0"},
+        {"path": ["ui", "native_pokemon", 2, "current", "status_code_candidate"], "expected": 0},
+        {"path": ["ui", "native_pokemon", 2, "current", "status"], "expected": "none"}
+      ]
+    },
+    {
+      "id": "kingambit_cured_battle_screen",
+      "frame": "frames\\000196.png",
+      "checks": [
+        {"path": ["info", 0, "name"], "expected": "Kingambit"},
+        {"path": ["info", 0, "condition_text"], "expected": null},
+        {"path": ["ui", "native_pokemon", 2, "identity", "pokemon_object"], "expected": "0x70a163f2e6c0"},
+        {"path": ["ui", "native_pokemon", 2, "current", "status"], "expected": "none"},
+        {"path": ["ui", "native_pokemon", 2, "current", "status_code_candidate"], "expected": 0}
+      ]
+    }
+  ]
+}

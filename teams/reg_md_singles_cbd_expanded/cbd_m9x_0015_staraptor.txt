@@ -1,0 +1,59 @@
+Staraptor @ Life Orb
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Jolly Nature
+- Close Combat
+- Brave Bird
+- Roost
+- Substitute
+
+Basculegion @ Choice Scarf
+Ability: adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Flip Turn
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Flip Turn
+
+Lucario @ Focus Sash
+Ability: innerfocus
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Dark Pulse
+- Aura Sphere
+- Flash Cannon
+- Vacuum Wave
+
+Archaludon @ Red Card
+Ability: stamina
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Draco Meteor
+- Flash Cannon
+- Thunderbolt
+- Roar
+
+Garchomp @ Garchompite Z
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Flamethrower

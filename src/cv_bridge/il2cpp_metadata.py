@@ -65,16 +65,38 @@ class Metadata31:
         return [section[0] + i * stride for i in range(start, start + count)]
 
 
+def _prefer_named_type(types: list[dict], name: str, required_field: str) -> list[dict]:
+    """Keep one empty-namespace type when duplicates would make JS fail closed."""
+    empty = [row for row in types if row["name"] == name and row["namespace"] == ""]
+    if len(empty) <= 1:
+        return types
+    picked = next(
+        (
+            row for row in empty
+            if any(entry["name"] == required_field for entry in row["fields"])
+        ),
+        None,
+    )
+    kept = [row for row in types if not (row["name"] == name and row["namespace"] == "")]
+    if picked is not None:
+        kept.append(picked)
+    return kept
+
+
+def _prefer_battle_team_data(types: list[dict]) -> list[dict]:
+    types = _prefer_named_type(types, "TeamData", "_arrayPoke")
+    return _prefer_named_type(types, "EffectData", "LifeSpanTurn")
+
+
 def inspect_metadata(path: Path) -> dict:
     data = path.read_bytes()
     metadata = Metadata31(data)
-    return {"version": 31, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data),
-            "types": metadata.selected_types({"String", "TMP_Text", "TextMeshProUGUI",
+    types = metadata.selected_types({"String", "TMP_Text", "TextMeshProUGUI",
                 "BattleLogContent", "BattleLogView", "BattleLogData", "BattleSequenceMessage",
                 "BattleUIManager", "BattleCommandTimer", "BattleSeqMainOptionDataUI",
                 "BattleUIHub", "BattleCanvasBase", "BattleTopManager", "BattleMoveBtnManager",
                 "BattleUIAnimSequencerModule", "HeadUpDisplayManager", "HeadUpDisplayItem",
-                "HeadUpItemBase", "List`1", "MSText", "MSTextInspector", "MSTextInspectorBase",
+                "HeadUpItemBase", "List`1", "Dictionary`2", "MSText", "MSTextInspector", "MSTextInspectorBase",
                 "BattleInfomationManager", "BattleInfomationPoke", "BattleInfomationType",
                 "ContextMenu",
                 "PokeTypeIcon", "ContentSelectModule`1", "BattleInfomationTabSelector",
@@ -82,5 +104,15 @@ def inspect_metadata(path: Path) -> dict:
                 "BattleMoveBtnSelectProcessor", "TargetButtonSelectProcessor", "PokePlateSelectProcessor",
                 "TabSelectProcessor", "MegaSelectProcessor", "PokemonData", "MoveSlotData",
                 "SelectPosition", "SelectErrorCode", "PokemonStatusCondition", "PokeTypeID",
-                "MoveTargets", "EffectData"},
-                namespaces={"PKB.Battle.UserInterface", "PKB.Battle.UserInterface.Button"})}
+                "MoveTargets", "EffectData", "InfomationSub", "BattleInfomationItem",
+                "BattleInfomationEffectList", "SubAnnounceItem", "SubAnnounceManager",
+                "WorldData", "BattleUserData", "EffectManagement", "SideData",
+                "TeamData", "PositionData", "BattleLocalUserData", "BattleScene",
+                "CmdProductManager", "ViewData", "PokemonGender"},
+                namespaces={"PKB.Battle.UserInterface", "PKB.Battle.UserInterface.Button"})
+    return {
+        "version": 31,
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "size": len(data),
+        "types": _prefer_battle_team_data(types),
+    }

@@ -1,0 +1,59 @@
+Kangaskhan @ Chople Berry
+Ability: scrappy
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Impish Nature
+- Earthquake
+- Ice Punch
+- Fire Punch
+- Body Slam
+
+Latios @ Life Orb
+Ability: levitate
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Ice Beam
+
+Basculegion @ Choice Scarf
+Ability: adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Flip Turn
+
+Garchomp @ Focus Sash
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Earth Power
+
+Rillaboom @ Miracle Seed
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Careful Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Wood Hammer
+
+Lucario @ Air Balloon
+Ability: innerfocus
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Timid Nature
+- Dark Pulse
+- Aura Sphere
+- Flash Cannon
+- Steel Beam

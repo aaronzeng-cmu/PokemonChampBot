@@ -1,0 +1,59 @@
+Indeedee-F @ Psychic Seed
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Sassy Nature
+- Psychic
+- Helping Hand
+- Follow Me
+- Trick Room
+
+Armarouge @ Weakness Policy
+Ability: Weak Armor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Endure
+- Expanding Force
+- Armor Cannon
+- Aura Sphere
+
+Palafin @ Choice Scarf
+Ability: Zero to Hero
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Flip Turn
+- Wave Crash
+- Close Combat
+- Ice Punch
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Timid Nature
+- Protect
+- Hyper Voice
+- Earthquake
+- Tailwind
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Protect
+- Fake Out
+- Gunk Shot
+- Close Combat
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Calm Mind
+- Dazzling Gleam
+- Draining Kiss

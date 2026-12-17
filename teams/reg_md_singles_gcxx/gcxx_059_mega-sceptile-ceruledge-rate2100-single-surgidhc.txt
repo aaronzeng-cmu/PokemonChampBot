@@ -1,0 +1,59 @@
+Sceptile @ Sceptilite
+Ability: Overgrow
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Energy Ball
+- Dragon Pulse
+- Earth Power
+- Substitute
+
+Ceruledge @ Focus Sash
+Ability: Weak Armor
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Poltergeist
+- Close Combat
+- Shadow Sneak
+- Swords Dance
+
+Hippowdon @ Sitrus Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Earthquake
+- Stealth Rock
+- Yawn
+- Whirlwind
+
+Primarina @ Leftovers
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 28 Def / 4 SpA / 2 Spe
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Encore
+- Aqua Jet
+
+Delphox @ Delphoxite
+Ability: Blaze
+Level: 50
+EVs: 1 HP / 3 Def / 32 SpA / 30 Spe
+Timid Nature
+- Flamethrower
+- Psychic
+- Grass Knot
+- Nasty Plot
+
+Kingambit @ Lum Berry
+Ability: Supreme Overlord
+Level: 50
+EVs: 8 HP / 32 Atk / 2 Def / 24 Spe
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance

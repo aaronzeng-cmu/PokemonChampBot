@@ -4,14 +4,23 @@ Prepared 2026-09-12. Implementation started 2026-09-13; see
 [status](#0-implementation-status-2026-09-13) for what exists, what is verified,
 and what is still missing. Sections 1-12 remain the plan of record.
 
-## 0. Implementation status (2026-09-13)
+The native UI is implemented in `src/battle_helper/ui/` (the earlier UI brief and visual
+reference are in git history before the December 2026 cleanup); live-reader integration
+remains separately gated.
 
-**Built: M0, M1, the headless part of M2, and the offline part of M3.**
-**Not built: the PySide6 UI, M4 inference and scenarios, M5 hardening, M6 bot use.**
+## 0. Implementation status (2026-09-17)
 
-The helper runs offline today from a battle *spec* document or a recorded replay
-and prints the speed panel, outgoing grid, incoming threats, survival summary,
-condition strip, candidate teams and assumptions. It is passive: nothing in
+**Built: M0, M1, the headless part of M2, the offline part of M3, the offline native UI (U0–U4), and U5 journal ingress (replay + live follow).**
+**Partially built: M4 trusted action-order inference. Not built: live 1.2.1 helper acceptance, damage inference and M4 scenarios, M5 hardening, M6 bot use.**
+
+The helper runs from a battle *spec*, a recorded replay, or a direct-reader
+journal (`--direct-journal` / `--ui --follow-direct-journal`). Live follow uses
+the consumption clock and never attaches Frida. World-pending and empty-opponent
+boards show HP/identity only; damage, speed and threats stay suppressed. The CLI
+prints the speed panel, outgoing grid, incoming threats, survival summary,
+condition strip, candidate teams and assumptions when both sides are present.
+The native companion (`src/battle_helper/ui/`, PySide6 extra) shows the same typed
+`HelperPresentation` beside the emulator. It is passive: nothing in
 `src/battle_helper/` imports the action executor, and no code path sends input.
 
 ### Engine decision and its evidence
@@ -92,9 +101,13 @@ What the integration guarantees:
   and labelled. The modal nature is used unless it lowers a stat the spread
   invests eight or more points in, which no real set does; then the most-used
   nature that avoids the contradiction is chosen and says so.
-* The season code (`M6`) is not the regulation code (`M-C`). The correspondence is
-  recorded as unconfirmed until a human verifies it; pass
-  `--regulation-confirmed MC` once checked.
+* Season `M6` is Regulation M-C. Confirmed 2026-09-14: the in-game snapshot
+  includes Rillaboom and Baxcalibur, both newly legal in M-C (ranked window
+  2026-09-09 to 2026-12-02). The fetcher still records
+  `--regulation-confirmed MC` explicitly.
+* Mega formes are included when a Mega stone is used at least 10%. Charizardite
+  Y at 95% is calculated as Mega Charizard Y; Charizardite X at 3.7% is not.
+  The engine applies the Mega ability (Drought, not Blaze).
 
 Measured effect on the Reg M-C fixture: Sneasler's effective Speed moved from 140
 (zero investment) to 172 (its 47%-used `2/32/0/0/0/32` spread), which flipped a
@@ -115,8 +128,13 @@ each additional 8"), matching the `8 × points − 4` bridge derived from the mo
 ```bash
 conda activate PokemonChampBot
 
-# Build the pinned dex bundle and the differential fixture (needs the checkout)
+# Build the pinned dex bundle and the differential fixture (pinned engine in vendor/showdown-engine)
 python scripts/refresh_battle_helper_data.py --dex --reference --index --report
+python scripts/refresh_battle_helper_data.py --format singles --dex
+
+# Metagame and public-team inputs for the index (networked; current regulation)
+python scripts/fetch_pikalytics_meta.py --top 50
+python scripts/fetch_md_competitive_teams.py                 # or --helper-manifest-only (no network)
 
 # Cache in-game usage and spread frequencies (the only networked step)
 python scripts/fetch_champions_battle_data.py --limit 80
@@ -124,14 +142,19 @@ python scripts/fetch_champions_battle_data.py --all          # all 266 species, 
 
 # Analyse one board, or step a recorded replay
 python scripts/run_battle_helper.py --spec tests/fixtures/battle_helper/board_reg_mc_turn4.json
+python scripts/run_battle_helper.py --spec tests/fixtures/battle_helper/board_recorded_snow_ninetales.json
 python scripts/run_battle_helper.py --replay tests/fixtures/battle_helper/replay_three_turns.jsonl --all
-python scripts/run_battle_helper.py --spec <file> --json     # machine-readable
-python scripts/run_battle_helper.py --spec <file> --strip    # compact speed strip
+python scripts/run_battle_helper.py --direct-journal logs/direct_reader/SESSION --json
+python scripts/run_battle_helper.py --ui --direct-journal logs/direct_reader/SESSION
+python scripts/run_battle_helper.py --ui --follow-direct-journal logs/direct_reader/SESSION
+
+# Tests
+python -m pytest tests/test_battle_helper_*.py tests/test_direct_policy_source.py tests/test_battle_helper_direct_ingress.py -q
 
 # Mechanics compatibility spike
 python scripts/battle_helper_engine_spike.py --report
 
-# Tests: 152 passing
+# Tests: 160 passing
 python -m pytest tests/test_battle_helper_*.py -q
 ```
 
@@ -165,13 +188,16 @@ python -m pytest tests/test_battle_helper_*.py -q
 ### Known gaps and limitations
 
 1. **In-game validation is partial.** The engine agrees with Showdown's Champions
-   implementation exactly, and the zero-investment stat baseline now agrees with
-   in-game displayed values across 79 species. Neither covers nature rounding, an
-   invested spread, or a real damage event, so screenshot-confirmed stat screens
-   and damage observations remain the largest outstanding correctness question.
-2. **No UI.** PySide6 is not installed in the environment, so no Qt code was
-   written rather than shipping an unimportable panel. `render.py` proves the
-   view models are sufficient; the panel is a thin layer over them.
+   implementation exactly, and the zero-investment stat baseline agrees with
+   in-game displayed values across 79 species. Invested HP now also matches a
+   recorded HUD (Milotic 202, Incineroar 200). Nature rounding on a summary
+   screen and a fully labelled damage event (exact max HP on the target) are
+   still open.
+2. **Offline UI is landed; live UI is not.** PySide6 6.9.1 is an optional extra
+   (`requirements-ui.txt`). `python scripts/run_battle_helper.py --ui --spec …`
+   opens the 480 px companion. Text/JSON CLI still runs without Qt. Overlay
+   click-through, 125/150% DPI, and emulator attach still need a manual Windows
+   session with the game open. Do not claim live-tested.
 3. **Live feeds are untested against a live feed.** `TrackerSnapshotAdapter` is
    tested against fakes that mirror the real `BattleLogState`/`MonPerspective`
    structures, and `DirectStreamSnapshotAdapter` is written against the published
@@ -183,17 +209,30 @@ python -m pytest tests/test_battle_helper_*.py -q
    with every number rather than hidden. Species outside the cache still fall back
    to zero investment, which makes damage dealt to them an over-estimate and
    damage from them an under-estimate; the assumptions panel says so.
-5. **Corpus provenance.** `teams/opponents/` was fetched by the training pipeline,
-   whose filter keeps only rows marked with EVs and replica status and which may
-   have rewritten classic EV spreads. Records carry
-   `spread_may_have_been_converted_by_training_fetcher`. A helper-owned fetch that
-   retains incomplete teams is future work.
+5. **Corpus provenance.** Under M-D the index reads `teams/reg_md_competitive/`
+   (528 Showdown-validated teams from MetaVGC, Limitless and Pokepaste). Its
+   `manifest.json` records each team's `spread_basis`: only 7 are published
+   pastes; 516 Limitless open team sheets and 5 partial pastes had stat points
+   filled in by the fetcher's heuristic, so the helper drops those spreads and
+   reports them missing (`inferred_spreads_dropped`). VGCPastes has no M-D tab
+   yet; its pool in `teams/opponents/` is older (the M-A tab) and is used only
+   when no competitive corpus exists for the current regulation.
 6. **Displayed HP rounding is unverified**, so a percentage widens across
    floor/round/ceil. Verifying the in-game rule would narrow every KO estimate.
-7. **No inference (M4).** No narrowing from observed action order or damage, no
-   scenarios, no switch preview, no action-pair comparison. The heuristic
+7. **Partial inference (M4).** Trusted equal-priority action order now filters
+   complete joint candidate bundles, keeps random Speed ties possible, and feeds
+   the retained posterior to both Speed and damage. Confounded evidence is kept
+   without narrowing, and an all-candidate contradiction restores the prior set
+   rather than inventing an impossible stat. Meta inference considers all ten
+   published per-species spreads through a wider 24-bundle pool before the
+   four-build damage/display cap, preserving every marginal spread at least once
+   when the budget permits. Sampled subtitle order is hard evidence only when the
+   native world turn anchors both moves to the same turn. There is still no damage-based
+   narrowing, scenarios, switch preview, or action-pair comparison. The heuristic
    `damage_eval`/`observation_tracker`/`belief_state` helpers were deliberately
    *not* reused for calculation, as section 4 requires.
+   The capture reliability split was audited in BATTLE_HELPER_EVIDENCE_AUDIT.md
+   (removed in the December 2026 cleanup; see git history).
 8. **Matching is interpretable, not calibrated.** Hypotheses carry categories and
    reasons; no posterior probabilities, and a probability is only quoted for a
    single candidate or for bundles whose weight has a frequency basis.
@@ -203,13 +242,15 @@ python -m pytest tests/test_battle_helper_*.py -q
 ### Suggested next steps
 
 1. Compare the engine against screenshot-confirmed in-game stat screens and
-   damage events (gap 1); record each case as a reviewed fixture. The zero-
-   investment baseline already agrees, so what is missing is a nature-affected,
-   invested stat and one clean damage event.
+   more damage events (gap 1). Invested HP and one resisted hit are now
+   reviewed (`board_recorded_snow_ninetales.json`); nature rounding on a
+   summary screen is still missing.
 2. Add the PySide6 side panel over the existing view models, then the compact
-   overlay and window-following behaviour (rest of M2).
-3. Wire `DirectStreamSnapshotAdapter` to the migrated stream once its completion
-   gate is met, and re-verify the field mapping.
+   overlay and window-following behaviour (rest of M2). **Done (U0–U4).**
+3. Wire `DirectStreamSnapshotAdapter` to helper packets from the recorder journal
+   (`direct_ingress`). **Done for replay/follow.** Remaining: a live 1.2.1/3796
+   session (leads + switch + target screen) and opponent identity still cannot
+   come from memory.
 4. Helper-owned public-team fetch that retains incomplete teams and preserves
    original spread text (rest of M3).
 5. M4 inference, starting with action-order constraints from a trusted ordered
@@ -226,8 +267,8 @@ completion gate. Suggested future branch: `codex/battle-helper`. Do not create
 the branch from the current unfinished migration work or silently change the
 supported format. Start from the agreed migrated baseline and record its commit.
 
-The repository currently targets Regulation M-C. Reconfirm the target regulation
-when implementation starts; external sites may already default to another one.
+The repository targets `CURRENT_REGULATION` (Regulation M-D since 2026-12-05; the helper moved
+with it). Reconfirm the target regulation when it changes; external sites may lag or lead.
 This feature is an observer and adviser. Its launcher must not initialize policy
 execution, calibrated taps, or a second reader attached to the same game.
 
@@ -537,7 +578,8 @@ report and recoverable candidate reset, not eliminate every plausible opponent.
 2. **Existing VGCPastes/Pokepaste pipeline:** primary public corpus bootstrap.
    Preserve team IDs, source dates, replica labels and missing stat fields.
 3. **Pikalytics:** primary existing meta provider. Its homepage exposes
-   usage and tournament teams and defaults to M-C, matching this repository.
+   usage and tournament teams. The M-D cache (`teams/meta/pikalytics_reg_md.json`,
+   59 species) carries no data date or spreads yet.
    See [Pikalytics](https://www.pikalytics.com/).
 4. **MunchStats:** useful optional provider; its source documents format/rating
    JSON, spread-context data and VGCPastes search/raw-paste routes. Verify live
@@ -720,7 +762,7 @@ not proof of cartridge accuracy. Prefer small fixtures to committing battle dump
 Default recommendations are sufficient to begin offline work; these are not
 permission blockers for planning:
 
-- Confirm the target regulation and migrated baseline; M-C is now the default.
+- Confirm the target regulation and migrated baseline; M-D is now the default.
 - Start native PySide6 with a side panel plus compact overlay; verify dependency
   and Windows behavior before investing in elaborate styling.
 - Select the calculator based on the compatibility spike; retain the interface

@@ -1,0 +1,403 @@
+{
+  "schema": "switch-advisor-session-inventory-v1",
+  "inventoried_at": "2026-12-16",
+  "capture_hardware": "Nintendo Switch docked -> UGREEN 25854 HDMI capture -> OBS Studio 1080p60 (.mkv + Virtual Camera)",
+  "game_version": "Pokemon Champions 1.3.0 (English UI, Regulation M-D)",
+  "sessions": [
+    {
+      "session_id": "20261203_230138_cal_b1",
+      "split": "dev",
+      "video_file": "logs/switch_captures/2026-12-03 23-01-38.mkv",
+      "live_log_dir": null,
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 460.9,
+      "frame_count": 27651,
+      "own_team_file": "teams/reg_md_team.txt",
+      "own_team": [
+        "regice",
+        "rillaboom",
+        "heatran",
+        "sneasler",
+        "primarina",
+        "froslass"
+      ],
+      "battles": 1,
+      "notes": "Original Switch 1.3.0 template and ROI calibration battle (used for UI templates and CNN backgrounds)."
+    },
+    {
+      "session_id": "20261203_231101_cal_b2",
+      "split": "dev",
+      "video_file": "logs/switch_captures/2026-12-03 23-11-01.mkv",
+      "live_log_dir": null,
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 519.4,
+      "frame_count": 31163,
+      "own_team_file": "teams/reg_md_team.txt",
+      "own_team": [
+        "regice",
+        "rillaboom",
+        "heatran",
+        "sneasler",
+        "primarina",
+        "froslass"
+      ],
+      "battles": 1,
+      "notes": "Previously inspected M8 held-out calibration battle (Terrakion, Regidrago, shiny Basculegion, Whimsicott)."
+    },
+    {
+      "session_id": "20261204_103930_live_b1",
+      "split": "dev",
+      "video_file": "logs/switch_captures/2026-12-04 10-39-11.mkv",
+      "live_log_dir": "logs/switch_live/20261204_103930",
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 323.7,
+      "frame_count": 19422,
+      "own_team_file": "teams/reg_md_team.txt",
+      "own_team": [
+        "regice",
+        "rillaboom",
+        "heatran",
+        "sneasler",
+        "primarina",
+        "froslass"
+      ],
+      "live_checkpoint": "md_tranche_5m_seed0",
+      "live_checkpoint_file_sha256": "6c7cd3712480c8a6a3b55ec3b7314e1b0b171c0e6bf50b83f587609924626726",
+      "battles": 1,
+      "notes": "Live Ranked battle 1 (Simisear/Simipour/Simisage/Annihilape/Oranguru/Passimian). Inspected for fainted opp parity, Mega Froslass overlay, Choice lock, TP 1-4 badges. Keyframes included in CNN background pool."
+    },
+    {
+      "session_id": "20261204_232919_live_b2",
+      "split": "dev",
+      "video_file": "logs/switch_captures/2026-12-04 23-30-57.mkv",
+      "live_log_dir": "logs/switch_live/20261204_232919",
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 403.6,
+      "frame_count": 24214,
+      "own_team_file": "teams/reg_md_team.txt",
+      "own_team": [
+        "regice",
+        "rillaboom",
+        "heatran",
+        "sneasler",
+        "primarina",
+        "froslass"
+      ],
+      "live_checkpoint": "md_tranche_5m_seed0",
+      "live_checkpoint_file_sha256": "6c7cd3712480c8a6a3b55ec3b7314e1b0b171c0e6bf50b83f587609924626726",
+      "battles": 1,
+      "notes": "Live Ranked battle 2 (Maushold/Altaria/Espeon/Vaporeon/Glaceon/Quaquaval). Inspected for late-game 2v1 empty opp_slot_a over stadium flames and false FORCE_SWITCH/TURN_DECISION transitions."
+    },
+    {
+      "session_id": "20261205_003100_live_b3",
+      "split": "dev",
+      "video_file": "logs/switch_captures/2026-12-05 00-30-29.mkv",
+      "live_log_dir": "logs/switch_live/20261205_003100",
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 574.8,
+      "frame_count": 34490,
+      "own_team_file": "teams/reg_md_team.txt",
+      "own_team": [
+        "regice",
+        "rillaboom",
+        "heatran",
+        "sneasler",
+        "primarina",
+        "froslass"
+      ],
+      "live_checkpoint": "md_tranche_v2_5m_85md_seed0",
+      "live_checkpoint_file_sha256": "40a0a7d39d5d011ee3320a8dc26854fd9c005aa18c6b699555a168cf01505144",
+      "battles": 1,
+      "notes": "Live Ranked battle 3 (Tyranitar/Vivillon/Staraptor/Excadrill/Milotic/Gholdengo). Inspected for launching on prior RESULTS screen and cosmetic Vivillon canonicalization."
+    },
+    {
+      "session_id": "20261205_005048_live_b4",
+      "split": "dev",
+      "video_file": "logs/switch_captures/2026-12-05 00-50-43.mkv",
+      "live_log_dir": "logs/switch_live/20261205_005048",
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 401.8,
+      "frame_count": 24108,
+      "own_team_file": "teams/reg_md_team.txt",
+      "own_team": [
+        "regice",
+        "rillaboom",
+        "heatran",
+        "sneasler",
+        "primarina",
+        "froslass"
+      ],
+      "live_checkpoint": "md_tranche_v2_5m_85md_seed0",
+      "live_checkpoint_file_sha256": "40a0a7d39d5d011ee3320a8dc26854fd9c005aa18c6b699555a168cf01505144",
+      "battles": 1,
+      "notes": "Live Ranked battle 4 (Staraptor/Gardevoir/Indeedee-F/shiny Latios/Sneasler/Armarouge). Inspected for shiny Latios CNN retrain, Psychic Terrain LOADING blindspot, Weak Armor + Weakness Policy boosts, and Mega Staraptor Contrary."
+    },
+    {
+      "session_id": "20261205_104134_live_b5_b6",
+      "split": "dev",
+      "video_file": "logs/switch_captures/2026-12-05 10-42-06.mkv",
+      "live_log_dir": "logs/switch_live/20261205_104134",
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 814.5,
+      "frame_count": 48867,
+      "own_team_file": "teams/reg_md_team.txt",
+      "own_team": [
+        "regice",
+        "rillaboom",
+        "heatran",
+        "sneasler",
+        "primarina",
+        "froslass"
+      ],
+      "live_checkpoint": "md_tranche_v2_5m_85md_seed0",
+      "live_checkpoint_file_sha256": "40a0a7d39d5d011ee3320a8dc26854fd9c005aa18c6b699555a168cf01505144",
+      "battles": 2,
+      "notes": "Two consecutive Ranked battles (B1 lost vs Steelix/Tyranitar/Indeedee-F/Hatterene/Heatran/Sneasler; B2 won vs Meganium/Samurott/Houndstone/Emolga/Steelix/Hippowdon). Audited for B1 T5 and B2 T3 partial-slot dropout (max_hp OCR 1/51 and 64/99), noisy HP 15/151, voluntary vs forced party screens, true 1v2 vacancy (B1 T6), 2v1 right-slot opp (B2 T3 Meganium in opp_slot_b), and cross-battle reset (B1 -> B2). Keyframes excluded from CNN training."
+    },
+    {
+      "session_id": "20261206_010347_live_b7",
+      "split": "dev",
+      "video_file": "logs/switch_captures/2026-12-06 01-04-21.mkv",
+      "live_log_dir": "logs/switch_live/20261206_010347",
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 633.0,
+      "frame_count": 37980,
+      "own_team_file": "teams/reg_md_team.txt",
+      "own_team": [
+        "regice",
+        "rillaboom",
+        "heatran",
+        "sneasler",
+        "primarina",
+        "froslass"
+      ],
+      "live_checkpoint": "md_tranche_v2_5m_85md_seed0",
+      "live_checkpoint_file_sha256": "40a0a7d39d5d011ee3320a8dc26854fd9c005aa18c6b699555a168cf01505144",
+      "battles": 1,
+      "notes": "First live Ranked battle on state_machine_v1 (won vs Garrey: Sneasler/Heatran/Rillaboom/nicknamed Salamence 'Sally'/Raichu/Primarina, 341 VP, 3-Win Streak). Audited for mid-turn switch FORCE_SWITCH active-card row-4 detection (wrong bench bug), pikapro |-weather|Snowscape encoding & no-Snow Aurora Veil guard, nicknamed opponent faint matching, menu-fade non-expiry, Protect 8/8 PP, and Heatran HP jitter suppression."
+    },
+    {
+      "session_id": "20261206_033713_live_b8",
+      "split": "dev",
+      "video_file": "logs/switch_captures/2026-12-06 03-37-11.mkv",
+      "live_log_dir": "logs/switch_live/20261206_033713",
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 457.5,
+      "frame_count": 27450,
+      "own_team_file": "teams/reg_md_team.txt",
+      "own_team": [
+        "regice",
+        "rillaboom",
+        "heatran",
+        "sneasler",
+        "primarina",
+        "froslass"
+      ],
+      "live_checkpoint": "md_tranche_v2_5m_85md_seed0",
+      "live_checkpoint_file_sha256": "40a0a7d39d5d011ee3320a8dc26854fd9c005aa18c6b699555a168cf01505144",
+      "battles": 1,
+      "notes": "Live Ranked battle on state_machine_v1 + Manual Override HUD (vs XDDDOOZ: nicknamed Indeedee-F 'deedee'/nicknamed Sneasler 'dumb_cat'/Gholdengo/nicknamed Gardevoir 'My waifu'/Chandelure/Hydreigon). Audited for Make It Rain 'harshly fell' (-2 SpA vs -1), '_' in opponent popups ('dumb_cat's Psychic Seed' SpD +1), auto opponent nickname binding across send-outs/moves/popups/faints, and same-turn upward opp HP spike suppression."
+    },
+    {
+      "session_id": "20261206_102458_live_b9",
+      "split": "dev",
+      "video_file": "logs/switch_captures/2026-12-06 10-24-45.mkv",
+      "live_log_dir": "logs/switch_live/20261206_102458",
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 679.4,
+      "frame_count": 40764,
+      "own_team_file": "teams/reg_md_team.txt",
+      "own_team": [
+        "regice",
+        "rillaboom",
+        "heatran",
+        "sneasler",
+        "primarina",
+        "froslass"
+      ],
+      "live_checkpoint": "md_tranche_v2_5m_85md_seed0",
+      "live_checkpoint_file_sha256": "40a0a7d39d5d011ee3320a8dc26854fd9c005aa18c6b699555a168cf01505144",
+      "battles": 1,
+      "notes": "Live Ranked battle on state_machine_v1 + Battle Helper damage calc HUD (lost, 182 VP, Ultra Ball Rank 3, vs Incineroar/Regieleki/Primarina/Rillaboom/Sneasler/Charizard; zero manual overrides used). First live capture of true Slot-A vacant + Slot-B alive (T10 pass, move 2 1). Audited for PARTY_SCREEN stale pre-turn opponent HP on T2 FORCE_SWITCH (100%/100% gave 68.2% Rillaboom vs live 48%/70% bars giving 75.7% Heatran; fixed via detect_party_opp_hp_percents), premature own_turns_on_field increment disabling Fake Out on T1/T2/T3/T6 (causing T3 Rillaboom switch-out and T6 Wood Hammer), White Herb stat restoration log, single-frame T1 opp HP dip (100% -> 2%), EasyOCR '$ popups, and Rank Master titles."
+    },
+    {
+      "session_id": "20261206_171140_acc_b10_b11",
+      "split": "dev",
+      "video_file": "logs/switch_captures/2026-12-06 17-11-45.mkv",
+      "live_log_dir": "logs/switch_live/20261206_171140",
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 1558.3,
+      "frame_count": 93500,
+      "own_team_file": "teams/reg_md_switch_roster/registeel_raichuy_floette_a1586526.txt",
+      "own_team": [
+        "registeel",
+        "incineroar",
+        "rillaboom",
+        "raichu",
+        "basculegion",
+        "floetteeternal"
+      ],
+      "live_checkpoint": "md_tranche_v2_5m_85md_seed0",
+      "live_checkpoint_file_sha256": "40a0a7d39d5d011ee3320a8dc26854fd9c005aa18c6b699555a168cf01505144",
+      "battles": 2,
+      "notes": "First alternate-own-team (#1 Registeel/Incineroar/Rillaboom/Raichu/Basculegion/Floette-Eternal) Step 5 operational acceptance attempt: 2 consecutive Ranked battles in 1 recording (B1 WIN 300 VP vs Chris: Latias/Raichu/Heatran/Rillaboom/Sneasler/Ninetales-Alola; B2 LOSS 132 VP vs BSQUAD: Vivillon/Decidueye-Hisui/Aegislash/Swampert/Armarouge/Latios; 0 manual overrides). Blindly labeled in tests/fixtures/switch_advisor/labeled_acceptance_v1.json (28 decisions; offline scorecard docs/evidence/switch-advisor-acceptance-scorecard-v1.json: 28/28 cov, 92/92 occupancy, 84/84 species, 40/40 ally HP, 44/44 opp HP +-5%). Retired to dev because live 3 Hz capture caught B2 T5 r8 (v=1135.50s Registeel sprite occluding PARTY_SCREEN right backdrop right_white=0.199 < 0.22 -> evicted Registeel, wiped +2 Def, emitted illegal switch 1, switch 2), B2 T9-T14 solo-Registeel CONFIRMED_VACANT pending flickers (12 live / 3 replay), and late-battle continuous Protect (T8 caused by T5 +2 Def wipe; T10/T14 caused by pikapro 0.3.0 zero-obs-diff blindness to Protect streak). All 4 root causes fixed post-audit; fresh untouched recording still needed for Step 5 promotion."
+    },
+    {
+      "session_id": "20261206_182713_live_b12_b13",
+      "split": "dev",
+      "video_file": "logs/switch_captures/2026-12-06 18-27-08.mkv",
+      "live_log_dir": "logs/switch_live/20261206_182713",
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 1077.0,
+      "frame_count": 64623,
+      "own_team_file": "teams/reg_md_switch_roster/registeel_raichuy_floette_a1586526.txt",
+      "own_team": [
+        "registeel",
+        "incineroar",
+        "rillaboom",
+        "raichu",
+        "basculegion",
+        "floetteeternal"
+      ],
+      "live_checkpoint": "md_tranche_v2_5m_85md_seed0",
+      "live_checkpoint_file_sha256": "40a0a7d39d5d011ee3320a8dc26854fd9c005aa18c6b699555a168cf01505144",
+      "battles": 2,
+      "notes": "Two consecutive Ranked wins (2-Win Streak: B1 WIN 300 VP vs YoDestiny Terrakion/Sceptile/Regieleki/Incineroar/Milotic/Aegislash, clean 4-turn + FORCE_SWITCH; B2 WIN 322 VP vs Uzui_x Spiritomb/Azumarill/Incineroar/Blastoise/Slowbro-Galar/Rillaboom; 0 manual overrides). First live Switch capture of ally pivot FORCE_SWITCH (Parting Shot) and Whirlpool vortex trapping. Audited & fixed 4 Game 2 root causes: (1) T2 Parting Shot pivot FORCE_SWITCH evicted Incineroar (purple bench is_active_card=False) out of own_slots[1], downgrading FORCE_SWITCH to bogus TURN_DECISION (move 2 -2, pass); (2) T3-T4 Slowbro-Galar Whirlpool vortex trapping not tracked/enforced via pikapro trapped=True (recommended illegal Rillaboom Switch -> Incineroar); (3) T3 voluntary PARTY_SCREEN dark 'The Pokemon can't be switched out!' toast over Row 6 falsely fainted 100%-HP Opp Rillaboom, which cascaded into T5-T7 duplicate [OCCUPIED incineroar, OCCLUDED incineroar] with no un-faint self-healing; (4) EasyOCR 'tainted' typo for opponent Rillaboom faint."
+    },
+    {
+      "session_id": "20261206_200558_acc_b14",
+      "split": "dev",
+      "video_file": "logs/switch_captures/2026-12-06 20-06-01.mkv",
+      "live_log_dir": "logs/switch_live/20261206_200558",
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 1133.7,
+      "frame_count": 68023,
+      "own_team_file": "teams/reg_md_switch_roster/registeel_raichuy_floette_a1586526.txt",
+      "own_team": [
+        "registeel",
+        "incineroar",
+        "rillaboom",
+        "raichu",
+        "basculegion",
+        "floetteeternal"
+      ],
+      "live_checkpoint": "md_tranche_v2_5m_85md_seed0",
+      "live_checkpoint_file_sha256": "40a0a7d39d5d011ee3320a8dc26854fd9c005aa18c6b699555a168cf01505144",
+      "battles": 1,
+      "notes": "Untouched post-fix live Ranked session (20:05-20:24, after the 18:27 audit fixes). One battle vs Daddy (Heatran/Salamence/Raichu/Basculegion/Ninetales-Alola/Rillaboom), LOSS by forfeit, 162 VP. Labeled blind from video on 2026-12-07 (labeled_acceptance_v2.json) before any reader output was inspected; never used for tuning, CNN backgrounds or thresholds. Scored as acceptance on 2026-12-07 with the deployed code (docs/evidence/switch-advisor-acceptance-scorecard-v2.json: 23/23 coverage, 0 wrong-slot/illegal-target/fabricated-pass, 65/65 species, 33/33 ally HP, 40/40 field; but 2 same-command re-issues in replay and 7 live, 4 brief menu-fade stale-HUD frames). Not promoted; retired to dev after the Dec 7 fixes (opp HP 3-frame confirmation, log-evidenced turn advance, forced-switch party-row wait)."
+    },
+    {
+      "session_id": "20261213_223814_live_s1_s9",
+      "split": "dev",
+      "format": "singles",
+      "video_file": "C:/Users/Aaron/Videos/2026-12-13 22-41-19.mkv",
+      "video_files": [
+        "C:/Users/Aaron/Videos/2026-12-13 22-41-19.mkv",
+        "C:/Users/Aaron/Videos/2026-12-13 22-47-57.mkv",
+        "C:/Users/Aaron/Videos/2026-12-13 22-55-56.mkv",
+        "C:/Users/Aaron/Videos/2026-12-13 23-01-22.mkv",
+        "C:/Users/Aaron/Videos/2026-12-13 23-06-44.mkv",
+        "C:/Users/Aaron/Videos/2026-12-13 23-15-14.mkv",
+        "C:/Users/Aaron/Videos/2026-12-13 23-22-07.mkv",
+        "C:/Users/Aaron/Videos/2026-12-13 23-30-41.mkv",
+        "C:/Users/Aaron/Videos/2026-12-13 23-39-49.mkv"
+      ],
+      "live_log_dir": "logs/switch_live/20261213_223814",
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 3768.1,
+      "own_team_file": "teams/reg_md_singles_team.txt",
+      "own_team": [
+        "salamence",
+        "archaludon",
+        "gholdengo",
+        "golisopod",
+        "primarina",
+        "baxcalibur"
+      ],
+      "live_checkpoint": "singles_tranche4_8m_seed0",
+      "live_checkpoint_file_sha256": "47de1e558274dc964455a39abc5cc571b56f15694c634376479c9952419af415",
+      "battles": 9,
+      "notes": "Untouched Singles Step 5 session (9 battles, 8-1) on the reader frozen since 2026-12-13 02:00. Labeled blind from video on 2026-12-16 (labeled_live_dec13_15.json) and scored from live publications: 110/110 covered, 0 content errors, 1 same-command re-issue (B5 T1 phantom turn from the Move Info footer). The fix makes this development data."
+    },
+    {
+      "session_id": "20261214_215001_acc_d1",
+      "split": "acceptance",
+      "format": "doubles",
+      "video_file": "C:/Users/Aaron/Videos/2026-12-14 21-51-18.mkv",
+      "video_files": [
+        "C:/Users/Aaron/Videos/2026-12-14 21-51-18.mkv"
+      ],
+      "live_log_dir": "logs/switch_live/20261214_215001",
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 315.4,
+      "own_team_file": "teams/reg_md_switch_roster/registeel_raichuy_floette_a1586526.txt",
+      "own_team": [
+        "registeel",
+        "incineroar",
+        "rillaboom",
+        "raichu",
+        "basculegion",
+        "floetteeternal"
+      ],
+      "live_checkpoint": "md_tranche_v3_5m_spread_prio_seed0",
+      "live_checkpoint_file_sha256": "8461fdacd862de3eee55439c295722957b4b487f6c2db873833380a425bc5912",
+      "battles": 1,
+      "notes": "Untouched Doubles Step 5 session (1 battle, win by forfeit). Labeled blind 2026-12-16 and scored from live publications; never used for tuning."
+    },
+    {
+      "session_id": "20261215_200104_acc_d1_d6",
+      "split": "acceptance",
+      "format": "doubles",
+      "video_file": "C:/Users/Aaron/Videos/2026-12-15 20-03-13.mkv",
+      "video_files": [
+        "C:/Users/Aaron/Videos/2026-12-15 20-03-13.mkv",
+        "C:/Users/Aaron/Videos/2026-12-15 20-14-18.mkv",
+        "C:/Users/Aaron/Videos/2026-12-15 20-23-36.mkv",
+        "C:/Users/Aaron/Videos/2026-12-15 20-33-09.mkv",
+        "C:/Users/Aaron/Videos/2026-12-15 20-36-42.mkv",
+        "C:/Users/Aaron/Videos/2026-12-15 20-45-10.mkv"
+      ],
+      "live_log_dir": "logs/switch_live/20261215_200104",
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "duration_s": 3292.3,
+      "own_team_file": "teams/reg_md_switch_roster/registeel_raichuy_floette_a1586526.txt",
+      "own_team": [
+        "registeel",
+        "incineroar",
+        "rillaboom",
+        "raichu",
+        "basculegion",
+        "floetteeternal"
+      ],
+      "live_checkpoint": "md_tranche_v3_5m_spread_prio_seed0",
+      "live_checkpoint_file_sha256": "8461fdacd862de3eee55439c295722957b4b487f6c2db873833380a425bc5912",
+      "battles": 6,
+      "notes": "Untouched Doubles Step 5 session (6 battles, 2-4). Labeled blind 2026-12-16 and scored with the Dec 14 session: 65/65 covered, 0 wrong-slot, illegal-target, fabricated-pass, duplicate or cross-battle commands. Covers Parting Shot replacement (B3), ally A vacant with B alive (B1 T10), ally B vacant (B6 T11) and a double replacement (B6). Never used for tuning."
+    }
+  ],
+  "split_policy": {
+    "dev_sessions": 14,
+    "acceptance_sessions": 2,
+    "cnn_background_exclusion_rule": "Never include acceptance session frames in synth_data.py background pools or threshold tuning."
+  },
+  "unqualified_acceptance_gaps": [
+    "Commander (Dondozo + Tatsugiri occupied-but-hidden slot) live Switch footage",
+    "Fresh untouched Singles session after the 2026-12-16 turn-evidence fix (20261213_223814 informed it and retired to dev)"
+  ]
+}

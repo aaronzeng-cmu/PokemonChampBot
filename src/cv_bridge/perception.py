@@ -12,10 +12,12 @@ import cv2
 import numpy as np
 from poke_env.data import to_id_str
 
+from config.regulation import REGULATION
 from src.cv_bridge.action_executor import load_ui_coordinates
 from src.cv_bridge.battle_event_pipeline import BattleTextObservation
 from src.cv_bridge.log_ocr_preprocess import LogFrameBuffer
 from src.cv_bridge.ocr_utils import (
+    get_hp_bar_right_edge,
     get_hp_percentage_from_bar,
     hp_bar_present,
     parse_hp_percent,
@@ -24,7 +26,8 @@ from src.cv_bridge.ocr_utils import (
     read_text_candidate,
     read_text_lines,
 )
-from src.cv_bridge.sprite_matcher import SpriteMatcher, _norm_species, mega_forms_in_vocab
+from src.cv_bridge.sprite_matcher import SpriteMatcher, _is_battle_only_form, _norm_species, mega_forms_in_vocab
+from src.cv_bridge.type_icons import TypeIconReader, species_types
 from src.cv_bridge.template_bootstrap import ensure_templates
 
 _SPECIES_CLS_WEIGHTS = (
@@ -100,26 +103,46 @@ _HP_FRACTION_RE = re.compile(r"(\d{1,3})\s*[/I|]\s*(\d{1,3})")
 BattleFormatHint = Literal["singles", "doubles", "unknown"]
 
 _DEFAULT_TEMPLATES = Path(__file__).resolve().parent / "templates"
+_DEX_PATH = Path(__file__).resolve().parents[2] / "data" / REGULATION.slug / "showdown_dex_fa76963.json"
+_MENU_ANCHOR = Path(__file__).resolve().parent / "assets" / "menu_anchors" / "battle_info.png"
+# The X "Battle Info" pill shows on every command menu and target overlay and on no battle animation:
+# real menus 0.96-1.00 (incl. 7 benchmark frames caught only by the weak heuristic), animation /
+# "Communicating" frames that passed the weak heuristic <= 0.31 (Dec 8 B1 in rain: 11 phantom turns).
+_MENU_ANCHOR_MIN_CONF = 0.6
 
 # Search ROI keys in ui_coordinates shared.perception_regions (optional speedup).
 _TEMPLATE_SEARCH_REGIONS: dict[str, str | None] = {
     "fight_button": "command_menu_fight_button",
-    "pokemon_button": "command_menu_fight_button",
+    "fight_button_switch": "command_menu_fight_button",
+    "pokemon_button": "command_menu_pokemon_button",
+    "pokemon_button_switch": "command_menu_pokemon_button",
     "move_panel_anchor": "move_panel",
+    "move_info_switch": "move_select_marker",
     "target_overlay_close": "target_overlay_panel",
+    "target_overlay_close_switch": "target_overlay_close_switch_roi",
     "teampreview_header": "teampreview_header",
+    "teampreview_done_switch": "teampreview_done_switch_roi",
+    "party_battle_info_switch": "party_battle_info_switch_roi",
     "results_continue": "results_bottom_buttons",
+    "results_continue_switch": "results_bottom_buttons",
     "lobby_battle": None,
     "communicating_banner": "communicating_banner",
 }
 
 _TEMPLATE_STATE_MAP: dict[str, GameState] = {
     "target_overlay_close": "TARGET_SELECTION",
+    "target_overlay_close_switch": "TARGET_SELECTION",
     "move_panel_anchor": "MOVE_SELECTION",
+    "move_info_switch": "MOVE_SELECTION",
     "fight_button": "TURN_DECISION",
+    "fight_button_switch": "TURN_DECISION",
     "pokemon_button": "TURN_DECISION",
+    "pokemon_button_switch": "TURN_DECISION",
     "teampreview_header": "TEAM_PREVIEW",
+    "teampreview_done_switch": "TEAM_PREVIEW",
+    "party_battle_info_switch": "FORCE_SWITCH",
     "results_continue": "RESULTS",
+    "results_continue_switch": "RESULTS",
     "lobby_battle": "IDLE",
     "communicating_banner": "COMMUNICATING",
 }
@@ -127,17 +150,29 @@ _TEMPLATE_STATE_MAP: dict[str, GameState] = {
 _STATE_CHECK_ORDER: tuple[str, ...] = (
     "communicating_banner",
     "target_overlay_close",
-    "move_panel_anchor",
-    "fight_button",
-    "pokemon_button",
+    "target_overlay_close_switch",
     "teampreview_header",
+    "teampreview_done_switch",
+    "party_battle_info_switch",
+    "move_panel_anchor",
+    "move_info_switch",
+    "fight_button",
+    "fight_button_switch",
+    "pokemon_button",
+    "pokemon_button_switch",
     "results_continue",
+    "results_continue_switch",
     "lobby_battle",
 )
 
 # Composite states: any template in group may trigger (e.g. Fight OR Pokemon menu).
 _COMPOSITE_STATE_GROUPS: dict[GameState, tuple[str, ...]] = {
-    "TURN_DECISION": ("fight_button", "pokemon_button"),
+    "TURN_DECISION": (
+        "fight_button",
+        "fight_button_switch",
+        "pokemon_button",
+        "pokemon_button_switch",
+    ),
 }
 
 _NAME_REGION_EXPAND_UP = 44
@@ -427,20 +462,16 @@ class PerceptionModule:
             "species_candidates": candidates,
         }
 
-    def _fuzzy_own_species(self, text: str) -> str | None:
-        """Snap a noisy nameplate OCR string to one of our known 6 species.
-
-        Tolerates OCR garble ("Garchompl" -> "garchomp") via difflib ratio over
-        the closed set. Returns ``None`` when nothing is close enough.
-        """
-        if not text or not self.own_team_species:
+    @staticmethod
+    def _fuzzy_species_in_set(text: str, candidates: list[str]) -> str | None:
+        if not text or not candidates:
             return None
         norm = re.sub(r"[^a-z0-9]", "", text.lower())
         if not norm:
             return None
         best: str | None = None
         best_score = 0.0
-        for species in self.own_team_species:
+        for species in candidates:
             score = difflib.SequenceMatcher(None, norm, species).ratio()
             # Substring containment is a strong signal for run-on OCR lines that
             # merge two nameplates (e.g. "staraptorandgarchomp").
@@ -450,20 +481,104 @@ class PerceptionModule:
                 best_score, best = score, species
         return best if best_score >= 0.6 else None
 
-    def _read_nameplate_species(self, frame: np.ndarray, name_key: str | None) -> str | None:
-        """OCR a player nameplate region and fuzzy-match it to our closed set."""
+    def _fuzzy_own_species(self, text: str) -> str | None:
+        """Snap a noisy nameplate OCR string to one of our known 6 species.
+
+        Tolerates OCR garble ("Garchompl" -> "garchomp") via difflib ratio over
+        the closed set. Returns ``None`` when nothing is close enough.
+        """
+        return self._fuzzy_species_in_set(text, self.own_team_species)
+
+    def _read_nameplate_species(
+        self, frame: np.ndarray, name_key: str | None, *, is_enemy: bool = False
+    ) -> str | None:
+        """OCR a nameplate region and fuzzy-match it to our/enemy closed set.
+
+        The raw OCR text is kept in ``self._last_nameplate_raw``: an opponent plate shows the
+        nickname ("Mothra" over a Volcarona icon), which the state machine maps to the species.
+        """
+        self._last_nameplate_raw = None
         if not name_key:
             return None
         crop = self._crop_region(frame, name_key)
         if crop is None or crop.size == 0:
             return None
         raw = self._ocr_crop(crop)
+        if not raw:
+            return None
+        self._last_nameplate_raw = raw
+        if is_enemy:
+            if self.enemy_team_species:
+                matched = self._fuzzy_species_in_set(raw, self.enemy_team_species)
+                if matched:
+                    return matched
+            mapped = self._map_ocr_to_species_id(raw)
+            if mapped != "unknown":
+                try:
+                    vocab = (
+                        self.sprite_matcher.known_species_ids()
+                        if hasattr(self, "sprite_matcher")
+                        and hasattr(self.sprite_matcher, "known_species_ids")
+                        else set()
+                    )
+                except Exception:
+                    vocab = set()
+                if not vocab or mapped in vocab:
+                    return mapped
+            return None
         return self._fuzzy_own_species(raw)
 
-    def parse_team_preview(self, frame: np.ndarray) -> dict[str, list[str]]:
-        """Parse ally and enemy teams from team-preview sprites (OCR fallback for ally)."""
+    def _preview_type_reader(self) -> TypeIconReader | None:
+        reader = getattr(self, "_type_icon_reader", None)
+        if reader is None:
+            try:
+                reader = TypeIconReader()
+            except Exception:  # missing assets must not break preview parsing
+                reader = False
+            self._type_icon_reader = reader
+        return reader or None
+
+    def _species_with_types(self, types: list[str]) -> set[str]:
+        """Sprite-vocabulary species (no battle-only forms) whose dex types equal ``types`` in order."""
+        cache = getattr(self, "_types_to_species", None)
+        if cache is None:
+            cache = {}
+            try:
+                dex_types = species_types(str(_DEX_PATH))
+                for sid in self.sprite_matcher.known_species_ids():
+                    if not _is_battle_only_form(sid) and sid in dex_types:
+                        cache.setdefault(dex_types[sid], set()).add(sid)
+            except (OSError, ValueError, KeyError):
+                cache = {}
+            self._types_to_species = cache
+        return set(cache.get(tuple(types), set()))
+
+    def _identify_preview_enemy(self, crop: np.ndarray | None, types: list[str] | None) -> str:
+        """Sprite read constrained by the row's type icons (shiny / animated sprites misread otherwise)."""
+        open_id = self._identify_sprite_crop(crop, exclude_forms=True)
+        if not types:
+            return open_id
+        allowed = self._species_with_types(types)
+        if not allowed or _norm_species(open_id) in allowed:
+            return open_id
+        if len(allowed) == 1:
+            return next(iter(allowed))
+        try:
+            ranked = self.sprite_matcher.rank_sprite(crop, top_n=1, exclude_forms=True, allowed=allowed)
+        except (FileNotFoundError, RuntimeError):
+            return open_id
+        return ranked.get("best_species_id") or "unknown"
+
+    def parse_team_preview(self, frame: np.ndarray) -> dict[str, list[Any]]:
+        """Parse ally and enemy teams from team-preview sprites (OCR fallback for ally).
+
+        Enemy sprites are constrained by the type icons beside them; ``enemy_types`` holds the read
+        types per row (None when unreadable, which leaves the plain sprite read).
+        """
         ally_team: list[str] = []
         enemy_team: list[str] = []
+        enemy_types: list[list[str] | None] = []
+        type_reader = self._preview_type_reader() if frame.shape[:2] == (1080, 1920) else None
 
         for slot in range(1, 7):
             # Team preview shows base forms only -- exclude Mega/Primal/Gmax candidates.
@@ -480,12 +595,14 @@ class PerceptionModule:
             ally_team.append(ally_id)
 
             enemy_crop = self._crop_teampreview_slot(frame, "enemy_sprite_slots", slot)
+            types = type_reader.read_row(frame, slot - 1)["types"] if type_reader is not None else None
+            enemy_types.append(types)
             if enemy_crop is not None and enemy_crop.size > 0:
-                enemy_team.append(self._identify_sprite_crop(enemy_crop, exclude_forms=True))
+                enemy_team.append(self._identify_preview_enemy(enemy_crop, types))
             else:
                 enemy_team.append("unknown")
 
-        return {"ally_team": ally_team, "enemy_team": enemy_team}
+        return {"ally_team": ally_team, "enemy_team": enemy_team, "enemy_types": enemy_types}
 
     def _name_region_from_hp(self, hp_region_key: str) -> list[int]:
         spec = self.regions.get(hp_region_key)
@@ -520,6 +637,21 @@ class PerceptionModule:
         result = cv2.matchTemplate(gray, template, cv2.TM_CCOEFF_NORMED)
         _, max_val, _, _ = cv2.minMaxLoc(result)
         return float(max_val)
+
+    def _menu_anchor_confidence(self, frame: np.ndarray) -> float | None:
+        """Best match of the command menu's "Battle Info" pill in its region; None without the asset."""
+        anchor = getattr(self, "_menu_anchor_tpl", None)
+        if anchor is None:
+            img = cv2.imread(str(_MENU_ANCHOR), cv2.IMREAD_GRAYSCALE)
+            anchor = img if img is not None and img.size else False
+            self._menu_anchor_tpl = anchor
+        if anchor is False:
+            return None
+        roi = self._crop_region(frame, "command_menu_battle_info")
+        if roi is None or roi.shape[0] < anchor.shape[0] or roi.shape[1] < anchor.shape[1]:
+            return None
+        gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY) if roi.ndim == 3 else roi
+        return float(cv2.matchTemplate(gray, anchor, cv2.TM_CCOEFF_NORMED).max())
 
     def _detect_turn_decision(self, frame: np.ndarray, confidence_by_name: dict[str, float]) -> bool:
         if self._is_target_overlay_match(
@@ -581,11 +713,27 @@ class PerceptionModule:
         if crop is None or crop.size == 0:
             return False
         text = (read_text_lines(crop, self._get_ocr_reader()) or "").lower()
+        return self._is_team_preview_prompt(text)
+
+    @staticmethod
+    def _is_team_preview_prompt(text: str) -> bool:
+        """True for OCR of "Select N Pokemon to send into battle.", tolerating misreads.
+
+        Live OCR joins words ("Selec4 Pokemon tosend into battle:") and garbles
+        letters ("Select 4 Polemon to send iito battle.", "Select 4Rokemon to sexd
+        into battle:"); missing one preview frame between previews started a new
+        battle on Dec 8.
+        """
+        text = (text or "").lower()
         if not text:
             return False
-        # Live OCR joins words ("Selec4 Pokemon tosend into battle:").
         compact = re.sub(r"\s+", "", text)
-        return "sendintobattle" in compact or ("select" in text and "pok" in text)
+        if "sendintobattle" in compact or ("select" in text and "pok" in text):
+            return True
+        letters = re.sub(r"[^a-z]", "", text)
+        if len(letters) < 20:
+            return False
+        return difflib.SequenceMatcher(None, letters, "selectpokemontosendintobattle").ratio() >= 0.8
 
     @staticmethod
     def _parse_intro_rank_banner(text: str) -> dict[str, Any]:
@@ -747,19 +895,41 @@ class PerceptionModule:
     def _detect_force_switch(self, frame: np.ndarray) -> bool:
         """Forced replacement / in-battle party screen.
 
-        The party screen shows the opponent's name in a saturated red "Battle
-        Info" pill on the right that the command/move menus never show. We match
-        that pill by *colour* (the UI background), not by OCR-ing the name -- the
-        name is opponent-specific, and OCR here is slow and flaky. This is a
-        sub-millisecond check, so it runs every frame. If the anchor region isn't
-        configured we fall back to the old (expensive) party-HP OCR heuristic.
+        The party screen shows the opponent's name in a saturated red pill on the
+        right and our name in a saturated purple/blue pill on the top-left. Checking
+        both (when configured) eliminates false positives from red stadium flames
+        during faint animations while remaining sub-millisecond and opponent-agnostic.
         """
         frac = self._force_switch_anchor_red_fraction(frame)
         if frac is not None:
-            return frac >= _FORCE_SWITCH_ANCHOR_MIN_RED
+            if frac < _FORCE_SWITCH_ANCHOR_MIN_RED:
+                return False
+            banner_frac = self._force_switch_player_banner_fraction(frame)
+            if banner_frac is not None and banner_frac < 0.30:
+                return False
+            # Red stadium flames + purple snow/crowd/post-battle mission banners can both
+            # hit the colour gates (red ~0.55..0.62). When OCR is active and party HP ROIs
+            # are configured, confirm at least 2 real Lv50 party HP fractions (max_hp >= 40).
+            if self.ocr_enabled and "force_switch_hp_1" in self.regions:
+                valid_party = [
+                    s for s in self.read_party_slots(frame, max_slots=4)
+                    if int(s.get("max_hp", 0)) >= 40
+                ]
+                if len(valid_party) < 2:
+                    return False
+            return True
         if not self.ocr_enabled:
             return False
         return len(self.read_party_slots(frame, max_slots=3)) >= 2
+
+    def _force_switch_player_banner_fraction(self, frame: np.ndarray) -> float | None:
+        """Fraction of the top-left player trainer pill filled with blue/purple."""
+        crop = self._crop_region(frame, "force_switch_player_banner")
+        if crop is None or crop.size == 0:
+            return None
+        hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
+        mask = cv2.inRange(hsv, (100, 65, 65), (145, 255, 255))
+        return float(mask.mean()) / 255.0
 
     def _force_switch_anchor_red_fraction(self, frame: np.ndarray) -> float | None:
         """Fraction of the anchor region filled by the red name-pill colour.
@@ -781,7 +951,8 @@ class PerceptionModule:
         """Per-slot party HP for force-switch selection (slot index is 1-based).
 
         Returns one entry per readable bench row with ``slot``, ``hp``,
-        ``max_hp`` and ``alive``. Rows that don't OCR into a fraction are skipped.
+        ``max_hp`` and ``alive``. Rows that don't OCR into a valid Lv50 fraction
+        are skipped.
         """
         slots: list[dict[str, Any]] = []
         if not self.ocr_enabled:
@@ -791,13 +962,19 @@ class PerceptionModule:
             crop = self._crop_region(frame, f"force_switch_hp_{slot}")
             if crop is None or crop.size == 0:
                 continue
-            text = read_text_lines(crop, reader) or ""
-            match = _HP_FRACTION_RE.search(text)
-            if not match:
-                continue
-            try:
-                cur, mx = int(match.group(1)), int(match.group(2))
-            except ValueError:
+            parsed = parse_hp_text(crop, reader, min_conf=_HP_MIN_CONF)
+            if parsed is None:
+                text = read_text_lines(crop, reader) or ""
+                match = _HP_FRACTION_RE.search(text)
+                if not match:
+                    continue
+                try:
+                    cur, mx = int(match.group(1)), int(match.group(2))
+                except ValueError:
+                    continue
+            else:
+                cur, mx = parsed
+            if mx <= 0 or mx > 450 or cur < 0 or cur > mx:
                 continue
             slots.append(
                 {"slot": slot, "hp": cur, "max_hp": mx, "alive": cur > 0, "hp_text": f"{cur}/{mx}"}
@@ -834,9 +1011,13 @@ class PerceptionModule:
         mean_brightness = float(np.mean(gray))
         if mean_brightness < 12.0:
             return True
-        indicator = self._crop_region(frame, "loading_indicator")
-        if indicator is not None and float(np.mean(indicator)) < 20.0:
-            return True
+        # Only use the small loading_indicator box when the whole frame is actually dark
+        # (Psychic Terrain / dark stadium floor animations have mean ~55-65 while the corner
+        # indicator box dips to ~15, which previously hid 20s of Weak Armor / Weakness Policy logs).
+        if mean_brightness < 25.0:
+            indicator = self._crop_region(frame, "loading_indicator")
+            if indicator is not None and float(np.mean(indicator)) < 20.0:
+                return True
         return False
 
     def _infer_battle_format(self, ocr: dict[str, Any]) -> BattleFormatHint:
@@ -879,16 +1060,22 @@ class PerceptionModule:
                     confidence
                 ):
                     continue
+                if name == "target_overlay_close_switch" and confidence < 0.92:
+                    continue
                 resolved_state = state
                 for group_state, members in _COMPOSITE_STATE_GROUPS.items():
                     if name in members:
                         resolved_state = group_state
                         break
-                ocr = (
-                    self.extract_battle_data(frame)
-                    if self._should_ocr_for_state(resolved_state)
-                    else {}
-                )
+                if resolved_state == "TEAM_PREVIEW":
+                    counter = self._read_preview_counter(frame)
+                    ocr = {"teampreview": counter} if counter else {}
+                else:
+                    ocr = (
+                        self.extract_battle_data(frame, state=resolved_state)
+                        if self._should_ocr_for_state(resolved_state)
+                        else {}
+                    )
                 return PerceptionResult(
                     state=resolved_state,
                     state_confidence=confidence,
@@ -903,7 +1090,7 @@ class PerceptionModule:
             best_conf = confidence_by_name.get(best_member, 0.0)
             if best_conf >= self.confidence_threshold:
                 ocr = (
-                    self.extract_battle_data(frame)
+                    self.extract_battle_data(frame, state=group_state)
                     if self._should_ocr_for_state(group_state)
                     else {}
                 )
@@ -997,14 +1184,31 @@ class PerceptionModule:
                 _COMPOSITE_STATE_GROUPS["TURN_DECISION"],
                 key=lambda n: confidence_by_name.get(n, 0.0),
             )
-            return PerceptionResult(
-                state="TURN_DECISION",
-                state_confidence=confidence_by_name.get(best_member, 0.0),
-                battle_format=self._infer_battle_format(ocr),
-                template_match=f"{best_member}_heuristic",
-                ocr=ocr,
-                raw_matches=matches,
+            best_conf = confidence_by_name.get(best_member, 0.0)
+            # Guard weak pokemon_button heuristic matches (0.65-0.75 on round stadium floor
+            # lights during KO camera pans) by requiring visible ally HUD evidence.
+            has_ally_hud = any(
+                bool(
+                    isinstance(ocr.get(sk), dict)
+                    and (
+                        ocr[sk].get("hp_text")
+                        or ocr[sk].get("hp_bar_present")
+                        or ocr[sk].get("name")
+                    )
+                )
+                for sk in ("player_slot_a", "player_slot_b")
             )
+            anchor = self._menu_anchor_confidence(frame)
+            weak_ok = (anchor >= _MENU_ANCHOR_MIN_CONF) if anchor is not None else (has_ally_hud or not self.ocr_enabled)
+            if best_conf >= 0.78 or weak_ok:
+                return PerceptionResult(
+                    state="TURN_DECISION",
+                    state_confidence=best_conf,
+                    battle_format=self._infer_battle_format(ocr),
+                    template_match=f"{best_member}_heuristic",
+                    ocr=ocr,
+                    raw_matches=matches,
+                )
 
         best = max(matches, key=lambda m: m.confidence) if matches else None
 
@@ -1170,8 +1374,38 @@ class PerceptionModule:
             lines = reader.readtext(rgb, **kwargs)
         return " ".join(str(line) for line in lines).strip()
 
-    def _read_ally_hp(self, hp_crop: np.ndarray | None, known_max: int | None) -> dict[str, Any]:
-        """Ally slots show ``current/max`` numerals; parse the exact fraction."""
+    # Max allowed discrepancy (percentage points) between OCR exact ally HP
+    # fraction and a calibrated full-width visual HP bar right-edge estimate.
+    _ALLY_HP_BAR_CROSSCHECK_MAX_DIFF_PP = 20.0
+
+    def read_missing_ally_fraction(self, frame: np.ndarray, index: int) -> tuple[int, int] | None:
+        """Retry a missing command-menu read at native scale using both sides of the fraction."""
+        crop = self._crop_region(frame, f"player_active_hp_slot_{'ab'[index]}")
+        if not self.ocr_enabled or crop is None or not crop.size:
+            return None
+        return parse_hp_text(crop, self._get_ocr_reader(), scale=1, min_conf=_HP_MIN_CONF, require_fraction=True)
+
+    def has_communication_message(self, frame: np.ndarray) -> bool:
+        """Check centered text only when the transition could contain the white banner lettering."""
+        if not self.ocr_enabled:
+            return False
+        h, w = frame.shape[:2]
+        crop = frame[299*h//1080:352*h//1080, 840*w//1920:1080*w//1920]
+        if not crop.size:
+            return False
+        bright = crop.min(axis=2) > 180
+        if not (0.35 <= bright.any(axis=0).mean() <= 0.85 and 0.3 <= bright.any(axis=1).mean() <= 0.9):
+            return False
+        return re.sub("[^a-z]", "", self._ocr_crop(crop).lower()) == "communicating"
+
+    def _read_ally_hp(
+        self,
+        hp_crop: np.ndarray | None,
+        known_max: int | None,
+        *,
+        bar_crop: np.ndarray | None = None,
+    ) -> dict[str, Any]:
+        """Ally slots show ``current/max`` numerals; parse and cross-check the fraction."""
         empty = {
             "hp": None,
             "max_hp": None,
@@ -1189,7 +1423,24 @@ class PerceptionModule:
         if parsed is None:
             return empty
         cur, mx = parsed
-        pct = (100.0 * cur / mx) if mx > 0 else None
+        if mx <= 0 or mx > 450 or cur < 0 or cur > mx:
+            return {**empty, "hp_source": "ally_invalid_fraction"}
+        pct = 100.0 * cur / mx
+        bar_check_crop = bar_crop if (bar_crop is not None and bar_crop.size > 0) else hp_crop
+        bar_visible = hp_bar_present(bar_check_crop)
+        bar_pct: float | None = None
+        if bar_visible:
+            bar_pct = get_hp_bar_right_edge(bar_check_crop) * 100.0
+            if (
+                bar_crop is not None
+                and abs(pct - bar_pct) > self._ALLY_HP_BAR_CROSSCHECK_MAX_DIFF_PP
+            ):
+                return {
+                    **empty,
+                    "hp_bar_present": True,
+                    "hp_source": "ally_bar_contradiction",
+                    "hp_bar_percent": bar_pct,
+                }
         return {
             "hp": cur,
             "max_hp": mx,
@@ -1198,9 +1449,12 @@ class PerceptionModule:
             "hp_bar_present": True,
             "hp_confidence": 0.90,
             "hp_source": "ally_fraction_ocr",
+            **({"hp_bar_percent": bar_pct} if bar_pct is not None else {}),
         }
 
-    def _read_enemy_hp(self, hp_crop: np.ndarray | None) -> dict[str, Any]:
+    def _read_enemy_hp(
+        self, hp_crop: np.ndarray | None, *, max_bar_frac: float = 0.75
+    ) -> dict[str, Any]:
         """Enemy slots show a ``NN%`` readout; fall back to bar colour masking."""
         empty = {
             "hp": None,
@@ -1217,7 +1471,7 @@ class PerceptionModule:
         # slot can resemble digits *and* HP colours (the singleton Charizard
         # arena capture produced a confident-looking 99%); OCR alone must never
         # resurrect a stale opponent.
-        if not hp_bar_present(hp_crop):
+        if not hp_bar_present(hp_crop, max_frac=max_bar_frac):
             return empty
         pct = (
             parse_hp_percent(hp_crop, self._get_ocr_reader(), min_conf=_HP_MIN_CONF)
@@ -1246,21 +1500,44 @@ class PerceptionModule:
             "hp_source": "enemy_bar_geometry",
         }
 
+    @staticmethod
+    def _unavailable_slot(*, reason: str = "unavailable") -> dict[str, Any]:
+        return {
+            "species_id": "unknown",
+            "species_confidence": 0.0,
+            "species_confidence_kind": reason,
+            "species_margin": None,
+            "species_candidates": [],
+            "name": None,
+            "hp_text": "",
+            "hp": None,
+            "max_hp": None,
+            "hp_percent": None,
+            "hp_bar_present": False,
+            "hp_confidence": 0.0,
+            "hp_source": reason,
+        }
+
     def _extract_slot(
         self,
         frame: np.ndarray,
         hp_key: str,
-        sprite_key: str,
+        sprite_key: str | None,
         *,
         is_enemy: bool = False,
         known_max: int | None = None,
         name_key: str | None = None,
+        bar_key: str | None = None,
+        max_bar_frac: float = 0.75,
     ) -> dict[str, Any]:
         hp_crop = self._crop_region(frame, hp_key)
-        sprite_crop = self._crop_region(frame, sprite_key)
+        sprite_crop = self._crop_region(frame, sprite_key) if sprite_key else None
+        bar_crop = self._crop_region(frame, bar_key) if bar_key else None
 
         if is_enemy:
-            hp = self._read_enemy_hp(hp_crop)
+            hp = self._read_enemy_hp(hp_crop, max_bar_frac=max_bar_frac)
+        elif bar_crop is not None:
+            hp = self._read_ally_hp(hp_crop, known_max, bar_crop=bar_crop)
         else:
             hp = self._read_ally_hp(hp_crop, known_max)
 
@@ -1271,9 +1548,36 @@ class PerceptionModule:
         # battle-only forms excluded (the prior behavior). The nameplate is only a
         # fallback hint for our side because trainers can nickname their mons.
         name: str | None = None
+        name_text: str | None = None
         if is_enemy:
             allowed = self._enemy_team_keys or None
             mega_to_base = self._enemy_mega_to_base
+            if name_key and name_key in self.regions:
+                self._last_nameplate_raw = None
+                name = self._read_nameplate_species(frame, name_key, is_enemy=True)
+                name_text = getattr(self, "_last_nameplate_raw", None)
+            # Empty opponent HUD slot guard (e.g. 2v1 late-game after 3rd opponent faints):
+            # Real Champions opponent cards have a saturated magenta/pink nameplate header
+            # (~0.85-0.90 magenta fraction), whereas glowing orange/yellow stadium flames
+            # behind an empty slot fool enemy_bar_geometry (~0.003 magenta, no % OCR, no name).
+            if (
+                name_key in ("opp_active_name_slot_a", "opp_active_name_slot_b")
+                and not name
+                and hp.get("hp_source") != "enemy_percent_ocr"
+            ):
+                nc = self._crop_region(frame, name_key)
+                if nc is not None and nc.size > 0 and nc.ndim == 3 and float(nc.mean()) > 15.0:
+                    hsv_nc = cv2.cvtColor(nc, cv2.COLOR_BGR2HSV)
+                    mag_frac = float(
+                        (
+                            (hsv_nc[:, :, 0] >= 125)
+                            & (hsv_nc[:, :, 0] <= 175)
+                            & (hsv_nc[:, :, 1] >= 80)
+                            & (hsv_nc[:, :, 2] >= 70)
+                        ).mean()
+                    )
+                    if mag_frac < 0.25:
+                        return self._unavailable_slot(reason="empty_enemy_card")
         else:
             allowed = self._own_team_keys or None
             mega_to_base = self._own_mega_to_base
@@ -1283,8 +1587,45 @@ class PerceptionModule:
             exclude_forms=allowed is None,
             allowed=allowed,
         )
-        species_id = str(species_evidence["species_id"])
-        species_id = self._canon_species(species_id, mega_to_base)
+        raw_species_id = str(species_evidence["species_id"])
+        species_id = self._canon_species(raw_species_id, mega_to_base)
+        species_confidence = float(species_evidence.get("species_confidence", 0.0) or 0.0)
+        species_confidence_kind = str(
+            species_evidence.get("species_confidence_kind", "unavailable")
+        )
+        # Fail closed on zero-confidence sprite guesses (e.g. empty floor slots
+        # in singles or occluded HUD crops where the chosen id has no probability
+        # mass among ranked candidates), or weak pHash guesses on empty slots
+        # with no HP bar and no nameplate.
+        if species_id != "unknown" and (
+            species_confidence <= 0.0
+            or (
+                species_confidence_kind == "phash_1_minus_distance"
+                and not hp.get("hp_bar_present")
+                and not name
+                and species_confidence < 0.35
+            )
+        ):
+            raw_species_id = "unknown"
+            species_id = "unknown"
+            species_confidence = 0.0
+            species_confidence_kind = "low_confidence_rejected"
+
+        # Closed-set nameplate fallback / disambiguation: on target-overlay cards,
+        # occluded sprites, or M-D newcomers / Mega forms absent from species_cls.pt
+        # (e.g. Mega Froslass misclassified as Primarina at low CNN probability),
+        # an exact closed-set nameplate OCR read is authoritative over a weak sprite guess.
+        if name and (
+            species_id == "unknown"
+            or (species_confidence_kind != "cnn_probability" and species_confidence < 0.55)
+            or (species_id != name and species_confidence < 0.85)
+        ):
+            species_id = name
+            if self._canon_species(raw_species_id, mega_to_base) != name:
+                raw_species_id = name
+            species_confidence = 0.85
+            species_confidence_kind = "nameplate_closed_set"
+
         species_candidates = []
         for candidate in species_evidence.get("species_candidates") or []:
             row = dict(candidate)
@@ -1293,15 +1634,15 @@ class PerceptionModule:
             )
             species_candidates.append(row)
 
-        return {
+        out: dict[str, Any] = {
             "species_id": species_id,
-            "species_confidence": species_evidence.get("species_confidence", 0.0),
-            "species_confidence_kind": species_evidence.get(
-                "species_confidence_kind", "unavailable"
-            ),
+            "raw_species_id": raw_species_id,
+            "species_confidence": species_confidence,
+            "species_confidence_kind": species_confidence_kind,
             "species_margin": species_evidence.get("species_margin"),
             "species_candidates": species_candidates,
             "name": name,
+            "name_text": name_text,
             "hp_text": hp["hp_text"],
             "hp": hp["hp"],
             "max_hp": hp["max_hp"],
@@ -1310,9 +1651,83 @@ class PerceptionModule:
             "hp_confidence": float(hp.get("hp_confidence") or 0.0),
             "hp_source": str(hp.get("hp_source") or "unavailable"),
         }
+        if "hp_bar_percent" in hp:
+            out["hp_bar_percent"] = hp["hp_bar_percent"]
+        return out
 
-    def extract_battle_data(self, frame: np.ndarray) -> dict[str, Any]:
-        """Read active battle slots: species via sprite match, HP via OCR."""
+    _TARGET_OVERLAY_SLOT_SPECS: tuple[tuple[str, str, str, str | None, str | None, bool], ...] = (
+        (
+            "player_slot_a",
+            "target_overlay_player_hp_slot_a",
+            "target_overlay_player_sprite_slot_a",
+            "target_overlay_player_name_slot_a",
+            "target_overlay_player_bar_slot_a",
+            False,
+        ),
+        (
+            "player_slot_b",
+            "target_overlay_player_hp_slot_b",
+            "target_overlay_player_sprite_slot_b",
+            "target_overlay_player_name_slot_b",
+            "target_overlay_player_bar_slot_b",
+            False,
+        ),
+        (
+            "opp_slot_a",
+            "target_overlay_opp_hp_slot_a",
+            "target_overlay_opp_sprite_slot_a",
+            "target_overlay_opp_name_slot_a",
+            None,
+            True,
+        ),
+        (
+            "opp_slot_b",
+            "target_overlay_opp_hp_slot_b",
+            "target_overlay_opp_sprite_slot_b",
+            "target_overlay_opp_name_slot_b",
+            None,
+            True,
+        ),
+    )
+
+    def extract_target_overlay_data(self, frame: np.ndarray) -> dict[str, Any]:
+        """Read active slots from the 2x2 target-selection overlay coordinates.
+
+        The target overlay covers/occludes the standard bottom battle HUD. Never
+        fall back to bottom-HUD coordinates here: if target-overlay regions are
+        not calibrated for the active client build, fail closed with unknown /
+        unavailable slots instead of hallucinating identities or 0/0 HP.
+        """
+        data: dict[str, Any] = {}
+        for slot_name, hp_key, sprite_key, name_key, bar_key, is_enemy in self._TARGET_OVERLAY_SLOT_SPECS:
+            configured = any(
+                key is not None and key in self.regions
+                for key in (hp_key, sprite_key, name_key)
+            )
+            if not configured:
+                data[slot_name] = self._unavailable_slot(reason="target_overlay_uncalibrated")
+                continue
+            data[slot_name] = self._extract_slot(
+                frame,
+                hp_key,
+                sprite_key if sprite_key in self.regions else None,
+                is_enemy=is_enemy,
+                name_key=name_key if (name_key and name_key in self.regions) else None,
+                bar_key=bar_key if (bar_key and bar_key in self.regions) else None,
+                max_bar_frac=0.98 if is_enemy else 0.75,
+            )
+        return data
+
+    def extract_battle_data(
+        self,
+        frame: np.ndarray,
+        *,
+        state: GameState | None = None,
+    ) -> dict[str, Any]:
+        """Read active battle slots in the coordinate space of the current menu."""
+        if state == "TARGET_SELECTION":
+            return self.extract_target_overlay_data(frame)
+
         data: dict[str, Any] = {
             "player_slot_a": self._extract_slot(
                 frame,
@@ -1327,10 +1742,18 @@ class PerceptionModule:
                 name_key="player_active_name_slot_b",
             ),
             "opp_slot_a": self._extract_slot(
-                frame, "opp_active_hp_slot_a", "opp_active_sprite_slot_a", is_enemy=True
+                frame,
+                "opp_active_hp_slot_a",
+                "opp_active_sprite_slot_a",
+                is_enemy=True,
+                name_key="opp_active_name_slot_a",
             ),
             "opp_slot_b": self._extract_slot(
-                frame, "opp_active_hp_slot_b", "opp_active_sprite_slot_b", is_enemy=True
+                frame,
+                "opp_active_hp_slot_b",
+                "opp_active_sprite_slot_b",
+                is_enemy=True,
+                name_key="opp_active_name_slot_b",
             ),
         }
 

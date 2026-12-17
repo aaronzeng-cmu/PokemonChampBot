@@ -1,0 +1,59 @@
+Alcremie @ Leftovers
+Ability: aromaveil
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Calm Mind
+- Alluring Voice
+- Acid Armor
+- Recover
+
+Basculegion @ Choice Band
+Ability: adaptability
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Agility
+
+Typhlosion-Hisui @ Choice Specs
+Ability: frisk
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Mild Nature
+- Eruption
+- Infernal Parade
+- Focus Blast
+- Will-O-Wisp
+
+Heatran @ Heatranite
+Ability: flashfire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Flamethrower
+
+Lucario @ Lucarionite Z
+Ability: innerfocus
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dark Pulse
+- Aura Sphere
+- Flash Cannon
+- Close Combat
+
+Overqwil @ Sitrus Berry
+Ability: intimidate
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Adamant Nature
+- Throat Chop
+- Barb Barrage
+- Minimize
+- Swords Dance

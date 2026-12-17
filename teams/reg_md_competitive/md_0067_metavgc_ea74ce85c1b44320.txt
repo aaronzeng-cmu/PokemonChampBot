@@ -1,0 +1,59 @@
+Rotom-Frost @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Blizzard
+- Electroweb
+- Thunderbolt
+- Volt Switch
+
+Pawmot @ Focus Sash
+Ability: Iron Fist
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Double Shock
+- Ice Punch
+- Fake Out
+- Revival Blessing
+
+Jolteon @ Life Orb
+Ability: Volt Absorb
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Thunderbolt
+- Volt Switch
+- Thunder
+- Rising Voltage
+
+Bellibolt @ Electric Seed
+Ability: Electromorphosis
+Level: 50
+EVs: 6 HP / 1 Def / 32 SpA / 27 SpD
+Relaxed Nature
+- Parabolic Charge
+- Muddy Water
+- Soak
+- Sucker Punch
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Protect
+- Volt Tackle
+- Play Rough
+- Iron Tail
+
+Toxtricity-Low-Key @ Air Balloon
+Ability: Punk Rock
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Overdrive
+- Boomburst
+- Sludge Bomb
+- Protect

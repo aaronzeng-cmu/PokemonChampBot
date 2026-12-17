@@ -1,0 +1,59 @@
+Beartic @ Bright Powder
+Ability: slushrush
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Earthquake
+- Icicle Crash
+- Endeavor
+
+Glaceon @ Assault Vest
+Ability: snowcloak
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Freeze-Dry
+- Ice Shard
+- Mirror Coat
+- Mud Shot
+
+Regice @ Weakness Policy
+Ability: clearbody
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Calm Nature
+- Ice Beam
+- Thunderbolt
+- Focus Blast
+- Mirror Coat
+
+Primarina @ Leftovers
+Ability: torrent
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Bold Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Energy Ball
+
+Salamence @ Life Orb
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Flamethrower
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Magma Storm

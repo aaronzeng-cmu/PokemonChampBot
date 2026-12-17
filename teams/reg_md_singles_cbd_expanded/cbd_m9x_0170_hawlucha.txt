@@ -1,0 +1,59 @@
+Hawlucha @ Psychic Seed
+Ability: unburden
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Impish Nature
+- Swords Dance
+- High Jump Kick
+- Acrobatics
+- Encore
+
+Indeedee @ Focus Sash
+Ability: psychicsurge
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Timid Nature
+- Expanding Force
+- Mystical Fire
+- Dazzling Gleam
+- Psychic Noise
+
+Goodra-Hisui @ Assault Vest
+Ability: gooey
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Flamethrower
+- Draco Meteor
+- Heavy Slam
+- Ice Beam
+
+Blastoise @ White Herb
+Ability: torrent
+Level: 50
+EVs: 11 HP / 25 SpA / 30 Spe
+Timid Nature
+- Shell Smash
+- Aura Sphere
+- Dark Pulse
+- Ice Beam
+
+Salamence @ Choice Specs
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 19 Atk / 14 SpA / 32 Spe
+Jolly Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Draco Meteor
+
+Charizard @ Choice Scarf
+Ability: blaze
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Solar Beam
+- Flamethrower
+- Flare Blitz
+- Dragon Claw

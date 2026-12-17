@@ -1,0 +1,59 @@
+Annihilape @ Leftovers
+Ability: defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Rage Fist
+- Drain Punch
+- Bulk Up
+- Taunt
+
+Latios @ Choice Scarf
+Ability: levitate
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Flip Turn
+
+Gyarados @ Assault Vest
+Ability: intimidate
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Def
+Impish Nature
+- Power Whip
+- Earthquake
+- Dragon Dance
+- Ice Fang
+
+Heatran @ Heatranite
+Ability: flashfire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Magma Storm
+- Flamethrower
+
+Golisopod @ Golisopite
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 SpD
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- U-turn
+
+Salamence @ Choice Specs
+Ability: intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Naive Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Fire Blast

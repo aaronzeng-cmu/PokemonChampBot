@@ -1,0 +1,59 @@
+Kingambit @ Focus Sash
+Ability: supremeoverlord
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Careful Nature
+- Sucker Punch
+- Kowtow Cleave
+- Iron Head
+- Low Kick
+
+Dragonite @ Rocky Helmet
+Ability: multiscale
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Extreme Speed
+- Earthquake
+- Fire Punch
+- Thunderbolt
+
+Golisopod @ Golisopite
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 SpD
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Leech Life
+
+Garchomp @ Choice Scarf
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Earth Power
+
+Gengar @ Choice Specs
+Ability: cursedbody
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Naive Nature
+- Sludge Wave
+- Shadow Ball
+- Destiny Bond
+- Hex
+
+Umbreon @ Black Glasses
+Ability: innerfocus
+Level: 50
+EVs: 32 HP / 32 Def / 1 SpD / 1 Spe
+Bold Nature
+- Foul Play
+- Wish
+- Protect
+- Detect

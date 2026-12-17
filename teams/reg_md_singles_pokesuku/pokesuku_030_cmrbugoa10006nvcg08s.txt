@@ -1,0 +1,59 @@
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 8 HP / 32 Atk / 26 Spe
+Adamant Nature
+- Iron Head
+- Psychic Fangs
+- Thunder Punch
+- Bullet Punch
+
+Garchomp @ Focus Sash
+Ability: Rough Skin
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Swords Dance
+- Scale Shot
+- Earthquake
+- Fire Fang
+
+Hydreigon @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Modest Nature
+- Dark Pulse
+- Draco Meteor
+- Flamethrower
+- U-turn
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 16 HP / 24 SpA / 26 Spe
+Timid Nature
+- Nasty Plot
+- Shadow Ball
+- Sludge Wave
+- Protect
+
+Primarina @ Sitrus Berry
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 21 Def / 1 SpA / 12 SpD
+Modest Nature
+- Surf
+- Moonblast
+- Aqua Jet
+- Flip Turn
+
+Rotom-Wash @ Leftovers
+Ability: Levitate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Hydro Pump
+- Will-O-Wisp
+- Pain Split
+- Volt Switch

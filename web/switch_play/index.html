@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Switch Play</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/play/styles.css">
+<script type="module" src="/play/app.js"></script>
+</head>
+<body>
+<header id="topbar" class="topbar">
+  <div class="tb-left">
+    <span id="statusDot" class="dot dot-wait" aria-hidden="true"></span>
+    <span id="phaseLabel" class="phase">Starting…</span>
+    <span id="turnLabel" class="turn"></span>
+  </div>
+  <div id="fieldChips" class="tb-field" aria-label="Field conditions"></div>
+  <div class="tb-right">
+    <span id="megaPill" class="pill pill-quiet" hidden></span>
+    <select id="teamSelect" class="team-select" title="Your team (detected at team preview)" hidden></select>
+    <div id="oppSix" class="opp-six" aria-label="Opponent's team"></div>
+    <button id="fixesChip" class="chip-fixes" hidden></button>
+    <button id="btnFix" class="btn" title="Fix a misread (Ctrl+E)"><span class="ico" data-ico="wrench"></span><span class="lbl">Fix</span></button>
+    <button id="btnSound" class="btn btn-icon" title="Window sound (M)" aria-label="Window sound"><span class="ico" data-ico="mute"></span></button>
+    <button id="btnTheater" class="btn btn-icon" title="Theater mode (F)" aria-label="Theater mode"><span class="ico" data-ico="expand"></span></button>
+  </div>
+</header>
+
+<main id="main" class="main">
+  <section class="left">
+    <div id="stage" class="stage">
+      <video id="video" autoplay muted playsinline></video>
+      <img id="relay" alt="" hidden>
+      <audio id="gameAudio" autoplay></audio>
+      <div id="stageMsg" class="stage-msg" role="status" aria-live="polite"></div>
+    </div>
+    <div id="dock" class="dock" aria-label="Pokémon on the field"></div>
+  </section>
+
+  <aside id="rail" class="rail">
+    <section id="bot" class="card bot" aria-live="polite"></section>
+    <div id="helperBanner" class="banner banner-amber" hidden></div>
+    <section id="speed" class="card speed"></section>
+    <section id="tabsCard" class="card tabs-card">
+      <div id="inspect" class="inspect" hidden></div>
+      <nav class="tabbar" role="tablist">
+        <button class="tab" data-tab="damage" role="tab">Damage</button>
+        <button class="tab" data-tab="threats" role="tab">Threats</button>
+        <button class="tab" data-tab="sets" role="tab">Sets</button>
+      </nav>
+      <div id="tabBody" class="tab-body"></div>
+    </section>
+    <section id="panel" class="panel" hidden></section>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <details id="diag" class="diag">
+      <summary>Diagnostics</summary>
+      <dl id="diagBody"></dl>
+    </details>
+  </aside>
+</main>
+</body>
+</html>

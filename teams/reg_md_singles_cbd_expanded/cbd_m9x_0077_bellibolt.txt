@@ -1,0 +1,59 @@
+Bellibolt @ Sitrus Berry
+Ability: electromorphosis
+Level: 50
+EVs: 31 HP / 4 Def / 28 SpD / 3 Spe
+Bold Nature
+- Soak
+- Slack Off
+- Parabolic Charge
+- Toxic
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Hasty Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Aura Sphere
+
+Garchomp @ Choice Band
+Ability: roughskin
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Scale Shot
+
+Rillaboom @ Assault Vest
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Drum Beating
+
+Meowscarada @ Life Orb
+Ability: protean
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Triple Axel
+- Flower Trick
+- U-turn
+- Low Kick
+
+Golisopod @ Crabominite
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Jolly Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Close Combat

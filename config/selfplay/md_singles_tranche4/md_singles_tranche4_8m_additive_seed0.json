@@ -1,0 +1,16 @@
+{
+  "_comment": "Singles tranche 4: tranche 2 recipe (config/selfplay/md_singles_tranche2_roster_v2.json) on roster v2 at 8x budget (32768 rounds x 256 = 8,388,608 games), preview_head additive, seed0. Judged by config/selfplay/md_singles_tranche4_scale_eval_protocol_v1.json.",
+  "seed": 2026120810,
+  "roster_path": "data/roster_singles_md.json",
+  "ppo_rounds": 32768,
+  "games_per_round": 256,
+  "critic_warmup_rounds": 4,
+  "width": 128,
+  "threads": 8,
+  "device": "cuda",
+  "preview_mode": "learned",
+  "carryover_sample_prob": 0.5,
+  "eval_checkpoint_every": 2048,
+  "checkpoint_every": 64,
+  "preview_head": "additive"
+}

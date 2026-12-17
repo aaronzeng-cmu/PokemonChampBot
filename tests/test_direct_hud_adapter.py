@@ -32,6 +32,8 @@ def test_owned_values_keep_display_and_slot_uncertainty():
     assert enemy['hp'] is None and enemy['max_hp'] is None
     assert own['battle_slot'] is None and own['visibility'] == 'unverified'
     assert own['state_authority'] is False
+    assert own['pokemon_object_candidate'] is None
+    assert enemy['pokemon_object_candidate'] is None
 
 
 @pytest.mark.parametrize('flag,status', [('displayFlag', 'hidden'), ('hpAnimating', 'hp_animating')])
@@ -92,6 +94,15 @@ def test_invalid_snapshot_does_not_retain_old_values_and_can_recover():
     assert adapter.snapshot(30)['items']
 
 
+def test_battle_info_type_ids_are_icon_evidence():
+    from src.cv_bridge.direct_hud_adapter import types_from_icon_ids
+
+    assert types_from_icon_ids([10, 12]) == ['water', 'electric']
+    assert types_from_icon_ids([10, -1]) == ['water']
+    assert types_from_icon_ids([10, 10]) == ['water']
+    assert types_from_icon_ids([99, None]) is None
+
+
 def test_inactive_info_never_reuses_hidden_labels():
     result = normalize_battle_info({'controllerActive': False, 'visibility': 'unverified',
                                    'labels': {'_abilityText': {'text': 'Intimidate'}}})
@@ -101,9 +112,11 @@ def test_inactive_info_never_reuses_hidden_labels():
 def test_empty_condition_does_not_imply_healthy():
     result = normalize_battle_info({'controllerActive': True, 'visibility': 'unverified',
         'labels': {'Name': {'text': 'Milotic'}, '_conditionText': {'text': ''},
-                   '_abilityText': {'text': 'Marvel Scale'}, '_itemText': None}})
+                   '_abilityText': {'text': 'Marvel Scale'}, '_itemText': None},
+        'typeIds': [10, -1]})
     assert result['condition_text'] is None and result['item_text'] is None
     assert result['ability_text'] == 'Marvel Scale' and not result['state_authority']
+    assert result['types'] == ['water']
 
 
 def test_species_hypothesis_does_not_assert_current_types_ability_or_status():
@@ -129,10 +142,14 @@ def test_reviewed_live_hp_damage_and_replacement_samples():
 
 def test_info_panels_preserve_separate_owners_without_asserting_visibility():
     payload = {'controllerActive': True, 'visibility': 'unverified', 'panels': [
-        {'panelIndex': 0, 'labels': {'Name': {'text': 'Staraptor'}, '_abilityText': {'text': 'Intimidate'}}},
-        {'panelIndex': 1, 'labels': {'Name': {'text': 'Farigiraf'}, '_abilityText': {'text': 'Armor Tail'}}}]}
+        {'panelIndex': 0, 'labels': {'Name': {'text': 'Staraptor'}, '_abilityText': {'text': 'Intimidate'}},
+         'typeIds': [0, 2]},
+        {'panelIndex': 1, 'labels': {'Name': {'text': 'Farigiraf'}, '_abilityText': {'text': 'Armor Tail'}}}]
+    }
     result = normalize_battle_info_panels(payload)
     assert [p['ability_text'] for p in result] == ['Intimidate', 'Armor Tail']
+    assert result[0]['types'] == ['normal', 'flying']
+    assert result[1]['types'] is None
     assert all(p['visibility'] == 'unverified' and not p['state_authority'] for p in result)
     payload['panels'][1]['panelIndex'] = 0
     with pytest.raises(ValueError):
@@ -147,3 +164,19 @@ def test_reviewed_live_ability_and_item_preserve_unknown_condition():
     assert own['condition_text'] is None
     assert empty['name'] is None and empty['ability_text'] is None
     assert not own['state_authority']
+
+
+def test_player_hud_pokemon_object_is_not_a_battle_slot():
+    p = payload()
+    p['items'][0]['pokemonObject'] = '0xabc'
+    own, enemy = normalize_snapshot(p)
+    assert own['pokemon_object_candidate'] == '0xabc'
+    assert own['battle_slot'] is None
+    assert enemy['pokemon_object_candidate'] is None
+
+
+def test_enemy_hud_pokemon_object_is_rejected():
+    p = payload()
+    p['items'][1]['pokemonObject'] = '0xdef'
+    with pytest.raises(ValueError, match='Enemy HUD pokemon'):
+        normalize_snapshot(p)

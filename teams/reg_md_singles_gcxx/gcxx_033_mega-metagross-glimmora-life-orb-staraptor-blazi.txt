@@ -1,0 +1,59 @@
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Stealth Rock
+- Mortal Spin
+- Power Gem
+- Mud Shot
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Trick
+- Make It Rain
+- Shadow Ball
+- Thunderbolt
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Bullet Punch
+- Stone Edge
+- Psychic Fangs
+- Earthquake
+
+Blaziken @ Wide Lens
+Ability: Speed Boost
+Level: 50
+EVs: 4 HP / 32 Atk / 30 Spe
+Jolly Nature
+- Protect
+- High Jump Kick
+- Blaze Kick
+- Baton Pass
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Draco Meteor
+- Fire Blast
+- Thunderbolt
+- Ice Beam
+
+Staraptor @ Life Orb
+Ability: Reckless
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- U-turn
+- Brave Bird
+- Close Combat
+- Double-Edge

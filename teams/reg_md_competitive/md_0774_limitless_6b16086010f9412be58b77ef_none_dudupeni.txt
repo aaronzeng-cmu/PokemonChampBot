@@ -1,0 +1,59 @@
+Dondozo @ Leftovers
+Ability: Unaware
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Wave Crash
+- Order Up
+- Earthquake
+- Protect
+
+Tatsugiri @ Tatsugirinite
+Ability: Commander
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Draco Meteor
+- Muddy Water
+- Helping Hand
+- Protect
+
+Gardevoir @ Gardevoirite
+Ability: Trace
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Hyper Voice
+- Expanding Force
+- Mystical Fire
+- Protect
+
+Torkoal @ Charcoal
+Ability: Drought
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Eruption
+- Weather Ball
+- Earth Power
+- Protect
+
+Indeedee-F @ Sitrus Berry
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Sassy Nature
+- Terrain Pulse
+- Trick Room
+- Helping Hand
+- Follow Me
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Protect

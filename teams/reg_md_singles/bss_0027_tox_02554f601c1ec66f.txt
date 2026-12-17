@@ -1,0 +1,59 @@
+Raichu (M) @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 30 HP / 31 Def / 5 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Grass Knot
+- Nasty Plot
+
+Corviknight (F) @ Leftovers
+Ability: Mirror Armor
+Level: 50
+EVs: 32 HP / 2 Atk / 17 Def / 15 SpD
+Impish Nature
+- Brave Bird
+- Bulk Up
+- U-turn
+- Roost
+
+Garchomp (F) @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 31 Atk / 3 Def / 32 Spe
+Jolly Nature
+- Earthquake
+- Outrage
+- Rock Tomb
+- Stealth Rock
+
+Primarina (F) @ Lum Berry
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 10 Def / 1 SpA / 23 Spe
+Modest Nature
+- Sparkling Aria
+- Moonblast
+- Aqua Jet
+- Encore
+
+Meowscarada (M) @ Focus Sash
+Ability: Overgrow
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Flower Trick
+- Throat Chop
+- Sucker Punch
+- Toxic Spikes
+
+Delphox (M) @ Delphoxite
+Ability: Blaze
+Level: 50
+EVs: 15 HP / 7 Def / 14 SpA / 30 Spe
+Modest Nature
+- Fire Blast
+- Psyshock
+- Dazzling Gleam
+- Substitute

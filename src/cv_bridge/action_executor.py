@@ -22,7 +22,7 @@ from src.doubles.data.action_space_spec import (
 from src.singles.action_space_spec import decode_singles_action_index
 from src.singles.log_action_codec import SWITCH_BASE
 
-BattleFormat = Literal["singles", "doubles"]
+from src.cv_bridge.battle_format import BattleFormat
 
 _DEFAULT_COORDS = Path(__file__).with_name("ui_coordinates.json")
 

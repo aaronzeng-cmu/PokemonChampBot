@@ -1,0 +1,286 @@
+{
+  "schema": "md-release-gate-verification-v2",
+  "target_regulation": "MD",
+  "candidate_engine": "C:\\Projects\\Fun\\PokemonChampBot\\tmp\\pikapro-md-fork\\tools\\showdown-oracle\\node_modules\\pokemon-showdown",
+  "derived_formats": {
+    "doubles": "gen9championsvgc2026regmd",
+    "singles": "gen9championsbssregmd"
+  },
+  "showdown": {
+    "doubles_format": {
+      "exists": true,
+      "id": "gen9championsvgc2026regmd",
+      "name": "[Gen 9 Champions] VGC 2026 Reg M-D",
+      "mod": "champions",
+      "gameType": "doubles",
+      "ruleset": [
+        "Flat Rules",
+        "VGC Timer",
+        "Open Team Sheets"
+      ],
+      "banlist": [],
+      "pickedTeamSize": 4,
+      "maxTeamSize": 6,
+      "minTeamSize": 6
+    },
+    "singles_format": {
+      "exists": true,
+      "id": "gen9championsbssregmd",
+      "name": "[Gen 9 Champions] BSS Reg M-D",
+      "mod": "champions",
+      "gameType": "singles",
+      "ruleset": [
+        "Flat Rules",
+        "VGC Timer"
+      ],
+      "banlist": [],
+      "pickedTeamSize": 3,
+      "maxTeamSize": 6,
+      "minTeamSize": 6
+    },
+    "official_allowlist_audit": {
+      "official_pokemon_count": 288,
+      "matched_pokemon_count": 288,
+      "missing_pokemon": [],
+      "official_item_count": 178,
+      "matched_item_count": 178,
+      "missing_items": [],
+      "extra_showdown_items": [],
+      "all_official_matched": true
+    },
+    "fixtures": {
+      "doubles_legal_md": {
+        "ok": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "doubles_legal_new_megas_and_bond": {
+        "ok": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "doubles_legal_emboar_slackoff": {
+        "ok": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "neg_restricted_species": {
+        "ok": false,
+        "error_count": 1,
+        "errors": [
+          "r0 (Miraidon) is tagged Restricted Legendary, which is banned by Flat Rules."
+        ]
+      },
+      "neg_illegal_move": {
+        "ok": false,
+        "error_count": 1,
+        "errors": [
+          "r0 (Archaludon) can't learn Body Press."
+        ]
+      },
+      "neg_item_clause": {
+        "ok": false,
+        "error_count": 2,
+        "errors": [
+          "You are limited to 1 of each item by Item Clause.",
+          "(You have more than 1 Leftovers)"
+        ]
+      },
+      "neg_stat_points": {
+        "ok": false,
+        "error_count": 1,
+        "errors": [
+          "r0 has 74 total Stat Points, which is more than this format's limit of 66."
+        ]
+      },
+      "singles_legal_md": {
+        "ok": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "singles_legal_new_megas": {
+        "ok": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "singles_neg_restricted": {
+        "ok": false,
+        "error_count": 1,
+        "errors": [
+          "r0 (Miraidon) is tagged Restricted Legendary, which is banned by Flat Rules."
+        ]
+      },
+      "singles_neg_move": {
+        "ok": false,
+        "error_count": 1,
+        "errors": [
+          "r0 (Archaludon) can't learn Body Press."
+        ]
+      }
+    },
+    "mechanics": {
+      "patched_move_data": {
+        "rock_slide_accuracy": 95,
+        "rock_slide_flinch_chance": 20,
+        "screech_accuracy": 100,
+        "steel_wing_accuracy": 100,
+        "metal_sound_accuracy": 100,
+        "frost_breath_accuracy": 100,
+        "passed": true
+      },
+      "commander_all_tatsugiri_forms": {
+        "forms": {
+          "Tatsugiri": {
+            "activated": true,
+            "plus2": true,
+            "pass_only": true,
+            "expected_order_up_stat": "atk",
+            "order_up_boosted": true,
+            "targeted_commanding_tatsugiri_safely": true,
+            "passed": true
+          },
+          "Tatsugiri-Droopy": {
+            "activated": true,
+            "plus2": true,
+            "pass_only": true,
+            "expected_order_up_stat": "def",
+            "order_up_boosted": true,
+            "targeted_commanding_tatsugiri_safely": true,
+            "passed": true
+          },
+          "Tatsugiri-Stretchy": {
+            "activated": true,
+            "plus2": true,
+            "pass_only": true,
+            "expected_order_up_stat": "spe",
+            "order_up_boosted": true,
+            "targeted_commanding_tatsugiri_safely": true,
+            "passed": true
+          }
+        },
+        "target_commanding_slot_passed": true,
+        "passed": true
+      },
+      "flash_fire_persists_through_mega": {
+        "had_before": true,
+        "mega_evolved": true,
+        "persisted_after_mega": true,
+        "passed": true
+      },
+      "stalwart_bypasses_substitute": {
+        "sub_created": true,
+        "target_fainted": true,
+        "target_hp": 0,
+        "target_maxhp": 167,
+        "passed": true
+      },
+      "four_new_mega_lines": {
+        "megas": {
+          "Latias-Mega": {
+            "actual_species": "Latias-Mega",
+            "passed": true
+          },
+          "Latios-Mega": {
+            "actual_species": "Latios-Mega",
+            "passed": true
+          },
+          "Heatran-Mega": {
+            "actual_species": "Heatran-Mega",
+            "passed": true
+          },
+          "Tatsugiri-Curly-Mega": {
+            "actual_species": "Tatsugiri-Curly-Mega",
+            "passed": true
+          }
+        },
+        "passed": true
+      },
+      "battle_bond_and_emboar_slack_off": {
+        "emboar_slack_off_healed": true,
+        "battle_bond_triggered": true,
+        "greninja_boosts": {
+          "atk": 1,
+          "def": 0,
+          "spa": 1,
+          "spd": 0,
+          "spe": 1,
+          "accuracy": 0,
+          "evasion": 0
+        },
+        "passed": true
+      }
+    },
+    "traces": {
+      "md_cts": {
+        "terminal": true,
+        "steps": 10,
+        "turns": 7,
+        "rejections": 0,
+        "rewards": [
+          1,
+          -1
+        ],
+        "has_showteam": false,
+        "log_sha256": "75e21c67c26cd23c"
+      },
+      "md_ots": {
+        "terminal": true,
+        "steps": 10,
+        "turns": 7,
+        "rejections": 0,
+        "rewards": [
+          1,
+          -1
+        ],
+        "has_showteam": true,
+        "log_sha256": "594b462c9aced876"
+      },
+      "frozen_mc_control_ots": {
+        "terminal": true,
+        "steps": 20,
+        "turns": 14,
+        "rejections": 1,
+        "rewards": [
+          1,
+          -1
+        ],
+        "has_showteam": true,
+        "log_sha256": "a1551ed1c4befbf5"
+      }
+    },
+    "roster_921": {
+      "total": 921,
+      "legal": 921,
+      "illegal": 0,
+      "sample_illegal": []
+    },
+    "candidate_dex_summary": {
+      "mod": "champions",
+      "standard_species_count": 424,
+      "standard_item_count": 178
+    }
+  },
+  "pikapro": {
+    "pikapro_version": "0.2.0",
+    "preset": "championsvgc",
+    "md_channel_accepted": false,
+    "md_channel_error": "unsupported Showdown format \"gen9championsvgc2026regmd\": ChannelSession reads gen9championsvgc2026regmc and regmb (and their bo3 series), championsvgc, gen9championsbssregmc and regmb, championsbss, gen9vgc20* (and bo3), gen9ou, gen9singles, gen9doubles, gen9vgc, gen9randombattle (and unrated, blitz), gen9randomdoublesbattle (as the random-battle presets), and the gen9 custom games with !Team Preview (or Picked Team Size = 4 in doubles)",
+    "md_newcomers_accepted": false,
+    "errors": [
+      "Dondozo does not exist in Gen 9.",
+      "Dondozo's move Order Up does not exist in Gen 9.",
+      "Tatsugiri does not exist in Gen 9.",
+      "Heatran does not exist in Gen 9."
+    ]
+  },
+  "backend_support_matrix": {
+    "showdown_reference_doubles": true,
+    "showdown_reference_singles": true,
+    "pikapro_policy_channel": false,
+    "pikapro_fast_trainer": false
+  },
+  "neg_single_reason_ok": true,
+  "ready_to_promote_reference_pin": true,
+  "ready_for_neural_zero_shot_eval": false,
+  "ready_for_accelerated_md_training": false
+}

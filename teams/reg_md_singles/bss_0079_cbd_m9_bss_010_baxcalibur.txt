@@ -1,0 +1,59 @@
+Baxcalibur @ Assault Vest
+Ability: thermalexchange
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Careful Nature
+- Earthquake
+- Ice Shard
+- Glaive Rush
+- Icicle Spear
+
+Regieleki @ Magnet
+Ability: transistor
+Level: 50
+EVs: 2 Atk / 32 SpA / 32 Spe
+Modest Nature
+- Volt Switch
+- Thunderbolt
+- Reflect
+- Hyper Beam
+
+Latias @ Latiasite
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Mystical Fire
+
+Garchomp @ Focus Sash
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Earthquake
+- Stealth Rock
+- Flamethrower
+- Earth Power
+
+Salamence @ Choice Scarf
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Jolly Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Draco Meteor
+
+Heatran @ Heatranite
+Ability: flashfire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Magma Storm
+- Flamethrower

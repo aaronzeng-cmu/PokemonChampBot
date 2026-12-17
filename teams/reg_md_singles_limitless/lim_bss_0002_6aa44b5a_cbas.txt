@@ -1,0 +1,59 @@
+Baxcalibur @ Baxcalibrite
+Ability: Thermal Exchange
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Glaive Rush
+- Earthquake
+- Ice Shard
+- Dragon Dance
+
+Gholdengo @ Air Balloon
+Ability: Good as Gold
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Dazzling Gleam
+- Nasty Plot
+
+Araquanid @ Sitrus Berry
+Ability: Water Bubble
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Impish Nature
+- Sticky Web
+- Mirror Coat
+- Liquidation
+- Lunge
+
+Pawmot @ Focus Sash
+Ability: Iron Fist
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Ice Punch
+- Double Shock
+- Revival Blessing
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Modest Nature
+- Flamethrower
+- Ice Beam
+- Dragon Pulse
+- Roost
+
+Slowking-Galar @ Colbur Berry
+Ability: Regenerator
+Level: 50
+EVs: 32 HP / 20 SpA / 14 SpD
+Bold Nature
+- Chilly Reception
+- Sludge Bomb
+- Psyshock
+- Thunder Wave

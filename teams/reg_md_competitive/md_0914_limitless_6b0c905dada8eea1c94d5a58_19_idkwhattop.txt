@@ -1,0 +1,59 @@
+Audino @ Sitrus Berry
+Ability: Healer
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- Psych Up
+- Simple Beam
+- Protect
+- Dazzling Gleam
+
+Oranguru @ Focus Band
+Ability: Telepathy
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Instruct
+- Expanding Force
+- Shadow Ball
+- Brick Break
+
+Malamar @ Malamarite
+Ability: Infiltrator
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Naive Nature
+- Acupressure
+- Stored Power
+- Baton Pass
+- Psych Up
+
+Overqwil @ Focus Sash
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Sassy Nature
+- Stockpile
+- Agility
+- Minimize
+- Acupressure
+
+Indeedee-F @ Psychic Seed
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Sassy Nature
+- Light Screen
+- Reflect
+- Imprison
+- Protect
+
+Latios @ Latiosite
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Draco Meteor
+- Calm Mind
+- Stored Power
+- Psych Up

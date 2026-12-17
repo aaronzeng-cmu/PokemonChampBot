@@ -1,0 +1,59 @@
+Vanilluxe @ Never-Melt Ice
+Ability: snowwarning
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Bold Nature
+- Freeze-Dry
+- Blizzard
+- Aurora Veil
+- Sheer Cold
+
+Charizard @ Rocky Helmet
+Ability: blaze
+Level: 50
+EVs: 4 HP / 30 Atk / 32 Spe
+Jolly Nature
+- Solar Beam
+- Flamethrower
+- Flare Blitz
+- Dragon Dance
+
+Salamence @ Life Orb
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Flamethrower
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Magma Storm
+
+Garchomp @ Focus Sash
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Earth Power
+
+Corviknight @ Sitrus Berry
+Ability: pressure
+Level: 50
+EVs: 32 HP / 32 Def / 2 Spe
+Careful Nature
+- Roost
+- U-turn
+- Iron Defense
+- Iron Head

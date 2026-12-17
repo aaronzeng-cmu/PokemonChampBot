@@ -1,0 +1,59 @@
+Dragonite (M) @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Timid Nature
+- Flamethrower
+- Thunderbolt
+- Dragon Pulse
+- Extreme Speed
+
+Meowscarada (M) @ Focus Sash
+Ability: Overgrow
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Flower Trick
+- Knock Off
+- Sucker Punch
+- Triple Axel
+
+Glimmora (F) @ Choice Scarf
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Power Gem
+- Sludge Wave
+- Dazzling Gleam
+- Earth Power
+
+Scizor (M) @ Scizorite
+Ability: Technician
+Level: 50
+EVs: 30 HP / 32 Atk / 1 Def / 2 SpD / 1 Spe
+Adamant Nature
+- Bullet Punch
+- Knock Off
+- U-turn
+- Brick Break
+
+Samurott-Hisui (M) @ Lum Berry
+Ability: Sharpness
+Level: 50
+EVs: 20 HP / 32 Atk / 1 Def / 13 Spe
+Adamant Nature
+- Ceaseless Edge
+- Sucker Punch
+- Swords Dance
+- Sacred Sword
+
+Garchomp (F) @ Expert Belt
+Ability: Rough Skin
+Level: 50
+EVs: 32 Atk / 1 Def / 1 SpD / 32 Spe
+Jolly Nature
+- Earthquake
+- Scale Shot
+- Fire Fang
+- Swords Dance

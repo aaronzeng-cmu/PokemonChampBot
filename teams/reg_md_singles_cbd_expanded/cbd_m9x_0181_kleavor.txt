@@ -1,0 +1,59 @@
+Kleavor @ Choice Scarf
+Ability: sharpness
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Stone Axe
+- X-Scissor
+- Close Combat
+- Feint
+
+Basculegion @ Spell Tag
+Ability: adaptability
+Level: 50
+EVs: 32 Atk / 1 Def / 1 SpD / 32 Spe
+Brave Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Substitute
+
+Charizard @ Sitrus Berry
+Ability: blaze
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Solar Beam
+- Flamethrower
+- Flare Blitz
+- Dragon Claw
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Magma Storm
+
+Golisopod @ Assault Vest
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- U-turn
+
+Lucario @ Focus Sash
+Ability: innerfocus
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Dark Pulse
+- Aura Sphere
+- Flash Cannon
+- Vacuum Wave

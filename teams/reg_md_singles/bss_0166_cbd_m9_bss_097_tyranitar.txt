@@ -1,0 +1,59 @@
+Tyranitar @ Tyranitarite
+Ability: sandstream
+Level: 50
+EVs: 32 HP / 2 Atk / 32 SpD
+Careful Nature
+- Knock Off
+- Earthquake
+- Ice Punch
+- Rock Slide
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Hasty Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Aura Sphere
+
+Latias @ Leftovers
+Ability: levitate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Psyshock
+
+Heatran @ Air Balloon
+Ability: flashfire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Magma Storm
+- Stealth Rock
+
+Hippowdon @ Rocky Helmet
+Ability: sandstream
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Careful Nature
+- Earthquake
+- Yawn
+- Stealth Rock
+- Whirlwind
+
+Garchomp @ Choice Scarf
+Ability: roughskin
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Timid Nature
+- Earthquake
+- Stealth Rock
+- Flamethrower
+- Draco Meteor

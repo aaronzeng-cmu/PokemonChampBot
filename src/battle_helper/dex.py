@@ -17,9 +17,21 @@ import json
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Iterable, Mapping
+from typing import Any, Iterable, Literal, Mapping
 
-from config.settings import BATTLE_HELPER_DEX_PATH, BATTLE_FORMAT
+MoveTargetScope = Literal["single", "spread", "self", "ally", "unknown"]
+STAT_ORDER: tuple[str, ...] = ("hp", "atk", "def", "spa", "spd", "spe")
+STAT_LABELS: tuple[str, ...] = ("HP", "Atk", "Def", "SpA", "SpD", "Spe")
+DESCRIPTION_UNAVAILABLE = "Description unavailable"
+DESCRIPTION_SCHEMA = 1
+
+_SELF_MOVE_TARGETS = frozenset({"self", "allies", "allyside", "allyteam"})
+_ALLY_MOVE_TARGETS = frozenset({"adjacentally", "adjacentallyorself"})
+_SPREAD_MOVE_TARGETS = frozenset({"alladjacentfoes", "alladjacent", "all", "foeside"})
+_SINGLE_MOVE_TARGETS = frozenset({"normal", "any", "adjacentfoe", "randomnormal", "scripted"})
+
+from config.settings import BATTLE_HELPER_DEX_PATH, BATTLE_HELPER_SINGLES_DEX_PATH, BATTLE_FORMAT, SINGLES_BATTLE_FORMAT
+from src.core.data.species_key import roster_species_key
 
 # Showdown encodes the type chart as: 0 neutral, 1 weak, 2 resist, 3 immune.
 _DAMAGE_TAKEN_MULTIPLIER: Mapping[int, float] = {0: 1.0, 1: 2.0, 2: 0.5, 3: 0.0}
@@ -40,6 +52,7 @@ class DexProvenance:
     format_id: str
     generated_at: str
     content_sha256: str
+    description_schema: int = DESCRIPTION_SCHEMA
 
     @property
     def short(self) -> str:
@@ -58,6 +71,11 @@ class ChampionsDex:
             format_id=str(provenance.get("format_id") or ""),
             generated_at=str(provenance.get("generated_at") or ""),
             content_sha256=str(provenance.get("content_sha256") or ""),
+            description_schema=int(
+                provenance.get("description_schema")
+                or payload.get("description_schema")
+                or DESCRIPTION_SCHEMA
+            ),
         )
         self.format: Mapping[str, Any] = payload.get("format", {})
         self.stat_system: Mapping[str, Any] = payload.get("stat_system", {})
@@ -98,7 +116,18 @@ class ChampionsDex:
         if entry is not None:
             return entry
         alias = self._species_by_name.get(key)
-        return self._species.get(alias) if alias else None
+        if alias:
+            entry = self._species.get(alias)
+            if entry is not None:
+                return entry
+        roster_key = roster_species_key(str(name or ""))
+        if roster_key and roster_key != key:
+            entry = self._species.get(roster_key)
+            if entry is not None:
+                return entry
+            alias = self._species_by_name.get(roster_key)
+            return self._species.get(alias) if alias else None
+        return None
 
     def require_species(self, name: object) -> Mapping[str, Any]:
         entry = self.species(name)
@@ -115,6 +144,22 @@ class ChampionsDex:
     def move(self, name: object) -> Mapping[str, Any] | None:
         return self._moves.get(to_id(name))
 
+    def target_scope_for(self, name: object) -> MoveTargetScope:
+        """How a move chooses targets, for UI layout. Unknown if the dex has no row."""
+        entry = self.move(name)
+        if entry is None:
+            return "unknown"
+        target = to_id(entry.get("target"))
+        if target in _SELF_MOVE_TARGETS:
+            return "self"
+        if target in _ALLY_MOVE_TARGETS:
+            return "ally"
+        if target in _SPREAD_MOVE_TARGETS:
+            return "spread"
+        if target in _SINGLE_MOVE_TARGETS:
+            return "single"
+        return "unknown"
+
     def require_move(self, name: object) -> Mapping[str, Any]:
         entry = self.move(name)
         if entry is None:
@@ -126,6 +171,66 @@ class ChampionsDex:
 
     def ability(self, name: object) -> Mapping[str, Any] | None:
         return self._abilities.get(to_id(name))
+
+    def ability_effect(self, name: object) -> str:
+        """Concise pinned effect text, or ``Description unavailable``.
+
+        Empty Ability objects are expected: effects live in the Showdown text
+        tables and are copied into the dex dump. Missing text stays missing.
+        """
+        entry = self.ability(name)
+        if entry is None:
+            return DESCRIPTION_UNAVAILABLE
+        text = str(entry.get("short_desc") or entry.get("desc") or "").strip()
+        return text or DESCRIPTION_UNAVAILABLE
+
+    def ability_description_source(self, name: object) -> str:
+        entry = self.ability(name)
+        if entry is None:
+            return ""
+        source = str(entry.get("description_source") or "").strip()
+        if source:
+            return source
+        if str(entry.get("short_desc") or entry.get("desc") or "").strip():
+            return "pinned_showdown_text"
+        return ""
+
+    def species_ability_names(self, name: object) -> tuple[str, ...]:
+        entry = self.species(name)
+        if entry is None:
+            return ()
+        abilities = entry.get("abilities") or {}
+        if not isinstance(abilities, Mapping):
+            return ()
+        ordered: list[str] = []
+        for key in ("0", "1", "H", "S", "h", "s"):
+            value = abilities.get(key)
+            if value and str(value) not in ordered:
+                ordered.append(str(value))
+        for value in abilities.values():
+            if value and str(value) not in ordered:
+                ordered.append(str(value))
+        return tuple(ordered)
+
+    def base_stat_pairs(self, name: object) -> tuple[tuple[str, int], ...]:
+        """``(HP, Atk, Def, SpA, SpD, Spe)`` pairs for one species/form."""
+        stats = self.base_stats(name)
+        pairs: list[tuple[str, int]] = []
+        for key, label in zip(STAT_ORDER, STAT_LABELS, strict=True):
+            raw = stats.get(key)
+            if raw is None and key == "spa":
+                raw = stats.get("spatk")
+            if raw is None and key == "spd":
+                raw = stats.get("spdef")
+            if raw is None and key == "spe":
+                raw = stats.get("speed")
+            if raw is None:
+                raise KeyError(f"{name!r} is missing base stat {key}")
+            pairs.append((label, int(raw)))
+        return tuple(pairs)
+
+    def description_version(self) -> str:
+        return f"{self.version}:desc{self.provenance.description_schema}"
 
     def nature(self, name: object) -> Mapping[str, Any] | None:
         return self._natures.get(to_id(name))
@@ -145,20 +250,20 @@ class ChampionsDex:
     # --- derived ------------------------------------------------------------
 
     def mega_species_for(self, species: object, item: object) -> str | None:
-        """The Mega forme a base species reaches with a held stone, if any."""
+        """The Mega forme this exact species/form reaches with a held stone."""
         stone = self._mega_stones.get(to_id(item))
         if not stone:
             return None
         entry = self.species(species)
         if entry is None:
             return None
-        base_name = entry.get("base_species") or entry.get("name")
+        holder_name = entry.get("name")
         mapping = stone.get("mega_species")
         if isinstance(mapping, str):
-            return mapping if to_id(stone.get("base_species")) == to_id(base_name) else None
+            return mapping if to_id(stone.get("base_species")) == to_id(holder_name) else None
         if isinstance(mapping, Mapping):
             for holder, forme in mapping.items():
-                if to_id(holder) == to_id(base_name):
+                if to_id(holder) == to_id(holder_name):
                     return forme
         return None
 
@@ -166,12 +271,12 @@ class ChampionsDex:
         entry = self.species(species)
         if entry is None:
             return ()
-        base_name = to_id(entry.get("base_species") or entry.get("name"))
+        holder_name = to_id(entry.get("name"))
         out: list[str] = []
         for stone in self._mega_stones.values():
             mapping = stone.get("mega_species")
             holders = [stone.get("base_species")] if isinstance(mapping, str) else list(mapping or {})
-            if any(to_id(holder) == base_name for holder in holders if holder):
+            if any(to_id(holder) == holder_name for holder in holders if holder):
                 out.append(str(stone.get("item")))
         return tuple(sorted(out))
 
@@ -217,9 +322,13 @@ class ChampionsDex:
         return True, ""
 
 
-def load_dex(path: Path | str | None = None) -> ChampionsDex:
+def load_dex(path: Path | str | None = None, *, format_id: str | None = None) -> ChampionsDex:
     """Load a dex bundle from disk without caching."""
-    resolved = Path(path or BATTLE_HELPER_DEX_PATH)
+    expected = format_id or BATTLE_FORMAT
+    if expected not in {BATTLE_FORMAT, SINGLES_BATTLE_FORMAT}:
+        raise DexUnavailable(f"Unsupported helper format: {expected}")
+    default_path = BATTLE_HELPER_SINGLES_DEX_PATH if expected == SINGLES_BATTLE_FORMAT else BATTLE_HELPER_DEX_PATH
+    resolved = Path(path or default_path)
     if not resolved.is_file():
         raise DexUnavailable(
             f"Champions dex bundle not found at {resolved}. "
@@ -230,20 +339,22 @@ def load_dex(path: Path | str | None = None) -> ChampionsDex:
     except (OSError, json.JSONDecodeError) as exc:
         raise DexUnavailable(f"Cannot read dex bundle {resolved}: {exc}") from exc
     dex = ChampionsDex(payload, path=resolved)
-    if dex.format_id and BATTLE_FORMAT and dex.format_id != BATTLE_FORMAT:
+    if dex.format_id != expected:
         # A bundle for another regulation would silently change every result.
         raise DexUnavailable(
-            f"Dex bundle targets {dex.format_id}, but this build targets {BATTLE_FORMAT}. "
+            f"Dex bundle targets {dex.format_id}, but the battle targets {expected}. "
             "Regenerate the bundle after changing CURRENT_REGULATION."
         )
     return dex
 
 
 @lru_cache(maxsize=4)
-def _cached_dex(path_text: str) -> ChampionsDex:
-    return load_dex(path_text)
+def _cached_dex(path_text: str, format_id: str) -> ChampionsDex:
+    return load_dex(path_text, format_id=format_id)
 
 
-def get_dex(path: Path | str | None = None) -> ChampionsDex:
-    """Process-wide cached dex, keyed by path."""
-    return _cached_dex(str(Path(path or BATTLE_HELPER_DEX_PATH)))
+def get_dex(path: Path | str | None = None, *, format_id: str | None = None) -> ChampionsDex:
+    """Process-wide cached dex, keyed by path and battle format."""
+    expected = format_id or BATTLE_FORMAT
+    default_path = BATTLE_HELPER_SINGLES_DEX_PATH if expected == SINGLES_BATTLE_FORMAT else BATTLE_HELPER_DEX_PATH
+    return _cached_dex(str(Path(path or default_path)), expected)

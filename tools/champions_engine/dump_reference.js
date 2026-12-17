@@ -16,15 +16,17 @@
  *
  * Usage:
  *   node tools/champions_engine/dump_reference.js \
- *     --showdown C:/Projects/Fun/pokemon-showdown \
+ *     --showdown vendor/showdown-engine/node_modules/pokemon-showdown \
+ *     --format <BATTLE_FORMAT from config/settings.py> \
  *     --boards tests/fixtures/battle_helper/reference_boards.json \
  *     --out tests/fixtures/battle_helper/reference_expected.json
+ *
+ * Normally run through `python scripts/refresh_battle_helper_data.py --reference`.
  */
 
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const {execFileSync} = require('child_process');
 
 function parseArgs(argv) {
 	const out = {};
@@ -33,20 +35,16 @@ function parseArgs(argv) {
 }
 
 const ARGS = parseArgs(process.argv);
-const SHOWDOWN_DIR = path.resolve(ARGS.showdown || 'C:/Projects/Fun/pokemon-showdown');
-const FORMAT = ARGS.format || 'gen9championsvgc2026regmc';
+const {STAT_IDS, requiredArg, rollLadder, showdownCommit, zeroStats: zero} = require('./sim_support');
 
-const {STAT_IDS, rollLadder, zeroStats: zero} = require('./sim_support');
+const SHOWDOWN_DIR = path.resolve(requiredArg(ARGS, 'showdown', 'dump_reference'));
+const FORMAT = requiredArg(ARGS, 'format', 'dump_reference');
 
 const {Battle} = require(path.join(SHOWDOWN_DIR, 'dist/sim/battle'));
 const {Dex} = require(path.join(SHOWDOWN_DIR, 'dist/sim/dex'));
 
 function commit() {
-	try {
-		return execFileSync('git', ['-C', SHOWDOWN_DIR, 'rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();
-	} catch (err) {
-		return null;
-	}
+	return showdownCommit(SHOWDOWN_DIR);
 }
 
 function scratchBattle() {

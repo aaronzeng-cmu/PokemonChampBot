@@ -1,0 +1,59 @@
+Pangoro @ Assault Vest
+Ability: moldbreaker
+Level: 50
+EVs: 32 Atk / 32 Def / 2 SpD
+Brave Nature
+- Drain Punch
+- Bullet Punch
+- Darkest Lariat
+- Fire Punch
+
+Kleavor @ Red Card
+Ability: sharpness
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Careful Nature
+- Stone Axe
+- X-Scissor
+- Close Combat
+- U-turn
+
+Basculegion @ Focus Sash
+Ability: adaptability
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Adamant Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Ice Fang
+
+Primarina @ Sitrus Berry
+Ability: torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Flip Turn
+
+Latias @ Choice Specs
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 SpA / 32 Spe
+Bold Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Draco Meteor
+
+Mimikyu @ Spell Tag
+Ability: disguise
+Level: 50
+EVs: 29 HP / 32 Atk / 5 Def
+Brave Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Curse

@@ -1,8 +1,374 @@
 # Direct reader: context, evidence and implementation plan
 
-Updated 2026-09-12. This is the entry point for continuing the active direct-reader
+Updated 2026-09-17. This is the entry point for continuing the active direct-reader
 work. It consolidates the retained findings; superseded chronological notes were
 removed during repository cleanup.
+
+## World-root acquisition (2026-09-17)
+
+Heap enumeration is no longer the primary root-discovery mechanism. The live
+reader polls `BattleLocalUserData._battleLocalUserData` every 400 ms, records the
+runtime pointee class, and never calls `Get()` or `get__userData`. A live
+`BattleScene` / `_cmdProductManager` reciprocal path is the second source.
+`CmdProductManager.DuplicateBattleUserData` is conflict evidence only.
+
+Optional battle classes that are missing at attach (`BattleLocalUserData`,
+`WorldData`, `SideData`, `TeamData`, `EffectManagement`) are **rediscovered**
+after battle UI readiness, up to 8 times at 1 s. Session
+`20260916_162655_075e9856` is the negative that forced this: attach found
+`BattleUserData` / `BattleScene` / `CmdProductManager` but not
+`BattleLocalUserData` or `WorldData`, so the owned static was never polled and
+the heap stayed implausible (245–256 hits, 0 live worlds). Clean
+`stop.request`, `exit_code=0`, taps off. Fixture:
+`tests/fixtures/direct_reader/world_root_session_20260916_162655_075e9856_v1.json`.
+
+Ranked arbitration: owned local user → live BattleScene → unique live
+`WorldData` (partial graph) → unique heap `BattleUserData`. Two present sources
+must agree or the candidate is cleared. Two consistent cheap reads lock a root;
+UI hub / scene change, destroyed pointers, a **moved owned pointer**, and
+metadata mismatch invalidate it. Heap fallback runs every 8 s and is diagnostic
+once locked. Class rediscovery does not invoke game methods.
+
+Unavailable reasons are now split:
+
+- `battle_user_candidates_implausible` — heap hits exist, none pass validation
+- `battle_user_candidates_ambiguous` — multiple plausible live users remain
+- `world_data_not_found`
+- `owned_root_unavailable`
+- `world_root_conflict`
+- `world_root_pending` — battle UI is ready, owned pointer or required classes
+  are still initializing
+- `owned_pointer_moved` — the owned static now names a different live user;
+  leftover objects may still be alive
+
+World-only capture emits `battle_world_graph_partial` (weather/terrain/Trick Room
+as global evidence; side orientation withheld). ShadowLoop still skips complete
+tensors unless the world contract is satisfied. The helper may show HP/identity
+with a **World data pending** footer and suppresses weather/field-sensitive
+advice.
+
+Session `20260915_223323_32f3584b` is an earlier **negative diagnostic fixture**
+(`tests/fixtures/direct_reader/world_root_session_20260915_223323_32f3584b_v1.json`):
+245–250 implausible heap hits, zero live `WorldData`, legacy reason
+`ambiguous_battle_user_data`.
+
+### Live validation (20260917_143313_db9c015c)
+
+Positive on Champions **1.2.1 (3796)** after class rediscovery. Recorder started
+on a menu; `stop.request` after results; `exit_code=0`; taps off. Fixture:
+`tests/fixtures/direct_reader/world_root_session_20260917_143313_db9c015c_v1.json`.
+
+Attach still missed `BattleLocalUserData` / `WorldData` / `SideData` /
+`TeamData` / `EffectManagement`. Rediscovery attempt 1 found all five. Owned
+static pointee was `PKB.Battle.BattleUserData`. Root locked from
+`owned_local_user` **448 ms after rediscovery** (10.7 s after battle-UI-graph
+ready, while those classes were still initializing). 633 non-partial world
+graphs, two sides, local team expanded, opponent opaque. Heap stayed noisy
+(246–257 `BattleUserData`, 4–15 live `WorldData`) and the owned lock was
+retained (`last_unique_still_alive`). Unavailable events (26) were only
+pre-lock (`world_root_pending` / `battle_user_data_not_found` /
+`owned_root_unavailable`). Grassy Terrain MdId 28 joined; weather id 0 the
+whole match. A.6 canary had 408 world-graph rows and **zero**
+`world_graph_unavailable` blockers. World `PositionData` occupants can now
+establish field `a`/`b` without target-select; that canary blocker is no
+longer target-only.
+
+Do not treat this as Milestone B or ordinary live-helper authorization.
+
+### Consecutive session (20260917_145057_7177e17d)
+
+Same Champions PID after the session above; classes were already initialized,
+so rediscovery did not run. Fixture:
+`tests/fixtures/direct_reader/world_root_session_20260917_145057_7177e17d_v1.json`.
+Clean `stop.request`, `exit_code=0`, taps off.
+
+The owned static still pointed at the **previous** battle for ~17 s
+(user `0x720bac30d930` / world `0x720babe86780`, 18 graphs, turn 7, Grassy
+Terrain). `BattleUIHub` then vanished; 20 `battle_user_candidates_ambiguous`
+events followed. A second `owned_local_user` lock used a new user/world pair
+and captured the new match (1082 graphs, turns -1..13, Grassy Terrain MdId 28,
+weather 0, no side hazards). No `world_graph_unavailable` after that lock.
+A.6 canary: 518 world-graph rows, zero `world_graph_unavailable` blockers.
+
+The leftover graphs while `_battleLocalUserData` still named the previous
+battle (results / team preview, ~17 s) are accepted. The keep-alive bug was
+that JS ignored a **moved** owned pointer until the hub vanished. Cheap owned
+polls now run while locked; a new live user emits
+`battle_world_graph_root_invalidated` (`owned_pointer_moved`, non-sticky) and
+two consistent reads lock the new root. Weather and Tailwind/screens are still
+unseen on 1.2.1.
+
+## Native on-field slot mapping (2026-09-17)
+
+A locked world root makes `PositionData` available, but compact world
+observations previously kept only `position_objects` and dropped
+`RegistedPokemon`. Slot identity then depended on target-select (or HUD/carry
+after a mapping). That is the remaining large helper fail-close:
+`stable_battle_slot_mapping_unavailable`.
+
+Offline audit of raw session `20260914_110618_89966d2d` world graph **3524**
+vs target UI **3523/3537**: local `SideIndex` 1, array index 0 empty, index 1
+`0x7fd8be163d80` Rillaboom → slot `a`, index 2 `0x7fd8be151000` Golisopod →
+slot `b`. `PosInf.prefixHex` is `01000000` on every local position and
+`00000000` on every opponent position; it is **not** left/right.
+`LastRegistedPokemon` is not the current occupant. Local side is the unique
+intersection with the proven player roster; do not assume
+`SideIndex == LocalPlayerTeamIndex`. Fixture:
+`tests/fixtures/direct_reader/world_slot_session_20260914_89966d2d_v1.json`.
+
+Compact world rows now emit, for each position, `array_index`,
+`position_object`, local `registered_pokemon_object`, `validation`
+(`current` / `empty` / `withheld` / `fainting` / `unavailable`), and
+diagnostic `posinf_prefix_hex` / `last_registered_pokemon_object`. Opponent
+Pokémon stay opaque.
+
+The ingest resolver can establish `a`/`b` from those occupants without
+visiting target-select. Fail-closed requirements: trusted complete world
+root, doubles layout (indices 0/1/2, 0 not locally occupied), two distinct
+current player-roster objects, coherent UI/world times, and no target
+disagreement. Null, fainting, mid-switch (`LastRegisted != Registed`), stale,
+or contradictory registrations stay unavailable. Two distinct world capture
+times must agree before a newly changed pair is promoted. World-root
+replacement and scene/identity changes invalidate the mapping. Target-select
+remains independent cross-check truth (agree = keep target; disagree = fail
+closed). Same-session replay: `stable_battle_slot_mapping_unavailable` 3988 →
+3337 of 4404 packets; 171/171 reviewed target overlaps agree; zero incorrect
+mappings; taps / `state_authority` / `command_ready` stay false.
+
+A short current-build recording with an initial pair, one switch, and a
+target screen is the remaining live check. Open Battle Info once if opponent
+types/ability/item should appear; the helper reads those from the visible
+panel icons and labels, not opponent `PokemonData`. A deliberate double
+replacement is optional if a saved recording cannot cover it. This is not
+Milestone B.
+
+The helper HUD can show player A/B from reviewed world array indices 1/2
+joined to player-owned native HP even when ingest identity is incomplete.
+Opponent A/B come from native subtitle order, with enemy HUD HP% and Battle
+Info icons joined by unique public name. Those opponent slots do not read
+opponent `PokemonData`. Clone apply still requires the complete 6-mon
+GroupIndex fingerprint.
+
+## Morning check-in (2026-09-14)
+
+Native world capture recorded on `20260914_110618_89966d2d` with non-opaque
+`EffectData` and `PositionData`. Reviewed field IDs (Sandstorm / Grassy Terrain /
+opposing Tailwind) apply to the **A.3 private clone only**. A.3 and A.4 are
+complete for the agreed scope. A.5 is **complete** as operational follow +
+OCR failover (ShadowLoop tails the recorder's journal; it does not attach
+Frida). A.6 is **complete** as a logs-only canary:
+live capture is `record_direct_battle`; no-tap ShadowLoop policy logging is
+`scripts/replay_direct_shadow_loop.py` on that journal, or live follow via
+`--follow-direct-journal`. Taps /
+`command_ready` / `state_authority` stay false. Do not run `shadow_loop --live`.
+
+Compact-log session `20260914_140140_ee586b33` validated the no-PNG default
+(`record_screens=false`, live `battle.log`, 186 world graphs, clean
+`exit_code=0`). Team Screen TMP joins: Mega Raichu ability **99** = No Guard
+(ui graph 3931), Incineroar item **158** = Sitrus Berry (ui graph 4027).
+MdId hunting is no longer a gate: unknown IDs stay fail-closed and are
+logged in `native_ids.jsonl` for later offline joins. Native sentinel
+values such as ability `-1` are counted separately and are not join
+targets. Default
+`memory-battle` journals now store observations instead of 1 Hz raw graphs
+and skip the duplicate `ui_text_snapshot` dump.
+
+### What landed after those answers
+
+- Native Battle Screen duration rows stay **shelved**. Do not recapture the
+  same Battle Screen.
+- Unknown native weather, world/side effect, and player-volatile MdIds now
+  add legality blockers and A.3 ingest withheld fields. Reviewed Sandstorm /
+  Sun / Grassy Terrain / Tailwind / Light Screen apply. Pokémon-level MdIds 49/56/66/5/15
+  stay unnamed.
+- Session `20260914_133006_3553ba26` joined weather id **1** to sun
+  (`The sunlight turned harsh!`, Torkoal Drought, frame 143). Misty Terrain
+  was subtitle-only after the last world graph. Compact `battle.log` is now
+  the default debug sidecar; 1 Hz PNGs are opt-in with `-RecordScreens`.
+- `WorldData` / `BattleUserData` / `SideData` / `TeamData` are recorded on a
+  sibling graph `focused_world_native_v1` (`battle_world_graph_candidate`).
+  The reader finds a unique `BattleUserData` instance; 0 live instances emit
+  `battle_world_graph_unavailable`. After a unique root is held, leftover
+  heap hits no longer evict it while that pointer is still alive
+  (`battle_world_graph_root_retained`). Capture includes weather
+  id/lifespan/elapsed, `GameElapsedTurns`, world and side `EffectList` rows,
+  and both team lists. `SourcePokemonData` is recorded as a join key only
+  and is never marked player-owned. Timers, BGM, and API team blobs are
+  omitted. Player-owned extras now also include Illusion, `IsEnterField`,
+  last HP ratios, and default move slots.
+- Team lists are included: `TeamData.IsLocalPlayer` plus `_arrayPoke` /
+  `_arrayEntryPoke`. Local-player `PokemonData` expands (including
+  `FieldEffectManagement`, `VolatileEffectManagement`, `IsSubstitute`).
+  Opponent team Pokémon stay `{opaque, withheld: not_proven_player_owned}`.
+  There are two empty-namespace `TeamData` types; metadata keeps only the
+  roster type that has `_arrayPoke`.
+- Observation emits `native_world_candidate` and copies
+  `game_elapsed_turns_candidate` onto the UI packet for the subtitle
+  tick-down clock. Reviewed native weather/terrain/Tailwind names apply on
+  the A.3 private clone. A.2 replay does not apply them. Inferred weather
+  apply stays default-off.
+- Persistent history storage on build 1.2.1/3796 is now evidenced as
+  `System.Collections.Generic.Dictionary`2`, not a list. September 21 captures
+  repeatedly reached that wrapper but did not expose its entries. The reader
+  now expands only reviewed dictionary bookkeeping (`_count`, `_freeCount`,
+  `_version`) and preserves the `_entries` reference as opaque diagnostic
+  evidence. Do not assume an Entry stride or decode form/gender yet; either use
+  a future capture to establish that layout or open Battle History to populate
+  the existing visible-list fallback.
+- Subtitle field inference v2 remains the fallback. High-water history
+  browse is ignored; one +3 item extension remains. Inferred weather apply
+  stays default-off.
+- Reviewed MdId names now write the private clone when packet candidates
+  match `champions_mdid_review_v1.json`. Empty item 0 sets `item=""` and
+  `item_revealed=True`. Unknown IDs stay unapplied. `promotion` stays false.
+- Compact-log session `20260914_140140_ee586b33` wrote live `battle.log` with
+  zero PNGs. Ability 99 / item 158 now accumulate in the MdId table from Team
+  Screen TMP text. `|-mega|` protocol lines use `target_name`.
+  `events.jsonl` on that session is still a forensic dump (~133 MB): 59 MB UI
+  graphs, 43 MB 1 Hz text snapshots, 27 MB world graphs. `battle.log` is 2 KB.
+  Default recordings now omit those text snapshots and store graph
+  observations instead of raw node tables. Use `--raw-journal` or
+  `-RecordScreens` for the full dump. Live `memory-battle` also writes
+  `native_ids.jsonl` / `native_id_review.json` / `unnamed_volatiles.jsonl`
+  so unnamed MdIds can be joined later without scanning the journal, plus
+  `a6_canary.jsonl` for the private-clone canary. Packet-local faint negatives
+  now cover both move owners and switch rows. Same-occupant faint applies from
+  native `IsFainting` / `hp==0`.
+- A.5 is **complete** as operational follow + OCR failover. Modes are
+  `ocr` / `direct-shadow` / `direct-primary-no-input`. Direct backends cannot
+  enable taps. ShadowLoop follows the recorder-owned `events.jsonl` with
+  `--follow-direct-journal` (byte-offset tail; the file may not exist yet).
+  Reader death (`error`, `integrity_failed`, unexpected detach, finished,
+  follow-stale after the first row, unreadable/corrupt journal) latches OCR
+  rollback and **does not copy** clone state onto `self.tracker`. Missing
+  world graphs stay fail-closed skips, not backend failover. `direct-shadow`
+  keeps OCR as production while the clone follows. A.6 is **complete** as a
+  logs-only canary. Live `record_direct_battle` writes `a6_canary.jsonl`.
+  Offline ShadowLoop replay still uses `--direct-journal` (immediate return).
+  OCR stays diagnostic and is never blended. Taps stay off. Do not
+  run `shadow_loop --live`. Milestone B is a separate ask.
+- A.4 is a complete fail-closed **negative sketch**. Choice lock, zero-PP, and
+  reviewed switch-error negatives are packet-local and do not persist.
+  `command_ready` remains false. Widget interactability and legal-bench rows
+  are not positive authority. Unreviewed switch error codes block. Complete
+  positive masks, persistence, and taps belong to Milestone B.
+- Focused gate is **263 passed** after native faint apply, idle faint vacates
+  the zombie slot, unnamed-volatile context, the A.6 canary sidecar, compact
+  policy digest, no-tap ShadowLoop journal replay / fail-closed policy
+  source, and A.5 journal follow + OCR rollback.
+
+### Next recording
+
+Do not recapture sun, sand, grassy, status 1–6, Battle Screen duration UI,
+or named MdIds. Unknown native IDs stay fail-closed; the review table is
+opportunistic only. Default `record_direct_battle` writes compact observations,
+the standardized `battle.pcb.jsonl.gz` archive, and derived `battle.txt`.
+Pass `-RecordScreens` or `-RawJournal` only for a forensic dump.
+
+```powershell
+New-Item -ItemType File -Path .\logs\direct_reader\SESSION\stop.request
+```
+
+Session `20260914_110618_89966d2d` recorded **203** world graphs on one
+`BattleUserData` root. `EffectData` fields expanded (MdId / LifeSpan /
+Elapsed). `PositionData` expanded; opponent `RegistedPokemon` stayed withheld.
+Screen-joined: weather id **4** = Sandstorm, world MdId **28** = Grassy Terrain,
+side-0 MdId **8** = opposing Tailwind. Those names, plus Tailwind remaining
+(`lifespan - elapsed`, min 1 while listed), apply on the A.3 private clone.
+A.2 replay does not apply them. Pokemon-level MdIds 49/56/66 stay unreviewed.
+Do not recapture the same Battle Screen.
+
+Session `20260914_133006_3553ba26` joined weather id **1** to sun (Torkoal
+Drought, `The sunlight turned harsh!`, frame 143). Grassy Terrain MdId 28
+reappeared. Misty Terrain was subtitle-only. Player volatiles 5/15 on
+Rillaboom overlap Taunt+Encore; 56/66 still follow Golisopod Protect without
+per-id labels.
+
+Session `20260914_140140_ee586b33` is the compact-log validation (127 MB vs
+708 MB with PNGs). Weather id 1 and MdId 28 reappeared. Team Screen TMP
+joined Mega Raichu ability 99 to **No Guard** and Incineroar item 158 to
+**Sitrus Berry**. Player volatile lists were empty; the last world graph
+(5441) is before Protect (5468) and 5445 is `ambiguous_battle_user_data`,
+so this does not name 56/66. No mega-ability popup for Raichu; Charizard
+Drought still popped.
+
+Session `20260914_023045_ac3150b6` was the first world-graph recording, but
+`EffectData` and `PositionData[]` were opaque there.
+
+### What “history browsing” means
+
+`BattleHistoryManager._selectTurn` is which history **page** is selected, not
+a proven “the battle just advanced” clock. Opening history and scrolling
+5→4→5 would look like two turn changes if we decremented on every increase
+of the last-seen value. High-water mark: browse 5→4→5 does nothing; a real
+advance 5→6 decrements once. First sighting of weather mid-battle still
+starts at the default span (5 for Snow), not the true remaining; native
+`WorldData` elapsed/lifespan would fix that.
+
+### Why the private tracker clone matters
+
+`DirectTrackerShadowAdapter` applies evidence to a **private
+`LiveBattleTracker` clone**. It is never the production OCR / `ShadowLoop`
+tracker and never the tap executor. That clone is the A.3 rehearsal of the
+state later policy tensors would see. If snow is up and the clone’s
+`field.weather` is still `""`, a later memory-primary decision would treat
+the field as clear. Applying inferred weather only changes this shadow
+clone, and only when `apply_inferred_field_effects=True`. Default stays
+**false** until you explicitly approve that apply. `state_authority`,
+`tracker_apply_authorized`, and `command_ready` stay false either way.
+
+### What still needs the user
+
+1. **MdId names are opportunistic.** Ability 22 is Intimidate; 99 is No Guard;
+   item 158 is Sitrus Berry. Unknown IDs stay unapplied, block affected
+   decisions, and are logged in `native_ids.jsonl` for later joins. Do not
+   recapture the same Battle Screen or hunt remaining Pokémon-level MdIds
+   49/56/66/5/15 as a milestone.
+2. **Inferred weather apply** stays default-off. Native reviewed field names
+   already apply on the A.3 private clone; A.2 replay does not.
+3. **Popup ownership.** Closed. Do not request another popup-owner capture.
+4. **Live Champions / A.5 follow + A.6 logs.** A.5 follow: recorder owns
+   Frida; ShadowLoop tails that session with `--follow-direct-journal`.
+   A.6 logs-only capture is still `record_direct_battle`. Offline policy
+   logging is
+   `python -m scripts.replay_direct_shadow_loop logs/direct_reader/SESSION`.
+   OCR stays diagnostic. Stale-active and missing world graphs fail closed.
+   Taps stay off. Do not run `shadow_loop --live` or flip `command_ready` /
+   `state_authority`.
+
+A.3, A.4, A.5, and A.6 are **complete** for the agreed scope. Deferred long-term
+items are listed in the A.3/A.4 milestone sections below. Milestone B remains
+a separate ask.
+
+### Pokemon-level volatiles (what that means)
+
+Field effects sit on the **battle**, not on one Pokémon:
+
+- **Weather** is `WorldData.CurrentWeatherId` (Sandstorm was id 4).
+- **Terrain** is a world `EffectList` row (Grassy Terrain was MdId 28).
+- **Side effects** such as Tailwind sit on `SideData.EffectList` (opposing
+  Tailwind was MdId 8).
+
+A **Pokémon-level volatile** is an effect attached to one `PokemonData` through
+`VolatileEffectManagement` (or that Pokémon's own `FieldEffectManagement`). In
+Champions these are the same `EffectData` rows (MdId, LifeSpan, Elapsed), but
+the owner is a single Pokémon. Typical examples the policy actually cares about:
+
+- Protect / Detect (and the consecutive-Protect streak)
+- Substitute
+- Taunt, Encore, Disable
+- confusion, seeded, yawn, and similar slot-only states
+
+They are **not** weather or terrain. Session `20260914_110618_89966d2d` recorded
+three such MdIds on the player team: **49** (Mega Golisopod and Incineroar),
+**56** and **66** (both on Kingambit, overlapping Protect lines). LifeSpan and
+Elapsed were 0, so they are presence flags, not a remaining-turn clock. They
+stay unnamed until a unique screen label joins each id. Observation copies
+those rows onto expanded local Pokémon only; opponent Pokémon stay withheld.
+Seeing an unreviewed player-volatile MdId now adds
+`unknown_player_volatile_effects` to the legality snapshot and A.3 ingest
+withheld fields, so Protect-streak / disable decisions are blocked instead of
+treating `protect_counter=0` as known.
 
 ## Continuation update: guarded native-v2 and native-v4 battle evidence
 
@@ -315,9 +681,10 @@ Finish available offline work before requesting another battle.
 - Python: `C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe` (3.11).
 - Last verified ADB: `C:/LDPlayer/LDPlayer14/adb.exe`, serial `emulator-5554`.
   LDPlayer was reinstalled during this project: verify the path/device before use.
-- Package: `jp.pokemon.pokemonchampions`; reviewed game version 1.2.0 (3762).
+- Package: `jp.pokemon.pokemonchampions`; reviewed game version 1.2.1 (3796).
+  Previous reviewed builds remain listed: 1.2.0 (3762) and 1.1.5 (3191).
 - Metadata SHA-256:
-  `e3b3d2682b927f30f79e9c0897fff4ade6ddc0efc27c21abb57d580f7253f833`.
+  `c2fc7164b5009431940fca93e6bcccca00dbb909de00f7eeb055b75a1608ab57`.
 - Frida tooling is pinned at 17.17.0. Existing wrapper validates its binary and
   starts/stops only its owned server. Root was enabled by the user.
 - Reader performs memory reads; no hooks, game function calls or memory writes.
@@ -625,10 +992,47 @@ Run from the repository root using the dedicated Python interpreter:
 
 For a broad manual battle, `scripts/record_direct_battle.cmd` is the existing
 combined recorder (30-minute default). The preferred workflow is user-operated
-self-recording; the agent does not need to be watching live:
+self-recording; the agent does not need to be watching live. Session
+`20260914_145221_4232115f` used `-Seconds 900` and hit the bound mid-battle
+(Rillaboom 137 / Milotic 174 still active), so prefer the 30-minute default
+for a full game.
+
+**Self-serve live canary (logs only, no taps):**
+
+1. LDPlayer running with root enabled, Champions already open.
+2. From the repo root in PowerShell:
 
 ```powershell
-.\scripts\record_direct_battle.cmd -Seconds 900 -ScreenInterval 1
+cd C:\Projects\Fun\PokemonChampBot
+.\scripts\record_direct_battle.cmd
+```
+
+3. Wait for `{"status": "initializing", "output": "...", "stop_file": "..."}`
+   then at least one `{"status": "ready", ...}` (discovery is often ~30–45 s).
+   Copy the `output` path; that is the session folder.
+4. Play ranked battles as usual. The recorder does not tap or queue.
+5. Stop cleanly, using the printed session folder (not the word `SESSION`):
+
+```powershell
+New-Item -ItemType File -Path .\logs\direct_reader\<folder>\stop.request
+```
+
+Or let the 30-minute bound expire. Do **not** run
+`python -m src.cv_bridge.shadow_loop --live`.
+
+Optional shorter/longer bound: `-Seconds 900` or `-Seconds 1800`.
+The command with no args is already 1800 seconds.
+
+Default battle recordings now write compact observation payloads plus
+`battle.pcb.jsonl.gz` / `battle.txt`, a native-ID sidecar
+(`native_ids.jsonl`, `native_id_review.json`, `unnamed_volatiles.jsonl`),
+and `a6_canary.jsonl` (private A.3 clone, logs only). They do **not**
+save 1 Hz PNGs or the full Frida node tables. Pass `-RecordScreens` or
+`-RawJournal` only when a screenshot join or raw graph dump is required:
+
+```powershell
+.\scripts\record_direct_battle.cmd -Seconds 900 -RecordScreens -ScreenInterval 1
+.\scripts\record_direct_battle.cmd -Seconds 900 -RawJournal
 ```
 
 Check its parameters before overriding.
@@ -640,7 +1044,9 @@ to expire. Inspect `summary.json`, unavailable events and exit status afterward.
 
 ```powershell
 & 'C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe' -m scripts.replay_direct_observations logs/direct_reader/SESSION --output logs/direct_reader/SESSION/observations_new.jsonl
-& 'C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe' -m pytest tests/test_direct_reader.py tests/test_direct_hud_adapter.py tests/test_direct_battle_recorder.py tests/test_direct_ui_graph.py tests/test_direct_observation.py tests/test_direct_shadow_review.py tests/test_direct_tracker_shadow.py tests/test_direct_shadow_coverage.py tests/test_direct_switch_audit.py -q -p no:cacheprovider --basetemp "$env:TEMP/PokemonChampBot-pytest-handoff"
+& 'C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe' -m scripts.replay_direct_a6_canary logs/direct_reader/SESSION
+& 'C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe' -m scripts.analyze_direct_native_ids logs/direct_reader/SESSION
+& 'C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe' -m pytest tests/test_direct_reader.py tests/test_direct_hud_adapter.py tests/test_direct_battle_recorder.py tests/test_direct_ui_graph.py tests/test_direct_observation.py tests/test_direct_shadow_review.py tests/test_direct_tracker_shadow.py tests/test_direct_shadow_coverage.py tests/test_direct_switch_audit.py tests/test_direct_tracker_ingest.py tests/test_direct_field_inference.py tests/test_direct_legality.py tests/test_direct_backend.py tests/test_direct_battle_log.py tests/test_direct_native_ids.py -q -p no:cacheprovider --basetemp "$env:TEMP/PokemonChampBot-pytest-a3-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
 node --check src/cv_bridge/direct_reader_memory.js
 ```
 
@@ -666,34 +1072,189 @@ user may be able to point to an existing capture instead.
 
 Use a fresh replay output filename: output creation is exclusive. Invoke replay
 with `-m scripts...` so imports resolve. Keep pytest's temporary root outside
-`tmp/direct_reader`, which holds the device-pulled metadata fixture. The prior
+`vendor/direct_reader`, which holds the device-pulled metadata fixture. The prior
 122-test direct-reader baseline plus five Milestone A.1, three A.1.1, three
 A.1.2, three A.1.3, three A.1.4, four A.1.5, four A.1.6, four A.1.7,
-four A.1.8, four A.2, and four A.3 offline regressions now passes
-**163 tests**. JavaScript syntax and Python syntax validation also pass. The
+four A.1.8, four A.2, and four A.3 offline regressions, plus six A.3
+capture-path regressions, four A.3 status/slot regressions, two A.3
+freeze/toxic regressions, three A.3 cure/MdId regressions, and the overnight
+subtitle-inference / A.4-negative sketch, plus WorldData-find docs,
+high-water tick-down / +3 extension, and world-graph / MdId-apply
+recording work, now passes
+**234 tests**. JavaScript syntax and
+Python syntax validation also pass. The
 reviewed native-v4 replay emits 23 deterministic, non-authoritative shadow
 updates from 271 packets; two replay outputs are byte-identical. There is no
 current claim of production readiness or complete state extraction.
 
 ## Suggested next task
 
-### Milestone A.3: essential-state completeness (blocked after offline reinforcement)
+### Milestone A.3: essential-state completeness (complete; native duration shelved)
 
-The safe offline subset is implemented and reviewed, but A.3 is not complete and
-A.4 must remain paused. Obtain only the prepared missing evidence listed below,
-then continue individual promotion for stable slot identity, owned popup
-activations, the remaining statuses, selected ability/item lifecycle, and
-field/side effects. Unknown or unmapped values must explicitly withhold affected
-tracker fields and policy decisions. Keep production mutation and all input
-gates closed.
+A.3 is **complete** for the agreed scope. Status codes 1–6 and player sleep
+cure are reviewed. Same-occupant faint applies from native `IsFainting` /
+`hp==0`. Native Battle Screen effect rows stay **shelved** (long-term).
+Session `20260914_110618_89966d2d` joined weather id 4 / MdId 28 / MdId 8.
+Session `20260914_133006_3553ba26` joined weather id 1 to sun. Session
+`20260914_140140_ee586b33` validated compact `battle.log` and joined ability
+99 / item 158. Unknown native IDs stay fail-closed; naming the rest is not
+an A.3 gate. Default journals store observations instead of 1 Hz raw graphs.
+Live `memory-battle` writes `native_ids.jsonl` / `native_id_review.json` /
+`unnamed_volatiles.jsonl`. Existing world-graph sessions `89966d2d`,
+`3553ba26`, and `ee586b33` have those sidecars backfilled. A.2 replay stays
+identity/HP.
+
+**Deferred (not blocking):** Battle Screen duration UI; naming Pokémon
+volatiles 49/56/66/5/15 (logged with effect + subtitle + world context);
+inferred weather apply (default-off); opponent `PokemonData` internals;
+popup-to-Pokémon ownership.
+
+### Milestone A.4: legality negative sketch (complete); positive masks → B
+
+A.4 is **complete** as a packet-local fail-closed **negative sketch**:
+reviewed zero-PP, Choice-lock false rows, unreviewed switch errors, unknown
+native field/volatile IDs, and fainted move owners / switch rows from native
+fainting/`hp==0`. Rows do not persist across packets.
+
+**Deferred to Milestone B:** `command_ready=true`, complete positive
+move/target/switch/Mega masks, persistent legality, Choice-lock remaining-move
+identity, widget interactability as a legal mask, taps / acknowledgement.
+
+### Milestone A.5: operational backend and failover (complete, no taps)
+
+A.5 is **complete** for the agreed no-tap scope. ShadowLoop does **not**
+attach Frida. `scripts/record_direct_battle.ps1` owns the attach; ShadowLoop
+follows that session's growing `events.jsonl`.
+
+Modes:
+
+- `ocr` — production OCR only.
+- `direct-shadow` — OCR stays production (`policy_tracker is self.tracker`);
+  the private clone follows the journal for diagnostics.
+- `direct-primary-no-input` — policy tensors come from the private clone;
+  OCR stays diagnostic and is never blended.
+
+Failover latches OCR and discards the clone. It never copies clone species
+onto `self.tracker`, never enables taps, and never re-attaches. Triggers
+are reader death and journal health: `error`, `integrity_failed`,
+`interrupted`, `operator_stop`, host/agent errors, overflow, sequence gap,
+failed `finished`, unexpected `detached`, clean session end, unreadable /
+corrupt / truncated journal, and follow-stale after the first row. Missing
+world graphs (`battle_world_graph_unavailable`) skip tensors
+(`skipped: direct_fail_closed`) and do **not** roll the backend back to OCR.
+
+Start / stop / recovery (user can test later with a new recording):
+
+```powershell
+# Terminal 1 — Frida recorder owns the attach
+.\scripts\record_direct_battle.ps1
+
+# Terminal 2 — no taps; pass the session dir the recorder printed.
+# The events.jsonl file may not exist yet.
+& 'C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe' -m src.cv_bridge.shadow_loop --perception-backend direct-primary-no-input --follow-direct-journal logs/direct_reader/SESSION --no-policy
+```
+
+Dual-path (OCR production + clone ingest):
+
+```powershell
+& 'C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe' -m src.cv_bridge.shadow_loop --perception-backend direct-shadow --follow-direct-journal logs/direct_reader/SESSION --no-policy
+```
+
+Stop the recorder with `New-Item -ItemType File -Path .\logs\direct_reader\SESSION\stop.request`.
+ShadowLoop then failovers to OCR (`direct_failover.json` beside the journal)
+and keeps taps off. Ctrl+C stops ShadowLoop. Recovery is a new recorder
+session plus a new `--follow-direct-journal` path; do not reuse a latched
+loop. `--follow-direct-journal` cannot combine with `--live` or
+`--direct-journal`. `--direct-journal` remains the offline A.6 replay
+(immediate return, no loop).
+
+Follow writes `shadowloop_direct_follow.jsonl` in the session directory.
+Offline replay still writes `shadowloop_direct_policy.jsonl`.
+
+### Milestone A.6: memory-primary canary (complete, logs only)
+
+Live sessions `20260914_145221_4232115f` (15-minute bound, mid-battle) and
+`20260914_151945_43fe7ef9` (forfeit, clean `stop.request`) were the first
+canaries. Two later full recordings, both clean `exit_code=0` /
+`stop.request`, are the current evidence:
+
+- `20260914_165150_f1850ab2` (953 applies): opponent Grimmsnarl Light Screen
+  uniquely joins side MdId **2** (`Light Screen made the opposing side
+  stronger against special moves!`, ex_kind 113). Opposing Tailwind still
+  applies. Reflect MdId **3** first appears later beside Light Screen with a
+  clock subtitle; do not name it. Player volatiles 56/66 again overlap
+  Protect. No player faint.
+- `20260914_170533_118e0ca6` (2531 applies): live player KOs. Subtitles
+  “Milotic fainted!” / “Incineroar fainted!” / “Golisopod fainted!” (seq
+  4880 / 7511 / 8722). Offline replay now lists all three in
+  `party_fainted`. Idle native `hp==0` now **vacates** the living zombie slot
+  instead of leaving Golisopod at 163 HP. World graphs were
+  `ambiguous_battle_user_data` for most of the match (Trick Room / sun never
+  applied). World MdId **24** (with grassy 28, remaining 1) is not uniquely
+  Trick Room; leave unnamed.
+
+Replay the private-clone canary with:
+
+```powershell
+& 'C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe' -m scripts.replay_direct_a6_canary logs/direct_reader/SESSION
+```
+
+Replay the same journal through ShadowLoop (no taps, no ADB) with:
+
+```powershell
+& 'C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe' -m scripts.replay_direct_shadow_loop logs/direct_reader/SESSION
+```
+
+That writes `shadowloop_direct_policy.jsonl` plus a `.summary.json`. Equivalent
+CLI: `python -m src.cv_bridge.shadow_loop --perception-backend direct-primary-no-input --direct-journal logs/direct_reader/SESSION`. `--direct-journal` cannot be combined with `--live`.
+
+Verified 2026-09-14:
+
+- `20260914_165150_f1850ab2`: 956 applies, 20 `(39, 25)` policy rows, 632
+  fail-closed (`world_graph_unavailable`), `taps_enabled=false`. Light Screen
+  / Tailwind remain on the clone when a policy row is emitted.
+- `20260914_170533_118e0ca6`: 2557 applies, 33 policy rows, 810 fail-closed
+  (`world_graph_unavailable` only). Empty-slot vacate cleared
+  `stale_active_faint:a/b`. `taps_enabled=false`.
+
+Live `a6_canary.jsonl` hashes from earlier schema versions will not match a
+current replay. Taps stay off. Subtitle-gated `replay_direct_observations`
+reports `clean_shutdown` but does **not** apply tracker state (0 shadow
+applies); the A.6 canary path that consumes every UI/world graph is the one
+that applies identity/HP/field. ShadowLoop policy logging samples UI/world
+graph events only and skips tensors while world graphs are unavailable.
+
+A.6 is **complete** for the agreed logs-only scope. OCR stays diagnostic and
+is never blended. Live Frida is not attached to the ShadowLoop process; do
+not run `shadow_loop --live`. Remaining gaps (first-scan
+`ambiguous_battle_user_data` when no unique `BattleUserData` was ever held;
+that bucket is now split (`battle_user_candidates_implausible` /
+`battle_user_candidates_ambiguous` / `world_root_pending`). The owned
+`BattleLocalUserData` pointer is the first-scan path. Historical journals keep
+the legacy reason. Remaining unnamed MdIds (Reflect / Trick Room / volatiles
+49/56/66/5/15) stay fail-closed rather than silent. Later leftover scans now
+**keep** the last unique pointer
+while it is still alive (`battle_world_graph_root_retained`). Broader suite 2026-09-14:
+**1433 passed, 16 failed, 10 skipped**; the 16 failures are OCR CLAMS /
+Showdown pin / league roster / context audit / OCR tracker log fixtures, not
+`test_direct_*`.
+
+Canary rows also store field weather/terrain and a compact policy digest
+(`observation_sha256`, mask true-counts) so memory-primary decisions are
+log-inspectable without dumping the full `(39, 25)` tensor every packet.
+
+The next user-facing stop is a separate ask for Milestone B taps.
+Compact `battle.log` without PNGs is already validated on
+`20260914_140140_ee586b33`.
 
 ### Milestone A.3 offline reinforcement (completed)
 
 - Added opt-in policy `a3-player-active-native-state-v1`; the A.2 identity/HP
   policy remains the replay default.
 - After the complete A.2 owner/freshness gate, the opt-in policy can apply only
-  screen-reviewed player-active `none`/`psn`, all seven native stat stages with
-  exact keys and values in `[-6, 6]`, and native Mega bool to the private tracker.
+  screen-reviewed player-active `none`/`par`/`frz`/`brn`/`psn`/`tox`/`slp`, all
+  seven native stat stages with exact keys and values in `[-6, 6]`, and native
+  Mega bool to the private tracker.
 - Unknown status codes, incomplete/out-of-range stages, stale values and owner
   mismatches remain explicit `shadow_withheld_fields`. Independent reviewed
   fields may update the private clone without converting unknown fields to
@@ -704,29 +1265,112 @@ gates closed.
 - Four regressions raise the focused gate to **163 tests**. JavaScript/Python
   syntax and lints pass; formal review found no bugs.
 
-This closes the implementation that current saved evidence can justify. It does
-not close A.3's production gate because the following evidence is missing:
+### Milestone A.3 capture paths (offline, 2026-09-13)
 
-1. **Field/side effect duration:** during a known weather, terrain, Trick Room,
-   Tailwind or screen effect, open **Battle Info → Battle Screen** with the effect
-   list visible; close it, advance one turn, then reopen it. Capture
-   `BattleInfomationItem._turnText`, `<EffectData>k__BackingField`, index and
-   param and correlate the decrement.
-2. **Remaining status/reset enum:** select a player-owned Pokémon with burn,
-   paralysis, sleep, freeze or toxic poison in both the **Team Screen** and
-   **Battle Screen**, then capture the same owner after cure/recovery. The
-   missing mapping is `PokemonData.StatusCondition`. The saved freeze/thaw
-   window cannot be reused because its graphs contain zero `PokemonData` nodes.
-3. **Battle-slot continuity through switching:** establish both A/B owners on a
-   target-selection screen, then record **Team Screen / Switch in → command
-   screen** before another target screen. Existing evidence deliberately does
-   not authorize carrying slots through this transition.
+- Player HUD only: `HeadUpDisplayManager._playerheadUpDisplayItems` and
+  `HeadUpItemBase._pokemon` are captured; `_enemyheadUpDisplayItems` is omitted.
+  Observation emits `hud_player_pokemon_candidates` with `battle_slot` null.
+  The HUD sampler records a player-only `pokemonObject` and rejects enemy refs.
+- Field-effect path: `SubAnnounceManager._infomationSub`, `InfomationSub`
+  title/turn/side flags, ContentSelectModule content array,
+  `BattleInfomationItem`, and `.EffectData` duration fields. Banner/item
+  candidates stay non-authoritative; `selected_effect_title`/`turns` remain null.
+- `SubAnnounceItem` has no `PokemonData` field; popup holder joins stay null.
+- `PokemonStatusCondition` metadata default-value bytes (Freeze=4, Poison=8)
+  are recorded in `pokemon_status_condition_metadata_v1.json` and are **not**
+  used to name `PokemonData.StatusCondition` codes.
+- Six regressions raise the focused gate to **169 tests**.
 
-Before asking for popup evidence, inspect metadata for a bounded
-`SubAnnounceItem` or controller back-reference to `PokemonData`; current capture
-has text, animation and side candidate but no holder object join. Opponent native
-state requires a separate traversal-policy review. Do not repeat Choice lock,
-selected context ownership or regular poison code 4.
+### Milestone A.3 status/slot review (session `20260913_222929_da6b9ca2`)
+
+User recording, 389 frames / 369 graphs, zero truncated, build 1.2.0 / 3762,
+`control_enabled=false`. Stopped with Ctrl+C (`exit_code=130`); replay
+classifies `terminal_health=integrity_lost` / `unsuccessful_finish` because
+A.1.8 requires `exit_code==0`. Battle packets before finish are usable
+(`synthetic_integrity_boundaries: 0`, 404 UI packets). Prefer `stop.request`
+next time.
+
+Replay: `observations_a3_v2.jsonl` (v1 predates the 1/3/6 status map). Review
+fixture `a3_status_slot_review_v1.json` passes against v2. HUD object-identity
+continuity raises complete active-slot packets from 16 to 62.
+
+Promoted from this session:
+
+- Status code 1 = `par` (Rillaboom Team Screen plus Battle Screen 177
+  `Paralyzed`; also target 202 and team 350).
+- Status code 3 = `brn` (Kingambit Team Screen 129 plus Battle Screen 276/366
+  `Burned`).
+- Status code 6 = `slp` (Golisopod Team Screen 350 plus Battle Screen 361–363
+  `Asleep`).
+- Frame 202 is a valid A/B lock: A=`Rillaboom` `0x709eacd66d80`,
+  B=`Kingambit` `0x709eacd66b40`. Frame 203 HUD exposes the same objects with
+  `battle_slot` null. Frame 292 re-locks A=`Golisopod` `0x709eacd5b000`,
+  B=`Kingambit`. HUD index is not independently A/B; join by object identity.
+
+Still missing after this recording were freeze, toxic, faint semantics,
+and native duration rows.
+
+### Milestone A.3 freeze/toxic/mega review (session `20260913_230154_ac4b01d4`)
+
+Clean operator stop: `ready=true`, `failed=false`, `exit_code=0`,
+`operator_stop` → expected `detached` → `finished`. Replay
+`observations_a3_v1.jsonl` then `observations_a3_v2.jsonl` after the 2/5
+status map. `terminal_health=clean_shutdown`. 677 frames, 597 graphs,
+`synthetic_integrity_boundaries: 0`.
+
+Promoted:
+
+- Status code 2 = `frz` (Incineroar Team Screen 244; subtitles "was frozen
+  solid" / "is frozen solid"). No Incineroar Battle Screen `Frozen` label.
+- Status code 5 = `tox` (player Milotic Team Screen 454 plus Battle Screen
+  462 `Badly Poisoned`). This is Milotic, not Incineroar.
+- Fainting is `IsFainting` plus `hp==0`. Frame 317 Incineroar is fainted and
+  still carries freeze code 2. Do not map a fainting enum code.
+- Mega ability IDs: Golisopod 194 → 181, `LastAbilityMdId=194`, item 2645
+  unchanged, types `bug/water` → `bug/steel`. Names stay evidence-only.
+- Consumed item: `20260913_154305_704ca1cb` frame 259 Incineroar `ItemMdId=0`
+  matches the empty held-item slot.
+
+Not promoted:
+
+- Opponent sleep/wake (189 / later subtitle) — opponent native internals stay
+  opaque.
+- History/subtitle weather ("It started to snow!", Snow 5/5 on 096). Frames
+  087/096 still have zero `BattleInfomationItem` nodes and a closed
+  `InfomationSub`. Native remaining turns stay unread. Subtitle inference
+  may emit `snowscape` evidence; it does not decrement from history and
+  does not apply to the private tracker unless opted in.
+- Player-owned status after cure (closed by `20260913_233552_ed40e55d`).
+
+### Milestone A.3 sleep-cure review (session `20260913_233552_ed40e55d`)
+
+Clean operator stop and `clean_shutdown` replay
+`observations_a3_v1.jsonl`. Same Kingambit object `0x70a163f2e6c0`:
+
+- Team 109 / Battle Screen 118: code 6 / `slp` / `Asleep`
+- Team 189 / Battle Screen 196: code 0 / `none` / no condition text
+- Subtitle “Kingambit woke up!”
+
+A.3 apply clears private-tracker status on that 6→0 transition.
+
+Duration hunt on saved Snow Battle Screen 096: graph has
+`BattleInfomationEffectList` (`_descText`, `_poke` only), closed
+`InfomationSub`, and `ContentSelectModule` `_maxIndex=-1` whose
+`_contentArray` is the same object as `_displayParam`. Zero
+`BattleInfomationItem` / `.EffectData` nodes. This cannot be resolved
+offline.
+
+MdId accumulation started in `champions_mdid_review_v1.json`
+(`promotion: false`).
+
+Popup ownership inspection is complete: `SubAnnounceItem` has `_controller`,
+text, `ItemIcon`, `PokemonIcon`, and **no** `PokemonData` back-reference.
+Live runtime `FieldInfo` evidence from session `20260920_201500_e6740439`
+proves both icon fields are `UnityEngine.UI.Image` references; the similarly
+named `.PokemonIcon` metadata class is unrelated. The false inline form/gender
+decoder has been removed. Do not request a popup-holder or popup-form capture.
+Opponent native state stays opaque. Do not repeat Choice lock, selected
+context ownership, regular poison code 4, or reviewed par/brn/slp.
 
 ### Milestone A.2: private tracker application and comparison (completed)
 
@@ -904,10 +1548,11 @@ semantics. `_isInteractable`, `TargetIndex` and the four reviewed switch error
 codes are insufficient by themselves. Controlled taps require a separately
 agreed live-test scope; the current work remains passive.
 
-Continue offline and inspect existing recordings before requesting Champions
-interaction. Context-menu ownership, Choice lock and regular poison code 4 are
-closed; do not repeat those captures. Other positive status codes, complete
-effect semantics and broader legality remain bounded future gaps.
+Continue inspecting existing recordings. Context-menu ownership, Choice lock,
+regular poison code 4, and reviewed par/brn/slp are closed; do not repeat
+those captures. Popup holder identity cannot be joined from `SubAnnounceItem`.
+Native Battle Screen effect rows and complete positive legality remain
+bounded future gaps (B), not A.3/A.4 blockers.
 
 ## End-to-end roadmap and pass-off definition
 
@@ -920,29 +1565,66 @@ Use these gates in order. Passing unit tests alone does not promote authority.
    owner, freshness, confidence/unavailable behavior and reset semantics. Compare
    resulting tracker states and `(39, 25)` policy inputs with annotated truth and
    the independent OCR pipeline.
-3. **A.3 essential-state completeness (blocked):** establish stable roster and battle-slot
-   identity beyond target screens; finish non-replaying ordered events and owned
-   popup activations; promote required HP, current form/types, status, stages,
-   ability/item changes, field/side effects and durations. Unknown rare values
-   are acceptable only when they explicitly block affected decisions.
-4. **A.4 legality and command readiness:** derive actor/turn readiness and legal
-   move, target, switch and Mega masks from reviewed positive and negative native
-   evidence. Do not substitute widget interactability, `TargetIndex`, or the
-   incomplete switch-error enum. Validate reset rules for Choice lock, status,
-   PP, fainting and replacement.
-5. **A.5 operational backend and failover:** add explicit `ocr`, `direct-shadow`
-   and `direct-primary-no-input` modes. Validate metadata/build guards, attach
-   loss, disconnect, scene/battle reset, emulator/game restart, stale expiry and
-   object reuse. Direct/OCR conflicts must fail closed; rollback to OCR must be a
-   single documented setting with no persisted direct state.
-6. **A.6 memory-primary canary:** run complete battles with direct memory driving
-   the private tracker and policy decisions for logs only. Require deterministic
-   replay, truth-backed essential-field coverage, zero stale cross-battle state,
-   no unclassified integrity loss and no inputs. Keep OCR as independent shadow
-   diagnostics. Before the canary, rerun the broader suite and classify the last
-   reported baseline of 1,156 passes and 16 unrelated failures rather than
-   silently accepting or attributing them to this migration.
-7. **B controlled automation:** only with separate user approval, validate action
+3. **A.3 essential-state completeness (complete; native duration shelved):** HUD
+   object-identity can now confirm or singly replace a previous target A/B lock
+   on top/move screens. Owned popup activations remain a metadata dead end.
+   Reviewed ability/item names and reviewed native weather/terrain/Tailwind
+   apply on the A.3 private clone. A.2 replay stays identity/HP. Subtitle
+   tick-down remains the fallback for unreviewed field effects. Unknown native
+   weather, world/side, and player-volatile MdIds add legality blockers and
+   A.3 ingest withheld fields rather than silently treating the clone as clear.
+   Remaining unnamed MdIds are logged in `native_ids.jsonl` /
+   `unnamed_volatiles.jsonl` for later offline joins. Same-occupant faint
+   applies from `IsFainting` / `hp==0`. Deferred long-term: Battle Screen
+   duration UI, volatile **name** decode, inferred weather apply, opponent
+   internals.
+4. **A.4 legality negative sketch (complete); command readiness → B:** a
+   fail-closed negative sketch aggregates reviewed zero-PP, choice-lock false
+   rows, limited switch-error negatives, and native fainted owners/switch rows.
+   Those rows are packet-local and do not persist. It does not produce a
+   complete mask or set `command_ready`. Do not substitute widget
+   interactability, `TargetIndex`, or the incomplete switch-error enum.
+   Positive masks, persistence, and taps are Milestone B.
+5. **A.5 operational backend and failover (complete, no taps):** explicit
+   `ocr`, `direct-shadow` and `direct-primary-no-input` modes. Direct/OCR
+   conflicts fail closed to unavailable. OCR rollback does not persist direct
+   state. Direct backends cannot enable taps. Live ShadowLoop follows a
+   recorder-owned `events.jsonl` (`--follow-direct-journal`); it does not
+   attach Frida. Reader death latches OCR. Missing world graphs skip tensors
+   and do not failover the backend. `--follow-direct-journal` cannot combine
+   with `--live`.
+6. **A.6 memory-primary canary (complete, logs only):** `record_direct_battle`
+   writes `a6_canary.jsonl` from the private A.3 clone while the user plays.
+   Offline `scripts/replay_direct_a6_canary.py` rebuilds that file.
+   `scripts/replay_direct_shadow_loop.py` replays the same journal through
+   ShadowLoop `direct-primary-no-input` and writes `shadowloop_direct_policy.jsonl`
+   (`(39, 25)` tensors or `skipped: direct_fail_closed`). OCR stays diagnostic.
+   Live sessions `20260914_165150_f1850ab2` and `20260914_170533_118e0ca6`
+   are clean `stop.request` recordings; the latter is live player-KO
+   confirmation. Idle native faint now vacates the zombie slot instead of
+   ending on `stale_active_faint:b`. Taps stay
+   off. Do not run `shadow_loop --live`. `--direct-journal` cannot combine
+   with `--live`. The broader suite is **1433/16**; those 16 failures are
+   classified unrelated (OCR CLAMS, Showdown pin, league roster, context
+   audit, OCR tracker logs).
+7. **A.6.1 live-follow safety and helper ingress (offline complete; live
+   validation pending):** live follow evaluates with the consumption clock;
+   captured timestamps are replay-only. Integrity/causal poison invalidates the
+   clone and skips tensors. Missing/placeholder journals fail startup instead of
+   staying on direct-primary. `--no-policy` does not bind the live-team
+   manifest. Drain scans the whole terminal burst and keeps the worst failover.
+   OCR/direct identity conflicts are fail-closed. `scripts/run_battle_helper.py
+   --direct-journal` replays helper packets that require `source_time_ns` and
+   cannot construct the tap executor. Empty `them`, unresolved player slots, and
+   world-pending packets stay HP-only; the helper does not invent opponents or
+   field `a`/`b`. Unapplied clone rows still emit helper packets so the HUD can
+   show observed player HP. Live follow keeps the last
+   helper envelope while the journal is growing and disconnects on integrity,
+   sequence regression, startup timeout, or journal stale. One later live session
+   must still prove correct-session startup, live-clock expiration, reader-death
+   fallback, dual-shadow operation, helper disconnect, and zero taps. Autonomous
+   play remains Milestone B.
+8. **B controlled automation:** only with separate user approval, validate action
    acknowledgement and timeout/recovery semantics, then enable the existing tap
    executor in a narrowly scoped canary. Any loss of required state, legality,
    readiness, acknowledgement or reader health must suppress further inputs and
@@ -951,5 +1633,6 @@ Use these gates in order. Passing unit tests alone does not promote authority.
 The direct reader is ready for user pass-off only when the selected production
 mode has a documented start/stop/recovery runbook, version/hash checks, health and
 decision logs, replayable evidence, backend rollback, and a full-battle validation
-report. Memory-primary perception can be passed off after A.6 with taps disabled;
-fully automated pass-off additionally requires B and explicit user authorization.
+report. Memory-primary perception can be passed off after A.5 follow + A.6
+logs with taps disabled; fully automated pass-off additionally requires B and
+explicit user authorization.

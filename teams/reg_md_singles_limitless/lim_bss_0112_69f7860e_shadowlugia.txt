@@ -1,0 +1,59 @@
+Primarina @ Quick Claw
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpA
+Modest Nature
+- Psychic
+- Sparkling Aria
+- Calm Mind
+- Moonblast
+
+Meowscarada @ Focus Sash
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Triple Axel
+- Play Rough
+- Sucker Punch
+- Flower Trick
+
+Wyrdeer @ Leftovers
+Ability: Sap Sipper
+Level: 50
+EVs: 32 HP / 2 SpA / 32 SpD
+Sassy Nature
+- Earth Power
+- Energy Ball
+- Thunderbolt
+- Psychic
+
+Skarmory @ Skarmorite
+Ability: Sturdy
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Iron Head
+- Body Press
+- Rock Slide
+- Dual Wingbeat
+
+Gyarados @ Gyaradosite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Waterfall
+- Dragon Dance
+- Ice Fang
+- Earthquake
+
+Goodra-Hisui @ Sitrus Berry
+Ability: Sap Sipper
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Flamethrower
+- Flash Cannon
+- Thunderbolt
+- Ice Beam

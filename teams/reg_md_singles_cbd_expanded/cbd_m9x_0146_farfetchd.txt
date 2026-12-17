@@ -1,0 +1,59 @@
+Farfetch’d @ Life Orb
+Ability: defiant
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Hasty Nature
+- Brave Bird
+- Leaf Blade
+- First Impression
+- Quick Attack
+
+Kingambit @ Choice Band
+Ability: supremeoverlord
+Level: 50
+EVs: 10 HP / 32 Atk / 24 Spe
+Adamant Nature
+- Sucker Punch
+- Kowtow Cleave
+- Iron Head
+- Brick Break
+
+Gengar @ Gengarite
+Ability: cursedbody
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Sludge Wave
+- Shadow Ball
+- Destiny Bond
+- Icy Wind
+
+Basculegion @ Spell Tag
+Ability: adaptability
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Agility
+
+Cinderace @ Focus Sash
+Ability: libero
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Naive Nature
+- Pyro Ball
+- High Jump Kick
+- Gunk Shot
+- Will-O-Wisp
+
+Archaludon @ Red Card
+Ability: stamina
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Draco Meteor
+- Flash Cannon
+- Thunderbolt
+- Roar

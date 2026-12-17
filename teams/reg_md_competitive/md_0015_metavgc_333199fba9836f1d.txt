@@ -1,0 +1,59 @@
+Houndoom @ Houndoominite
+Ability: Flash Fire
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Heat Wave
+- Overheat
+- Protect
+- Dark Pulse
+
+Torkoal @ Passho Berry
+Ability: Drought
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Sassy Nature
+- Helping Hand
+- Lava Plume
+- Weather Ball
+- Clear Smog
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Moonblast
+- Tailwind
+- Protect
+- Sunny Day
+
+Heliolisk @ Choice Scarf
+Ability: Dry Skin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Electroweb
+- Glare
+- Discharge
+- Electrify
+
+Sceptile @ Sceptilite
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dragon Pulse
+- Leaf Storm
+- Earth Power
+- Protect
+
+Mamoswine @ Adrenaline Orb
+Ability: Oblivious
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- High Horsepower
+- Ice Shard
+- Heavy Slam
+- Protect

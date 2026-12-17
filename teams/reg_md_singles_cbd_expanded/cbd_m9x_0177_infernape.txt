@@ -1,0 +1,59 @@
+Infernape @ Life Orb
+Ability: blaze
+Level: 50
+EVs: 5 HP / 31 Def / 30 Spe
+Adamant Nature
+- Stealth Rock
+- Close Combat
+- Mach Punch
+- Endeavor
+
+Gyarados @ Assault Vest
+Ability: intimidate
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Def
+Jolly Nature
+- Power Whip
+- Earthquake
+- Dragon Dance
+- Avalanche
+
+Meowscarada @ Focus Sash
+Ability: protean
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Triple Axel
+- Flower Trick
+- U-turn
+- Thunder Punch
+
+Lucario @ Lucarionite Z
+Ability: innerfocus
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dark Pulse
+- Aura Sphere
+- Flash Cannon
+- Close Combat
+
+Latios @ Choice Scarf
+Ability: levitate
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Flip Turn
+
+Primarina @ Leftovers
+Ability: torrent
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Bold Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Energy Ball

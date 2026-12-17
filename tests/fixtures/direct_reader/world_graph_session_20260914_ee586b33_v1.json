@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "promotion": false,
+  "session": "20260914_140140_ee586b33",
+  "ready": true,
+  "failed": false,
+  "exit_code": 0,
+  "control_enabled": false,
+  "terminal_health": "clean_shutdown",
+  "record_screens": false,
+  "battle_log": true,
+  "frames": 0,
+  "world_graph_candidates": 186,
+  "world_graph_unavailable": 11,
+  "world_graph_unavailable_reason": "ambiguous_battle_user_data",
+  "world_root": "PKB.Battle.BattleUserData",
+  "weather_id_observed": [0, 1],
+  "effect_md_ids_observed": [28],
+  "player_volatiles_observed": [],
+  "reviewed_field_joins": {
+    "weather_id_1": "sunnyday",
+    "effect_md_id_28": "grassyterrain"
+  },
+  "reviewed_ability_joins": {
+    "ability_md_id_99": "No Guard"
+  },
+  "reviewed_item_joins": {
+    "item_md_id_158": "Sitrus Berry"
+  },
+  "visible_field_events": ["sunnyday", "grassy_terrain"],
+  "ui_graph_joins": {
+    "ability_md_id_99": 3931,
+    "item_md_id_158": 4027
+  },
+  "last_world_graph_sequence": 5441,
+  "protect_subtitle_sequence": 5468,
+  "note": "Compact-log validation: record_screens false, live battle.log written, zero PNGs. Team Screen TMP joins Mega Raichu ability 99 to No Guard (ui graph 3931) and Incineroar item 158 to Sitrus Berry (ui graph 4027). Weather id 1 and world MdId 28 already reviewed. Player volatile lists were empty; the last world graph is before Protect applied and 5445 is unavailable, so this session does not name 56/66. No Misty Terrain native MdId."
+}

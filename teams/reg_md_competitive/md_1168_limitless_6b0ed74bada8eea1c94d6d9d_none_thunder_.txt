@@ -1,0 +1,59 @@
+Charizard @ Charizardite Y
+Ability: Blaze
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Ancient Power
+- Heat Wave
+- Protect
+- Weather Ball
+
+Whimsicott @ Rocky Helmet
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 2 SpD / 32 Spe
+Timid Nature
+- Encore
+- Moonblast
+- Tailwind
+- Fake Tears
+
+Incineroar @ Mirror Herb
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Close Combat
+- Darkest Lariat
+- Flare Blitz
+- Fake Out
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Stomping Tantrum
+- Iron Head
+- Rock Slide
+
+Venusaur @ Focus Sash
+Ability: Chlorophyll
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Earth Power
+- Giga Drain
+- Helping Hand
+- Sludge Bomb
+
+Milotic @ Sitrus Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Ice Beam
+- Haze
+- Scald
+- Protect

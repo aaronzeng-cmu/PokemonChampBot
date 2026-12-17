@@ -1,0 +1,59 @@
+Luxray @ Choice Band
+Ability: intimidate
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Adamant Nature
+- Supercell Slam
+- Ice Fang
+- Superpower
+- Psychic Fangs
+
+Meganium @ Meganiumite
+Ability: overgrow
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Weather Ball
+- Solar Beam
+- Dazzling Gleam
+- Earth Power
+
+Gliscor @ Life Orb
+Ability: poisonheal
+Level: 50
+EVs: 29 HP / 5 Def / 32 SpD
+Careful Nature
+- Earthquake
+- Protect
+- Toxic
+- U-turn
+
+Salamence @ Choice Specs
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 19 Atk / 14 SpA / 32 Spe
+Jolly Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Draco Meteor
+
+Garchomp @ Sitrus Berry
+Ability: roughskin
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Scale Shot
+
+Corviknight @ Rocky Helmet
+Ability: pressure
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Roost
+- U-turn
+- Iron Defense
+- Body Press

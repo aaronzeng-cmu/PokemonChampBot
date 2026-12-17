@@ -1,0 +1,59 @@
+Rotom @ Focus Sash
+Ability: levitate
+Level: 50
+EVs: 32 HP / 32 Def / 2 Spe
+Modest Nature
+- Will-O-Wisp
+- Volt Switch
+- Thunderbolt
+- Pain Split
+
+Gyarados @ Expert Belt
+Ability: intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Power Whip
+- Earthquake
+- Dragon Dance
+- Ice Fang
+
+Latios @ Choice Specs
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Thunderbolt
+
+Garchomp @ Choice Scarf
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Earth Power
+
+Archaludon @ Leftovers
+Ability: stamina
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Timid Nature
+- Draco Meteor
+- Flash Cannon
+- Thunderbolt
+- Steel Beam
+
+Golisopod @ Choice Band
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Spe
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Swords Dance

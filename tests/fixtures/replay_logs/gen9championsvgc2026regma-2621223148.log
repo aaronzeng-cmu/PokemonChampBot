@@ -1,0 +1,213 @@
+|j|☆raykiox
+|j|☆b1ueprint
+|t:|1780132345
+|gametype|doubles
+|player|p1|raykiox|169|1362
+|player|p2|b1ueprint|janitor|1413
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-A
+|rated|
+|rule|Species Clause: Limit one of each Pokémon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha-Masterpiece, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Gengar, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Starmie, L50|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Lucario, L50, F|
+|poke|p2|Conkeldurr, L50, F|
+|poke|p2|Incineroar, L50, M|
+|teampreview|4
+raykiox rejected open team sheets.
+|inactive|Battle timer is ON: inactive players will automatically lose when time's up. (requested by raykiox)
+|
+|t:|1780132367
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Lucario|Lucario, L50, F|100/100
+|switch|p2b: Conkeldurr|Conkeldurr, L50, F|100/100
+|turn|1
+|
+|t:|1780132385
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Lucario|Aura Sphere|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|23/100
+|move|p1b: Charizard|Heat Wave|p2b: Conkeldurr|[spread] p2a,p2b
+|-supereffective|p2a: Lucario|1
+|-damage|p2a: Lucario|0 fnt
+|-damage|p2b: Conkeldurr|17/100
+|-enditem|p2b: Conkeldurr|Sitrus Berry|[eat]
+|-heal|p2b: Conkeldurr|42/100|[from] item: Sitrus Berry
+|faint|p2a: Lucario
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Conkeldurr
+|-resisted|p2b: Conkeldurr|1
+|-damage|p2b: Conkeldurr|21/100
+|move|p2b: Conkeldurr|Thunder Punch|p1b: Charizard
+|-supereffective|p1b: Charizard|1
+|-damage|p1b: Charizard|18/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|inactive|b1ueprint has 30 seconds left.
+|
+|t:|1780132410
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|2
+|
+|t:|1780132430
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Conkeldurr|atk|1
+|move|p2b: Conkeldurr|Mach Punch|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2a: Tyranitar|Rock Slide|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|46/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|71/100|[from] item: Sitrus Berry
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Incineroar|65/100|[from] Sandstorm
+|-damage|p2b: Conkeldurr|15/100|[from] Sandstorm
+|upkeep
+|
+|t:|1780132439
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|18/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|3
+|
+|t:|1780132462
+|switch|p2a: Starmie|Starmie, L50|100/100
+|move|p1b: Incineroar|Fake Out|p2a: Starmie
+|-damage|p2a: Starmie|85/100
+|move|p2b: Conkeldurr|Mach Punch|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|32/100
+|move|p1a: Charizard|Weather Ball|p2b: Conkeldurr
+|-damage|p2b: Conkeldurr|0 fnt
+|faint|p2b: Conkeldurr
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1780132476
+|switch|p2b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|4
+|
+|t:|1780132490
+|switch|p1a: Sinistcha|Sinistcha-Masterpiece, L50|100/100
+|-heal|p1b: Incineroar|57/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|detailschange|p2a: Starmie|Starmie-Mega, L50
+|-mega|p2a: Starmie|Starmie|Starminite
+|move|p2a: Starmie|Skill Swap|p2b: Tyranitar
+|-activate|p2a: Starmie|Skill Swap|||[of] p2b: Tyranitar
+|move|p1b: Incineroar|Parting Shot|p2a: Starmie
+|-unboost|p2a: Starmie|atk|1
+|-unboost|p2a: Starmie|spa|1
+|
+|t:|1780132499
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, F|18/100|[from] Parting Shot
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Tyranitar|Rock Slide|p1b: Charizard|[spread] p1a,p1b
+|-supereffective|p1b: Charizard|2
+|-crit|p1b: Charizard
+|-damage|p1a: Sinistcha|45/100
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1780132500
+|switch|p1b: Incineroar|Incineroar, L50, F|57/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Starmie|atk|1
+|-unboost|p2b: Tyranitar|atk|1
+|turn|5
+|inactive|b1ueprint has 30 seconds left.
+|
+|t:|1780132528
+|move|p1b: Incineroar|Fake Out|p2b: Tyranitar
+|-resisted|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|94/100
+|move|p2a: Starmie|Scald|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|33/100
+|cant|p2b: Tyranitar|flinch
+|move|p1a: Sinistcha|Matcha Gotcha|p2a: Starmie|[spread] p2a
+|-miss|p1a: Sinistcha|p2b: Tyranitar
+|-supereffective|p2a: Starmie|1
+|-damage|p2a: Starmie|25/100
+|-heal|p1a: Sinistcha|70/100|[from] drain|[of] p2a: Starmie
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|inactive|b1ueprint has 30 seconds left.
+|
+|t:|1780132557
+|move|p2a: Starmie|Psychic|p1a: Sinistcha
+|-damage|p1a: Sinistcha|45/100
+|-unboost|p1a: Sinistcha|spd|1
+|move|p1b: Incineroar|Parting Shot|p2b: Tyranitar
+|-unboost|p2b: Tyranitar|atk|1
+|-unboost|p2b: Tyranitar|spa|1
+|move|p2b: Tyranitar|Rock Slide|p1a: Sinistcha|[spread] p1a,p1b
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Sinistcha|19/100
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p1a: Sinistcha|Matcha Gotcha|p2a: Starmie|[spread] p2a,p2b
+|-supereffective|p2a: Starmie|1
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2a: Starmie|0 fnt
+|-heal|p1a: Sinistcha|30/100|[from] drain|[of] p2a: Starmie
+|-damage|p2b: Tyranitar|50/100g
+|-heal|p1a: Sinistcha|53/100|[from] drain|[of] p2b: Tyranitar
+|-status|p2b: Tyranitar|brn
+|faint|p2a: Starmie
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Tyranitar|44/100 brn|[from] brn
+|upkeep
+|turn|7
+|inactive|b1ueprint has 30 seconds left.
+|
+|t:|1780132583
+|move|p2b: Tyranitar|Knock Off|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-enditem|p1a: Sinistcha|Colbur Berry|[eat]
+|-enditem|p1a: Sinistcha|Colbur Berry|[weaken]
+|-damage|p1a: Sinistcha|31/100
+|move|p1a: Sinistcha|Matcha Gotcha|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|-heal|p1a: Sinistcha|55/100|[from] drain|[of] p2b: Tyranitar
+|faint|p2b: Tyranitar
+|
+|win|raykiox
+|raw|raykiox's rating: 1362 &rarr; <strong>1385</strong><br />(+23 for winning)
+|raw|b1ueprint's rating: 1413 &rarr; <strong>1390</strong><br />(-23 for losing)
+|l|☆raykiox
+|player|p1|
+|c|☆b1ueprint|I think knock off should knock off berries
+|l|☆b1ueprint
+|player|p2|

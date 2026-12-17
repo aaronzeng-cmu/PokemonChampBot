@@ -6,8 +6,8 @@ which publishes real in-game ranked usage per species per format — moves, held
 items, abilities, teammates, natures, and the spread distribution the helper needs
 to weight candidate sets by something defensible.
 
-This is the only battle-helper component that touches the network, and it must be
-run outside a battle. The analysis path reads the cache only.
+This command fetches a batch outside a battle. The shared upstream client lives
+in ``src.battle_helper.upstream_data``; analysis reads local data only.
 
 Safety properties the plan asks for, implemented here:
 
@@ -30,144 +30,39 @@ from __future__ import annotations
 
 import argparse
 import json
-import ssl
 import sys
-import time
-import urllib.error
-import urllib.parse
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable, Mapping
+from typing import Any, Mapping
 
 import _path_setup  # noqa: F401
 
 from config.settings import (
     BATTLE_HELPER_BATTLE_DATA_PATH,
+    BATTLE_HELPER_SINGLES_BATTLE_DATA_PATH,
     CHAMPIONS_BATTLE_DATA_BASE,
     PIKALYTICS_META_PATH,
+    SINGLES_META_DATABASE_PATH,
 )
 from src.battle_helper.providers.champions_battle_data import (
     SCHEMA_VERSION,
     normalize_species_id,
 )
-from src.battle_helper.stats import STAT_IDS
-
-USER_AGENT = "PokemonChampBot-BattleHelper/1.0 (+local research)"
-MAX_RESPONSE_BYTES = 8 * 1024 * 1024
-DEFAULT_DELAY_S = 0.35
-MAX_ATTEMPTS = 3
-
-# Upstream category names -> our normalized buckets.
-_CATEGORY_MOVES = {"move"}
-_CATEGORY_ITEMS = {"held_item", "item"}
-_CATEGORY_ABILITIES = {"ability"}
-_CATEGORY_NATURES = {"stat_alignment", "nature"}
-_CATEGORY_SPREADS = {"stat_points", "spread"}
-_CATEGORY_TEAMMATES = {"teammate"}
-
-_POINT_FIELDS: Mapping[str, str] = {
-    "hp_points": "hp",
-    "attack_points": "atk",
-    "defense_points": "def",
-    "sp_atk_points": "spa",
-    "sp_def_points": "spd",
-    "speed_points": "spe",
-}
+from src.battle_helper.upstream_data import DEFAULT_DELAY_S, FetchError, UpstreamClient, normalize_battle
 
 
-def ssl_context() -> ssl.SSLContext | None:
-    """Prefer certifi: the Windows store can fail to load in this environment."""
-    try:
-        import certifi
-    except ImportError:
-        return None
-    return ssl.create_default_context(cafile=certifi.where())
-
-
-class FetchError(RuntimeError):
-    pass
-
-
-def http_json(url: str, *, timeout: float, context: ssl.SSLContext | None) -> Any:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    kwargs: dict[str, Any] = {"timeout": timeout}
-    if context is not None:
-        kwargs["context"] = context
-    last_error: Exception | None = None
-    for attempt in range(MAX_ATTEMPTS):
-        try:
-            with urllib.request.urlopen(request, **kwargs) as response:
-                raw = response.read(MAX_RESPONSE_BYTES + 1)
-            if len(raw) > MAX_RESPONSE_BYTES:
-                raise FetchError(f"response over {MAX_RESPONSE_BYTES} bytes: {url}")
-            return json.loads(raw.decode("utf-8"))
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
-            last_error = exc
-            if attempt + 1 < MAX_ATTEMPTS:
-                time.sleep(DEFAULT_DELAY_S * (2 ** attempt))
-    raise FetchError(f"{url}: {last_error}")
-
-
-def parse_battle_rows(rows: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
-    """Split the API's flat rows into our normalized categories."""
-    moves: list[dict[str, Any]] = []
-    items: list[dict[str, Any]] = []
-    abilities: list[dict[str, Any]] = []
-    natures: list[dict[str, Any]] = []
-    spreads: list[dict[str, Any]] = []
-    teammates: list[str] = []
-
-    for row in rows:
-        category = str(row.get("category") or "").strip().lower()
-        name = str(row.get("name") or "").strip()
-        percent = row.get("percentage_value")
-        percent = float(percent) if isinstance(percent, (int, float)) else 0.0
-        rank = int(row.get("rank") or 0)
-
-        if category in _CATEGORY_MOVES and name:
-            moves.append({"name": name, "percent": percent, "rank": rank})
-        elif category in _CATEGORY_ITEMS and name:
-            items.append({"name": name, "percent": percent, "rank": rank})
-        elif category in _CATEGORY_ABILITIES and name:
-            abilities.append({"name": name, "percent": percent, "rank": rank})
-        elif category in _CATEGORY_NATURES and name:
-            natures.append(
-                {
-                    "name": name,
-                    "percent": percent,
-                    "rank": rank,
-                    "raises": str(row.get("stat_up") or "").strip(),
-                    "lowers": str(row.get("stat_down") or "").strip(),
-                }
-            )
-        elif category in _CATEGORY_SPREADS:
-            points = {}
-            for field, stat in _POINT_FIELDS.items():
-                value = row.get(field)
-                points[stat] = int(value) if isinstance(value, (int, float)) else 0
-            if any(points.values()) or percent:
-                spreads.append({"points": points, "percent": percent, "rank": rank})
-        elif category in _CATEGORY_TEAMMATES and name:
-            teammates.append(name)
-
-    return {
-        "moves": moves,
-        "items": items,
-        "abilities": abilities,
-        "natures": natures,
-        "spreads": spreads,
-        "teammates": teammates,
-    }
-
-
-def pikalytics_priority() -> list[str]:
+def pikalytics_priority(battle_format: str = "Doubles") -> list[str]:
     """Usage order from the local Pikalytics cache, to fetch what matters first."""
-    if not Path(PIKALYTICS_META_PATH).is_file():
+    path = Path(SINGLES_META_DATABASE_PATH if battle_format == "Singles" else PIKALYTICS_META_PATH)
+    if not path.is_file():
         return []
     try:
-        payload = json.loads(Path(PIKALYTICS_META_PATH).read_text(encoding="utf-8"))
+        payload = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
+        return []
+    from config.regulation import REGULATION
+    expected = REGULATION.singles_format if battle_format == "Singles" else REGULATION.doubles_format
+    if (payload.get("format") or {}).get("format_code") != expected:
         return []
     entries = (payload.get("format") or {}).get("top_usage") or []
     return [normalize_species_id(entry.get("species")) for entry in entries if entry.get("species")]
@@ -180,26 +75,30 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--all", action="store_true", help="fetch every species in the index")
     parser.add_argument("--species", default="", help="comma-separated Showdown ids to fetch")
     parser.add_argument("--merge", action="store_true", help="merge into the existing cache instead of replacing")
-    parser.add_argument("--out", type=Path, default=BATTLE_HELPER_BATTLE_DATA_PATH)
+    parser.add_argument("--out", type=Path, default=None, help="default: separate singles/doubles cache")
     parser.add_argument("--base", default=CHAMPIONS_BATTLE_DATA_BASE)
     parser.add_argument("--delay", type=float, default=DEFAULT_DELAY_S)
     parser.add_argument("--timeout", type=float, default=30.0)
     parser.add_argument(
         "--regulation-confirmed",
         default="",
-        help="record that this season matches a regulation code, e.g. MC (only pass this after verifying it)",
+        help="record that this season matches a regulation code, e.g. MC. M6 is M-C.",
     )
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    context = ssl_context()
-    base = args.base.rstrip("/")
+    try:
+        client = UpstreamClient(base=args.base, timeout=args.timeout, delay=args.delay)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 3
+    base = client.base
 
     try:
-        index = http_json(f"{base}/api/index", timeout=args.timeout, context=context)
-    except FetchError as exc:
+        index = client.index()
+    except (FetchError, ValueError) as exc:
         print(f"error: cannot read the API index: {exc}", file=sys.stderr)
         return 3
 
@@ -208,6 +107,7 @@ def main(argv: list[str] | None = None) -> int:
         print("error: index contained no species; leaving the existing cache alone", file=sys.stderr)
         return 3
 
+    indexed: dict[str, Mapping[str, Any]] = {}
     by_id: dict[str, Mapping[str, Any]] = {}
     unmapped: list[str] = []
     for entry in entries:
@@ -215,74 +115,72 @@ def main(argv: list[str] | None = None) -> int:
         if not resolved:
             unmapped.append(str(entry.get("name") or "?"))
             continue
-        by_id[resolved] = entry
+        indexed[resolved] = entry
+        sources = entry.get("battleDataCsvs") or ()
+        if any(
+            isinstance(source, Mapping)
+            and source.get("season") == "Current"
+            and source.get("format") == args.format
+            for source in sources
+        ):
+            by_id[resolved] = entry
 
     if args.species:
         wanted = [normalize_species_id(name) for name in args.species.split(",") if name.strip()]
     elif args.all:
         wanted = sorted(by_id)
     else:
-        priority = [name for name in pikalytics_priority() if name in by_id]
+        priority = [name for name in pikalytics_priority(args.format) if name in by_id]
+        if args.format == "Singles" and not priority:
+            print("error: no singles usage ranking cache; use --all or --species to avoid an alphabetically biased cache", file=sys.stderr)
+            return 3
         remaining = [name for name in sorted(by_id) if name not in priority]
         wanted = (priority + remaining)[: max(1, args.limit)]
 
     missing = [name for name in wanted if name not in by_id]
     species: dict[str, Any] = {}
     problems: list[str] = [f"unmapped_index_name:{name}" for name in unmapped]
-    problems.extend(f"not_in_index:{name}" for name in missing)
+    problems.extend(
+        f"not_in_current_{args.format.lower()}:{name}" if name in indexed else f"not_in_index:{name}"
+        for name in missing
+    )
 
     for position, showdown_id in enumerate([name for name in wanted if name in by_id], start=1):
         entry = by_id[showdown_id]
         # Forms the index cannot map to a Showdown id (Floette Form 5 and friends)
         # are only reachable by their own slug, so the route uses the index's name
         # while the cache stays keyed by the resolved Showdown id.
-        route = showdown_id if entry.get("showdownId") else str(entry.get("slug") or entry.get("battleName") or "")
-        url = f"{base}/api/battle/{args.format}/{urllib.parse.quote(route)}"
         try:
-            payload = http_json(url, timeout=args.timeout, context=context)
-        except FetchError as exc:
+            route = None if entry.get("showdownId") else str(entry.get("slug") or entry.get("battleName") or "")
+            payload = client.battle(args.format, showdown_id, route=route)
+            species[showdown_id] = normalize_battle(payload, entry, args.format, showdown_id)
+        except (FetchError, ValueError) as exc:
             problems.append(f"fetch_failed:{showdown_id}:{exc}")
             continue
-
-        parsed = parse_battle_rows(payload.get("rows") or ())
-        summary = entry.get("summary") or {}
-        primary = summary.get("primary") or {}
-        displayed = {
-            "hp": primary.get("hp"),
-            "atk": primary.get("attack"),
-            "def": primary.get("defense"),
-            "spa": primary.get("sp_attack"),
-            "spd": primary.get("sp_defense"),
-            "spe": primary.get("speed"),
-        }
-        species[showdown_id] = {
-            "name": str(payload.get("pokemon") or entry.get("showdownName") or showdown_id),
-            "showdown_id": showdown_id,
-            "source_path": str(payload.get("source") or ""),
-            "displayed_base_stats": {
-                stat: int(displayed[stat]) for stat in STAT_IDS if isinstance(displayed.get(stat), (int, float))
-            }
-            or None,
-            **parsed,
-        }
-        if not parsed["spreads"]:
+        if not species[showdown_id]["spreads"]:
             problems.append(f"no_spreads:{showdown_id}")
-        print(f"  [{position}/{len(wanted)}] {showdown_id}: {len(parsed['spreads'])} spreads", file=sys.stderr)
-        time.sleep(max(0.0, args.delay))
+        print(f"  [{position}/{len(wanted)}] {showdown_id}: {len(species[showdown_id]['spreads'])} spreads", file=sys.stderr)
 
     if not species:
         print("error: no species fetched; the existing cache is unchanged", file=sys.stderr)
         return 3
 
-    out_path = Path(args.out)
+    out_path = Path(args.out or (
+        BATTLE_HELPER_SINGLES_BATTLE_DATA_PATH if args.format == "Singles" else BATTLE_HELPER_BATTLE_DATA_PATH
+    ))
     if args.merge and out_path.is_file():
         try:
             previous = json.loads(out_path.read_text(encoding="utf-8"))
+            if (previous.get("provenance") or {}).get("format") != args.format:
+                raise ValueError("existing cache belongs to a different battle format")
             merged = dict(previous.get("species") or {})
             merged.update(species)
             species = merged
         except (OSError, json.JSONDecodeError) as exc:
             problems.append(f"merge_failed_using_new_data_only:{exc}")
+        except ValueError as exc:
+            print(f"error: {exc}; cache unchanged", file=sys.stderr)
+            return 3
 
     season = str(index.get("defaultSeason") or "Current")
     seasons = index.get("seasons") or []
@@ -299,7 +197,8 @@ def main(argv: list[str] | None = None) -> int:
             "generated_at": str(index.get("generatedAt") or ""),
             "fetched_at": datetime.now(timezone.utc).isoformat(),
             "population": "in-game Champions ranked battles",
-            # The season code (M4/M5/M6) is not the regulation code (M-A/M-B/M-C).
+            # Season M6 is Regulation M-C (verified 2026-09-14: the snapshot
+            # includes Rillaboom and Baxcalibur, both newly legal in M-C).
             "regulation_confirmed": args.regulation_confirmed or None,
         },
         "species": species,

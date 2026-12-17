@@ -1,0 +1,102 @@
+{
+  "metadata_sha256": "c2fc7164b5009431940fca93e6bcccca00dbb909de00f7eeb055b75a1608ab57",
+  "recording": "20260929_111554_e3aa77c7",
+  "recorded_blocker_sequence": 956,
+  "types": {
+    ".ViewData": {
+      "parent": "System.ValueType",
+      "fields": [
+        "ApiUserPokemonParam",
+        "PersonalMdIndex",
+        "PersonalId",
+        "FormNo",
+        "Gender",
+        "UserIndex",
+        "TeamGroupIndex",
+        "IsLocalTeam"
+      ],
+      "field_type_indexes": {
+        "ApiUserPokemonParam": 20909,
+        "PersonalMdIndex": 28158,
+        "PersonalId": 28158,
+        "FormNo": 28158,
+        "Gender": 28158,
+        "UserIndex": 28158,
+        "TeamGroupIndex": 28158,
+        "IsLocalTeam": 22594
+      }
+    },
+    "PKB.Battle.UserInterface.SelectionEnemyItem": {
+      "parent": "PKB.Battle.UserInterface.EnemyItemBase",
+      "fields": [
+        "_dangerIcon",
+        "_advantageIconObj",
+        "_advantageIcon",
+        "_advantageIconSprite",
+        "_currentCompatibility",
+        "_isDisplayDangerIcon"
+      ],
+      "field_type_indexes": {
+        "_dangerIcon": 26345,
+        "_advantageIconObj": 26345,
+        "_advantageIcon": 27940,
+        "_advantageIconSprite": 18206,
+        "_currentCompatibility": 46687,
+        "_isDisplayDangerIcon": 22590
+      }
+    },
+    "PKB.Battle.UserInterface.SelectionItem": {
+      "parent": "PKB.Battle.UserInterface.Button.BattleButton",
+      "fields": [
+        "Icon",
+        "GenderIcon",
+        "Name",
+        "ItemIcon",
+        "ItemName",
+        "ItemObject",
+        "SelectionOrder",
+        "SelectionOrderText",
+        "<Index>k__BackingField",
+        "<BattlePokemon>k__BackingField",
+        "_manager"
+      ],
+      "field_type_indexes": {
+        "Icon": 31371,
+        "GenderIcon": 36085,
+        "Name": 29289,
+        "ItemIcon": 27940,
+        "ItemName": 29289,
+        "ItemObject": 26345,
+        "SelectionOrder": 26345,
+        "SelectionOrderText": 29289,
+        "<Index>k__BackingField": 28154,
+        "<BattlePokemon>k__BackingField": 39916,
+        "_manager": 33069
+      }
+    },
+    "PKB.Battle.UserInterface.EnemyItemBase": {
+      "parent": "UnityEngine.MonoBehaviour",
+      "fields": [
+        "Icon",
+        "GenderIcon",
+        "TypeIcon",
+        "_conditionIcon",
+        "_effectiveObj",
+        "_effectiveIcon",
+        "_isSelection",
+        "_pokemonData"
+      ],
+      "field_type_indexes": {
+        "Icon": 27940,
+        "GenderIcon": 36085,
+        "TypeIcon": 31394,
+        "_conditionIcon": 27940,
+        "_effectiveObj": 26345,
+        "_effectiveIcon": 27940,
+        "_isSelection": 22590,
+        "_pokemonData": 39917
+      }
+    }
+  },
+  "row_parent": "PKB.Battle.UserInterface.EnemyItemBase"
+}

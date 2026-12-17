@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pickle
+import hashlib
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -19,7 +20,7 @@ _DEFAULT_INDEX = Path(__file__).resolve().parent / "assets" / "icon_index.pkl"
 _HASH_SIZE = 16
 _SCALE_SIZES = (56, 64, 72, 80, 88)
 _HIST_BINS = (16, 16, 16)
-_INDEX_FEATURE_VERSION = 10
+_INDEX_FEATURE_VERSION = 11
 _PHASH_WEIGHT = 0.45
 _HIST_WEIGHT = 0.55
 _DEFAULT_MAX_DISTANCE = 0.78
@@ -48,10 +49,19 @@ def _species_id_from_filename(path: Path) -> str:
     return path.stem.lower()
 
 
+def _icon_fingerprint(paths: list[Path]) -> str:
+    """Content signature stays stable when the icon pack is copied into a ZIP."""
+    digest = hashlib.sha256()
+    for path in paths:
+        digest.update(path.name.encode("utf-8"))
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
 # Forms that only ever appear in-battle (Mega/Primal/Gigantamax). Outside battle
 # (team view, team preview) a mon shows its base form, so these are never valid
 # candidates there and only add false matches against base-form sprites.
-_BATTLE_FORM_RE = re.compile(r"(mega[xy]?|primal|gmax|eternamax)$")
+_BATTLE_FORM_RE = re.compile(r"(mega[xyz]?|primal|gmax|eternamax)$")
 
 
 def _is_battle_only_form(species_id: str) -> bool:
@@ -265,9 +275,11 @@ class SpriteMatcher:
 
     def build_index(self, *, force: bool = False) -> int:
         """Build (or load) the icon feature index. Returns entry count."""
+        icon_paths = sorted(self.icons_dir.glob("*.png"))
+        fingerprint = _icon_fingerprint(icon_paths)
         if not force and self.index_path.exists():
-            self._index = self._load_index(self.index_path)
-            if self._index:
+            self._index, cached_fingerprint = self._load_index(self.index_path)
+            if self._index and cached_fingerprint == fingerprint:
                 return len(self._index)
 
         if not self.icons_dir.exists():
@@ -277,7 +289,7 @@ class SpriteMatcher:
             )
 
         entries: list[_IndexedSprite] = []
-        for path in sorted(self.icons_dir.glob("*.png")):
+        for path in icon_paths:
             features = _features_from_icon_path(path)
             if features is None:
                 continue
@@ -297,6 +309,7 @@ class SpriteMatcher:
         self.index_path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "feature_version": _INDEX_FEATURE_VERSION,
+            "icon_fingerprint": fingerprint,
             "entries": [
                 {
                     "species_id": entry.species_id,
@@ -311,15 +324,17 @@ class SpriteMatcher:
         return len(entries)
 
     @staticmethod
-    def _load_index(path: Path) -> list[_IndexedSprite]:
+    def _load_index(path: Path) -> tuple[list[_IndexedSprite], str | None]:
         with path.open("rb") as handle:
             raw = pickle.load(handle)
         if isinstance(raw, dict):
             if raw.get("feature_version") != _INDEX_FEATURE_VERSION:
-                return []
+                return [], None
             payload: list[dict[str, Any]] = raw.get("entries", [])
+            fingerprint = raw.get("icon_fingerprint")
         else:
             payload = raw
+            fingerprint = None
         entries: list[_IndexedSprite] = []
         for item in payload:
             if "phashes" in item:
@@ -329,7 +344,7 @@ class SpriteMatcher:
                 phashes = (imagehash.hex_to_hash(str(item["phash"])),)
                 histograms = (np.asarray(item["histogram"], dtype=np.float32),)
             if histograms and histograms[0].size != int(np.prod(_HIST_BINS)):
-                return []
+                return [], None
             entries.append(
                 _IndexedSprite(
                     species_id=str(item["species_id"]),
@@ -337,7 +352,7 @@ class SpriteMatcher:
                     histograms=histograms,
                 )
             )
-        return entries
+        return entries, fingerprint
 
     def _prepare_bgr(self, cropped_image: np.ndarray) -> np.ndarray:
         if cropped_image.ndim == 2:

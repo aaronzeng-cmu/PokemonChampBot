@@ -21,7 +21,9 @@ from src.battle_helper.providers.pikalytics import load_pikalytics
 from src.battle_helper.render import render_analysis, render_compact_speed_strip
 from src.battle_helper.service import BattleHelperService, HelperConfig
 from src.battle_helper.spec import snapshot_from_spec
+from src.battle_helper.stats import final_stats
 from src.battle_helper.team_index import build_team_index
+from config.settings import ROOT_DIR
 
 FIXTURES = Path(__file__).parent / "fixtures" / "battle_helper"
 
@@ -282,3 +284,43 @@ def test_text_render_contains_every_panel(analysis):
         "ASSUMPTIONS",
     ):
         assert heading in text
+
+
+def _recorded_snow_board(dex):
+    spec = json.loads((FIXTURES / "board_recorded_snow_ninetales.json").read_text(encoding="utf-8"))
+    spec["our_team_file"] = str(ROOT_DIR / "tests" / "fixtures" / "battle_helper" / "team_recorded_snow_clams.txt")
+    return snapshot_from_spec(spec, dex)
+
+
+def test_live_team_invested_hp_matches_the_recorded_hud(dex):
+    """Milotic 202 and Incineroar 200 on frame 000073 match the imported paste."""
+    board = _recorded_snow_board(dex)
+    by_species = {member.species: member for member in board.members}
+    milotic = final_stats(dex.base_stats("Milotic"), by_species["Milotic"].spread)
+    incineroar = final_stats(dex.base_stats("Incineroar"), by_species["Incineroar"].spread)
+    assert milotic["hp"] == 202
+    assert incineroar["hp"] == 200
+    assert board.snapshot.active("us", "A").hp.value.current == 202
+    assert board.snapshot.active("us", "B").hp.value.current == 200
+
+
+def test_recorded_snow_board_models_throat_chop_as_resisted(service, dex):
+    """Incineroar Throat Chop vs Alolan Ninetales: not very effective, ~15% HUD."""
+    board = _recorded_snow_board(dex)
+    analysis = service.analyze(board.snapshot, own_sets=board.own_sets)
+    labels = [label for _, label, _ in analysis.conditions.entries]
+    assert "Snow" in labels
+    cells = [
+        cell
+        for cell in analysis.outgoing
+        if cell.move_id == "throatchop" and "ninetales" in cell.target_label.lower()
+    ]
+    assert cells and cells[0].has_damage
+    cell = cells[0]
+    assert cell.selected is not None and cell.selected.distribution is not None
+    low, high = cell.selected.distribution.percent_range
+    # Frame 000133 showed 85% remaining after one resisted hit. The helper
+    # should land in that neighbourhood, not a neutral or super-effective band.
+    assert high < 40
+    assert low > 5
+    assert 10 <= ((low + high) / 2) <= 25 or (low <= 15 <= high)

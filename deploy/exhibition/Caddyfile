@@ -1,0 +1,32 @@
+# Direct to the VPS (default): {client_ip} is the visitor's address.
+# Behind Cloudflare's proxy (orange cloud) instead, uncomment this block and list Cloudflare's current
+# ranges from https://www.cloudflare.com/ips/ ; otherwise every visitor shares Cloudflare's address and
+# therefore one rate limit.
+# {
+# 	servers {
+# 		trusted_proxies static <cloudflare ipv4 and ipv6 ranges>
+# 		client_ip_headers CF-Connecting-IP
+# 	}
+# }
+
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	request_body {
+		max_size 16KB
+	}
+
+	@assets {
+		path *.css *.js *.svg
+		not path /api/*
+	}
+	header @assets Cache-Control "public, max-age=3600"
+
+	reverse_proxy app:8787 {
+		header_up -CF-Connecting-IP
+		header_up X-Forwarded-For {client_ip}
+		# Shorter than the app's 15 s idle timeout, so Caddy never reuses a connection the app just closed.
+		transport http {
+			keepalive 5s
+		}
+	}
+}

@@ -18,7 +18,7 @@ from src.core.data.perspective import (
     move_vocab_id,
 )
 from src.core.data.roster_profile import roster_species_key
-from src.cv_bridge.action_executor import BattleFormat
+from src.cv_bridge.battle_format import BattleFormat
 from src.cv_bridge.perception_belief import PerceptionBeliefState
 from src.cv_bridge.control_faults import MaskConstructionError
 from src.cv_bridge.event_identity import canonicalize_event_side

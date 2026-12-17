@@ -1,0 +1,243 @@
+{
+  "schema": "md-singles-split-manifest-v2",
+  "generated_at_utc": "2026-12-08T00:31:36.974562+00:00",
+  "regulation": "MD",
+  "format_id": "gen9championsbssregmd",
+  "parent_manifest": {
+    "path": "data/reg_md/md_singles_split_manifest_v1.json",
+    "sha256": "7a01407864570fc6d5937f0d8025c6b3c74384b06938d5aeb5cec1fc2a8e98f6"
+  },
+  "sources": {
+    "gcxx": {
+      "path": "data/reg_md/md_singles_gcxx_teams.json",
+      "sha256": "6f20bfbe35dec0b4ad65abbcc0e65dbfce3957713cfb6006dc771eb1211df27c",
+      "permission_check": "2026-12-07: robots.txt allows /build/ and listing pages; no terms against automated access or reuse; the site credits each build's original source (based_on)."
+    },
+    "floette_recovery": "v1 candidates rejected only for 'Floette-Mega'; pastes from build/md_singles_pokepaste_cache and teams/singles_opponents",
+    "excluded_sources": "yakkun.com (ai-train=no; evaluation only), op.gg, gamewith.jp, champs.pokedb.tokyo (terms forbid scraping or bulk collection)"
+  },
+  "splits": {
+    "train": {
+      "path": "data/reg_md/md_singles_train_roster_v2.json",
+      "sha256": "c555e6457db71d370b036fe96efc22575ad8efb0b76472c94d2bba79f7eaa0e5",
+      "teams": 220,
+      "families": 220,
+      "by_cohort": {
+        "carryover_legacy_bss": 54,
+        "gcxx_md_human": 8,
+        "gcxx_legacy_human": 58,
+        "cbd_m9_synthetic": 100
+      }
+    },
+    "dev": {
+      "path": "config/selfplay/md_singles_dev_pool_v1.json",
+      "sha256": "e1e4f13882a4b61db20355e614ba7ecef9ffc32bc085141142900c0de8a049fe",
+      "teams": 24,
+      "families": 24,
+      "by_cohort": {
+        "carryover_legacy_bss": 14,
+        "cbd_m9_synthetic": 10
+      }
+    },
+    "sealed_final": {
+      "path": "config/selfplay/md_singles_final_panel_v1.json",
+      "sha256": "e0f10004859eaf1a99b826af9aca8e90855e7e9eec5313d3e550d90d1b83056b",
+      "teams": 24,
+      "families": 24,
+      "by_cohort": {
+        "carryover_legacy_bss": 14,
+        "cbd_m9_synthetic": 10
+      }
+    },
+    "human_md_panel": {
+      "path": "config/selfplay/md_singles_human_panel_v1.json",
+      "sha256": "3ff8934771f61bd59bd070e791f777fd7be76ec0e70dc9e13c1bb1cbe05facfe",
+      "families": 10,
+      "usage": "evaluation only"
+    }
+  },
+  "sealed_final_handling": "families derived as all v1 families - v1 train - v1 dev; the panel file is not opened",
+  "disjointness_verified": {
+    "train_vs_dev": true,
+    "train_vs_sealed_final": true,
+    "train_vs_human_md_panel": true
+  },
+  "near_duplicate_rule": "added teams sharing 5+ of 6 species with a dev, sealed-final or human-panel team are excluded; v1 teams are kept unchanged",
+  "added": {
+    "count": 79,
+    "by_cohort": {
+      "carryover_legacy_bss": 13,
+      "gcxx_md_human": 8,
+      "gcxx_legacy_human": 58
+    }
+  },
+  "excluded": {
+    "count": 11,
+    "by_reason": {
+      "exact duplicate": 5,
+      "shares 5+ species with a human_md_panel team": 1,
+      "family already in the roster": 2,
+      "shares 5+ species with a dev team": 2,
+      "family in dev": 1
+    },
+    "teams": [
+      {
+        "team_id": "bss_floette_001_tox_bss_top20_rank01",
+        "reason": "exact duplicate"
+      },
+      {
+        "team_id": "bss_floette_007_tox_bss_top20_rank08",
+        "reason": "exact duplicate"
+      },
+      {
+        "team_id": "bss_floette_008_tox_bss_top20_rank09",
+        "reason": "exact duplicate"
+      },
+      {
+        "team_id": "bss_floette_017_tox_bss_top20_rank19",
+        "reason": "exact duplicate"
+      },
+      {
+        "team_id": "bss_floette_018_tox_bss_top20_rank20",
+        "reason": "exact duplicate"
+      },
+      {
+        "team_id": "gcxx_002_m-d-latios-golisopod-banaki-20261203",
+        "reason": "shares 5+ species with a human_md_panel team"
+      },
+      {
+        "team_id": "gcxx_025_floette-charm-calm-mind-toxapex-finish-single",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "gcxx_036_archaludon-metagross-dragonite-two-back-pairs-si",
+        "reason": "shares 5+ species with a dev team"
+      },
+      {
+        "team_id": "gcxx_058_starmie-corviknight-bellibolt-cycle-single-kayo7",
+        "reason": "family already in the roster"
+      },
+      {
+        "team_id": "gcxx_066_mega-delphox-gyarados-sylveon-single-uboq",
+        "reason": "family in dev"
+      },
+      {
+        "team_id": "gcxx_072_mega-dragonite-aegislash-m4-single",
+        "reason": "shares 5+ species with a dev team"
+      }
+    ]
+  },
+  "floette_recovery_rejected": [],
+  "coverage": {
+    "distinct_species": {
+      "v1": 80,
+      "v2": 120
+    },
+    "species_slots": {
+      "v1": 846,
+      "v2": 1320
+    },
+    "new_species_in_v2": [
+      "abomasnow",
+      "absol",
+      "alakazam",
+      "appletun",
+      "arcanine",
+      "armarouge",
+      "banette",
+      "chimecho",
+      "clefable",
+      "decidueyehisui",
+      "diggersby",
+      "empoleon",
+      "farfetchd",
+      "hatterene",
+      "houndstone",
+      "inteleon",
+      "mamoswine",
+      "ninetalesalola",
+      "orthworm",
+      "palafin",
+      "pawmot",
+      "pelipper",
+      "polteageist",
+      "pyroar",
+      "runerigus",
+      "sceptile",
+      "scolipede",
+      "scrafty",
+      "sinistcha",
+      "skeledirge",
+      "slowbro",
+      "snorlax",
+      "staraptor",
+      "steelix",
+      "typhlosion",
+      "umbreon",
+      "vaporeon",
+      "victreebel",
+      "vivillon",
+      "zangoose"
+    ],
+    "human_md_panel_held_out": {
+      "v1": {
+        "slots": 60,
+        "covered_slots": 54,
+        "missing_species": {
+          "gliscor": 2,
+          "zangoose": 1,
+          "sharpedo": 1,
+          "vivillon": 1,
+          "regice": 1
+        },
+        "rare_species_train_slots": {
+          "cinderace": 2,
+          "floetteeternal": 4,
+          "froslass": 3,
+          "indeedee": 1,
+          "meganium": 3,
+          "rotomheat": 2,
+          "sneasler": 2,
+          "toxapex": 1
+        }
+      },
+      "v2": {
+        "slots": 60,
+        "covered_slots": 56,
+        "missing_species": {
+          "gliscor": 2,
+          "sharpedo": 1,
+          "regice": 1
+        },
+        "rare_species_train_slots": {
+          "froslass": 3,
+          "indeedee": 3,
+          "sneasler": 3,
+          "vivillon": 1,
+          "zangoose": 2
+        }
+      }
+    },
+    "gcxx_md_builds_in_training": {
+      "v1": {
+        "slots": 54,
+        "covered_slots": 49,
+        "missing_species": {
+          "zangoose": 2,
+          "vaporeon": 1,
+          "runerigus": 1,
+          "gliscor": 1
+        },
+        "rare_species_train_slots": {
+          "blaziken": 3,
+          "cinderace": 2,
+          "cobalion": 2,
+          "kingambit": 4,
+          "mawile": 3,
+          "meganium": 3,
+          "regidrago": 1
+        }
+      }
+    }
+  }
+}

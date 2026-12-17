@@ -1,0 +1,59 @@
+Bellibolt @ Leftovers
+Ability: Electromorphosis
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Parabolic Charge
+- Electric Terrain
+- Soak
+- Light Screen
+
+Hatterene @ Shell Bell
+Ability: Magic Bounce
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Psychic
+- Draining Kiss
+- Reflect
+- Trick Room
+
+Victreebel @ Victreebelite
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Rash Nature
+- Power Whip
+- Sucker Punch
+- Strength Sap
+- Swords Dance
+
+Greninja @ Greninjite
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Surf
+- Ice Beam
+- Dark Pulse
+- Grass Knot
+
+Ninetales-Alola @ Never-Melt Ice
+Ability: Snow Cloak
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Freeze-Dry
+- Aurora Veil
+- Encore
+
+Goodra-Hisui @ Sitrus Berry
+Ability: Shell Armor
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Gyro Ball
+- Earthquake
+- Curse
+- Life Dew

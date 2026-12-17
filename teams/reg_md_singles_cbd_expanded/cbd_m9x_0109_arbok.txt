@@ -1,0 +1,59 @@
+Arbok @ Sitrus Berry
+Ability: intimidate
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Adamant Nature
+- Glare
+- Toxic Spikes
+- Gunk Shot
+- Earthquake
+
+Gliscor @ Life Orb
+Ability: poisonheal
+Level: 50
+EVs: 29 HP / 15 Def / 22 SpD
+Jolly Nature
+- Earthquake
+- Protect
+- Toxic
+- Stealth Rock
+
+Meganium @ Focus Sash
+Ability: overgrow
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Weather Ball
+- Solar Beam
+- Dazzling Gleam
+- Substitute
+
+Salamence @ Salamencite
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Roost
+
+Heatran @ Leftovers
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 32 SpA / 3 Spe
+Calm Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Lava Plume
+
+Rillaboom @ Miracle Seed
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Careful Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Wood Hammer

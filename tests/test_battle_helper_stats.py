@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pytest
 
+from config.settings import BATTLE_FORMAT
+from config.showdown import pin as showdown_pin
 from src.battle_helper.dex import DexUnavailable, get_dex
 from src.battle_helper.stats import (
     CHAMPIONS_MAX_PER_STAT,
@@ -53,8 +55,10 @@ def reference() -> dict:
 
 def test_reference_fixture_pins_a_showdown_commit(reference):
     provenance = reference["provenance"]
-    assert provenance["format_id"] == "gen9championsvgc2026regmc"
-    assert len(str(provenance["showdown_commit"])) == 40
+    # Regenerate with `python scripts/refresh_battle_helper_data.py --reference`
+    # whenever CURRENT_REGULATION or the engine pin changes.
+    assert provenance["format_id"] == BATTLE_FORMAT
+    assert provenance["showdown_commit"] == showdown_pin()["commit"]
 
 
 def test_champions_stat_matches_simulator_for_every_base_and_point_count(reference):

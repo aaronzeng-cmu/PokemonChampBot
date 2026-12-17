@@ -2,7 +2,7 @@
 PREFIX = 'PKB.Battle.UserInterface.'
 FIELDS = {
     'BattleUIHub': [f'<{name}>k__BackingField' for name in (
-        'HeadUpDisplayManager', 'BattleTopManager', 'BattleMoveBtnManager',
+        'HistoryContainer', 'HeadUpDisplayManager', 'BattleTopManager', 'BattleMoveBtnManager',
         'BattleInfomationManager', 'ChangePokemonManager', 'SubAnnounceManager',
         'BattleHistoryManager', 'BattleTargetUiCanvas', 'ConnectionWaitManager')],
     'BattleCanvasBase': ['<IsActiveController>k__BackingField', '_animModule'],
@@ -23,11 +23,24 @@ FIELDS = {
     'BattleInfomationType': ['_pokeTypeIcon'],
     'BattleInfomationBuf': ['_type', '_rateText'],
     'BattleInfomationEffectList': ['_descText', '_poke'],
+    # Runtime-created rows. Saved Battle Screen graphs have zero instances;
+    # native remaining-turn capture is shelved until a different UI is found.
     'BattleInfomationItem': ['_titleText', '_turnText', '_pokemonData',
                              '<Index>k__BackingField', '<Param>k__BackingField',
                              '<EffectData>k__BackingField'],
-    'SubAnnounceManager': ['_subAnnounceItems'],
+    # Player HUD only. Enemy collection is omitted so HeadUpItemBase._pokemon
+    # cannot expand opposing PokemonData through this graph.
+    'HeadUpDisplayManager': ['_playerheadUpDisplayItems'],
+    'HeadUpDisplayItem': ['<Manager>k__BackingField', '<IsDisplay>k__BackingField'],
+    'HeadUpItemBase': ['_pokemon', '_isPlaying', 'Name', 'CurrentHitPoint', 'MaxHitPoint'],
+    'SubAnnounceManager': ['_subAnnounceItems', '_infomationSub'],
     'SubAnnounceItem': ['Description', 'AfterDescription', '_controller'],
+    # Persistent field/side-effect banner plus selector contents. Item rows are
+    # instantiated at runtime; EffectList itself has no serialized item list.
+    'InfomationSub': ['_titleText', '_turnText', '_isWorldEffect', '_isPlayerEffect',
+                      '_isEnemyEffect', '_displayParam', '_isOpen', '_dataSelector'],
+    'ContentSelectModule`1': ['_contentArray', '_selectIndex', '_maxIndex',
+                              '_latestValidIndex'],
     'BattleTargetUiCanvas': ['_battleTargetUiButtons', '_myselfIndex', '_currentMove', '_pokemonData'],
     'BattleTargetUiButton': ['_pokeName', '_conditionText', '_hpText', '_hpMaxText',
         '_hpRateText', '_moveName', '_effectiveText', '<TargetIndex>k__BackingField',
@@ -62,6 +75,13 @@ CAPTURE_FIELDS.update({
         '_currentButtonNum', '_isInputEnabled'],
     'UI.CommonScripts.PokeTypeIcon': ['_type0', '_type1'],
     'System.Collections.Generic.List`1': ['_items', '_size', '_version'],
+    # HistoryContainer._historyData is a Dictionary on build 1.2.1/3796.  Its
+    # bookkeeping and entries-array reference are safe capture diagnostics; the
+    # generic Entry value layout remains opaque until live evidence establishes
+    # its stride and value type.
+    'System.Collections.Generic.Dictionary`2': [
+        '_entries', '_count', '_freeCount', '_version'
+    ],
     PREFIX + 'Button.BattleButton': ['<Select>k__BackingField'],
     PREFIX + 'Button.BattleButtonSelector': ['_activeHandle'],
     PREFIX + 'Button.ButtonSelectProcessor': ['_button', '_isInteractable', '<State>k__BackingField'],
@@ -86,7 +106,16 @@ CAPTURE_FIELDS.update({
         '<CanMega>k__BackingField', '<IsMegaLock>k__BackingField', '<IsMegaMode>k__BackingField',
         '<PokemonType01>k__BackingField', '<PokemonType02>k__BackingField',
         '<PokeTypeEx>k__BackingField', '<ExTypeCause>k__BackingField',
-        '<StatusCondition>k__BackingField', '<SelectionOrder>k__BackingField'],
+        '<StatusCondition>k__BackingField', '<SelectionOrder>k__BackingField',
+        '<IsSubstitute>k__BackingField',
+        '<IsPokeIllusion>k__BackingField',
+        '<IsPokeIllusionGetCaught>k__BackingField',
+        'IsEnterField',
+        '<LastRawHpRatio>k__BackingField',
+        '<LastHpRatio>k__BackingField',
+        '_arrayDefaultMoveSlot',
+        '<VolatileEffectManagement>k__BackingField',
+        '<FieldEffectManagement>k__BackingField'],
     '.MoveSlotData': ['<NowPP>k__BackingField', '<MaxPP>k__BackingField',
         '<IsLock>k__BackingField', '<LockExecuteKind>k__BackingField',
         '<LockDataKind>k__BackingField', '<LockDataMdId>k__BackingField',
@@ -97,4 +126,61 @@ CAPTURE_FIELDS.update({
     # Enum arrays are captured as bounded inline one-byte values by the native
     # reader.  An empty field list selects the type without traversing members.
     'PKB.Battle.SelectErrorCode': [],
+    # Battle-state EffectData (empty namespace), not Effect.EffectData VFX.
+    # SourcePokemonData is a join key only. The walker never marks it
+    # player-owned, so opponent sources stay opaque object IDs.
+    '.EffectData': ['MdId', 'LifeSpanTurn', 'ElapsedTurn', 'StepOrCount',
+                    'ExKind', 'ExKindID', 'TargetExKind', 'TargetExKindID',
+                    'SourcePokemonData'],
+    '.EffectManagement': ['EffectList'],
+    '.WorldData': [
+        '<CurrentWeatherId>k__BackingField',
+        '<CurrentWeatherIifeSpanTurn>k__BackingField',
+        '<CurrentWeatherElapsedTurn>k__BackingField',
+        '<FieldEffectManagement>k__BackingField',
+        '<GameElapsedTurns>k__BackingField',
+        '<BattleRule>k__BackingField',
+        '_arraySide',
+    ],
+    'PKB.Battle.BattleUserData': [
+        '<World>k__BackingField',
+        '<LocalPlayerTeamIndex>k__BackingField',
+        '_listTeamData',
+        '<BattleType>k__BackingField',
+        '<BattleRule>k__BackingField',
+        '<EntryPokemonUniqueIds>k__BackingField',
+        'IsReplayMode',
+        '<IsSpectatorsMode>k__BackingField',
+    ],
+    # Static singleton only. Instance has no reviewed BattleUserData field;
+    # the live reader records the pointee class before following it.
+    'PKB.Battle.BattleLocalUserData': ['_battleLocalUserData'],
+    'PKB.Battle.BattleScene': ['_cmdProductManager'],
+    # Reciprocal scene ownership. DuplicateBattleUserData is conflict
+    # evidence only and is never a capture or root field.
+    'PKB.Battle.CmdProductManager': ['<BattleScene>k__BackingField'],
+    '.SideData': [
+        '<SideIndex>k__BackingField',
+        '<FieldEffectManagement>k__BackingField',
+        '_arrayPosition',
+    ],
+    '.PositionData': [
+        '<PosInf>k__BackingField',
+        '<RegistedPokemon>k__BackingField',
+        '<LastRegistedPokemon>k__BackingField',
+        '<FieldEffectManagement>k__BackingField',
+    ],
+    # Battle roster TeamData only. IsLocalPlayer is peeked before expanding
+    # _arrayPoke / _arrayEntryPoke so opponent PokemonData stays opaque.
+    '.TeamData': [
+        '<IsLocalPlayer>k__BackingField',
+        '<TeamIndex>k__BackingField',
+        '_arrayPoke',
+        '_arrayEntryPoke',
+        '<PokemonOrders>k__BackingField',
+        '<PokeIllusionLastTeamGroupIndex>k__BackingField',
+        '<IsSelectedEntryPokemon>k__BackingField',
+        '_isWaitActionThisTurn',
+        '<BattleRule>k__BackingField',
+    ],
 })

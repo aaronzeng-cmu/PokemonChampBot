@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "promotion": false,
+  "session": "20260914_021516_c763ef63",
+  "ready": true,
+  "failed": false,
+  "exit_code": 0,
+  "control_enabled": false,
+  "world_graph_candidates": 0,
+  "world_graph_unavailable": {
+    "reason": "ambiguous_battle_user_data",
+    "instanceCount": 245
+  },
+  "ui_graphs": 501,
+  "frames": 530,
+  "note": "Heap class-pointer scan found 245 BattleUserData hits. The next reader filters by a live WorldData pointer, LocalPlayerTeamIndex, and a unique max GameElapsedTurns, and can fall back to a unique WorldData root.",
+  "ui_owned_player_extras_present": [
+    "IsSubstitute",
+    "IsPokeIllusion",
+    "FieldEffectManagement",
+    "VolatileEffectManagement"
+  ],
+  "player_effect_lists_observed": "all_empty_size_0",
+  "visible_field_events": [
+    "sandstorm",
+    "grassy_terrain",
+    "opponent_tailwind"
+  ]
+}

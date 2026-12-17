@@ -1,0 +1,59 @@
+Heatran @ Leftovers
+Ability: Flash Fire
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Calm Nature
+- Earth Power
+- Heat Wave
+- Heavy Slam
+- Protect
+
+Zangoose @ Toxic Orb
+Ability: Toxic Boost
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Facade
+- Close Combat
+- Fake Out
+- Knock Off
+
+Regieleki @ Choice Specs
+Ability: Transistor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Electroweb
+- Thunderbolt
+- Volt Switch
+- Ancient Power
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Protect
+- Tailwind
+- Draco Meteor
+- Hyper Voice
+
+Primarina @ Rocky Helmet
+Ability: Liquid Voice
+Level: 50
+EVs: 28 HP / 1 Def / 14 SpA / 23 Spe
+Modest Nature
+- Hyper Voice
+- Moonblast
+- Protect
+- Haze
+
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 15 Atk / 19 SpD
+Adamant Nature
+- Fake Out
+- High Horsepower
+- Grassy Glide
+- U-turn

@@ -1,0 +1,59 @@
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 31 HP / 32 Atk / 1 SpD / 2 Spe
+Adamant Nature
+- First Impression
+- Leech Life
+- Iron Head
+- Aqua Jet
+
+Latios @ Choice Specs
+Ability: Levitate
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Draco Meteor
+- Psychic
+- Ice Beam
+- Thunderbolt
+
+Heatran @ Leftovers
+Ability: Flash Fire
+Level: 50
+EVs: 31 HP / 10 Def / 14 SpD / 11 Spe
+Calm Nature
+- Flamethrower
+- Flash Cannon
+- Stealth Rock
+- Will-O-Wisp
+
+Gliscor @ Toxic Orb
+Ability: Poison Heal
+Level: 50
+EVs: 29 HP / 5 Def / 30 SpD / 1 Spe
+Impish Nature
+- Protect
+- Substitute
+- Earthquake
+- Toxic
+
+Primarina @ Sitrus Berry
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 16 Def / 18 Spe
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Calm Mind
+- Aqua Jet
+
+Baxcalibur @ Focus Sash
+Ability: Thermal Exchange
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Jolly Nature
+- Glaive Rush
+- Icicle Crash
+- Earthquake
+- Ice Shard

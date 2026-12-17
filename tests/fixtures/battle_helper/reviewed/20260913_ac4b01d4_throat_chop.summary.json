@@ -1,0 +1,45 @@
+{
+  "case_id": "20260913_ac4b01d4_throat_chop",
+  "session_id": "20260913_230154_ac4b01d4",
+  "source": "reviewed_recording",
+  "our_team": "tests/fixtures/battle_helper/team_recorded_snow_clams.txt",
+  "frames": {
+    "pre_move": "logs/direct_reader/20260913_230154_ac4b01d4/frames/000073.png",
+    "move": "logs/direct_reader/20260913_230154_ac4b01d4/frames/000130.png",
+    "effectiveness": "logs/direct_reader/20260913_230154_ac4b01d4/frames/000133.png",
+    "after": "logs/direct_reader/20260913_230154_ac4b01d4/frames/000141.png"
+  },
+  "observed": {
+    "us": {
+      "Milotic": {"hp": 202, "max_hp": 202},
+      "Incineroar": {"hp": 200, "max_hp": 200}
+    },
+    "them": {
+      "Milotic": {"hp_percent": 100},
+      "Ninetales": {"hp_percent_before": 100, "hp_percent_after": 85, "forme": "Ninetales-Alola"}
+    },
+    "weather": {"id": "snowscape", "turns_before": 5, "turns_after": 4},
+    "event": {
+      "attacker": "Incineroar",
+      "move": "Throat Chop",
+      "target": "Ninetales-Alola",
+      "effectiveness": "not very effective",
+      "displayed_percent_lost": 15
+    }
+  },
+  "formula_checks": {
+    "milotic_hp": {"base": 95, "points": 32, "expected": 202, "hud": 202, "match": true},
+    "incineroar_hp": {"base": 95, "points": 30, "expected": 200, "hud": 200, "match": true}
+  },
+  "helper": {
+    "spec": "tests/fixtures/battle_helper/board_recorded_snow_ninetales.json",
+    "throat_chop_vs_ninetalesalola_percent": {"low": 14.0, "high": 17.3},
+    "contains_displayed_15_percent": true,
+    "type_chart": "Dark vs Ice/Fairy = 0.5x"
+  },
+  "notes": [
+    "HUD species label is Ninetales; Snow Warning plus the Dark resist identifies Alola.",
+    "After the turn our HP also dropped (195/202 and 179/200); that is later chip, not the Throat Chop event.",
+    "This is the first screenshot-confirmed invested HP check and the first real damage event against the helper."
+  ]
+}

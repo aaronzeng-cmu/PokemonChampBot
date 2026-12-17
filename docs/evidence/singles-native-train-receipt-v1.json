@@ -1,0 +1,50 @@
+{
+  "schema": "singles-native-train-receipt-v1",
+  "generated_at_utc": "2026-12-06T20:12:19.990362+00:00",
+  "regulation": "MD",
+  "singles_format": "gen9championsbssregmd",
+  "pikapro_version": "0.3.0",
+  "hardware": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+    "threads": 8
+  },
+  "model": {
+    "architecture": "NativeSinglesPolicyV1",
+    "width": 128,
+    "parameters": 315012
+  },
+  "cold_restart_check": {
+    "passed": true,
+    "games": 256,
+    "samples": 7976,
+    "ppo_steps": 51,
+    "control_model_sha256": "cb5007c920c5e969b48573a07c0bfd9aee2c0329b3fa6e344f0b8823d6a95a8d",
+    "resumed_model_sha256": "cb5007c920c5e969b48573a07c0bfd9aee2c0329b3fa6e344f0b8823d6a95a8d",
+    "exact_hash_match": true,
+    "exact_cursor_match": true
+  },
+  "fixed_preview_arm_smoke": {
+    "passed": true,
+    "preview_mode": "fixed_top3",
+    "games": 64,
+    "model_sha256": "876f5f0e73612919143b8c3855d8e432ffef371136d625705181b76fbf69834c"
+  },
+  "throughput_benchmark": {
+    "games": 1024,
+    "samples": 31411,
+    "ppo_steps": 189,
+    "session_seconds": 11.656,
+    "games_per_hour_incl_ppo": 316262.1,
+    "peak_gpu_mb": 336.4
+  },
+  "pilot_65536_estimate": {
+    "budget_games_per_init": 65536,
+    "rounds": 256,
+    "games_per_round": 256,
+    "estimated_wall_minutes": 12.4,
+    "copyable_cmd_fixed_preview": "python -u scripts/selfplay_singles_train.py --rounds 256 --games-per-round 256 --critic-warmup-rounds 4 --width 128 --threads 8 --device cuda --preview-mode fixed_top3 --carryover-sample-prob 0.50 --seed 2026120610 --out build/singles_pilot_65k_fixed_preview_seed0",
+    "copyable_cmd_learned_preview": "python -u scripts/selfplay_singles_train.py --rounds 256 --games-per-round 256 --critic-warmup-rounds 4 --width 128 --threads 8 --device cuda --preview-mode learned --carryover-sample-prob 0.50 --seed 2026120620 --out build/singles_pilot_65k_learned_preview_seed0"
+  },
+  "elapsed_seconds": 41.54
+}

@@ -14,7 +14,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 # Flip this one value when a new ranked regulation becomes current.
-CURRENT_REGULATION = "MC"
+CURRENT_REGULATION = "MD"
 
 # Doubles Showdown IDs include this year: gen9championsvgc{year}reg{code}.
 CHAMPIONS_FORMAT_YEAR = 2026
@@ -56,6 +56,10 @@ class Regulation:
     @property
     def team_filename(self) -> str:
         return f"{self.slug}_team.txt"
+
+    @property
+    def switch_roster_dirname(self) -> str:
+        return f"{self.slug}_switch_roster"
 
     @property
     def pikalytics_filename(self) -> str:

@@ -27,6 +27,8 @@ def test_is_mega_stone_item_suffixes():
     assert is_mega_stone_item("garchompite")
     assert is_mega_stone_item("mawilite")
     assert is_mega_stone_item("abomasnowite")
+    assert is_mega_stone_item("lucarionitez")
+    assert is_mega_stone_item("Lucarionite Z")
     assert not is_mega_stone_item("choiceband")
     assert not is_mega_stone_item("")
 
@@ -38,6 +40,8 @@ def test_roster_species_key_normalizes_eternal_and_mega_formes():
     assert roster_species_key("Floette-Eternal, L50, F") == "floette"
     assert roster_species_key("floettemega") == "floette"
     assert roster_species_key("garchompmega") == "garchomp"
+    assert roster_species_key("lucariomegaz") == "lucario"
+    assert roster_species_key("Lucario-Mega-Z") == "lucario"
     assert roster_species_key("rotomwash") == "rotomwash"
     assert roster_species_key("Meowstic-M-Mega, L50, M") == "meowstic"
     assert roster_species_key("meowsticm") == "meowstic"

@@ -1,0 +1,59 @@
+Pinsir @ Rocky Helmet
+Ability: moxie
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Impish Nature
+- Quick Attack
+- Swords Dance
+- Thrash
+- Body Slam
+
+Heatran @ Heatranite
+Ability: flashfire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Flamethrower
+
+Golisopod @ Golisopite
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 SpD
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Leech Life
+
+Garchomp @ Focus Sash
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Earth Power
+
+Latias @ Leftovers
+Ability: levitate
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Modest Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Aura Sphere
+
+Volcarona @ Choice Scarf
+Ability: flamebody
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpA
+Bold Nature
+- Quiver Dance
+- Fiery Dance
+- Giga Drain
+- Will-O-Wisp

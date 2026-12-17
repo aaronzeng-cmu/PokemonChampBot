@@ -1,0 +1,59 @@
+Registeel @ Leftovers
+Ability: Clear Body
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Impish Nature
+- Protect
+- Iron Defense
+- Heavy Slam
+- Body Press
+
+Sinistcha @ Rocky Helmet
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpA
+Bold Nature
+- Matcha Gotcha
+- Rage Powder
+- Shadow Ball
+- Protect
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Fake Out
+- Flare Blitz
+- Darkest Lariat
+- Parting Shot
+
+Primarina @ Assault Vest
+Ability: Liquid Voice
+Level: 50
+EVs: 28 HP / 1 Def / 14 SpA / 23 Spe
+Modest Nature
+- Hyper Voice
+- Moonblast
+- Icy Wind
+- Aqua Jet
+
+Regieleki @ Focus Sash
+Ability: Transistor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Thunderbolt
+- Electroweb
+- Volt Switch
+
+Garchomp-Mega-Z @ Garchompite Z
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Draco Meteor
+- Earth Power
+- Power Gem

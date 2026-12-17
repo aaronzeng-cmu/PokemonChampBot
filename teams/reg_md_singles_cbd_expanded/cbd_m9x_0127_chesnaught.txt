@@ -1,0 +1,59 @@
+Chesnaught @ Miracle Seed
+Ability: bulletproof
+Level: 50
+EVs: 32 HP / 32 Def / 2 Spe
+Impish Nature
+- Body Press
+- Synthesis
+- Iron Defense
+- Spiky Shield
+
+Toxapex @ Leftovers
+Ability: regenerator
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Bold Nature
+- Recover
+- Toxic
+- Infestation
+- Haze
+
+Gliscor @ Choice Band
+Ability: poisonheal
+Level: 50
+EVs: 29 HP / 5 Def / 32 SpD
+Careful Nature
+- Earthquake
+- Protect
+- Toxic
+- U-turn
+
+Dondozo @ Assault Vest
+Ability: unaware
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Wave Crash
+- Avalanche
+- Rest
+- Sleep Talk
+
+Garchomp @ Sitrus Berry
+Ability: roughskin
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Jolly Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Scale Shot
+
+Latias @ Latiasite
+Ability: levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Mist Ball
+- Calm Mind
+- Recover
+- Mystical Fire

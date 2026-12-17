@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "promotion": false,
+  "session": "20260916_162655_075e9856",
+  "note": "Negative live result after owned-pointer instrumentation. Recorder started before battle entry and stopped with stop.request (exit_code=0, taps off). BattleLocalUserData / WorldData / SideData / TeamData / EffectManagement were optional_class_unavailable at attach, so the owned static was never polled. Heap stayed implausible (245-256 BattleUserData hits, 0 live WorldData). Class discovery was one-shot; this fixture justifies rediscovery after battle UI ready.",
+  "ready": true,
+  "failed": false,
+  "exit_code": 0,
+  "control_enabled": false,
+  "state_authority": false,
+  "world_graph_candidates": 0,
+  "world_graph_partial": 0,
+  "world_graph_unavailable": 1405,
+  "optional_class_unavailable": [
+    "PKB.Battle.BattleLocalUserData",
+    ".EffectManagement",
+    ".SideData",
+    ".WorldData",
+    ".TeamData"
+  ],
+  "validated_at_attach": [
+    "PKB.Battle.BattleScene",
+    "PKB.Battle.BattleUserData",
+    "PKB.Battle.CmdProductManager"
+  ],
+  "owned_pointee_events": 0,
+  "root_locked": 0,
+  "unavailable_reasons": {
+    "owned_root_unavailable": 1,
+    "world_root_pending": 5,
+    "battle_user_data_not_found": 1,
+    "battle_user_candidates_implausible": 1398
+  }
+}

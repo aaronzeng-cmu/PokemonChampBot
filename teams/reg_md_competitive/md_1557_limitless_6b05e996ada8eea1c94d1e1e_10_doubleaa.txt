@@ -1,0 +1,59 @@
+Vivillon @ Focus Sash
+Ability: Compound Eyes
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Bug Buzz
+- Hurricane
+- Sleep Powder
+- Protect
+
+Whimsicott @ Mental Herb
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Moonblast
+- Tailwind
+- Protect
+- Encore
+
+Maushold @ Wide Lens
+Ability: Technician
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Jolly Nature
+- Population Bomb
+- Super Fang
+- Protect
+- Bite
+
+Beedrill @ Beedrillite
+Ability: Sniper
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Pin Missile
+- Poison Jab
+- Drill Run
+- Protect
+
+Kleavor @ Life Orb
+Ability: Sharpness
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- X-Scissor
+- Stone Axe
+- Night Slash
+- Protect
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Crunch
+- Thunder Punch
+- Fire Punch
+- Dragon Dance

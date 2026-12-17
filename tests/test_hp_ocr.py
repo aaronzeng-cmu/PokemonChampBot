@@ -116,6 +116,36 @@ def test_known_max_recovers_current_when_slash_missing():
     assert parse_hp_text(crop, _FakeReader("88"), known_max=137) == (88, 137)
 
 
+@pytest.mark.parametrize(("readings", "expected"), [
+    (["58%"], 58.0),
+    (["100"], 100.0),
+    (["581%", "58%"], 58.0),
+    (["581%", "581"], None),
+])
+def test_enemy_hp_ocr_rejects_impossible_percentages(readings, expected):
+    texts = iter(readings)
+
+    class Reader:
+        def readtext(self, *_args, **_kwargs):
+            return [next(texts)]
+
+    crop = np.full((20, 60, 3), 255, dtype=np.uint8)
+    assert parse_hp_percent(crop, Reader()) == expected
+
+
+def test_ally_hp_rejects_dropped_digits_against_full_bar(monkeypatch):
+    monkeypatch.setattr("src.cv_bridge.perception.parse_hp_text", lambda *_args, **_kwargs: (115, 151))
+    perc = PerceptionModule.__new__(PerceptionModule)
+    perc.ocr_enabled = True
+    perc._get_ocr_reader = lambda: None
+    text = np.full((20, 60, 3), 255, dtype=np.uint8)
+    bar = np.zeros((20, 100, 3), dtype=np.uint8)
+    bar[6:14, :, 1] = 255
+    result = perc._read_ally_hp(text, 151, bar_crop=bar)
+    assert result["hp"] is None
+    assert result["hp_source"] == "ally_bar_contradiction"
+
+
 def test_bar_percentage_full_and_empty():
     full = np.zeros((20, 100, 3), dtype=np.uint8)
     full[:, :, 1] = 255  # solid green

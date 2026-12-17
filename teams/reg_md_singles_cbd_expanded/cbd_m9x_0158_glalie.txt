@@ -1,0 +1,59 @@
+Glalie @ Bright Powder
+Ability: moody
+Level: 50
+EVs: 22 HP / 6 Def / 6 SpD / 32 Spe
+Jolly Nature
+- Protect
+- Substitute
+- Sheer Cold
+- Earthquake
+
+Gliscor @ Focus Sash
+Ability: poisonheal
+Level: 50
+EVs: 27 HP / 3 Def / 21 SpD / 15 Spe
+Impish Nature
+- Earthquake
+- Protect
+- Toxic
+- Knock Off
+
+Golisopod @ Golisopite
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 SpD
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Leech Life
+
+Scovillain @ Leftovers
+Ability: moody
+Level: 50
+EVs: 5 HP / 32 Def / 18 SpD / 11 Spe
+Modest Nature
+- Protect
+- Leech Seed
+- Flamethrower
+- Substitute
+
+Rillaboom @ Life Orb
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Careful Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Wood Hammer
+
+Primarina @ Choice Specs
+Ability: torrent
+Level: 50
+EVs: 32 HP / 18 Def / 16 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Calm Mind

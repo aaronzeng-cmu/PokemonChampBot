@@ -1,0 +1,59 @@
+Drampa @ Focus Sash
+Ability: berserk
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Draco Meteor
+- Flamethrower
+- Thunderbolt
+- Earth Power
+
+Sylveon @ Leftovers
+Ability: pixilate
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Modest Nature
+- Hyper Voice
+- Mystical Fire
+- Yawn
+- Quick Attack
+
+Meowscarada @ Choice Band
+Ability: protean
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Triple Axel
+- Flower Trick
+- U-turn
+- Low Kick
+
+Lucario @ Choice Scarf
+Ability: innerfocus
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Dark Pulse
+- Aura Sphere
+- Flash Cannon
+- Vacuum Wave
+
+Latios @ Life Orb
+Ability: levitate
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Ice Beam
+
+Basculegion @ Spell Tag
+Ability: adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Flip Turn

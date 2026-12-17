@@ -1,0 +1,561 @@
+{
+  "data": {
+    "parent_sha256": "dbfdf98c810f30c9b080c8f52e985b95463b5c85225e6c49d31678f12207f87f",
+    "roster_sha256": "95d6c15713f22a0bef3531b4319bb4fc89f6063eff1035b623ed54cd58507fc6",
+    "excluded": [
+      "1d27c3246ea3be98977a47975da4d8a317b6ce16d7d72e29107bba87f9ca0970",
+      "205f1c583705b4602dbd243677414d83c2ef0e3d922bbfad30fcd854cb25fa3f",
+      "55acb83cf0e240addbe2f2f884465acf2bb6026b0ed958133fda4c53f91f2806",
+      "58ed71282c46537b20023747dd0e21f24f033d80871056afc023a0cf84fdf9ca",
+      "5ef5c9738a5fe2e6daa2606d042d1229de9c9d34348f7da76ee8ba9be4526c7b",
+      "75335c2f9f15e6dd1db10df42c8e19e0c4cd23dd5853c8fb31e8d848eedc4c06",
+      "781c55e2566d2e77557a5cdbfbdbb66fdbdad217cb2f4dc2557b76acb16a4421",
+      "84dabc9826456f5899a2558b63d510a96a289279a662d98c9b03043cd897e206",
+      "acc9117e1194184ba8fe3af346301cb2d3665f49002735096f0ec95424757935",
+      "b18abe0b5d043f679d4ec8702e786b11eb3ae4ad2bc0eeb7273fdfedab05a51e"
+    ],
+    "inputs_sha256": "416412dd966c9aafab1f9d207955509fbc06b9b7bba8ee99b432cf108cf72d48",
+    "starts": 144,
+    "draws": 2,
+    "seed": 2026121211,
+    "counts": {
+      "missing_response": 11,
+      "pending_replacement": 0,
+      "turn_two_encore_orders": 522,
+      "finished_games": 4408,
+      "discarded_roots": 0
+    }
+  },
+  "fit": {
+    "parent_sha256": "dbfdf98c810f30c9b080c8f52e985b95463b5c85225e6c49d31678f12207f87f",
+    "rollouts_sha256": "82cf94b09d7753d99ac9ade5cfd03ec914948712b08fef4336c750e7e423b7f7",
+    "seed": 2026121212,
+    "lr": 1e-05,
+    "epochs": 24,
+    "kl_budget": 0.05,
+    "kl_weight": 20.0,
+    "train_rows": 219,
+    "informative": 182,
+    "validation_rows": 58,
+    "anchors": {
+      "train": 219,
+      "validation": 58
+    },
+    "parent": {
+      "anchor_kl": -1.1446296133144074e-09,
+      "expected": 0.5931893587112427,
+      "greedy": 0.5948275923728943
+    },
+    "selected_epoch": 4,
+    "validation": {
+      "uniform": {
+        "anchor_kl": 0.04637116938829422,
+        "expected": 0.5888222455978394,
+        "greedy": 0.5862069129943848
+      },
+      "outcome": {
+        "anchor_kl": 0.0450376458466053,
+        "expected": 0.5896254181861877,
+        "greedy": 0.5862069129943848
+      }
+    }
+  },
+  "comparisons": {
+    "opening/all/all/attack_vs_parent": {
+      "decisions": 144,
+      "attack": {
+        "games_per_choice": 288,
+        "option": 182.0,
+        "baseline": 194.0,
+        "better": 22,
+        "worse": 34
+      },
+      "encore": {
+        "games_per_choice": 288,
+        "option": 182.0,
+        "baseline": 179.0,
+        "better": 33,
+        "worse": 30
+      }
+    },
+    "opening/all/all/protect_vs_parent": {
+      "decisions": 144,
+      "attack": {
+        "games_per_choice": 288,
+        "option": 202.0,
+        "baseline": 194.0,
+        "better": 47,
+        "worse": 39
+      },
+      "encore": {
+        "games_per_choice": 288,
+        "option": 173.0,
+        "baseline": 179.0,
+        "better": 46,
+        "worse": 52
+      }
+    },
+    "opening/all/all/fakeout_vs_parent": {
+      "decisions": 144,
+      "attack": {
+        "games_per_choice": 288,
+        "option": 177.0,
+        "baseline": 194.0,
+        "better": 18,
+        "worse": 35
+      },
+      "encore": {
+        "games_per_choice": 288,
+        "option": 150.0,
+        "baseline": 179.0,
+        "better": 15,
+        "worse": 44
+      }
+    },
+    "opening/all/all/switch_vs_parent": {
+      "decisions": 144,
+      "attack": {
+        "games_per_choice": 288,
+        "option": 153.0,
+        "baseline": 194.0,
+        "better": 39,
+        "worse": 80
+      },
+      "encore": {
+        "games_per_choice": 288,
+        "option": 153.0,
+        "baseline": 179.0,
+        "better": 43,
+        "worse": 69
+      }
+    },
+    "opening/sableye/all/attack_vs_parent": {
+      "decisions": 96,
+      "attack": {
+        "games_per_choice": 192,
+        "option": 123.0,
+        "baseline": 135.0,
+        "better": 11,
+        "worse": 23
+      },
+      "encore": {
+        "games_per_choice": 192,
+        "option": 123.0,
+        "baseline": 121.0,
+        "better": 23,
+        "worse": 21
+      }
+    },
+    "opening/sableye/all/protect_vs_parent": {
+      "decisions": 96,
+      "attack": {
+        "games_per_choice": 192,
+        "option": 140.0,
+        "baseline": 135.0,
+        "better": 30,
+        "worse": 25
+      },
+      "encore": {
+        "games_per_choice": 192,
+        "option": 125.0,
+        "baseline": 121.0,
+        "better": 31,
+        "worse": 27
+      }
+    },
+    "opening/sableye/all/fakeout_vs_parent": {
+      "decisions": 96,
+      "attack": {
+        "games_per_choice": 192,
+        "option": 123.0,
+        "baseline": 135.0,
+        "better": 14,
+        "worse": 26
+      },
+      "encore": {
+        "games_per_choice": 192,
+        "option": 96.0,
+        "baseline": 121.0,
+        "better": 9,
+        "worse": 34
+      }
+    },
+    "opening/sableye/all/switch_vs_parent": {
+      "decisions": 96,
+      "attack": {
+        "games_per_choice": 192,
+        "option": 108.0,
+        "baseline": 135.0,
+        "better": 28,
+        "worse": 55
+      },
+      "encore": {
+        "games_per_choice": 192,
+        "option": 108.0,
+        "baseline": 121.0,
+        "better": 34,
+        "worse": 47
+      }
+    },
+    "opening/whimsicott/all/attack_vs_parent": {
+      "decisions": 48,
+      "attack": {
+        "games_per_choice": 96,
+        "option": 59.0,
+        "baseline": 59.0,
+        "better": 11,
+        "worse": 11
+      },
+      "encore": {
+        "games_per_choice": 96,
+        "option": 59.0,
+        "baseline": 58.0,
+        "better": 10,
+        "worse": 9
+      }
+    },
+    "opening/whimsicott/all/protect_vs_parent": {
+      "decisions": 48,
+      "attack": {
+        "games_per_choice": 96,
+        "option": 62.0,
+        "baseline": 59.0,
+        "better": 17,
+        "worse": 14
+      },
+      "encore": {
+        "games_per_choice": 96,
+        "option": 48.0,
+        "baseline": 58.0,
+        "better": 15,
+        "worse": 25
+      }
+    },
+    "opening/whimsicott/all/fakeout_vs_parent": {
+      "decisions": 48,
+      "attack": {
+        "games_per_choice": 96,
+        "option": 54.0,
+        "baseline": 59.0,
+        "better": 4,
+        "worse": 9
+      },
+      "encore": {
+        "games_per_choice": 96,
+        "option": 54.0,
+        "baseline": 58.0,
+        "better": 6,
+        "worse": 10
+      }
+    },
+    "opening/whimsicott/all/switch_vs_parent": {
+      "decisions": 48,
+      "attack": {
+        "games_per_choice": 96,
+        "option": 45.0,
+        "baseline": 59.0,
+        "better": 11,
+        "worse": 25
+      },
+      "encore": {
+        "games_per_choice": 96,
+        "option": 45.0,
+        "baseline": 58.0,
+        "better": 9,
+        "worse": 22
+      }
+    },
+    "response/all/all/switch_vs_stay": {
+      "decisions": 133,
+      "attack": {
+        "games_per_choice": 266,
+        "option": 154.0,
+        "baseline": 160.0,
+        "better": 48,
+        "worse": 54
+      },
+      "encore": {
+        "games_per_choice": 266,
+        "option": 170.0,
+        "baseline": 145.0,
+        "better": 61,
+        "worse": 36
+      }
+    },
+    "response/all/protect/switch_vs_stay": {
+      "decisions": 69,
+      "attack": {
+        "games_per_choice": 138,
+        "option": 90.0,
+        "baseline": 96.0,
+        "better": 23,
+        "worse": 29
+      },
+      "encore": {
+        "games_per_choice": 138,
+        "option": 94.0,
+        "baseline": 90.0,
+        "better": 24,
+        "worse": 20
+      }
+    },
+    "response/all/fakeout/switch_vs_stay": {
+      "decisions": 64,
+      "attack": {
+        "games_per_choice": 128,
+        "option": 64.0,
+        "baseline": 64.0,
+        "better": 25,
+        "worse": 25
+      },
+      "encore": {
+        "games_per_choice": 128,
+        "option": 76.0,
+        "baseline": 55.0,
+        "better": 37,
+        "worse": 16
+      }
+    },
+    "response/sableye/all/switch_vs_stay": {
+      "decisions": 87,
+      "attack": {
+        "games_per_choice": 174,
+        "option": 101.0,
+        "baseline": 107.0,
+        "better": 31,
+        "worse": 37
+      },
+      "encore": {
+        "games_per_choice": 174,
+        "option": 113.0,
+        "baseline": 99.0,
+        "better": 39,
+        "worse": 25
+      }
+    },
+    "response/sableye/protect/switch_vs_stay": {
+      "decisions": 46,
+      "attack": {
+        "games_per_choice": 92,
+        "option": 63.0,
+        "baseline": 68.0,
+        "better": 14,
+        "worse": 19
+      },
+      "encore": {
+        "games_per_choice": 92,
+        "option": 65.0,
+        "baseline": 67.0,
+        "better": 12,
+        "worse": 14
+      }
+    },
+    "response/sableye/fakeout/switch_vs_stay": {
+      "decisions": 41,
+      "attack": {
+        "games_per_choice": 82,
+        "option": 38.0,
+        "baseline": 39.0,
+        "better": 17,
+        "worse": 18
+      },
+      "encore": {
+        "games_per_choice": 82,
+        "option": 48.0,
+        "baseline": 32.0,
+        "better": 27,
+        "worse": 11
+      }
+    },
+    "response/whimsicott/all/switch_vs_stay": {
+      "decisions": 46,
+      "attack": {
+        "games_per_choice": 92,
+        "option": 53.0,
+        "baseline": 53.0,
+        "better": 17,
+        "worse": 17
+      },
+      "encore": {
+        "games_per_choice": 92,
+        "option": 57.0,
+        "baseline": 46.0,
+        "better": 22,
+        "worse": 11
+      }
+    },
+    "response/whimsicott/protect/switch_vs_stay": {
+      "decisions": 23,
+      "attack": {
+        "games_per_choice": 46,
+        "option": 27.0,
+        "baseline": 28.0,
+        "better": 9,
+        "worse": 10
+      },
+      "encore": {
+        "games_per_choice": 46,
+        "option": 29.0,
+        "baseline": 23.0,
+        "better": 12,
+        "worse": 6
+      }
+    },
+    "response/whimsicott/fakeout/switch_vs_stay": {
+      "decisions": 23,
+      "attack": {
+        "games_per_choice": 46,
+        "option": 26.0,
+        "baseline": 25.0,
+        "better": 8,
+        "worse": 7
+      },
+      "encore": {
+        "games_per_choice": 46,
+        "option": 28.0,
+        "baseline": 23.0,
+        "better": 10,
+        "worse": 5
+      }
+    }
+  },
+  "policies": {
+    "v3": {
+      "model_sha256": "7eb69c3dde97fe6166c6c30e7c66a7ed7c65f8d138cc445d9c8598f4410079c8",
+      "wins": 345.0,
+      "by_group": {
+        "disable": 89.0,
+        "encore": 70.0,
+        "ordinary": 94.0,
+        "perish_trap": 92.0
+      },
+      "protect_revealed": 0.9825,
+      "regression": {
+        "wins": 14.0,
+        "wins_avoiding_encore": 18.0,
+        "turn_two_locks": 10,
+        "switch_available": 10,
+        "max_switch_probability": 0.009453310443148557,
+        "selected": {
+          "bodypress": 2,
+          "irondefense": 6,
+          "zapcannon": 2
+        }
+      }
+    },
+    "D_combined": {
+      "model_sha256": "dbfdf98c810f30c9b080c8f52e985b95463b5c85225e6c49d31678f12207f87f",
+      "wins": 325.0,
+      "by_group": {
+        "disable": 90.0,
+        "encore": 53.0,
+        "ordinary": 86.0,
+        "perish_trap": 96.0
+      },
+      "protect_revealed": 0.9959,
+      "regression": {
+        "wins": 1.0,
+        "wins_avoiding_encore": 24.0,
+        "turn_two_locks": 24,
+        "switch_available": 24,
+        "max_switch_probability": 4.754666865098206e-09,
+        "selected": {
+          "zapcannon": 24
+        }
+      }
+    },
+    "targeted": {
+      "model_sha256": "b6391b8b4351129d9ba30e6eba7d1498138b55ad93c9e7675e3d4ad457e43153",
+      "wins": 332.0,
+      "by_group": {
+        "disable": 88.0,
+        "encore": 60.0,
+        "ordinary": 88.0,
+        "perish_trap": 96.0
+      },
+      "protect_revealed": 0.9961,
+      "regression": {
+        "wins": 2.0,
+        "wins_avoiding_encore": 24.0,
+        "turn_two_locks": 24,
+        "switch_available": 24,
+        "max_switch_probability": 4.270943349038395e-09,
+        "selected": {
+          "zapcannon": 24
+        }
+      }
+    },
+    "uniform": {
+      "model_sha256": "ece05906d50f9d52a5dfda912d4106ba6a9f45a9e9380bc608f8cc0fa113045b",
+      "wins": 328.0,
+      "by_group": {
+        "disable": 90.0,
+        "encore": 54.0,
+        "ordinary": 88.0,
+        "perish_trap": 96.0
+      },
+      "protect_revealed": 0.9953,
+      "regression": {
+        "wins": 0.0,
+        "wins_avoiding_encore": 24.0,
+        "turn_two_locks": 24,
+        "switch_available": 24,
+        "max_switch_probability": 4.012875733337279e-08,
+        "selected": {
+          "zapcannon": 24
+        }
+      }
+    },
+    "outcome": {
+      "model_sha256": "84af02bb17a32c2912ca781e5bb8eaefc6150b9927638d67538dc1f3ff7ce1bf",
+      "wins": 326.0,
+      "by_group": {
+        "disable": 90.0,
+        "encore": 52.0,
+        "ordinary": 88.0,
+        "perish_trap": 96.0
+      },
+      "protect_revealed": 0.9953,
+      "regression": {
+        "wins": 0.0,
+        "wins_avoiding_encore": 24.0,
+        "turn_two_locks": 24,
+        "switch_available": 24,
+        "max_switch_probability": 3.857204367751328e-08,
+        "selected": {
+          "zapcannon": 24
+        }
+      }
+    }
+  },
+  "paired_specialists": {
+    "v3": {
+      "specialist_gain_pp": -4.51,
+      "family_bootstrap_95_pp": [
+        -14.24,
+        3.47
+      ]
+    },
+    "D_combined": {
+      "specialist_gain_pp": -0.35,
+      "family_bootstrap_95_pp": [
+        -1.04,
+        0.0
+      ]
+    },
+    "targeted": {
+      "specialist_gain_pp": -2.08,
+      "family_bootstrap_95_pp": [
+        -5.56,
+        1.39
+      ]
+    },
+    "uniform": {
+      "specialist_gain_pp": -0.69,
+      "family_bootstrap_95_pp": [
+        -2.08,
+        0.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+Dragonite (M) @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Dragon Pulse
+- Flamethrower
+- Substitute
+- Roost
+
+Scizor (M) @ Scizorite
+Ability: Technician
+Level: 50
+EVs: 32 HP / 2 Atk / 32 Def
+Adamant Nature
+- Bullet Punch
+- U-turn
+- Swords Dance
+- Roost
+
+Hippowdon (M) @ Sitrus Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Earthquake
+- Stealth Rock
+- Yawn
+- Whirlwind
+
+Greninja (M) @ Focus Sash
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Sludge Wave
+- Ice Beam
+- Mud Shot
+- Toxic Spikes
+
+Hydreigon (M) @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Draco Meteor
+- Dark Pulse
+- Flamethrower
+- U-turn
+
+Gholdengo @ Kasib Berry
+Ability: Good as Gold
+Level: 50
+EVs: 31 HP / 17 SpA / 9 SpD / 9 Spe
+Modest Nature
+- Shadow Ball
+- Make It Rain
+- Nasty Plot
+- Recover

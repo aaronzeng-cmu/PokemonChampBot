@@ -1,146 +1,126 @@
 # PokemonChampBot
 
-PokemonChampBot is a Regulation M-C doubles agent for Pokémon Champions. It uses
-a structured battle state and legality masks to run BC or Maskable PPO policies;
-it does not feed screenshots directly to the model.
+VGC Doubles and Singles AI and live companion tools for Pokémon Champions, on **Regulation M-D**
+(`CURRENT_REGULATION = "MD"` in [config/regulation.py](config/regulation.py); Showdown `fa76963`,
+`pikapro==0.3.0`).
 
-The live pipeline currently has two perception backends:
+[Project roadmap and live validation](docs/AGENT_HANDOFF.md#project-roadmap) · [Model results and next experiments](docs/SELFPLAY.md#current-deployment-priority)
 
-- The OCR/sprite bridge is the production path and can run shadow or calibrated
-  tap execution.
-- The passive direct-memory reader is the active development path. It is
-  shadow-only, emits explicitly non-authoritative observations, and is being
-  validated field by field before it can replace OCR.
+| Pipeline | What it does | Start |
+|---|---|---|
+| **Switch Play** | Read-only game view, advice and Battle Helper in one window. Detects Singles or Doubles at team preview. | `scripts\start_switch_play.bat` |
+| **Standalone Switch advisor** | Reads OBS Virtual Camera and shows ranked plays on a web HUD. | `scripts\start_switch_advisor.bat` |
+| **Web exhibition** | Showdown-backed battle site where people play the bot; SQLite scoreboard; optional OTS search. | `scripts\start_exhibition.bat` |
+| **Self-play training** | PPO self-play on `pikapro`, cluster bundle, Showdown qualification and search gates. | [docs/SELFPLAY.md](docs/SELFPLAY.md) |
+| **Battle Helper** | Desktop damage/speed companion fed by a passive emulator memory reader; portable Windows build. | `scripts\start_battle_helper_lean.cmd` |
+| **Singles** | Native bring-three self-play with a learned lead and reserves. Switch Play uses tranche 4 seed 0. | [Singles results and replay commands](docs/SELFPLAY.md#regulation-m-d-singles-model-roadmap) |
 
-Read [the agent handoff](docs/AGENT_HANDOFF.md) for current work and
-[the architecture map](docs/architecture_map.md) for module ownership.
-
-## Environment
-
-Use Python 3.11 in the `PokemonChampBot` conda environment.
+## Setup
 
 ```powershell
 conda env create -f environment.yml
 conda activate PokemonChampBot
 pip install -r requirements.txt
+python scripts/setup_showdown_engine.py
 python -m pytest tests -q
 ```
 
-Optional CUDA packages are listed in `requirements-cuda.txt`.
+Node.js ≥ 22.18 is required. `setup_showdown_engine.py` installs the pinned Showdown engine into
+`vendor/showdown-engine/` and checks its build hash. Optional CUDA PyTorch: see `requirements-cuda.txt`.
 
-## Active pipeline
+Local files that are not in git and must exist (or be backed up):
 
-```text
-Showdown logs/simulation -> state encoder + legality masks -> BC/PPO policy
-                                                              |
-Champions -> OCR/sprites -> LiveBattleTracker -----------------+-> shadow/taps
-          -> direct reader -> guarded observations ------------+-> shadow only
+- Doubles uses `cluster_artifacts/md_tranche_v3_5m_spread_prio_seed0/final.pt` (v3).
+- Singles uses `build/singles_tranche4_8m_seed0/final.pt`. Keep the seed 1 checkpoint for paired experiments.
+- `src/cv_bridge/assets/species_cls.pt`: species CNN for the Switch advisor (`scripts/train_species_classifier.py` rebuilds it).
+- `data/exhibition/exhibition.sqlite`: exhibition scoreboard (created on first run).
+- `vendor/direct_reader/`: Battle Helper reader tooling (`scripts/setup_direct_reader.ps1`) and device-pulled game metadata.
+
+## Switch live advisor
+
+For the combined view, run `scripts\start_switch_play.bat`. Check the launch configuration with `python scripts/run_switch_play.py --dry-run`. Enable the OBS WebSocket server for automatic per-battle recordings. The default team exports are `teams/reg_md_team.txt` and `teams/reg_md_singles_team.txt`. Confirm the chosen format and team order at preview.
+
+For the standalone HUD at http://127.0.0.1:8788, start **Recording** and **Virtual Camera** in OBS, then run `scripts\start_switch_advisor.bat`.
+
+```powershell
+python scripts/run_switch_live_advisor.py --list-cameras
+python scripts/run_switch_live_advisor.py --source obs --team teams/reg_md_team.txt
+python scripts/run_switch_live_advisor.py --video "logs/switch_captures/<recording>.mkv" --video-fps 1.0 --no-web
 ```
 
-The shared policy input is a `(39, 25)` trajectory tensor with two 107-entry
-doubles masks. Canonical inference is implemented in
-`src/doubles/battle/canonical_inference.py`; the live adapter is
-`src/cv_bridge/bc_policy.py`.
+Session logs go to `logs/switch_live/<timestamp>/`.
 
-Important paths:
+## Web exhibition
 
-- `src/core/`: shared state encoding, models, training contracts, and team helpers.
-- `src/doubles/`: doubles action space, replay parsing, legality, simulation, and RL.
-- `src/cv_bridge/`: Champions perception, tracking, policy integration, and taps.
-- `scripts/`: supported capture, replay, training, evaluation, and validation tools.
-- `teams/`: current team manifests, Showdown teams, opponents, and metadata.
-- `tests/fixtures/direct_reader/`: screenshot-reviewed direct-reader evidence.
+```powershell
+python scripts/run_exhibition_server.py --open-browser            # policy only (fast)
+python scripts/run_exhibition_server.py --search --open-browser   # qualified OTS search by default
+python scripts/verify_exhibition_local.py --device cpu            # end-to-end check (3 games, scoreboard)
+```
 
-## Passive direct-reader work
+Serves http://127.0.0.1:8787 and the static UI in `web/exhibition/`. Players pick "Policy only" or
+"Policy + search" on the team picker; `--search` only changes which one is preselected.
 
-The reader performs bounded memory reads through Frida on rooted LDPlayer. It does
-not hook game functions, write memory, or send controller input. Current evidence
-and exact safety rules are in
+## Showdown server play
+
+```powershell
+python scripts/play_showdown_v2.py --games 4                                    # local pinned server, promoted policy vs pikapro simple_heuristics
+python scripts/play_showdown_v2.py --server localhost:8000 --accept --games 3   # wait for challenges to "slotv2"
+```
+
+Plays the promoted policy (no search) through `SlotV2ShowdownHandler`; reports go to `logs/showdown_v2/`.
+
+## Battle Helper
+
+`scripts\start_battle_helper_lean.cmd` (lean) or `scripts\start_battle_helper.cmd` (diagnostic
+profile). It targets `CURRENT_REGULATION` (M-D) on the pinned engine. Its dex bundles are generated,
+not tracked: on a fresh checkout run `python scripts/refresh_battle_helper_data.py --dex` and
+`... --format singles --dex` once. The live reader attaches to rooted LDPlayer through Frida and only reads memory; run
+`scripts\setup_direct_reader.ps1` once. Portable build: [docs/HELPER_BUILD.md](docs/HELPER_BUILD.md).
+User setup: [docs/HELPER_CLEAN_PC_SETUP.md](docs/HELPER_CLEAN_PC_SETUP.md). Ten UI languages:
+[docs/HELPER_LANGUAGES.md](docs/HELPER_LANGUAGES.md). Reader safety rules and evidence:
 [docs/DIRECT_READER_HANDOFF.md](docs/DIRECT_READER_HANDOFF.md).
 
-Run a bounded passive capture from the repository root:
+## Singles
+
+Run `python -m scripts.eval_singles_casebook` to replay eleven decisions on the current policy. See the [Singles roadmap](docs/SELFPLAY.md#regulation-m-d-singles-model-roadmap) for the paired replacement test and training comparisons.
+
+### Legacy imitation and reinforcement learning baselines
 
 ```powershell
-& 'C:/LDPlayer/LDPlayer14/adb.exe' devices -l
-& ./scripts/capture_direct_text.ps1 -Mode memory-battle -Seconds 240 -RecordScreens
+python scripts/verify_singles_baselines.py --out tmp/singles-check   # validate teams + BC/RL/max-damage battles
+python scripts/parse_replays.py --format singles
+python scripts/train_bc.py --format singles
+python scripts/train_rl.py --format singles
+python scripts/evaluate_singles.py
 ```
 
-Replay a saved session without loading a large journal into memory:
+`verify_singles_baselines.py` starts its own server on the pinned engine. `train_rl.py` and
+`evaluate_singles.py` use poke-env's default local server on port 8000; start one first:
 
 ```powershell
-& 'C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe' `
-  -m scripts.replay_direct_observations logs/direct_reader/SESSION `
-  --output logs/direct_reader/SESSION/observations_new.jsonl
+cd vendor/showdown-engine/node_modules/pokemon-showdown
+node pokemon-showdown start --no-security 8000
 ```
 
-Focused verification:
+The legacy teams are in `teams/singles_bss_team.txt` and `teams/singles_opponents/`.
 
-```powershell
-& 'C:/Users/Aaron/miniconda3/envs/PokemonChampBot/python.exe' -m pytest `
-  tests/test_direct_reader.py `
-  tests/test_direct_hud_adapter.py `
-  tests/test_direct_battle_recorder.py `
-  tests/test_direct_ui_graph.py `
-  tests/test_direct_observation.py `
-  tests/test_direct_shadow_review.py `
-  -q -p no:cacheprovider --basetemp tmp/direct_reader/pytest
-node --check src/cv_bridge/direct_reader_memory.js
-```
+## Layout
 
-## OCR live bridge
+| Path | Contents |
+|---|---|
+| `src/doubles/selfplay/` | `NativeSlotPolicyV2`, Showdown channel reader, OTS search, shared helpers |
+| `src/doubles/exhibition/` | Exhibition battle service |
+| `src/cv_bridge/` | Switch advisor, perception, species CNN, battle-log parser, direct memory reader |
+| `src/battle_helper/` | Battle Helper analysis, UI and portable runtime |
+| `src/singles/`, `src/core/`, `src/doubles/{data,battle,planning,teams,rl,evaluation}` | Singles players and the shared state encoding they use |
+| `scripts/` | Entry points listed above |
+| `data/reg_md/` | Pinned engine manifest, dex export, team pools and rosters |
+| `config/` | Regulation switch, paths, engine pin, sealed final panel |
+| `docs/` | [Architecture map](docs/architecture_map.md), [agent handoff](docs/AGENT_HANDOFF.md), [self-play](docs/SELFPLAY.md), Battle Helper docs |
 
-Shadow mode observes without taps:
+`tmp/`, `logs/`, `runs/`, `models/` and `build/` hold local, git-ignored outputs. Nothing in the
+pipelines reads from `tmp/`.
 
-```powershell
-python -m src.cv_bridge.shadow_loop --format doubles `
-  --team-manifest teams/live_team_manifest.json --team-id <current_team_id>
-```
-
-Live execution is intentionally explicit:
-
-```powershell
-python -m src.cv_bridge.shadow_loop --format doubles --live --deploy `
-  --team-manifest teams/live_team_manifest.json `
-  --team-id champions_live_clams `
-  --model-path models/bc_transformer_latest.pt `
-  --max-battles 5 --poll 0.15
-```
-
-The dated `champions_live_clams` profile is an execution-regression fixture, not
-an automatically current in-game team. Register and validate a new team before
-using a different roster. Deploy sessions are written under `logs/deploy/`.
-
-## Training and simulation
-
-Start a local Showdown server as described in
-[setup_showdown.md](setup_showdown.md), then use the Regulation M-C pipeline:
-
-```powershell
-python scripts/scrape_replays.py
-python scripts/parse_replays.py
-python scripts/train_bc.py
-python scripts/evaluate_model.py
-```
-
-Maskable PPO fine-tuning uses `scripts/train_rl.py`. Model promotion must preserve
-the same feature, mask, and canonical-decoder contracts used by live inference.
-
-## Documentation
-
-- [Agent handoff](docs/AGENT_HANDOFF.md): concise current status and next work.
-- [Direct-reader handoff](docs/DIRECT_READER_HANDOFF.md): evidence and runbook.
-- [Architecture map](docs/architecture_map.md): active module-to-pipeline map.
-- [Action output space](docs/action_output_space.md): doubles action indices.
-- [Pipeline alignment](docs/pipeline_alignment_audit.md): inference parity contract.
-- [Raw-frame replay](docs/raw_frame_replay.md): OCR recording/replay contract.
-- [Team preview](docs/teampreview.md) and
-  [Mega evolution](docs/mega_evolution.md): policy input semantics.
-
-## Secrets and generated artifacts
-
-Copy `.env.example` to `.env` only when optional API-backed tools are needed.
-Never commit `.env`. Datasets, checkpoints, captures, training runs, and pytest
-basetemps are generated locally and ignored by git.
-
-Pokémon © Nintendo / Game Freak / The Pokémon Company. This is an independent fan
-project and is not affiliated with or endorsed by those companies.
+Pokémon © Nintendo / Game Freak / The Pokémon Company. This is an independent fan project and is
+not affiliated with or endorsed by those companies.

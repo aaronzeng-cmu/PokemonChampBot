@@ -10,7 +10,7 @@ from src.core.data.state_tokenizer import human_readable_state
 
 
 def test_illusion_replace_reveals_zoroark_turn3():
-    path = Path("data/raw_logs/gen9championsvgc2026regma-2629508270.log")
+    path = Path(__file__).parent / Path("fixtures/replay_logs/gen9championsvgc2026regma-2629508270.log")
     samples = parse_log_file(path, keep_view_state=True)
     sample = next(
         s

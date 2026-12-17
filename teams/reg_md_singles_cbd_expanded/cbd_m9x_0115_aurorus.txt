@@ -1,0 +1,59 @@
+Aurorus @ Assault Vest
+Ability: snowwarning
+Level: 50
+EVs: 27 HP / 27 Def / 12 Spe
+Bold Nature
+- Aurora Veil
+- Stealth Rock
+- Freeze-Dry
+- Ancient Power
+
+Tyranitar @ Tyranitarite
+Ability: sandstream
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Knock Off
+- Earthquake
+- Ice Punch
+- Stone Edge
+
+Golisopod @ Life Orb
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- U-turn
+
+Rillaboom @ Miracle Seed
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Careful Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Wood Hammer
+
+Meganium @ Focus Sash
+Ability: overgrow
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Weather Ball
+- Solar Beam
+- Dazzling Gleam
+- Substitute
+
+Salamence @ Salamencite
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Earthquake
+- Double-Edge
+- Dragon Dance
+- Roost

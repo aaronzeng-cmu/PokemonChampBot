@@ -17,18 +17,24 @@ from src.battle_helper.contracts import (
     BattleSnapshot,
     PokemonState,
     Provenance,
+    RevealedMove,
+    SpeedOrderFact,
     observed,
 )
 from src.battle_helper.damage import DamageQuery, DamageService
 from src.battle_helper.dex import DexUnavailable, get_dex
+from src.battle_helper.engine.context import BundleContext, ContextBuilder, EngineContextHandle
 from src.battle_helper.providers.champions_battle_data import (
+    MEGA_STONE_USAGE_THRESHOLD,
     SCHEMA_VERSION,
     ChampionsBattleDataProvider,
     cross_check_base_stats,
     load_champions_battle_data,
     normalize_species_id,
 )
-from src.battle_helper.stats import hp_observed_exact, hp_observed_percent
+from src.battle_helper.service import BattleHelperService, HelperConfig
+from src.battle_helper.speed import SpeedService
+from src.battle_helper.stats import final_stats, hp_observed_exact, hp_observed_percent
 from src.battle_helper.team_index import battle_data_bundles
 
 from test_battle_helper_damage import StubCalculator, linear_rolls  # type: ignore
@@ -92,6 +98,37 @@ def payload(**overrides):
                 {"rank": 2, "percent": 8.6, "points": {"hp": 0, "atk": 32, "def": 2, "spa": 0, "spd": 0, "spe": 32}},
             ],
             "teammates": ["Rillaboom"],
+        },
+        "charizard": {
+            "name": "Charizard",
+            "showdown_id": "charizard",
+            "moves": [{"name": "Heat Wave", "percent": 90.0}, {"name": "Solar Beam", "percent": 80.0}],
+            "items": [
+                {"name": "Charizardite Y", "percent": 95.2},
+                {"name": "Charizardite X", "percent": 3.7},
+            ],
+            "abilities": [{"name": "Blaze", "percent": 80.1}],
+            "natures": [{"name": "Modest", "percent": 65.2, "raises": "Sp. Atk", "lowers": "Attack"}],
+            "spreads": [
+                {"rank": 1, "percent": 22.8, "points": {"hp": 2, "atk": 0, "def": 0, "spa": 32, "spd": 0, "spe": 32}},
+            ],
+            "teammates": [],
+        },
+        "absol": {
+            "name": "Absol",
+            "showdown_id": "absol",
+            "moves": [{"name": "Knock Off", "percent": 80.0}],
+            "items": [
+                {"name": "Absolite", "percent": 40.2},
+                {"name": "Absolite Z", "percent": 28.5},
+                {"name": "Focus Sash", "percent": 10.0},
+            ],
+            "abilities": [{"name": "Justified", "percent": 50.0}],
+            "natures": [{"name": "Jolly", "percent": 60.0, "raises": "Speed", "lowers": "Sp. Atk"}],
+            "spreads": [
+                {"rank": 1, "percent": 20.0, "points": {"hp": 4, "atk": 32, "def": 0, "spa": 0, "spd": 0, "spe": 30}},
+            ],
+            "teammates": [],
         },
     }
     body = {
@@ -158,6 +195,101 @@ def test_provider_reads_spreads_natures_and_marginals(provider):
     assert entry.natures[0].name == "Adamant"
     assert entry.natures[0].lowers == "spa"
     assert provider.season == "M6"
+
+
+def test_unqualified_indeedee_models_both_forms_without_inventing_a_form_prior(dex):
+    data = payload()
+    common = {
+        "items": [{"name": "Psychic Seed", "percent": 50.0}],
+        "abilities": [{"name": "Psychic Surge", "percent": 99.9}],
+        "natures": [{"name": "Calm", "percent": 60.0, "raises": "Sp. Def", "lowers": "Attack"}],
+        "teammates": [],
+    }
+    data["species"]["indeedee"] = {
+        **common,
+        "name": "Indeedee",
+        "showdown_id": "indeedee",
+        "moves": [{"name": "Expanding Force", "percent": 99.0}],
+        "spreads": [{
+            "rank": 1,
+            "percent": 60.0,
+            "points": {"hp": 2, "atk": 0, "def": 0, "spa": 32, "spd": 0, "spe": 32},
+        }],
+    }
+    data["species"]["indeedeef"] = {
+        **common,
+        "name": "Indeedee Female",
+        "showdown_id": "indeedeef",
+        "moves": [{"name": "Follow Me", "percent": 99.0}],
+        "spreads": [{
+            "rank": 1,
+            "percent": 55.0,
+            "points": {"hp": 32, "atk": 0, "def": 32, "spa": 0, "spd": 2, "spe": 0},
+        }],
+    }
+    form_provider = ChampionsBattleDataProvider(data)
+    mon = PokemonState(
+        entity_id="them:0",
+        side="them",
+        slot="A",
+        species=observed("Indeedee"),
+        base_species=observed("Indeedee"),
+        species_candidates=("indeedee", "indeedeef"),
+        hp=observed(hp_observed_percent(100)),
+    )
+    snapshot = BattleSnapshot(
+        battle_id="indeedee-forms",
+        sequence=1,
+        format_id=dex.format_id,
+        mons={"them:0": mon},
+        actives={("them", "A"): "them:0"},
+    )
+
+    bundles = battle_data_bundles(
+        snapshot,
+        form_provider,
+        dex=dex,
+        max_bundles=4,
+        spreads_per_species=1,
+    )
+    candidates = [bundle.assignment["them:0"] for bundle in bundles]
+    assert {candidate.species for candidate in candidates} == {"Indeedee", "Indeedee-F"}
+    assert all(bundle.weight is None and not bundle.has_defensible_weight for bundle in bundles)
+    assert all("form_prior_unavailable_probability_withheld" in bundle.notes for bundle in bundles)
+
+    female = next(candidate for candidate in candidates if candidate.species == "Indeedee-F")
+    entity, assumptions = ContextBuilder(dex).entity_for_candidate(mon, female)
+    assert entity.species == "Indeedee-F"
+    assert entity.current_species == "Indeedee-F"
+    assert any(note.scope == "opposing form" for note in assumptions)
+
+    resolved_mon = PokemonState(
+        entity_id="them:0",
+        side="them",
+        slot="A",
+        species=observed("Indeedee-F"),
+        base_species=observed("Indeedee-F"),
+        hp=observed(hp_observed_percent(100)),
+        revealed_moves=(RevealedMove(move_id="followme"),),
+    )
+    resolved_snapshot = BattleSnapshot(
+        battle_id="indeedee-female-resolved",
+        sequence=2,
+        format_id=dex.format_id,
+        mons={"them:0": resolved_mon},
+        actives={("them", "A"): "them:0"},
+    )
+    resolved_bundles = battle_data_bundles(
+        resolved_snapshot,
+        form_provider,
+        dex=dex,
+        max_bundles=4,
+        spreads_per_species=1,
+    )
+    assert resolved_bundles
+    assert {bundle.assignment["them:0"].species for bundle in resolved_bundles} == {
+        "Indeedee-F"}
+    assert all(bundle.has_defensible_weight for bundle in resolved_bundles)
 
 
 def test_spread_coverage_is_the_real_population_share(provider):
@@ -287,6 +419,133 @@ def test_joint_bundle_coverage_is_the_product_mass_not_one(provider, dex):
     assert 0.0 < covered < 0.5, "four pairs cannot cover the population"
 
 
+def test_wide_inference_pool_preserves_every_per_species_spread(provider, dex):
+    bundles = battle_data_bundles(
+        snapshot_two_opponents(),
+        provider,
+        dex=dex,
+        max_bundles=5,
+        spreads_per_species=3,
+    )
+    rillaboom_ids = {
+        bundle.assignment["them:0"].candidate_id for bundle in bundles
+    }
+    sneasler_ids = {
+        bundle.assignment["them:1"].candidate_id for bundle in bundles
+    }
+    assert rillaboom_ids == {
+        "ingame_spread:rillaboom:0",
+        "ingame_spread:rillaboom:1",
+        "ingame_spread:rillaboom:2",
+    }
+    assert sneasler_ids == {
+        "ingame_spread:sneasler:0",
+        "ingame_spread:sneasler:1",
+    }
+    assert all(
+        "candidate_pool_preserves_each_published_spread" in bundle.notes
+        for bundle in bundles
+    )
+
+
+def test_speed_posterior_can_rescue_a_lower_ranked_fast_meta_spread(dex):
+    """Stat-point meta builds remain the inference unit, even beyond the UI cap."""
+    body = payload()
+    body["species"]["armarouge"] = {
+        "name": "Armarouge",
+        "showdown_id": "armarouge",
+        "moves": [{"name": "Armor Cannon", "percent": 90.0}],
+        "items": [{"name": "Safety Goggles", "percent": 50.0}],
+        "abilities": [{"name": "Flash Fire", "percent": 80.0}],
+        "natures": [{"name": "Serious", "percent": 100.0}],
+        "spreads": [
+            {"rank": 1, "percent": 30.0, "points": {"hp": 32, "atk": 0, "def": 2, "spa": 32, "spd": 0, "spe": 0}},
+            {"rank": 2, "percent": 25.0, "points": {"hp": 30, "atk": 0, "def": 2, "spa": 32, "spd": 0, "spe": 2}},
+            {"rank": 3, "percent": 20.0, "points": {"hp": 28, "atk": 0, "def": 2, "spa": 32, "spd": 0, "spe": 4}},
+            {"rank": 4, "percent": 15.0, "points": {"hp": 26, "atk": 0, "def": 2, "spa": 32, "spd": 0, "spe": 6}},
+            {"rank": 5, "percent": 10.0, "points": {"hp": 12, "atk": 0, "def": 2, "spa": 32, "spd": 0, "spe": 20}},
+        ],
+        "teammates": [],
+    }
+    provider = ChampionsBattleDataProvider(body)
+    ours = PokemonState(
+        entity_id="us:0", side="us", slot="A", species=observed("Milotic")
+    )
+    theirs = PokemonState(
+        entity_id="them:0", side="them", slot="A", species=observed("Armarouge")
+    )
+    snapshot = BattleSnapshot(
+        battle_id="speed-meta",
+        sequence=1,
+        mons={ours.entity_id: ours, theirs.entity_id: theirs},
+        actives={("us", "A"): ours.entity_id, ("them", "A"): theirs.entity_id},
+        observed_speed_order=(
+            SpeedOrderFact(faster="armarouge", slower="milotic", evidence_id="turn-3"),
+        ),
+    )
+
+    service = BattleHelperService.__new__(BattleHelperService)
+    service.dex = dex
+    service.battle_data = provider
+    service.meta = None
+    service.config = HelperConfig(
+        max_bundles=4,
+        max_inference_bundles=5,
+        max_meta_spreads_per_species=5,
+    )
+    bundles = service.bundles_for(snapshot, ())
+    assert len(bundles) == 5
+    assert bundles[-1].assignment[theirs.entity_id].candidate_id.endswith(":4")
+
+    reports = {}
+    contexts = []
+    for index, bundle in enumerate(bundles, start=1):
+        candidate = bundle.assignment[theirs.entity_id]
+        assert candidate.spread is not None
+        opponent_speed = final_stats(
+            dex.base_stats("Armarouge"), candidate.spread
+        )["spe"]
+        contexts.append(
+            BundleContext(
+                bundle=bundle,
+                handle=EngineContextHandle(index, 1, f"meta-{index}"),
+            )
+        )
+        reports[index] = {
+            "trick_room": False,
+            "speeds": {
+                ours.entity_id: {
+                    "stored_spe": 108,
+                    "effective_spe": 108,
+                    "action_speed": 108,
+                    "boost_stage": 0,
+                },
+                theirs.entity_id: {
+                    "stored_spe": opponent_speed,
+                    "effective_spe": opponent_speed,
+                    "action_speed": opponent_speed,
+                    "boost_stage": 0,
+                },
+            },
+        }
+
+    class MetaSpeedEngine:
+        def speed(self, context_id):
+            return reports[context_id]
+
+    inference = SpeedService(MetaSpeedEngine()).infer(snapshot, contexts)
+    assert tuple(context.bundle_id for context in inference.contexts) == ("ingame_4",)
+    assert inference.view.rejected_bundle_ids == (
+        "ingame_0",
+        "ingame_1",
+        "ingame_2",
+        "ingame_3",
+    )
+    survivor = inference.contexts[0].bundle.assignment[theirs.entity_id]
+    assert survivor.spread is not None
+    assert survivor.spread.values["spe"] == 20
+
+
 def test_no_bundles_when_a_slot_has_no_data(provider, dex):
     snapshot = snapshot_two_opponents()
     mons = dict(snapshot.mons)
@@ -346,3 +605,74 @@ def test_weighted_bundles_never_claim_a_guaranteed_ko(provider, dex):
     # of the population was never modelled.
     assert not ko.guaranteed_across_candidates
     assert any("observed spreads modelled" in condition for condition in ko.conditions)
+
+
+# --- mega stones -----------------------------------------------------------
+
+
+def test_mega_stone_over_threshold_is_applied_as_the_forme(provider, dex):
+    assert MEGA_STONE_USAGE_THRESHOLD == 10.0
+    candidates = provider.spread_candidates("Charizard", dex=dex, limit=1)
+    assert len(candidates) == 1
+    assert candidates[0].item == "Charizardite Y"
+    assert candidates[0].mega_species == "Charizard-Mega-Y"
+    assert any(note == "mega_assumed:Charizard-Mega-Y" for note in candidates[0].notes)
+    assert any(note == "mega_stone_usage=95.2%" for note in candidates[0].notes)
+    # Charizardite X at 3.7% stays out.
+    assert all(candidate.item != "Charizardite X" for candidate in candidates)
+
+
+def test_second_mega_stone_over_threshold_is_an_extra_variant(provider, dex):
+    candidates = provider.spread_candidates("Absol", dex=dex, limit=1)
+    items = {candidate.item for candidate in candidates}
+    megas = {candidate.mega_species for candidate in candidates}
+    assert items == {"Absolite", "Absolite Z"}
+    assert megas == {"Absol-Mega", "Absol-Mega-Z"}
+    extra = next(candidate for candidate in candidates if candidate.item == "Absolite Z")
+    assert extra.weight == pytest.approx(0.20 * 0.285)
+    assert "weight_includes_mega_stone_share" in extra.notes
+
+
+def test_observed_non_stone_item_does_not_invent_a_mega(provider, dex):
+    candidates = provider.spread_candidates("Charizard", dex=dex, limit=1, item="Leftovers")
+    assert len(candidates) == 1
+    assert candidates[0].item == "Leftovers"
+    assert candidates[0].mega_species is None
+
+
+def test_candidate_with_mega_species_is_calculated_as_mega(provider, dex):
+    candidate = provider.spread_candidates("Charizard", dex=dex, limit=1)[0]
+    mon = PokemonState(
+        entity_id="them:0",
+        side="them",
+        slot="A",
+        species=observed("Charizard"),
+        base_species=observed("Charizard"),
+        hp=observed(hp_observed_percent(100)),
+    )
+    entity, assumptions = ContextBuilder(dex).entity_for_candidate(mon, candidate)
+    assert entity.mega is True
+    assert entity.current_species == "Charizard-Mega-Y"
+    # The shared context now resolves the Mega's primary ability explicitly.
+    # Base Blaze must not survive and overwrite Drought in the simulator.
+    assert entity.ability == "Drought"
+    assert any("Charizard-Mega-Y" in note.text for note in assumptions)
+
+
+def test_confirmed_season_is_labelled_as_the_regulation():
+    confirmed = payload()
+    confirmed["provenance"]["regulation_confirmed"] = "MC"
+    provider = ChampionsBattleDataProvider(confirmed)
+    source = provider.source_for(provider.get("Rillaboom"))
+    assert "season_confirmed_as_regulation:MC" in source.notes
+    assert "season_to_regulation_correspondence_unverified" not in source.notes
+
+
+def test_local_direct_cache_if_present_has_format_and_records():
+    real = load_champions_battle_data()
+    if real is None:
+        pytest.skip("no local in-game usage cache")
+    assert real.format == "Doubles"
+    assert real.season
+    assert real.species_count > 0
+    assert all(entry.showdown_id for entry in real._species.values())

@@ -1,0 +1,29 @@
+{
+  "battle_id": "recorded_20260913_ac4b01d4",
+  "session_id": "20260913_230154_ac4b01d4",
+  "sequence": 73,
+  "turn": 1,
+  "phase": "turn_decision",
+  "source": "reviewed_recording",
+  "our_team_file": "tests/fixtures/battle_helper/team_recorded_snow_clams.txt",
+  "us": {
+    "A": {"species": "Milotic", "hp": 202, "max_hp": 202},
+    "B": {"species": "Incineroar", "hp": 200, "max_hp": 200}
+  },
+  "them": {
+    "A": {"species": "Milotic", "hp_percent": 100},
+    "B": {
+      "species": "Ninetales-Alola",
+      "hp_percent": 100,
+      "label": "Ninetales"
+    }
+  },
+  "field": {
+    "weather": {"id": "snowscape", "turns": 5}
+  },
+  "notes": [
+    "frames 000073 / 000130 / 000133 / 000141",
+    "HUD label is Ninetales; Snow Warning plus Dark resist identifies Alola",
+    "Incineroar Throat Chop then displayed 85% on Ninetales"
+  ]
+}

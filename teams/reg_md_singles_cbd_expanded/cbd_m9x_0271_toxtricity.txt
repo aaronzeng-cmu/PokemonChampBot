@@ -1,0 +1,59 @@
+Toxtricity @ Focus Sash
+Ability: punkrock
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Overdrive
+- Boomburst
+- Sludge Wave
+- Psychic Noise
+
+Gliscor @ Toxic Orb
+Ability: poisonheal
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Earthquake
+- Protect
+- Toxic
+- Substitute
+
+Corviknight @ Leftovers
+Ability: pressure
+Level: 50
+EVs: 32 HP / 28 Def / 6 Spe
+Relaxed Nature
+- Roost
+- U-turn
+- Iron Defense
+- Brave Bird
+
+Latios @ Latiosite
+Ability: levitate
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Hasty Nature
+- Luster Purge
+- Draco Meteor
+- Mystical Fire
+- Aura Sphere
+
+Primarina @ Choice Specs
+Ability: torrent
+Level: 50
+EVs: 32 HP / 18 Def / 16 SpA
+Modest Nature
+- Moonblast
+- Sparkling Aria
+- Aqua Jet
+- Calm Mind
+
+Golisopod @ Golisopite
+Ability: emergencyexit
+Level: 50
+EVs: 31 HP / 32 Atk / 3 SpD
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Leech Life

@@ -1,0 +1,120 @@
+{
+  "schema": "switch-advisor-session-review-v1",
+  "session": "logs/switch_live/20261208_232547",
+  "video": null,
+  "policy": {
+    "checkpoint": "cluster_artifacts/md_tranche_v3_5m_spread_prio_seed0/final.pt",
+    "model_param_sha256": "7eb69c3dde97"
+  },
+  "battles": {
+    "hud_numbers": [
+      "b02",
+      "b03",
+      "b05",
+      "b06"
+    ],
+    "note": "b01 and b04 were the same battles as b02/b05 (preview prompt OCR miss)",
+    "b03": "win on T7 (rank-up screen)",
+    "b05": "loss",
+    "b06": "loss"
+  },
+  "findings": [
+    {
+      "id": "battle_count",
+      "where": "b01 212.6 s, b04 1541.7 s",
+      "cause": "bring-4 Done frame: prompt OCR 'Select 4 Polemon to send iito battle.' / 'Select 4Rokemon to sexd into battle:' missed; frame read as PARTY_SCREEN set in_battle, next preview frame reset the battle",
+      "fix": "PerceptionModule._is_team_preview_prompt (fuzzy, ratio >= 0.8); state machine treats a PARTY_SCREEN before turn 1 after a preview as TEAM_PREVIEW"
+    },
+    {
+      "id": "encore_untracked",
+      "where": "b05 T2-T18",
+      "cause": "Encore never parsed: advice kept Zap Cannon (Raichu Encored into Fake Out, T3), Iron Defense (Registeel Encored into Protect, T6-T8, T10-T13), Body Press (Registeel locked into Iron Defense, T16-T18)",
+      "fix": "own_encore / own_taunt / own_disable from logs ('must do an encore', 'can only use X', 'ended its encore', taunt and disable lines); request disables locked-out moves, '|-start|...|Encore' fed to pikapro; HUD/CLI pills; fallback expiry 4/4/5 turns"
+    },
+    {
+      "id": "junk_log_turn_advance",
+      "where": "b05 1884-1914 s",
+      "cause": "move-info panel OCR'd as log 'Ui Cvciy' counted as turn evidence; turn advanced mid-decision, Incineroar's Fake Out ruled out, advice flipped Fake Out 99.9% -> Flare Blitz 100%; Incineroar fainted without moving",
+      "fix": "turn evidence needs a battle-like log line (_BATTLE_LOG_WORDS, roster names, move names); 2185 saved log lines: only fragments/garbage rejected"
+    },
+    {
+      "id": "move_list_frame_turn_lag",
+      "where": "b06 3089 s",
+      "cause": "one MOVE_SELECTION frame between the replacement animation and the command menu blocked turn advance; counter one turn behind for the rest of b06",
+      "fix": "a move-list frame after new battle-log lines leaves prev_state and the decision clock alone"
+    },
+    {
+      "id": "no_effect_targets",
+      "where": "b06 T3/T5/T6/T7",
+      "cause": "policy blind spot: v3 rates Body Press into Sableye (Dark/Ghost) 0.51 at +4 Def but avoids Gengar/Annihilape; Fake Out into Annihilape 0.51; Sableye is rare in the corpus (63 mentions vs Gengar 401)",
+      "fix": "none in the advisor: an immunity guard was tried and reverted on Dec 9 (user: masking blocks reads); cases logged in config/selfplay/md_policy_casebook_v1.json"
+    },
+    {
+      "id": "b03_t7",
+      "where": "b03 1375.8 s",
+      "cause": "inputs correct; policy chose Fake Out + Last Respects both into Sneasler (98.5%) leaving 7% Armarouge free; Fake Out -> Armarouge (KOs, +3 priority) + Last Respects -> Sneasler was 0.1%",
+      "fix": null
+    }
+  ],
+  "encore_awareness": {
+    "probe_obs_changes_when_encore_revealed": 5,
+    "b5_t4_board": {
+      "registeel_protect_not_revealed": 1.0,
+      "registeel_protect_revealed": 1.0
+    },
+    "registeel_raichu_board": {
+      "protect_not_revealed": 0.08,
+      "protect_revealed": 0.02,
+      "iron_defense_not_revealed": 0.03,
+      "iron_defense_revealed": 0.17
+    },
+    "corpus": {
+      "teams": 2050,
+      "teams_with_encore_user": 539,
+      "prankster_encore_whimsicott_mons": 453
+    },
+    "selfplay_v3_vs_v3_sample_300_games": {
+      "whim_encore_rate_after_opp_protect": 0.146,
+      "whim_encore_rate_other_turns": 0.105,
+      "opp_protect_rate_no_whim": 0.178,
+      "opp_protect_rate_whim_unrevealed": 0.169,
+      "opp_protect_rate_whim_encore_revealed": 0.148,
+      "encore_side_win_rate": 0.523,
+      "whim_encores": 57,
+      "encores_on_protect": 2,
+      "encores_landed": 33
+    },
+    "conclusion": "genuine: v3 sees revealed Encore but barely changes Protect/setup use, and as Whimsicott it Encores rarely (11% of moves) and almost never to punish Protect, so self-play gives no signal to fear it",
+    "selfplay_v3_vs_v3_sample_600_games": {
+      "counts": {
+        "enc_side_wins": 292,
+        "opp_moves_whim_unrevealed": 1417,
+        "opp_protect_whim_unrevealed": 203,
+        "whim_moves": 1195,
+        "whim_encores": 104,
+        "opp_moves_whim_revealed": 469,
+        "opp_protect_whim_revealed": 73,
+        "opp_moves_no_whim": 4499,
+        "opp_protect_no_whim": 786,
+        "whim_turns_other_turns": 975,
+        "whim_encore_other_turns": 86,
+        "encores_landed": 69,
+        "encores_on_other": 61,
+        "whim_turns_after_opp_protect": 220,
+        "whim_encore_after_opp_protect": 18,
+        "encores_on_protect": 8
+      },
+      "whim_encore_rate_after_opp_protect": 0.0818,
+      "whim_encore_rate_other_turns": 0.0882,
+      "opp_protect_rate_no_whim": 0.1747,
+      "opp_protect_rate_whim_unrevealed": 0.1433,
+      "opp_protect_rate_whim_encore_revealed": 0.1557,
+      "encore_side_win_rate": 0.4867
+    }
+  },
+  "verification": {
+    "tests": "tests/test_switch_dec8_2325_session.py 7 passed (each fix's test fails with it off) + tests/test_policy_casebook.py; Switch/perception/preview suites 163 passed, 2 skipped",
+    "benchmarks_v3_cached_obs": "dev 19/19, 17:11 28/28, 20:05 23/23; 0 wrong-slot; all scorecard metrics identical before/after (build/dec9_fix/)"
+  },
+  "status_move_usage": "see config/selfplay/md_policy_casebook_v1.json aggregate_findings (scripts/study_policy_move_usage.py, 1500 games)"
+}

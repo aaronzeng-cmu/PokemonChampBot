@@ -1,43 +1,32 @@
 {
-  "name": "Clams Status Capture",
+  "name": "Metagross Garchomp",
   "format": "doubles",
   "pokemon": [
     {
-      "species": "golisopod",
-      "ability": "emergencyexit",
-      "item": "golisopite",
+      "species": "metagross",
+      "ability": "clearbody",
+      "item": "metagrossite",
       "moves": [
-        "firstimpression",
         "ironhead",
-        "uturn",
+        "psychicfangs",
+        "stompingtantrum",
         "protect"
       ],
-      "max_hp": 182,
+      "max_hp": 179,
       "mega": true
     },
     {
-      "species": "rillaboom",
-      "ability": "grassysurge",
-      "item": "miracleseed",
+      "species": "garchomp",
+      "ability": "roughskin",
+      "item": "garchompitez",
       "moves": [
-        "woodhammer",
-        "grassyglide",
-        "uturn",
-        "fakeout"
-      ],
-      "max_hp": 207
-    },
-    {
-      "species": "kingambit",
-      "ability": "defiant",
-      "item": "lifeorb",
-      "moves": [
-        "kowtowcleave",
-        "suckerpunch",
-        "swordsdance",
+        "dracometeor",
+        "powergem",
+        "flamethrower",
         "protect"
       ],
-      "max_hp": 207
+      "max_hp": 191,
+      "mega": true
     },
     {
       "species": "incineroar",
@@ -46,35 +35,46 @@
       "moves": [
         "flareblitz",
         "throatchop",
-        "fakeout",
-        "partingshot"
-      ],
-      "max_hp": 200
-    },
-    {
-      "species": "raichu",
-      "ability": "lightningrod",
-      "item": "raichunitey",
-      "moves": [
-        "zapcannon",
-        "focusblast",
-        "fakeout",
-        "protect"
-      ],
-      "max_hp": 160,
-      "mega": true
-    },
-    {
-      "species": "milotic",
-      "ability": "competitive",
-      "item": "leftovers",
-      "moves": [
-        "muddywater",
-        "hypnosis",
-        "coil",
-        "protect"
+        "partingshot",
+        "fakeout"
       ],
       "max_hp": 202
+    },
+    {
+      "species": "volcarona",
+      "ability": "flamebody",
+      "item": "grassyseed",
+      "moves": [
+        "flamethrower",
+        "gigadrain",
+        "quiverdance",
+        "protect"
+      ],
+      "max_hp": 181
+    },
+    {
+      "species": "rillaboom",
+      "ability": "grassysurge",
+      "item": "miracleseed",
+      "moves": [
+        "woodhammer",
+        "grassyglide",
+        "highhorsepower",
+        "fakeout"
+      ],
+      "max_hp": 207
+    },
+    {
+      "species": "sneasler",
+      "ability": "unburden",
+      "item": "whiteherb",
+      "moves": [
+        "closecombat",
+        "direclaw",
+        "fakeout",
+        "coaching"
+      ],
+      "max_hp": 173
     }
   ]
 }

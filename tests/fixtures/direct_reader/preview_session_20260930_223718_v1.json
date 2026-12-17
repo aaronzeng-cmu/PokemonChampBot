@@ -1,0 +1,56 @@
+{
+  "session": "20260930_223718_bbd7adf3",
+  "frame": "frames/000031.png",
+  "frame_sha256": "672a912a39ec00b36a415aa6f41ff03473edf304843e72211150d29abe8323f0",
+  "expected_forms": {
+    "indeedee": "indeedee",
+    "raichu": "raichu",
+    "rotom": "rotomheat",
+    "goodra": "goodrahisui",
+    "basculegion": "basculegion",
+    "ninetales": "ninetalesalola"
+  },
+  "events": [
+    {
+      "sequence": 2,
+      "kind": "metadata",
+      "payload": {
+        "sha256": "c2fc7164b5009431940fca93e6bcccca00dbb909de00f7eeb055b75a1608ab57"
+      }
+    },
+    {
+      "sequence": 2687,
+      "kind": "preview_identity_opened",
+      "payload": {
+        "capture_policy": "preview_ui_identity_v1",
+        "generation": 1
+      }
+    },
+    {
+      "sequence": 2690,
+      "kind": "preview_identity_candidate",
+      "payload": {
+        "capture_policy": "preview_ui_identity_v1",
+        "generation": 1,
+        "preview_active": true,
+        "settled": true,
+        "rows": [
+          {"slot": 0, "personal_id": 876, "form": 0, "gender": 0},
+          {"slot": 1, "personal_id": 26, "form": 0, "gender": 0},
+          {"slot": 2, "personal_id": 479, "form": 1, "gender": 2},
+          {"slot": 3, "personal_id": 706, "form": 1, "gender": 1},
+          {"slot": 4, "personal_id": 902, "form": 0, "gender": 0},
+          {"slot": 5, "personal_id": 38, "form": 1, "gender": 1}
+        ]
+      }
+    },
+    {
+      "sequence": 2878,
+      "kind": "preview_identity_closed",
+      "payload": {
+        "capture_policy": "preview_ui_identity_v1",
+        "generation": 1
+      }
+    }
+  ]
+}

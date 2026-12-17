@@ -1,0 +1,59 @@
+Tsareena @ Choice Scarf
+Ability: Queenly Majesty
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Trop Kick
+- Triple Axel
+- Low Kick
+- U-turn
+
+Regieleki @ Magnet
+Ability: Transistor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Thunder
+- Electroweb
+- Protect
+- Volt Switch
+
+Dragonite @ Choice Band
+Ability: Inner Focus
+Level: 50
+EVs: 31 HP / 32 Atk / 3 SpD
+Adamant Nature
+- Scale Shot
+- Extreme Speed
+- Ice Spinner
+- Stomping Tantrum
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dazzling Gleam
+- Moonblast
+- Protect
+- Light of Ruin
+
+Pelipper @ Life Orb
+Ability: Drizzle
+Level: 50
+EVs: 31 HP / 1 Def / 5 SpA / 18 SpD / 11 Spe
+Modest Nature
+- Muddy Water
+- Hurricane
+- Protect
+- Tailwind
+
+Tatsugiri-Droopy @ Tatsugirinite
+Ability: Storm Drain
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Muddy Water
+- Draco Meteor
+- Icy Wind
+- Protect

@@ -1,0 +1,62 @@
+Garchomp @ Lum Berry
+Ability: Rough Skin
+Level: 50
+Shiny: Yes
+EVs: 2 HP / 32 Atk / 1 Def / 31 Spe
+Adamant Nature
+- Swords Dance
+- Earthquake
+- Fire Fang
+- Scale Shot
+
+Meowscarada @ Choice Scarf
+Ability: Protean
+Level: 50
+EVs: 32 Atk / 7 Def / 27 Spe
+Adamant Nature
+- Knock Off
+- Low Kick
+- Triple Axel
+- Flower Trick
+
+Charizard @ Charizardite Y
+Ability: blaze
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Air Slash
+- Solar Beam
+- Overheat
+- Flame Charge
+
+Primarina @ Focus Sash
+Ability: Torrent
+Level: 50
+Shiny: Yes
+EVs: 2 Atk / 32 SpA / 32 Spe
+Rash Nature
+- Surf
+- Moonblast
+- Aqua Jet
+- Encore
+
+Corviknight @ Leftovers
+Ability: Mirror Armor
+Level: 50
+Shiny: Yes
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Iron Head
+- Defog
+- Roost
+- U-turn
+
+Kangaskhan @ Kangaskhanite
+Ability: earlybird
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Spe
+Adamant Nature
+- Fake Out
+- Fire Punch
+- Ice Punch
+- Earthquake

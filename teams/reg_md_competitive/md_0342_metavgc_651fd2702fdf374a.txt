@@ -1,0 +1,59 @@
+Abomasnow @ Choice Scarf
+Ability: Snow Warning
+Level: 50
+EVs: 4 Def / 32 SpA / 30 Spe
+Timid Nature
+- Sheer Cold
+- Blizzard
+- Giga Drain
+- Earth Power
+
+Beartic @ Life Orb
+Ability: Slush Rush
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Protect
+- Icicle Crash
+- Rock Slide
+- Low Kick
+
+Froslass @ Froslassite
+Ability: Cursed Body
+Level: 50
+EVs: 25 HP / 26 SpD / 15 Spe
+Timid Nature
+- Protect
+- Aurora Veil
+- Blizzard
+- Shadow Ball
+
+Glaceon @ Bright Powder
+Ability: Snow Cloak
+Level: 50
+EVs: 24 HP / 2 Def / 30 SpA / 10 Spe
+Modest Nature
+- Protect
+- Haze
+- Blizzard
+- Freeze-Dry
+
+Mamoswine @ Expert Belt
+Ability: Oblivious
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Protect
+- Ice Shard
+- Rock Slide
+- High Horsepower
+
+Regice @ Assault Vest
+Ability: Ice Body
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Blizzard
+- Charge Beam
+- Ancient Power
+- Focus Blast

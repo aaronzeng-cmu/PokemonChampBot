@@ -1,0 +1,113 @@
+|j|☆audino316
+|j|☆Husky12d
+|t:|1779963454
+|gametype|doubles
+|player|p1|audino316|byron|1549
+|player|p2|Husky12d|265|1580
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-A
+|rated|
+|rule|Species Clause: Limit one of each Pokémon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Maushold-Four, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Meowscarada, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Lucario, L50, M|
+|poke|p2|Talonflame, L50, F|
+|poke|p2|Blastoise, L50, F|
+|poke|p2|Typhlosion-Hisui, L50, M|
+|teampreview|4
+|inactive|Battle timer is ON: inactive players will automatically lose when time's up. (requested by audino316)
+|inactive|audino316 has 60 seconds left.
+|
+|t:|1779963518
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Maushold|Maushold-Four, L50|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Meowscarada|Meowscarada, L50, F|100/100
+|switch|p2b: Talonflame|Talonflame, L50, F|100/100
+|turn|1
+|inactive|Husky12d has 30 seconds left.
+|
+|t:|1779963555
+|move|p1a: Maushold|Follow Me|p1a: Maushold
+|-singleturn|p1a: Maushold|move: Follow Me
+|move|p2b: Talonflame|Tailwind|p2b: Talonflame
+|-sidestart|p2: Husky12d|move: Tailwind
+|move|p2a: Meowscarada|Triple Axel|p1a: Maushold
+|-start|p2a: Meowscarada|typechange|Ice|[from] ability: Protean
+|-damage|p1a: Maushold|86/100
+|-damage|p1a: Maushold|61/100
+|-crit|p1a: Maushold
+|-damage|p1a: Maushold|8/100
+|-hitcount|p1a: Maushold|3
+|move|p1b: Garchomp|Rock Slide|p2a: Meowscarada|[spread] p2a,p2b
+|-supereffective|p2a: Meowscarada|1
+|-supereffective|p2b: Talonflame|2
+|-damage|p2a: Meowscarada|35/100
+|-damage|p2b: Talonflame|0 fnt
+|faint|p2b: Talonflame
+|
+|upkeep
+|
+|t:|1779963568
+|switch|p2b: Lucario|Lucario, L50, M|100/100
+|turn|2
+|
+|t:|1779963582
+|detailschange|p2b: Lucario|Lucario-Mega, L50, M
+|-mega|p2b: Lucario|Lucario|Lucarionite
+|move|p1a: Maushold|Follow Me|p1a: Maushold
+|-singleturn|p1a: Maushold|move: Follow Me
+|move|p2a: Meowscarada|U-turn|p1a: Maushold
+|-damage|p1a: Maushold|0 fnt
+|faint|p1a: Maushold
+|
+|t:|1779963588
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100|[from] U-turn
+|move|p2b: Lucario|Ice Punch|p1b: Garchomp
+|-supereffective|p1b: Garchomp|2
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2b: Lucario|87/100|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|
+|upkeep
+|
+|t:|1779963598
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|turn|3
+|inactive|Husky12d has 30 seconds left.
+|
+|t:|1779963629
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Lucario|Meteor Mash|p1b: Gardevoir
+|-supereffective|p1b: Gardevoir|1
+|-damage|p1b: Gardevoir|0 fnt
+|-boost|p2b: Lucario|atk|1
+|faint|p1b: Gardevoir
+|move|p2a: Basculegion|Last Respects|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|turn|4
+|-message|audino316 forfeited.
+|
+|win|Husky12d
+|raw|audino316's rating: 1549 &rarr; <strong>1531</strong><br />(-18 for losing)
+|raw|Husky12d's rating: 1580 &rarr; <strong>1598</strong><br />(+18 for winning)
+|l|☆audino316
+|player|p1|
+|l|☆Husky12d
+|player|p2|

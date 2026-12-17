@@ -1,0 +1,59 @@
+Avalugg-Hisui @ Wide Lens
+Ability: sturdy
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Mountain Gale
+- Earthquake
+- Mirror Coat
+- Stealth Rock
+
+Hatterene @ Focus Sash
+Ability: magicbounce
+Level: 50
+EVs: 31 HP / 32 Def / 3 SpD
+Quiet Nature
+- Draining Kiss
+- Trick Room
+- Mystical Fire
+- Healing Wish
+
+Raichu @ Light Clay
+Ability: lightningrod
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Grass Knot
+- Encore
+
+Rillaboom @ Choice Band
+Ability: grassysurge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Grassy Glide
+- U-turn
+- High Horsepower
+- Drum Beating
+
+Garchomp @ Choice Scarf
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Earth Power
+
+Golisopod @ Life Orb
+Ability: emergencyexit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Jolly Nature
+- Sucker Punch
+- Iron Head
+- First Impression
+- Close Combat

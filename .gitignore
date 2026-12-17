@@ -42,6 +42,7 @@ ENV/
 # ─────────────────────────────────────────────────────────────
 models/
 logs/
+/cluster_artifacts/status_results/status_results.tar.gz
 *.zip
 *.pt
 *.pth
@@ -98,5 +99,14 @@ node_modules/
 # ─────────────────────────────────────────────────────────────
 .vscode/
 .cursor/plans/
+/.agent-docs/
 .DS_Store
 Thumbs.db
+
+# Exhibition scoreboard (runtime state, moved out of tmp/)
+data/exhibition/
+
+# Pinned third-party runtimes, rebuilt locally (never commit binaries or game files):
+#   vendor/showdown-engine/  -> python scripts/setup_showdown_engine.py (package*.json are tracked)
+#   vendor/direct_reader/    -> scripts/setup_direct_reader.ps1 + device-pulled IL2CPP metadata
+/vendor/direct_reader/

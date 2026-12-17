@@ -1,0 +1,49 @@
+# In the staged directory, copy deploy/exhibition/env.example to .env, then run docker compose up -d.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: deploy/exhibition/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      EXHIBITION_ADMIN_TOKEN: ${EXHIBITION_ADMIN_TOKEN:?set an admin token in .env}
+      EXHIBITION_MAX_ACTIVE: ${EXHIBITION_MAX_ACTIVE:-16}
+      EXHIBITION_MAX_SEARCH: ${EXHIBITION_MAX_SEARCH:-3}
+      EXHIBITION_TORCH_THREADS: ${EXHIBITION_TORCH_THREADS:-2}
+    volumes:
+      - exhibition-data:/data
+    mem_limit: 3g
+    cpus: "${APP_CPUS:-2}"
+
+  caddy:
+    image: caddy:2.10
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?set the public site address in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/exhibition/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  # Home tunnel: route the public hostname to http://app:8787 and run
+  # docker compose --profile tunnel up -d cloudflared (starts only the tunnel and app).
+  cloudflared:
+    profiles: [tunnel]
+    image: cloudflare/cloudflared:2025.11.1
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    command: ["tunnel", "run", "--token", "${CLOUDFLARE_TUNNEL_TOKEN:-}"]
+
+volumes:
+  exhibition-data:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,59 @@
+Swampert @ Assault Vest
+Ability: torrent
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Adamant Nature
+- Earthquake
+- Flip Turn
+- Ice Punch
+- Mirror Coat
+
+Pelipper @ Damp Rock
+Ability: drizzle
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Hurricane
+- U-turn
+- Ice Beam
+- Surf
+
+Garchomp @ Focus Sash
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Earth Power
+
+Mimikyu @ Spell Tag
+Ability: disguise
+Level: 50
+EVs: 29 HP / 32 Atk / 5 Def
+Brave Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Curse
+
+Archaludon @ Red Card
+Ability: stamina
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Draco Meteor
+- Flash Cannon
+- Thunderbolt
+- Roar
+
+Charizard @ Charizardite Y
+Ability: blaze
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Solar Beam
+- Flamethrower
+- Flare Blitz
+- Scorching Sands

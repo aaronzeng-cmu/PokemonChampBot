@@ -1,0 +1,59 @@
+Orthworm @ Leftovers
+Ability: Earth Eater
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Iron Defense
+- Body Press
+- Heavy Slam
+- Earthquake
+
+Mimikyu @ Spell Tag
+Ability: Disguise
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Trick Room
+- Shadow Claw
+- Play Rough
+- Drain Punch
+
+Chandelure @ Chandelurite
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Flamethrower
+- Shadow Ball
+- Energy Ball
+- Calm Mind
+
+Feraligatr @ Feraligite
+Ability: torrent
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Liquidation
+- Ice Punch
+- Swords Dance
+- Double-Edge
+
+Sneasler @ Focus Sash
+Ability: Poison Touch
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Fake Out
+- Aerial Ace
+
+Garchomp @ Sitrus Berry
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Outrage
+- Rock Slide
+- Swords Dance

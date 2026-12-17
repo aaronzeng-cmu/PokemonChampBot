@@ -1,0 +1,59 @@
+Tauros-Paldea-Aqua @ Assault Vest
+Ability: intimidate
+Level: 50
+EVs: 24 HP / 32 Atk / 10 Spe
+Jolly Nature
+- Close Combat
+- Raging Bull
+- Aqua Jet
+- Bulk Up
+
+Tyranitar @ Leftovers
+Ability: sandstream
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Adamant Nature
+- Knock Off
+- Earthquake
+- Ice Punch
+- Stealth Rock
+
+Gyarados @ Gyaradosite
+Ability: intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Power Whip
+- Earthquake
+- Dragon Dance
+- Temper Flare
+
+Garchomp @ Focus Sash
+Ability: roughskin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Adamant Nature
+- Earthquake
+- Stealth Rock
+- Outrage
+- Earth Power
+
+Heatran @ Heatranite
+Ability: flashfire
+Level: 50
+EVs: 31 HP / 30 SpA / 5 Spe
+Bold Nature
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+- Power Gem
+
+Stunfisk-Galar @ Quick Claw
+Ability: mimicry
+Level: 50
+EVs: 31 HP / 32 Def / 3 SpD
+Impish Nature
+- Yawn
+- Snap Trap
+- Protect
+- Earthquake
